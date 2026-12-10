@@ -6,7 +6,7 @@
   const pending = db => !!db.draft || Object.keys(db.pending).length > 0;
   const transactionTypes = Object.freeze({
     ROUTE_ACTIVATION: 'route', ROUTE_MODIFICATION: 'route', DIRECT_TO: null,
-    PROCEDURE_CHANGE: 'route', HOLD_MODIFICATION: null, OFFSET_MODIFICATION: 'offset',
+    PROCEDURE_CHANGE: 'route', HOLD_MODIFICATION: 'hold', HOLD_EXIT: 'holdExit', ACARS_DATA_LOAD: 'routeLoad', OFFSET_MODIFICATION: 'offset',
     POSITION_SHIFT: 'posShift', REQUIRED_TIME_OF_ARRIVAL: 'rta', PERFORMANCE_MODIFICATION: null, ALTERNATE_DESTINATION: 'alternate'
   });
 
@@ -25,7 +25,7 @@
     return types;
   }
 
-  function edit(db, field, value, deleting) {
+  function edit(db, field, value, deleting, generated = null) {
     const current = route(db);
     const { obj, key } = field;
     if (obj === 'leg' && (key > current.legs.length || deleting && key === current.legs.length)) return false;
@@ -41,6 +41,8 @@
     else {
       const existing = target.legs[key]?.kind === 'discontinuity' ? null : target.legs[key];
       target.legs[key] = { via: 'DIRECT', constraint: '', ...existing, name: value };
+      if (generated) target.legs[key].generatedFix = { ...generated };
+      else if (existing?.name !== value) delete target.legs[key].generatedFix;
     }
     return true;
   }

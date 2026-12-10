@@ -152,7 +152,7 @@ test('typed database, registry and maintenance access', () => {
   assert.equal(db.catalog.approaches.RJTT, undefined);
   assert.equal(registry.definitions['POS SHIFT'].access, 'FMC');
   assert.equal(registry.definitions['GROUND TESTS'].access, 'MAINT');
-  assert.equal(registry.definitions.MESSAGES.pagination, true);
+  assert.equal(registry.definitions['FIX INFO'].pagination, true);
   assert.equal(maintenance.result('DEU SELF-TEST', () => false, false), 'TEST INHIBITED');
   assert.equal(maintenance.result('DEU SELF-TEST', id => id === 'deu', true), 'FAIL (SIM)');
 });

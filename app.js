@@ -7,9 +7,15 @@
   const flight = window.McduFlight;
   const navigationData = window.MCDU_NAV_DATA;
   const terminalData = window.MCDU_TERMINAL_DATA;
+  const referenceData = window.McduReferenceData;
+  const approachModel = window.McduApproach;
+  const holding = window.McduHolding;
+  const fixReference = window.McduFixReference;
+  const messageManager = window.McduMessages;
   const fmcData = window.McduFmcDatabase.build({
     world: navigationData, terminal: terminalData, enroute: window.MCDU_ENROUTE_DATA,
-    approach: window.MCDU_APPROACH_DATA, buildDatabase: window.McduDatabase.build, buildRadio: window.McduRadio.catalog
+    approach: window.MCDU_APPROACH_DATA, buildDatabase: window.McduDatabase.build, buildRadio: window.McduRadio.catalog,
+    lookup: (name, airportOnly) => referenceData.point(db.navLayers, name, airportOnly)
   });
   let { database, radio } = fmcData.load('world');
   const ident = window.McduIdent;
@@ -37,9 +43,10 @@
   const offsetEngine = window.McduOffset;
   const rtaEngine = window.McduRta;
   const storageKey = 'mcdu-v3';
-  const freshCdu = () => ({ page: 'MENU', pad: pad.create(), sub: '', result: '', leg: 0, route: 0, catalog: 0 });
+  let messages = messageManager.create();
+  const freshCdu = (id = cduId) => ({ page: 'MENU', pad: pad.create(messages, id), sub: '', result: '', leg: 0, route: 0, catalog: 0 });
   let cduId = 'cdu';
-  let cdus = { cdu: freshCdu(), cdu2: freshCdu() };
+  let cdus = { cdu: freshCdu('cdu'), cdu2: freshCdu('cdu2') };
   const cdu = () => cdus[cduId];
   let power = true;
   let boot = false;
@@ -63,19 +70,31 @@
       reference: {}, companyRoutes: {}, requests: { lnav: false, vnav: false },
       routeRevision: 0, waypointHistory: [], navReview: navigationMonitor.initial(),
       offsetDraft: null, offsetActive: null, verticalPlan: verticalPerf.initial(), verticalAircraft: verticalNav.aircraftInputs(),
-      mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC'
+      mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC', approach: approachModel.initial(),
+      navLayers: referenceData.initial(), holding: holding.initial(), fixInfo: [fixReference.initial(), fixReference.initial()],
+      nextFixId: 1
     };
   }
 
   let db = initialState();
   let hadVerticalPlan = false;
+  let hadFixInfo = false;
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
     hadVerticalPlan = !!stored?.verticalPlan;
+    hadFixInfo = !!stored?.fixInfo;
     if (stored) db = { ...db, ...stored, sim: { ...db.sim, ...stored.sim },
       drift: { ...db.drift, ...stored.drift }, draft: null, pending: {} };
   } catch {}
   db.perf = perfState.migrate(db.perf);
+  db.perfAcars = { ...acars.initial(), ...db.perfAcars };
+  db.holding.flying = null;
+  if (!hadFixInfo && db.fix?.name) {
+    const legacyFix = database.findPermanent(db.fix.name, db.sim);
+    if (legacyFix) db.fixInfo[0].fix = legacyFix;
+    const legacyRadial = fixReference.parse(db.fix.rad || '');
+    if (legacyRadial) db.fixInfo[0].entries[0] = legacyRadial;
+  }
   if (!hadVerticalPlan) db.verticalPlan = verticalPerf.initial(db.perf.speedTargets);
   function refreshBank() {
     const wanted = failed('navDatabase') ? 'missing' : db.navBanks.active;
@@ -103,7 +122,15 @@
   });
   const available = () => physical().components[primary()].validity;
   const live = () => physical().components[cduId].validity;
-  const notify = (text, kind = 'ERROR', category = kind) => pad.message(cdu().pad, text, kind, category);
+  const notify = (text, kind = 'ERROR', category = kind, policy = {}) =>
+    pad.message(cdu().pad, text, kind, category, { createdAtUtc: simTime(), sourceFmc: primary(), ...policy });
+  const configuredComm = () => db.cduStyle === 'INTERNATIONAL' && db.customer.acars;
+  const syncPinMessage = () => {
+    if (power && !boot && (failed('airframePin') || failed('enginePin'))) {
+      messageManager.add(messages, { code: 'PROGRAM_PIN_ERROR', text: 'PROGRAM PIN ERROR',
+        conditionId: 'pin-parity', category: 'ALERTING', createdAtUtc: simTime(), verification: 'DOCUMENTED' });
+    } else messageManager.resolve(messages, 'pin-parity');
+  };
   const findAirport = (name, position) => database.find(name, position, true);
   const activeBank = () => !failed('navDatabase') ? fmcData.banks[db.navBanks.active] : null;
   refreshBank();
@@ -128,7 +155,7 @@
       aircraft, hardware: state, catalog: radio, options: db.options, drift: db.drift,
       hours: db.sim.irs ? Math.max(0, now - (db.sim.irs.driftAt ?? db.sim.irs.ready)) / 3600000 : 0,
       corrections: db.corrections, now, tuning: { manual: db.navReview.manualRadio,
-        ils: db.active?.arrRwy && /^ILS/.test(db.active?.app || '') ? {
+        ils: db.active?.arrRwy && /\bILS\b/.test(db.active?.app || '') ? {
           airportRef: database.find(db.active.dest, aircraft.position, true)?.airportRef, runway: db.active.arrRwy
         } : null }
     });
@@ -202,8 +229,9 @@
     const offsetStatus = offsetEngine.state(db.offsetActive, db.offsetDraft, db.pending, db.routeRevision,
       db.sim.sequence, resolved, modifiedRoute);
     const offsetReference = offsetEngine.reference(offsetStatus.active, db.sim.sequence, snapshot.fmc);
+    const holdReference = holding.reference(db.holding, snapshot.fmc, db.routeRevision);
     const guidance = window.McduGuidance.evaluate(guidanceState, db.requests, {
-      progress, fmcPosition: snapshot.fmc, speed: snapshot.position.speed, offsetReference,
+      progress, fmcPosition: snapshot.fmc, speed: snapshot.position.speed, offsetReference, holdReference,
       fccAvailable: state.components.fcc.validity, verticalInput: guidanceInputs
     });
     guidanceState = guidance;
@@ -213,6 +241,7 @@
     guidance.pendingOffsetGeometry = offsetStatus.pendingGeometry;
     guidance.originalRouteGeometry = offsetStatus.originalGeometry;
     guidance.offsetReference = offsetReference;
+    guidance.holdGeometry = db.holding.flying?.hold.revision === db.routeRevision ? db.holding.flying.path : null;
     guidance.flightPlanPath = resolved?.waypoints.map(item => item.point) ?? [];
     guidance.profilePoints = [vertical.profile.topOfClimb, vertical.profile.topOfDescent, vertical.profile.endOfDescent,
       vertical.profile.stepPoint, ...vertical.profile.constraints].filter(Boolean);
@@ -223,13 +252,38 @@
     monitoring.rtaSchedule = verticalPerf.schedule({ ...db.verticalPlan, selected: { ...db.verticalPlan.selected,
       [vertical.phasePage]: 'RTA' } }, vertical.phasePage, performance, aircraft.altitudeFt,
       db.perf.phaseLimits[vertical.phasePage], perfEngine.constraint(progress?.next?.constraint), vertical.rta);
-    snapshot.displayRoutes = { original: offsetStatus.originalGeometry, active: offsetStatus.active?.geometry ?? null,
-      pending: offsetStatus.pendingGeometry };
     const completion = preflight.completion(db, {
       position: snapshot.fmc, navigationReady: !!activeBank(), performanceReady: ident.modelVisible(failed),
       performanceComplete: performance.perfInitComplete
     });
-    return { now, hardware: state, snapshot, resolved, progress, guidance, performance, fmcClock,
+    const approach = approachModel.read(db.approach, { performance, route: db.active, resolved, database,
+      prediction: { fuelKg: monitoring.summary.destination?.predictedFuelKg }, perfValid: ident.modelVisible(failed),
+      aircraft, guidance, glideslopeActive: db.mcp.operative && db.mcp.glideslope });
+    guidance.approach = approach;
+    const fixContext = { route: resolved, sequence: db.sim.sequence, position: snapshot.fmc, now: fmcClock.utc,
+      speed: snapshot.position.speed, altitudeAt: dtg => window.McduVerticalProfile.altitudeAt(vertical.profile,
+        (prepared.metrics?.positionNm ?? 0) + dtg) };
+    guidance.fixOverlays = db.fixInfo.flatMap(page => fixReference.overlays(page, fixContext));
+    snapshot.displayRoutes = { original: offsetStatus.originalGeometry, active: offsetStatus.active?.geometry ?? null,
+      pending: offsetStatus.pendingGeometry, hold: guidance.holdGeometry, fixes: guidance.fixOverlays };
+    const selectedHold = selectedHolding();
+    const holdDistance = !selectedHold ? null : selectedHold.ppos || db.holding.flying
+      ? navigation.course(snapshot.fmc, selectedHold.fix)?.distance
+      : (() => {
+        const leg = prepared.metrics?.legs[selectedHold.routeIndex];
+        return leg ? Math.max(0, leg.startNm + leg.course.distance - prepared.metrics.positionNm) : null;
+      })();
+    const fuel = performance.actualFuelWeightKg;
+    const destinationFuel = monitoring.summary.destination?.predictedFuelKg;
+    const holdingData = { etaUtc: Number.isFinite(holdDistance) && snapshot.position.speed > 0 ?
+      fmcClock.utc + holdDistance / snapshot.position.speed * 3600000 : null,
+      availableMin: holding.available({ fuelKg: fuel, reserveKg: performance.reserveFuelWeightKg,
+        tripFuelKg: Number.isFinite(fuel) && Number.isFinite(destinationFuel) ? fuel - destinationFuel : null,
+        flowKgHour: 2200 }),
+      bestSpeedKt: ident.modelVisible(failed) ? holding.bestSpeed(performance.grossWeightKg, snapshot.position.alt,
+        db.navReview.air.satC ?? perfEnv.fqis.oatC, db.aircraftInputs.actualFlaps) : null };
+    return { now, hardware: state, snapshot, resolved, progress, guidance, performance, fmcClock, approach, fixContext, holdingData,
+      holdingStatus: holding.status(db.holding, db.pending.hold, Object.hasOwn(db.pending, 'holdExit')),
       anp: snapshot.uncertainty, rnp: monitoring.performance.lateralRnpNm, completion, perfEnv, vertical, monitoring, offsetStatus,
       arrivalRunwayValid: Number.isFinite(arrivalRunway?.alt), earlyDescent: verticalRuntime.earlyDescent,
       interfaces: window.McduInterfaces.read(state, guidance, performance) };
@@ -260,6 +314,11 @@
       predictAlternate: target => navigationPredictions.alternate({ target, ...system.monitoring.alternateContext })
     }, cells);
     if (reviewed) return reviewed;
+    const arrivalReference = window.McduArrivalReferencePages.render(page, {
+      db, state: cdu(), system, route: R(), onGround: ground(), configuredComm: configuredComm(),
+      holdingSelected: selectedHolding(), holdingPages: holdEntries().length
+    }, cells);
+    if (arrivalReference) return arrivalReference;
     const terminal = window.McduTerminalPages.render(page, {
       route: R(), database, position: system.snapshot.position, pageIndex: catalog
     }, cells);
@@ -289,12 +348,10 @@
     const components = system.hardware.components;
     const status = id => components[id].dataStatus;
     switch(page){
-case'APPROACH REF':return P([T('GROSS WT',window.McduWeight.display(system.performance.grossWeightKg,db.perfConfig.weightUnit)||'-----'),T('FLAP/SPD','NOT CALC')],[],[],[],[],[L('<INDEX','INIT/REF INDEX'), L('ALTN DEST>','ALTERNATE DESTINATION')]);
 case'DEP/ARR INDEX':return P([L('<'+(r.origin||'DEP'),'DEPARTURES'),L((r.dest||'ARR')+'>','ARRIVALS')],[],[],[],[],[L('<ROUTE','RTE 1')]);
-case'HOLD':return P([F('HOLD AT','hold','name','-----','wp')],[F('INBD CRS','hold','course','---','course')],[A('<TURN '+(db.hold.turn||'R'),'turn')]);
 case'ACARS':return P([T('TRANSPORT','LOCAL TRAINING ONLY')], [T('PERF INIT',db.perfAcars.init.status)],
   [T('TAKEOFF DATA',db.perfAcars.takeoff.status)], [T('PERF LIMITS REPORT',db.perfAcars.report?.status||'NONE')],
-  [], [L('<MENU','MENU')]);
+  [configuredComm() ? L('<FMC COMM','FMC COMM') : null], [L('<MENU','MENU')]);
 case'DFDAU':return P([T('','OFFLINE / NOT IMPLEMENTED')],[],[],[],[],[L('<MENU','MENU')]);
 case'MAINT INDEX':return P([L('<CDS','CDS')],[L('<FMCS STATUS','FMCS STATUS')],[],[],[],[L('<INDEX','INIT/REF INDEX')]);
 case'FMCS STATUS':return P([T('FMC 1',status('fmc1')),T('CDU 1',status('cdu'))],[T('FMC 2',status('fmc2')),T('CDU 2',status('cdu2'))],[T('SOURCE',$('source').value)],[],[],[L('<INDEX','MAINT INDEX')]);
@@ -308,7 +365,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function value(field) {
     if (!field) return '';
     const { obj, key } = field;
-    if (obj === 'performance' || obj === 'vertical' || obj === 'navReview') return field.v === '' || field.v == null ? field.blank : String(field.v);
+    if (obj === 'performance' || obj === 'vertical' || obj === 'navReview' || obj === 'arrivalReference') return field.v === '' || field.v == null ? field.blank : String(field.v);
     if (!obj || obj === 'ident' || obj === 'position') return field.v || '';
     let stored;
     if (obj === 'route') stored = R()[key];
@@ -331,7 +388,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         for (const part of parts[index]) {
           const text = document.createElement('span');
           text.textContent = part.text;
-          text.className = [part.small ? 'perf-candidate' : '', part.emphasis ? 'perf-target' : ''].filter(Boolean).join(' ');
+          text.className = [part.small ? 'perf-candidate' : '', part.emphasis ? 'perf-target' : '', part.option ? part.selected ? 'cdu-option-selected' : 'cdu-option-unselected' : ''].filter(Boolean).join(' ');
           side.append(text);
         }
       } else side.textContent = value || '';
@@ -377,7 +434,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function draw(persist = true, system = readSystem()) {
+    syncPinMessage();
     const state = cdu();
+    const alerts = messageManager.displayState(messages, cduId);
     const components = system.hardware.components;
     if (components[cduId].validity) {
       const screen = view(system);
@@ -388,7 +447,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     } else {
       renderDisplay(boot && components[cduId].power && !components[cduId].failure ? 'SELF TEST' : '');
     }
-    $('msg').className = power && (boot || pad.notice(state.pad)) ? 'on' : '';
+    $('msg').className = power && (boot || components[cduId].validity && alerts.msg) ? 'on' : '';
     $('fail').className = power && boot ? 'on' : '';
     $('ofst').className = power && !boot && system.offsetStatus.ofstAnnunciator ? 'on' : '';
     $('execbar').className = 'execbar' + (power && (boot || plan.pending(db)) ? ' on' : '');
@@ -396,8 +455,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       .map(id => id.toUpperCase() + ': ' + (components[id].dataStatus === 'READY' ? 'OK' : components[id].dataStatus)).join('   ');
     const sourceWarning = components.fmc1.programInvalid && primary() === 'fmc1' && components.fmc2.validity
       ? ' — BOTH ON RIGHT' : '';
-    $('warning').textContent = power && !boot && (!components[primary()].validity ||
+    $('warning').textContent = power && !boot && (alerts.warning || !components[primary()].validity ||
       !components[secondary()].validity && $('source').value === 'NORMAL') ? 'FMC WARNING (SIM)' + sourceWarning : '';
+    $('comm-open').hidden = !configuredComm();
     $('power').textContent = power ? 'POWER OFF' : 'POWER ON';
     const performanceDisplay = system.interfaces.cds.performance;
     $('perf-display').textContent = !power || !performanceDisplay ? '' :
@@ -410,7 +470,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         guidance: system.guidance, verticalNavigation: system.vertical, interfaces: system.interfaces, startupTests,
         performance: { ...system.performance, aircraftInputs: db.aircraftInputs },
         pendingTransactions: plan.transactionList(db), fmcClock: system.fmcClock, anp: system.anp, rnp: system.rnp,
-        scratchpad: state.pad, messageCategory: state.pad.categories[pad.notice(state.pad)] || null,
+        scratchpad: { entry: state.pad.entry, visible: pad.notice(state.pad) }, messageCategory: pad.notice(state.pad)?.detail ?? null,
+        fmcMessages: messages.messages, holdingStatus: system.holdingStatus, approachReference: system.approach,
+        fixReferenceStatus: db.fixInfo.map(page => fixReference.current(page.fix, system.snapshot.fmc)),
+        navigationReferenceStatus: { supplementalValid: referenceData.supplementalValid(db.navLayers),
+          capacity: Object.fromEntries(referenceData.types.map(type => [type, { used: referenceData.usage(db.navLayers, type),
+            max: referenceData.limit(type, db.customer.newWaypointSoftware) }])) },
         preflight: system.completion
       }, null, 2);
     }
@@ -428,13 +493,16 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       return;
     }
     if (page === 'MAINT INDEX' && preflight.nextIndex(ground(), db.sim.speed) !== 'MAINT INDEX' ||
-        page === 'SELECTABLE CONFIGURATION' && !ground() || page === 'ACARS' && !db.customer.acars) {
+        page === 'SELECTABLE CONFIGURATION' && !ground() || page === 'ACARS' && !db.customer.acars ||
+        page === 'FMC COMM' && !configuredComm()) {
       notify('PAGE NOT AVAILABLE', 'ERROR', 'CONDITION');
       draw();
       return;
     }
     stopBite();
-    pad.clearTransient(state.pad);
+    state.confirmSupplementalDelete = false;
+    if (page !== 'TEMP NAV DATA' && !page.endsWith(' REFERENCE')) state.navEditLayer = null;
+    if (state.page !== page) pad.clearTransient(state.pad);
     if (state.page === 'PERF INIT' && !['PERF INIT','PERF LIMITS'].includes(page)) db.perf.initUndo = null;
     if (page === 'NEAREST AIRPORTS') {
       state.nearestReturn = state.page === 'ALTN DETAIL' ? 'ALTN DETAIL' : 'ALTERNATE DESTINATION';
@@ -466,6 +534,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function valid(field, input) {
     const n = Number(input);
     const numeric = /^\d+(\.\d+)?$/.test(input);
+    if (field.obj === 'arrivalReference') return validArrivalEntry(field.key, input);
     if (field.obj === 'navReview') return validNavigationEntry(field.key, input);
     if (field.obj === 'route' && field.key === 'flt') return /^[A-Z0-9]{1,8}$/.test(input);
     if (field.obj === 'vertical') {
@@ -498,7 +567,6 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       case 'wind': return /^\d{3}\/\d{1,3}$/.test(input);
       case 'temp': return /^-?\d{1,2}$/.test(input);
       case 'irs': return !!navigation.readCoordinate(input);
-      case 'radial': return !!navPages.parseRadial(input);
       default: return input.length <= 24;
     }
   }
@@ -558,6 +626,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   function write(field, input, deleting) {
     const { obj, key } = field;
+    if (obj === 'arrivalReference') return writeArrivalEntry(key, input, deleting);
     if (obj === 'vertical') return writeVertical(field, input, deleting);
     if (obj === 'navReview') return writeNavigationEntry(key, input, deleting);
     if (obj === 'performance') {
@@ -609,7 +678,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         if (!database.indexAirway(input).some(([first, second]) =>
           first === previous && second === next || first === next && second === previous)) return false;
       }
-      if (!plan.edit(db, field, input, deleting)) return false;
+      const generated = obj === 'leg' && !deleting && cdu().generatedFix?.name === input ? cdu().generatedFix : null;
+      if (!plan.edit(db, field, input, deleting, generated)) return false;
     } else if (obj === 'transaction') {
       const raw = deleting ? null : input;
       plan.stage(db, key, key === 'posShift' ? { value: raw, fmc: primary() } : raw);
@@ -624,6 +694,302 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
     log('SET ' + obj + '.' + key);
     return true;
+  }
+
+  function communicationAction(action, kind) {
+    const state = db.perfAcars;
+    const system = readSystem();
+    const now = system.fmcClock.utc;
+    let error = '';
+    if (action === 'comm-request') {
+      const enabled = kind === 'supplemental' ? db.customer.acars : configuredComm();
+      const route = db.active || db.initial;
+      error = acars.request(state, kind, enabled, {
+        createdAtUtc: now, requestRevision: db.routeRevision,
+        request: { origin: route.origin, destination: route.dest, flightNumber: route.flt, companyRoute: route.companyRoute }
+      });
+    } else if (action === 'comm-reject') {
+      error = acars.finish(state, kind, false);
+      if (!error && kind === 'flightPlan' && db.pending.routeLoad) plan.erase(db);
+    } else if (action === 'comm-load-route') {
+      if (!configuredComm() || state.flightPlan.status !== 'REVIEW_PENDING') error = 'NO UPLINK DATA';
+      else if (db.draft) error = 'ERASE ROUTE MOD FIRST (SIM)';
+      else {
+        const payload = state.flightPlan.payload;
+        const resolved = database.resolveRoute(payload, system.snapshot.position);
+        if (!resolved.origin || !resolved.destination || resolved.waypoints.some(item => !item.point)) error = 'UPLINK STALE (SIM)';
+        else {
+          db.draft = copy(payload);
+          plan.stage(db, 'routeLoad', state.flightPlan.id);
+        }
+      }
+    } else if (action === 'comm-winds-accept') {
+      if (state.winds.status !== 'REVIEW_PENDING') error = 'NO UPLINK DATA';
+      else if (state.winds.revision !== db.routeRevision ||
+        !state.winds.payload.some(item => item.validFromUtc <= now && now <= item.validUntilUtc)) error = 'UPLINK STALE (SIM)';
+      else {
+        db.verticalPlan.enrouteWind = { revision: db.routeRevision, entries: copy(state.winds.payload), source: state.winds.source };
+        acars.finish(state, 'winds', true);
+      }
+    } else if (action === 'comm-load-supp') {
+      if (state.supplemental.status !== 'REVIEW_PENDING') error = 'NO UPLINK DATA';
+      else {
+        error = referenceData.importSupplement(db.navLayers, state.supplemental.payload, database, db.customer.newWaypointSoftware);
+        if (!error) acars.finish(state, 'supplemental', true);
+      }
+    } else if (action === 'comm-send-supp') {
+      state.supplementalDownlink = { id: 'SUPP/' + now, direction: 'DOWNLINK', status: 'RECORDED LOCALLY', simulated: true,
+        createdAtUtc: now, source: 'USER ENTRY', payload: copy(db.navLayers.supplemental) };
+    } else if (action === 'comm-flight-report') {
+      handleNavigationAction('nav-flight-report');
+      return;
+    } else if (action === 'comm-perf-report') {
+      handlePerfAcars('report');
+      return;
+    }
+    notify(error || (action === 'comm-request' ? 'REQUESTED (SIM)' : 'ACARS UPDATED (SIM)'), 'ACARS');
+  }
+
+  function trainingUplink(kind, raw, source, failRequest) {
+    if (!db.customer.acars || kind !== 'supplemental' && !configuredComm()) return 'ACARS NOT AVAILABLE';
+    if (failRequest) return acars.fail(db.perfAcars, kind);
+    const system = readSystem();
+    let payload;
+    const channel = db.perfAcars[kind];
+    const revision = db.routeRevision;
+    if (kind === 'flightPlan') payload = acars.routeUplink(raw, database, system.snapshot.position, db.companyRoutes);
+    if (kind === 'winds' && channel.requestRevision === revision) payload = acars.windsUplink(raw, system.resolved);
+    if (kind === 'supplemental') {
+      const draft = copy(db.navLayers);
+      const error = referenceData.importSupplement(draft, { ...raw, source }, database, db.customer.newWaypointSoftware);
+      if (error) return error;
+      payload = { ...raw, source };
+    }
+    if (!payload) return 'INVALID OR STALE UPLINK (SIM)';
+    const error = acars.receive(db.perfAcars, kind, payload, revision, { source, receivedAtUtc: system.fmcClock.utc });
+    if (error) return error;
+    acars.review(db.perfAcars, kind);
+    return '';
+  }
+
+  function mountCommunicationControls() {
+    $('comm-open').onclick = () => { if (live() && configuredComm()) go('FMC COMM'); };
+    $('comm-waypoints').checked = !!db.customer.newWaypointSoftware;
+    $('comm-waypoints').onchange = () => {
+      db.customer.newWaypointSoftware = $('comm-waypoints').checked;
+      draw();
+    };
+    for (const [id, key] of [['comm-op-flight', 'flightReport'], ['comm-op-perf', 'perfReport']]) {
+      $(id).checked = !!db.customer.operatorPrompts?.[key];
+      $(id).onchange = () => {
+        db.customer.operatorPrompts = { ...db.customer.operatorPrompts, [key]: $(id).checked };
+        draw();
+      };
+    }
+    $('comm-import').onsubmit = event => {
+      event.preventDefault();
+      const kind = $('comm-kind').value;
+      const failed = event.submitter?.id === 'comm-fail';
+      let raw;
+      try {
+        if (!failed) raw = JSON.parse($('comm-payload').value);
+      } catch {
+        $('comm-result').textContent = 'INVALID JSON';
+        return;
+      }
+      const error = trainingUplink(kind, raw, $('comm-origin').value, failed);
+      const status = error || (failed ? 'REQUEST FAILED (SIM)' : 'UPLINK RECEIVED (SIM)');
+      $('comm-result').textContent = status;
+      notify(status, 'ACARS');
+      draw();
+    };
+  }
+
+  function holdEntries() {
+    const entries = db.holding.entries.filter(item => !item.completed && item.revision === db.routeRevision);
+    const pending = db.pending.hold;
+    return pending ? [pending, ...entries.filter(entry => entry.id !== pending.id)] : entries;
+  }
+
+  function selectedHolding() {
+    const entries = holdEntries();
+    return entries[Math.min(cdu().catalog, entries.length - 1)] ?? null;
+  }
+
+  function defineHold(system, index, ppos = false) {
+    const leg = ppos ? { name: 'PPOS', point: system.snapshot.fmc } : system.resolved?.waypoints[index];
+    if (!leg?.point || !system.resolved || index < db.sim.sequence) return 'INVALID HOLD FIX (SIM)';
+    const existing = !ppos && db.holding.entries.find(item =>
+      item.routeIndex === index && item.revision === db.routeRevision && !item.completed);
+    if (db.holding.flying && db.holding.flying.hold.id === existing?.id) return 'HOLD ACTIVE (SIM)';
+    const item = holding.definition(leg, index, db.routeRevision, { altitude: system.snapshot.position.alt,
+      bearing: system.progress?.course ?? system.snapshot.position.track, ppos, id: existing?.id ?? db.holding.nextId++ });
+    plan.stage(db, 'hold', existing || item);
+    go('HOLD');
+    return '';
+  }
+
+  function referenceEdit(type, input, system, supplied) {
+    const state = cdu();
+    const runway = type === 'WAYPOINT' && referenceData.idValid('RUNWAY', input);
+    type = runway ? 'RUNWAY' : type;
+    const match = supplied || referenceData.find(db.navLayers, database, type, input, system.snapshot.position,
+      db.active?.dest || R().dest || R().origin);
+    const fromSupplemental = state.page === 'SUPP SUMMARY' || state.navEditLayer === 'supplemental' && state.page === 'TEMP NAV DATA';
+    state.navReturn = fromSupplemental || match?.layer === 'supplemental' ? 'SUPP NAV DATA' : 'NAVIGATION REFERENCE';
+    state.navEditLayer = fromSupplemental ? 'supplemental' : 'temporary';
+    state.navDetail = match ? copy(match) : { type, name: input };
+    go(type + ' REFERENCE');
+  }
+
+  function findFix(identifier, system) {
+    const airport = db.active?.dest || R().dest || R().origin;
+    const runway = referenceData.idValid('RUNWAY', identifier);
+    const point = runway ? referenceData.permanent(database, 'RUNWAY', identifier, system.snapshot.position, airport) :
+      database.find(identifier, system.snapshot.position);
+    return point && Number.isFinite(point.lat) && Number.isFinite(point.lon) ? { ...point, name: identifier } : null;
+  }
+
+  function validArrivalEntry(key, input) {
+    if (key.startsWith('app-')) return approachModel.parse(key.slice(4), input, db.perfConfig.weightUnit) !== null;
+    if (key.startsWith('ref-ident-')) return referenceData.idValid(key.slice(10), input) ||
+      key === 'ref-ident-WAYPOINT' && referenceData.idValid('RUNWAY', input);
+    if (key.startsWith('ref-edit-')) return referenceData.parse(key.slice(9), input, cdu().navDetail) !== null;
+    if (key === 'ref-date') return !!referenceData.date(input);
+    if (key === 'ref-delete-one') return false;
+    if (key === 'hold-at') return /^(?:HOLD AT )?[A-Z0-9]{1,7}$/.test(input);
+    if (key.startsWith('hold-')) return !!holding.parse(key.slice(5), input, simTime());
+    if (key === 'fix-ident') return /^[A-Z0-9]{1,7}$/.test(input) || referenceData.idValid('RUNWAY', input);
+    if (key.startsWith('fix-entry-')) return fixReference.parse(input) !== null;
+    return false;
+  }
+
+  function writeArrivalEntry(key, input, deleting) {
+    const state = cdu();
+    const system = readSystem();
+    if (key.startsWith('app-')) {
+      const setting = key.slice(4);
+      const value = deleting ? null : approachModel.parse(setting, input, db.perfConfig.weightUnit);
+      if (setting === 'weight') db.approach.manualWeightKg = value;
+      if (setting === 'speed') db.approach.selected = value ? { ...value, referenceWeightKg: system.approach.referenceGrossWeightKg } : null;
+      if (setting === 'wind') db.approach.windCorrectionKt = value ?? 5;
+      return true;
+    }
+    if (key.startsWith('ref-ident-') && !deleting) {
+      referenceEdit(key.slice(10), input, system);
+      return true;
+    }
+    if (key === 'ref-date') {
+      db.navLayers.supplementalEffectiveDate = deleting ? null : referenceData.date(input);
+      return true;
+    }
+    if (key === 'ref-delete-one' && deleting) {
+      const record = state.navDetail;
+      if (!record?.layer || record.layer === 'permanent') return false;
+      db.navLayers[record.layer] = db.navLayers[record.layer].filter(item => item.type !== record.type || item.name !== record.name);
+      go(state.navReturn);
+      return true;
+    }
+    if (key.startsWith('ref-edit-')) {
+      const attribute = key.slice(9);
+      const current = state.navDetail;
+      const update = { ...current };
+      if (attribute === 'coordinates') Object.assign(update, deleting ? { lat: null, lon: null } : referenceData.parse(attribute, input, current));
+      else update[attribute] = deleting ? null : referenceData.parse(attribute, input, current);
+      if (attribute === 'classification' && update.frequency !== null &&
+          referenceData.frequencyUnit(current.classification) !== referenceData.frequencyUnit(update.classification)) update.frequency = null;
+      if (current.layer) {
+        if (!db.navLayers[current.layer].some(item => item.type === current.type && item.name === current.name)) {
+          return 'NAV RECORD REMOVED (SIM)';
+        }
+        const error = referenceData.store(db.navLayers, current.layer, update, database, db.customer.newWaypointSoftware);
+        if (error) return error;
+      }
+      state.navDetail = update;
+      return true;
+    }
+    if (key === 'hold-at' && !deleting) {
+      const target = input.replace(/^HOLD AT /, '');
+      const index = system.resolved?.waypoints.findIndex((item, index) => item.name === target && index >= db.sim.sequence) ?? -1;
+      return defineHold(system, index) || true;
+    }
+    if (key.startsWith('hold-')) {
+      const target = selectedHolding();
+      if (!target || db.holding.flying?.hold.id === target.id) return 'HOLD ACTIVE (SIM)';
+      if (deleting && !['hold-efc', 'hold-target'].includes(key)) return false;
+      const patch = deleting ? key === 'hold-efc' ? { efcTimeUtc: null } : { targetAltitudeFt: null, targetSpeedKt: null } :
+        holding.parse(key.slice(5), input, system.fmcClock.utc);
+      plan.stage(db, 'hold', { ...target, ...patch });
+      cdu().catalog = 0;
+      return true;
+    }
+    const fixIndex = Math.min(1, state.catalog);
+    const current = db.fixInfo[fixIndex];
+    if (key === 'fix-ident') {
+      const fix = deleting ? null : findFix(input, system);
+      if (!deleting && !fix) return { text: 'FIX NOT IN DATABASE (SIM)', category: 'DATABASE' };
+      if (!deleting && fix.type === 'FIX' && input.length > 6) return false;
+      db.fixInfo[fixIndex] = { ...fixReference.initial(), fix };
+      return true;
+    }
+    if (key === 'fix-abeam' && deleting) {
+      current.abeam = false;
+      return true;
+    }
+    if (key.startsWith('fix-entry-') && current.fix) {
+      current.entries[Number(key.at(-1))] = deleting ? null : fixReference.parse(input);
+      return true;
+    }
+    return false;
+  }
+
+  function arrivalAction(name, arg) {
+    const system = readSystem();
+    const state = cdu();
+    let error = '';
+    if (name === 'app-gs') db.approach.glideslopeEnabled = !db.approach.glideslopeEnabled;
+    else if (name === 'app-vref') {
+      const candidate = system.approach.candidates.find(item => item.flapSetting === arg && Number.isFinite(item.vrefKt));
+      if (candidate) db.approach.selected = { ...candidate };
+    } else if (name === 'ref-open-item') referenceEdit(arg.type, arg.name, system, arg);
+    else if (name === 'ref-supp-add') {
+      go('TEMP NAV DATA');
+      state.navEditLayer = 'supplemental';
+    } else if (name === 'ref-save') {
+      const layer = state.navEditLayer;
+      const record = state.navDetail;
+      error = referenceData.store(db.navLayers, layer, record, database, db.customer.newWaypointSoftware);
+      if (!error) state.navDetail = { ...record, layer };
+    } else if (name === 'ref-delete-all') {
+      if (!state.confirmSupplementalDelete) state.confirmSupplementalDelete = true;
+      else {
+        db.navLayers.supplemental = [];
+        db.navLayers.supplementalEffectiveDate = null;
+        state.confirmSupplementalDelete = false;
+      }
+    } else if (name === 'hold-select') error = defineHold(system, arg);
+    else if (name === 'hold-ppos') error = defineHold(system, db.sim.sequence, true);
+    else if (name === 'hold-erase') {
+      delete db.pending.hold;
+      delete db.pending.holdExit;
+    } else if (name === 'hold-exit' && db.holding.flying?.status === 'ACTIVE') {
+      plan.stage(db, 'holdExit', db.holding.flying.hold.id);
+    } else if (name === 'fix-abeam' || name === 'fix-transfer') {
+      const current = db.fixInfo[Math.min(1, state.catalog)];
+      const entry = arg === 'abeam' ? { abeam: true } : current.entries[arg];
+      const hit = fixReference.predict(current.fix, entry, system.fixContext);
+      if (name === 'fix-abeam') current.abeam = true;
+      if (name === 'fix-transfer' && hit) {
+        let id;
+        do {
+          id = 'XF' + String(db.nextFixId++).padStart(4, '0');
+        } while (database.find(id, null) || R().legs.some(leg => leg.name === id));
+        state.generatedFix = { name: id, lat: hit.lat, lon: hit.lon, originalFix: current.fix.name,
+          radialDeg: hit.fromFix.bearing, distanceNm: hit.fromFix.distance, source: 'SIMULATED FIX INTERSECTION' };
+        pad.data(state.pad, id);
+      }
+    }
+    if (error) notify(error, 'ERROR', 'CONDITION');
   }
 
   let nearestCache = null;
@@ -733,7 +1099,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function sequenceWaypoint(automatic, system = readSystem()) {
-    if (!available()) return;
+    if (!available() || db.holding.flying?.hold.revision === db.routeRevision) return;
     const before = db.sim.sequence;
     const position = system.snapshot.position;
     const error = plan.sequence(db, system.resolved, automatic, { passedAtUtc: system.fmcClock.utc,
@@ -769,7 +1135,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       }
     } else if (action === 'nav-load-rta') {
       const result = stageRta(db.perfAcars.rtaUplink, system);
-      if (result === true) delete db.perfAcars.rtaUplink;
+      if (result === true) acars.acceptRta(db.perfAcars);
       else error = result.text;
     } else if (action === 'nav-flight-report') {
       error = acars.flightReport(db.perfAcars, db.customer.acars, {
@@ -785,6 +1151,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         destination ? [destination.icao || destination.name, ...airports] : airports, system.fmcClock.utc);
     }
     if (error) notify(error, 'ADVISORY', 'CONDITION');
+    else if (action === 'nav-flight-report' || action === 'nav-weather') {
+      notify('ACARS UPDATED (SIM)', 'ACARS', 'ACARS', { clearableByPageChange: true });
+    }
     draw();
   }
 
@@ -817,8 +1186,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         const parsed = verticalPerf.parse('rta', value);
         if (!parsed) return 'USE IDENT/HHMM[SS] FOR LOCAL RTA';
         const system = readSystem();
-        db.perfAcars.rtaUplink = { waypoint: parsed.waypoint,
-          utc: rtaEngine.time(value.split('/')[1], system.fmcClock.utc) };
+        acars.receiveRta(db.perfAcars, { waypoint: parsed.waypoint,
+          utc: rtaEngine.time(value.split('/')[1], system.fmcClock.utc) }, system.fmcClock.utc);
+        notify('RTA UPLINK (SIM)', 'ACARS');
         draw();
         return 'LOCAL RTA UPLINK AVAILABLE';
       },
@@ -830,6 +1200,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if (!plan.pending(db) || !available()) return;
     const { snapshot } = readSystem();
     const routeChanged = !!db.draft;
+    const previousRoute = db.active;
     const revisedRoute = db.draft ? database.resolveRoute(db.draft, snapshot.position) : db.active ?
       database.resolveRoute(db.active, snapshot.position) : null;
     const sequence = db.draft && !plan.sameLegs(db.active, db.draft) ? 0 : db.sim.sequence;
@@ -838,6 +1209,17 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const error = plan.commit(db, {
       position: snapshot.fmc || snapshot.position,
       validate: pending => {
+        if (pending.routeLoad && (!routeChanged || db.perfAcars.flightPlan.status !== 'REVIEW_PENDING' ||
+            db.perfAcars.flightPlan.id !== pending.routeLoad || !revisedRoute?.origin || !revisedRoute.destination ||
+            revisedRoute.waypoints.some(item => !item.point))) return 'UPLINK STALE (SIM)';
+        if (pending.hold) {
+          const error = routeChanged ? 'EXEC ROUTE BEFORE HOLD (SIM)' :
+            holding.validate(pending.hold, revisedRoute, db.routeRevision, sequence);
+          if (error) return error;
+        }
+        if (pending.holdExit && (routeChanged || db.holding.flying?.hold.id !== pending.holdExit ||
+            db.holding.flying?.status !== 'ACTIVE')) return 'HOLD EXIT NOT AVAILABLE (SIM)';
+        if (routeChanged && db.holding.flying) return 'EXIT ACTIVE HOLD FIRST (SIM)';
         if (Object.hasOwn(pending, 'rta')) {
           const error = navigationMonitor.validateRta(pending.rta, revisedRoute, sequence);
           if (error) return error;
@@ -857,6 +1239,14 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
           if (shift) db.corrections[pending.posShift.fmc] = { distance: shift.distance, bearing: shift.bearing || 0 };
           else delete db.corrections[pending.posShift.fmc];
         }
+        if (pending.hold) {
+          db.holding.entries = [...db.holding.entries.filter(item => item.id !== pending.hold.id), pending.hold];
+        }
+        if (pending.holdExit) db.holding.flying.status = 'EXIT_COMMITTED';
+        if (pending.routeLoad) {
+          acars.finish(db.perfAcars, 'flightPlan', true);
+          notify('FLT PLAN LOADED (SIM)', 'ACARS');
+        }
         if (Object.hasOwn(pending, 'rta')) db.verticalPlan.rta = pending.rta;
         if (Object.hasOwn(pending, 'offset')) {
           db.offsetActive = activatedOffset ? { ...pending.offset, ...activatedOffset,
@@ -865,9 +1255,15 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         }
       }
     });
-    notify(error);
+    if (error) notify(error);
     if (!error) {
-      if (routeChanged) db.routeRevision++;
+      if (routeChanged) {
+        db.routeRevision++;
+        if (previousRoute?.origin !== db.active.origin ||
+            approachModel.runwayKey(previousRoute) !== approachModel.runwayKey(db.active) || db.active.flt && !previousRoute?.flt) {
+          db.approach.completedRunway = null;
+        }
+      }
       log('EXEC');
     }
   }
@@ -899,6 +1295,16 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function action(cell) {
     const state = cdu();
     const snapshot = () => readAircraft();
+    if (/^(app|ref|hold|fix)-/.test(cell.action)) {
+      arrivalAction(cell.action, cell.arg);
+      draw();
+      return;
+    }
+    if (cell.action?.startsWith('comm-')) {
+      communicationAction(cell.action, cell.arg);
+      draw();
+      return;
+    }
     switch (cell.action) {
       case 'connect': connect(); return;
       case 'gps': pad.data(state.pad, encoded(snapshot().gps)); break;
@@ -932,7 +1338,6 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       case 'perf-qrh': db.perf.qrhMode = !db.perf.qrhMode; break;
       case 'perf-confirm-speed': notify(takeoff.confirmSpeed(db.perf, cell.arg), 'ERROR', 'CONDITION'); break;
       case 'perf-acars': handlePerfAcars(cell.arg); break;
-      case 'turn': db.hold.turn = db.hold.turn === 'L' ? 'R' : 'L'; break;
       case 'optical':
       case 'test': bite(cell.action, cell.arg); break;
       case 'inhibit':
@@ -988,9 +1393,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const key = row + 1 + (side === 0 ? 'L' : 'R');
     const slot = view(readSystem()).slots[key];
     lskEngine.operate(slot, state.pad.entry, {
-      dismissMessage: () => pad.clearNotice(state.pad),
+      dismissMessage: () => pad.notice(state.pad)?.category === 'ENTRY_ERROR',
       open: page => {
-        if (page === 'GROUND TESTS' && !ground()) notify('TEST INHIBITED', 'ERROR', 'CONDITION');
+        if (state.page === 'INIT/REF INDEX' && page === 'NAVIGATION REFERENCE' && state.pad.entry.text === 'SUPP') {
+          pad.data(state.pad);
+          go('SUPP NAV DATA');
+        } else if (page === 'GROUND TESTS' && !ground()) notify('TEST INHIBITED', 'ERROR', 'CONDITION');
         else go(page);
       },
       action, value, valid, write,
@@ -1005,6 +1413,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const max = Math.floor(R().legs.length / 5);
     if (state.page === 'PERF INIT' && direction === 1) go('PERF LIMITS');
     else if (state.page === 'PERF LIMITS' && direction === -1) go('PERF INIT');
+    else if (state.page === 'POS INIT' && direction === 1) go('POS REF');
+    else if (state.page === 'POS REF') go(direction === 1 ? 'POS SHIFT' : 'POS INIT');
+    else if (state.page === 'POS SHIFT' && direction === -1) go('POS REF');
+    else if (state.page === 'SUPP NAV DATA' && direction === 1) go('SUPP SUMMARY');
+    else if (state.page === 'SUPP NAV DATA' && direction === -1) go('INIT/REF INDEX');
+    else if (state.page === 'SUPP SUMMARY' && direction === -1 && state.catalog === 0) go('SUPP NAV DATA');
     else if (state.page === 'RTE 1' && direction === 1) go('RTE 2');
     else if (state.page === 'RTE 2') {
       if (direction === -1 && state.route === 0) go('RTE 1');
@@ -1012,7 +1426,11 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     } else if (state.page === 'LEGS') state.leg = Math.max(0, Math.min(max, state.leg + direction));
     else {
       const screen = view(readSystem());
-      if (screen.total) state.catalog = Math.max(0, Math.min(screen.total - 1, state.catalog + direction));
+      if (screen.total) {
+        const next = Math.max(0, Math.min(screen.total - 1, state.catalog + direction));
+        if (next !== state.catalog) pad.clearTransient(state.pad);
+        state.catalog = next;
+      }
     }
   }
 
@@ -1023,12 +1441,14 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if (registry.keys[name]) {
       if (!available()) { connect(); return; }
       if (state.sub !== 'FMC') { connect(); return; }
-      if (name === 'INIT REF' && ['INIT/REF INDEX','TAKEOFF REF'].includes(state.page) &&
+      if (name === 'HOLD' && state.page === 'LEGS') go('HOLD AT');
+      else if (name === 'INIT REF' && !ground() && state.page !== 'APPROACH REF') go('APPROACH REF');
+      else if (name === 'INIT REF' && ['INIT/REF INDEX','TAKEOFF REF'].includes(state.page) &&
           ground() && readAircraft().irs) go('PERF INIT');
       else go(registry.keys[name]);
       return;
     }
-    if (name === 'EXEC') execute();
+    if (name === 'EXEC' && pad.notice(state.pad)?.category !== 'ENTRY_ERROR') execute();
     else if (name === 'NEXT PAGE' || name === 'PREV PAGE') changePage(name === 'NEXT PAGE' ? 1 : -1);
     else pad.press(state.pad, name);
     draw();
@@ -1075,8 +1495,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   function verifyNavDate() {
     if (ident.validity(activeBank(), readSystem().fmcClock.utc) === 'OUTDATED') {
-      notify('NAV DATA OUT DATE', 'SYSTEM', 'DATABASE');
-    } else if (cdu().pad.messages.SYSTEM === 'NAV DATA OUT DATE') notify('', 'SYSTEM');
+      notify('NAV DATA OUT DATE', 'SYSTEM', 'DATABASE', { conditionId: 'nav-date-' + primary() });
+    } else messageManager.resolve(messages, 'nav-date-' + primary());
   }
 
   function on(cold = false) {
@@ -1087,7 +1507,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       delete db.pos.irs;
       db.corrections = {};
     }
-    cdus = { cdu: freshCdu(), cdu2: freshCdu() };
+    messages = messageManager.create();
+    cdus = { cdu: freshCdu('cdu'), cdu2: freshCdu('cdu2') };
     guidanceState = { lnav: 'OFF', vnav: 'OFF' };
     verticalRuntime = verticalNav.runtime();
     lastCalculated = {};
@@ -1104,7 +1525,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         activeBank: activeBank(), ownFmc: current[primary()].validity,
         otherFmc: current[secondary()].validity, cdu: current[cduId].validity
       });
-      if (current[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM');
+      if (current[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM', 'SYSTEM', { conditionId: 'invalid-program-' + cduId });
       else verifyNavDate();
       draw();
     }, 1100);
@@ -1124,11 +1545,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     cdu().result = '';
     refreshBank();
     if (boot) { draw(); return; }
+    verifyNavDate();
     if (!available()) {
       if (cdu().sub === 'FMC') Object.assign(cdu(), freshCdu());
-      if (physical().components[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM');
+      if (physical().components[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM', 'SYSTEM', { conditionId: 'invalid-program-' + cduId });
     } else {
-      if (cdu().pad.messages.SYSTEM === 'OP PROGRAM INVALID') notify('', 'SYSTEM');
+      messageManager.resolve(messages, 'invalid-program-' + cduId);
       if (!physical().components[secondary()].validity && cdu().sub === 'FMC') notify('SINGLE FMC OPERATION', 'ADVISORY');
     }
     draw();
@@ -1163,9 +1585,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   $('source').onchange = () => {
     if (boot) { draw(); return; }
     cdu().sub = '';
-    notify('', 'SYSTEM');
+    messageManager.resolve(messages, 'invalid-program-' + cduId);
     go('MENU');
-    if (physical().components[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM');
+    if (physical().components[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM', 'SYSTEM', { conditionId: 'invalid-program-' + cduId });
     draw();
   };
   $('cdu-source').onchange = () => {
@@ -1222,6 +1644,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     perfControls.sync();
     refreshBank();
     cduId = 'cdu';
+    mountCommunicationControls();
     for (const control of faultControls) control.checked = false;
     $('drift-L').value = 0;
     $('drift-R').value = 0;
@@ -1287,7 +1710,10 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       }
     }
     if (error) notify(error, 'ERROR', 'CONDITION');
-    else log('LOCAL ACARS ' + command.toUpperCase());
+    else {
+      log('LOCAL ACARS ' + command.toUpperCase());
+      notify('ACARS UPDATED (SIM)', 'ACARS', 'ACARS', { clearableByPageChange: true });
+    }
     perfControls.refresh();
   }
 
@@ -1299,6 +1725,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if (error) return error;
     log('LOCAL UPLINK RECEIVED ' + kind.toUpperCase());
     acars.review(db.perfAcars, kind);
+    notify('UPLINK RECEIVED (SIM)', 'ACARS', 'ACARS', { clearableByPageChange: true });
     draw();
     return '';
   }
@@ -1328,10 +1755,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     },
     event: event => {
       perfState.environmentEvent(db.perf, event, ground());
-      if (event === 'FLIGHT_COMPLETE') {
-        for (const route of [db.initial, db.active, db.draft].filter(Boolean)) delete route.flt;
-        db.waypointHistory = [];
-      }
+      if (event === 'FLIGHT_COMPLETE') window.McduFlightCompletion.complete(db, simTime());
       log(event);
       draw();
     },
@@ -1385,6 +1809,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
   });
   mountNavigationControls();
+  mountCommunicationControls();
   on(true);
   setInterval(() => {
     const system = readSystem();
@@ -1400,14 +1825,31 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       draw();
       return;
     }
+    const holdEvent = !db.clock.paused && holding.tick(db.holding, {
+      route: system.resolved, revision: db.routeRevision, sequence: db.sim.sequence, position: system.snapshot.fmc,
+      speed: system.snapshot.position.speed, now: system.fmcClock.utc, eligible: system.guidance.lnav === 'ACTIVE'
+    });
+    if (holdEvent?.event === 'EXIT') {
+      if (!holdEvent.ppos) sequenceWaypoint(true, system);
+      db.sim.sequence = holdEvent.resume;
+      log('HOLD EXIT AT FIX (SIM)');
+      draw();
+      return;
+    }
+    if (holdEvent === 'ENTRY') log('HOLD ACTIVE (SIM)');
     const distanceToSequence = system.guidance.offsetReference?.sequencingDistance ?? system.progress?.direct?.distance;
     const canSequence = !db.clock.paused && system.guidance.lnav === 'ACTIVE' &&
       Number.isFinite(distanceToSequence) && distanceToSequence <= 0.5 &&
       !['HEADING', 'VA', 'VI', 'VM'].includes(system.progress?.pathType);
     const weatherChanged = acars.advanceWeather(db.perfAcars, id => db.navReview.trainingWeather[id]);
-    if (canSequence) sequenceWaypoint(true, system);
-    else if (weatherChanged) draw();
-    else if (live() && ['CLB','CRZ','DES','DES FORECASTS','VERT MODES','POS INIT', 'POS REF', 'POS SHIFT', 'FIX INFO', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS', 'FMC COMM', 'LATERAL OFFSET', 'ALTERNATE DESTINATION', 'NEAREST AIRPORTS', 'ALTN DETAIL'].includes(cdu().page)) {
+    if (holdEvent) draw();
+    else if (canSequence && !db.holding.flying) sequenceWaypoint(true, system);
+    else if (weatherChanged) {
+      notify('WX ' + db.perfAcars.weather.status.replaceAll('_', ' ') + ' (SIM)', 'ACARS', 'ACARS',
+        { clearableByPageChange: true });
+      draw();
+    }
+    else if (live() && ['CLB','CRZ','DES','DES FORECASTS','VERT MODES','HOLD','APPROACH REF','POS INIT', 'POS REF', 'POS SHIFT', 'FIX INFO', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS', 'FMC COMM', 'LATERAL OFFSET', 'ALTERNATE DESTINATION', 'NEAREST AIRPORTS', 'ALTN DETAIL'].includes(cdu().page)) {
       draw(false, system);
     } else {
       panel.refresh(system.snapshot);

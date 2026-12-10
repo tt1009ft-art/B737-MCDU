@@ -2,11 +2,10 @@
   'use strict';
 
   function render(page, ctx, { F, T, L, A, P }) {
-    const { snapshot, hardware, stored, db, messagePage } = ctx;
+    const { snapshot, hardware, stored } = ctx;
     const tentative = key => Object.hasOwn(stored.pending, key);
     const cancel = tentativeKeys => tentativeKeys.some(tentative) ? A('<CANCEL', 'erase-system', tentativeKeys) : null;
     const [lat, lon] = window.McduNavigation.coordinateParts(snapshot.fmc);
-    const integer = value => value === null || value === undefined ? '-----' : String(Math.round(value));
 
     switch (page) {
       case 'POS SHIFT':
@@ -14,35 +13,6 @@
           [F('ENTER POSITION', 'transaction', 'posShift', '----------------', 'irs')],
           [T('STATUS', tentative('posShift') ? 'EXEC TO APPLY' : stored.corrections[hardware.source] ? 'APPLIED' : 'READY')],
           [], [cancel(['posShift'])], [L('<NAV STATUS', 'NAV STATUS'), L('NAV OPTIONS>', 'NAV OPTIONS')]) };
-
-      case 'NAVIGATION REFERENCE': {
-        const query = stored.reference.query || '';
-        const point = db.find(query, snapshot.position);
-        const airway = db.indexAirway(query);
-        const position = window.McduNavigation.coordinateParts(point);
-        return { rows: P([F('IDENT / AIRWAY', 'reference', 'query', '-----', 'wp')],
-          [T('DATA TYPE', point?.type || (airway.length ? 'AIRWAY' : query ? 'NOT IN DB' : '-----'))],
-          [T('POSITION', position[0]), T('', position[1])],
-          [T('AIRWAY SEGMENTS', airway.length ? String(airway.length) : '-----'), L('NAV STATUS>', 'NAV STATUS')],
-          [L('<COMPANY RTE', 'COMPANY ROUTE'), L('FMC COMM>', 'FMC COMM')],
-          [L('<NAV OPTIONS', 'NAV OPTIONS'), L('POS REF>', 'POS REF')]) };
-      }
-
-      case 'FMC COMM':
-        return { rows: P([T('DATA LINK', 'OFFLINE')], [L('<MESSAGES', 'MESSAGES')],
-          [T('DFCS TRACK', integer(ctx.interfaces.dfcs.desiredTrack)),
-            T('A/T SPD TGT', integer(ctx.interfaces.autothrottle.speedTarget))],
-          [], [], [L('<NAV OPTIONS', 'NAV OPTIONS')]) };
-
-      case 'MESSAGES': {
-        const entries = stored.logs;
-        const total = Math.max(1, Math.ceil(entries.length / 5));
-        const index = Math.min(messagePage, total - 1);
-        const current = entries.slice(index * 5, index * 5 + 5).map(entry => [T('', entry.slice(25))]);
-        current.length = 5;
-        return { indicator: (index + 1) + '/' + total, total,
-          rows: P(...current, [L('<FMC COMM', 'FMC COMM')]) };
-      }
 
       case 'COMPANY ROUTE': {
         const code = stored.reference.company || '';

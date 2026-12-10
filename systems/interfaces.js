@@ -21,6 +21,7 @@
         verticalValid: fmc.validity && !!vertical?.commandValid,
         airspeedTarget: fmc.validity ? speedTarget : null, machTarget: fmc.validity ? machTarget : null,
         verticalSpeedTarget: fmc.validity ? vertical?.targetVerticalSpeedFpm ?? null : null,
+        glideslopeEnabled: guidance.approach?.glideslopeEnabled ?? null,
         accelerationHeightReferenceFt: performance.accelerationHeightReferenceFt
       }),
       autothrottle: link(speedTarget !== null || machTarget !== null || thrustTarget !== null, {
@@ -34,7 +35,8 @@
         position: guidance.position ?? null, flightPlanPath: guidance.flightPlanPath ?? [],
         profilePoints: guidance.profilePoints ?? [], originalRoute: guidance.originalRouteGeometry ?? [],
         activeOffsetRoute: guidance.offsetGeometry ?? null, pendingOffsetRoute: guidance.pendingOffsetGeometry ?? null,
-        offsetReference: guidance.offsetReference ?? null
+        offsetReference: guidance.offsetReference ?? null, activeHoldPath: guidance.holdGeometry ?? null,
+        fixOverlays: guidance.fixOverlays ?? []
       } : null, performance: fmc.validity ? {
         n1Bug: performance.n1Limit, v1: performance.v1, vr: performance.vr, v2: performance.v2
       } : null }

@@ -34,3 +34,9 @@ DFCS には速度・高度目標と、エンジンアウト入力で選ばれた
 `systems/navigation-system.js` と `systems/radio.js` が選局、センサー状態、GNSS／慣性／無線補正を管理する。`navigation/navigation-performance.js` と `navigation/air-data.js` が精度要求と風・温度・速度を分離する。`systems/navigation-monitor.js` が既存の航路・性能・FMC Clockを集約し、`display/pages/navigation-monitor.js` の10画面に渡す。 `performance/navigation-predictions.js` がDTG／ETA／燃料と代替先予測、`performance/rta.js` が共通RTAを担当する。
 
 通過記録とEXECは `systems/flight-plan.js`、オフセット幾何とガイダンス参照は `navigation/lateral-offset.js`。CDS・地図への元経路、MOD、ACTの供給を分離する。OFSTは確定された有効なオフセットだけを表す。Navigation Displayは訓練用。
+
+## 追加仕様 No.6（SIMULATED）
+
+共通FMC SnapshotからAPPROACH／HOLD／FIXを評価し、display/pages/arrival-reference.jsが条件付きLSKを描画する。補足／一時データはnavigation/reference-data.js、VREFはperformance/approach.js、HOLD形状と状態はguidance/holding-guidance.js、FIX幾何はnavigation/fix-reference.js。RTE／LEGSは派生FIXの座標をレグに保存。EXECはsystems/flight-plan.jsを共用し、HOLD、HOLD EXIT、Flight Plan Uplinkを検証・確定する。
+
+systems/acars.jsは共通ローカルACARS、core/message-manager.jsは優先順位・CDUごとの承認・原因、core/flight-completion.jsはFlight Complete時の一時航法データ・通過履歴を管理する。CDUセッションの入力・ページとFMC状態を分離。Local Storageは既存キーに追加フィールドを補完。キャッシュ4.6.0は画面とデータと依存コードをひとまとまりとして読み込む。

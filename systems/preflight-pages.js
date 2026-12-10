@@ -39,7 +39,8 @@
             acceptWhileBlank: !!inactive, enabled: !!inactive }],
           [T('OP PROGRAM', ''), null],
           [{ ...F('SIPART', 'ident', 'sipart', '', 'sipart'), visible: false,
-            acceptWhileBlank: true, copy: false, deletable: false }, null],
+            acceptWhileBlank: true, copy: false, deletable: false }, stored.navLayers?.supplementalEffectiveDate ?
+            T('SUPP DATA', stored.navLayers.supplementalEffectiveDate) : null],
           details) };
 
       case 'INIT/REF INDEX': {

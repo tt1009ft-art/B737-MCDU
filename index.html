@@ -217,6 +217,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .flight-fields input{display:block;width:100%;padding:8px;color:#eee;background:#121715;border:1px solid #626a64;font-size:16px}
 .flight-actions select{width:auto;margin:0}
 .perf-candidate{font-size:0.74em}
+.cdu-option-unselected{color:#f0f4f4}
+.cdu-option-selected{color:#89ffab}
 .cdu-data.cdu-line-centered{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .cdu-line-centered>span:last-child{text-align:right}
 #nav-weather-response{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -360,11 +362,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <label for="sim-rate">Time Rate</label><select id="sim-rate"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select>
 </div>
 <p id="sim-feedback" role="status"></p>
-<p id="nav-display-key" hidden>Route: white · Offset pending: amber · Offset active: magenta</p>
+<p id="nav-display-key" hidden>Route: white · Offset pending: amber · Offset active: magenta · Hold: tan · FIX: cyan</p>
 <output id="sim-position" aria-live="off"></output>
 <p id="nav-source"></p>
 <p id="terminal-source"></p>
 </section><div class="foot">737 NG · TRAINING ONLY · NOT FOR FLIGHT OPERATIONS, PLANNING, TAKEOFF CALCULATIONS OR MAINTENANCE</div>
+<details class="panel"><summary>FMC Communication Training</summary>
+<button type="button" id="comm-open" hidden>FMC COMM</button>
+<label><input id="comm-waypoints" type="checkbox"> 40-waypoint training configuration</label>
+<label><input id="comm-op-flight" type="checkbox"> Operator flight report prompt</label>
+<label><input id="comm-op-perf" type="checkbox"> Operator performance report prompt</label>
+<form id="comm-import">
+<label>Uplink type <select id="comm-kind"><option value="flightPlan">Flight plan</option><option value="winds">Enroute winds</option><option value="supplemental">Supplemental navigation data</option></select></label>
+<label>Data source <select id="comm-origin"><option value="TRAINING">Synthetic training data</option><option value="USER IMPORT">User import</option><option value="PUBLIC">Public source</option></select></label>
+<label>Local JSON payload <textarea id="comm-payload" rows="4" cols="35"></textarea></label>
+<button id="comm-receive" type="submit">Receive training uplink</button>
+<button id="comm-fail" type="submit">Fail open request</button>
+<output id="comm-result" aria-live="polite"></output>
+</form>
+</details>
 <script src="data/nav-data.js"></script><script src="data/terminal-data.js"></script><script src="data/world-land.js"></script><script src="data/enroute-data.js"></script><script src="data/approach-data.js"></script>
 <script src="navigation.js"></script><script src="flight.js"></script><script src="navigation-pages.js"></script><script src="terminal-pages.js"></script>
 <script src="aircraft-panel.js"></script><script src="systems/clock.js"></script>
@@ -395,6 +411,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="systems/page-registry.js"></script>
 <script src="systems/system-pages.js"></script>
 <script src="config/cdu-page-spec.js"></script>
+<script src="core/message-manager.js"></script>
 <script src="systems/scratchpad.js"></script>
 <script src="systems/cdu-lsk.js"></script>
 <script src="systems/preflight.js"></script>
@@ -415,4 +432,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="systems/navigation-monitor.js"></script>
 <script src="display/pages/navigation-monitor.js"></script>
 <script src="systems/navigation-controls.js"></script>
+<script src="performance/approach.js"></script>
+<script src="navigation/reference-data.js"></script>
+<script src="navigation/fix-reference.js"></script>
+<script src="guidance/holding-guidance.js"></script>
+<script src="core/flight-completion.js"></script>
+<script src="display/pages/arrival-reference.js"></script>
 <script src="app.js"></script></body></html>

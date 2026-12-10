@@ -6,12 +6,6 @@
   const bearing = value => Number.isFinite(value) ? String(Math.round(value) % 360).padStart(3, '0') + '°T' : '---°T';
   const airportCodes = airport => (airport?.icao || '----') + ' / ' + (airport?.iata || '---');
 
-  function parseRadial(text) {
-    const match = /^(\d{1,3})\/(\d{1,4}(?:\.\d)?)$/.exec(text);
-    if (!match || Number(match[1]) > 360 || Number(match[2]) > 9999) return null;
-    return { bearing: Number(match[1]), distance: Number(match[2]) };
-  }
-
   function render(page, context, cells) {
     const { F, T, L, A, P } = cells;
     const { route, database, flight, stored, snapshot, legPage, routePage, performance } = context;
@@ -19,7 +13,9 @@
       const [lat, lon] = nav.coordinateParts(point);
       return [copyAction && point ? { ...A(lat, copyAction), label } : T(label, lat), T('', lon)];
     };
-    const routeFooter = fallback => [
+    const routeFooter = fallback => stored.perfAcars?.flightPlan?.status === 'REVIEW_PENDING' && !stored.draft ? [
+      A('<REJECT UPLINK', 'comm-reject', 'flightPlan'), A('LOAD>', 'comm-load-route')
+    ] : [
       stored.draft ? A('<ERASE', 'erase') : L('<' + fallback, fallback),
       stored.active ? fallback === 'RTE 1' && page === 'RTE 2' ? L('TAKEOFF>', 'TAKEOFF REF') :
         L('PERF INIT>', 'PERF INIT') : A('ACTIVATE>', 'activate')
@@ -75,25 +71,10 @@
         return P(...legs, routeFooter('RTE 1'));
       }
 
-      case 'FIX INFO': {
-        const fix = database.find(stored.fix.name, snapshot.fmc || snapshot.position);
-        const fromAircraft = nav.course(snapshot.fmc, fix);
-        const fromFix = nav.course(fix, snapshot.fmc);
-        const radial = parseRadial(stored.fix.rad);
-        const target = fix && radial ? nav.advance(fix, radial.bearing, radial.distance) : null;
-        const fixData = fix?.type === 'APT' ? T('ICAO / IATA', airportCodes(fix)) :
-          T('DATA', fix?.type || (stored.fix.name ? 'NOT IN DB' : ''));
-        return P([F('FIX', 'fix', 'name', '□□□□□', 'wp'), fixData],
-          [F('RADIAL/DIST', 'fix', 'rad', '---/----', 'radial')],
-          [T('BRG TO FIX', bearing(fromAircraft?.bearing)), T('DIST TO FIX', distance(fromAircraft?.distance))],
-          [T('RADIAL FROM FIX', bearing(fromFix?.bearing))],
-          coordinates('ENTERED POINT', target), [L('<PROGRESS', 'PROGRESS')]);
-      }
-
       default:
         return null;
     }
   }
 
-  window.McduNavigationPages = { render, parseRadial };
+  window.McduNavigationPages = { render };
 })();

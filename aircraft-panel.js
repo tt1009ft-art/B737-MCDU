@@ -91,7 +91,20 @@
       trace(displayRoutes.original, '#e2edef', []);
       trace(displayRoutes.pending, '#ffbd55', [8, 5]);
       trace(displayRoutes.active, '#f16ad6', []);
-      el('nav-display-key').hidden = !displayRoutes.original?.some(Boolean);
+      trace(displayRoutes.hold, '#ffcf83', []);
+      for (const overlay of displayRoutes.fixes || []) {
+        trace(overlay.points, '#81e9f7', [5, 3]);
+        if (overlay.name) {
+          const [x, y] = project(overlay.points[0].lat, overlay.points[0].lon);
+          context.fillStyle = '#81e9f7';
+          context.font = 'bold 13px sans-serif';
+          context.fillRect(x - 2, y - 2, 5, 5);
+          context.fillText(overlay.name, x + 6, y - 6);
+        }
+      }
+      el('nav-display-key').hidden = !displayRoutes.original?.some(Boolean) && !displayRoutes.fixes?.length;
+      map.dataset.fixes = String(displayRoutes.fixes?.filter(item => item.name).length || 0);
+      map.dataset.holding = displayRoutes.hold ? 'active' : 'none';
       map.dataset.offset = displayRoutes.active ? 'active' : displayRoutes.pending ? 'pending' : 'none';
       const [x, y] = project(lat, lon);
       context.fillStyle = '#ffdc67';

@@ -52,7 +52,7 @@ test('a new cache precaches all script dependencies and retires only the same sc
   await fire('install');
   assert.equal(skip, false, 'open pages must retain their current worker');
   assert.ok(cached.has(oldName), 'the previous cache is retained during install');
-  assert.ok(cached.has(namespace + '4.5.0'));
+  assert.ok(cached.has(namespace + '4.6.0'));
   await fire('activate');
   assert.ok(claim);
   assert.equal(cached.has(oldName), false);

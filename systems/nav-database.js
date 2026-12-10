@@ -3,7 +3,7 @@
 
   const flight = typeof module === 'object' ? require('../flight.js') : root.McduFlight;
 
-  function build(nav, terminal, enroute, approachData = { airports: {} }) {
+  function build(nav, terminal, enroute, approachData = { airports: {} }, lookup) {
     const airports = nav.points.filter(row => row[3] === 'APT');
     const navaids = nav.points.filter(row => row[3] !== 'APT');
     const names = ['runways', 'ils', 'sid', 'star'];
@@ -11,12 +11,17 @@
       airports, navaids, waypoints: enroute.fixes, airways: enroute.airways,
       approaches: approachData.airports, approachDetails: approachData.navigation || {}
     };
+    catalog.navaidDetails = new Map();
+    for (const row of navaids) {
+      if (!catalog.navaidDetails.has(row[0])) catalog.navaidDetails.set(row[0], []);
+      catalog.navaidDetails.get(row[0]).push(row);
+    }
     names.forEach((type, index) => {
       catalog[type] = Object.fromEntries(Object.entries(terminal.airports)
         .filter(([, groups]) => groups[index].length).map(([code, groups]) => [code, groups[index]]));
     });
     return {
-      ...flight.makeDatabase([...nav.points, ...enroute.fixes]),
+      ...flight.makeDatabase([...nav.points, ...enroute.fixes], lookup),
       catalog,
       approachDetails(route, airport) {
         const approaches = catalog.approachDetails[airport?.icao || route?.dest];

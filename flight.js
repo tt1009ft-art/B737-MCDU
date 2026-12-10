@@ -55,17 +55,19 @@
     return new Set([name, icao, iata].filter(Boolean));
   }
 
-  function makeDatabase(points) {
+  function makeDatabase(points, lookup = () => null) {
     const index = new Map();
-    for (const [name, lat, lon, type, icao = '', iata = '', airportRef = null] of points) {
+    for (const [name, lat, lon, type, icao = '', iata = '', airportRef = null, , metadata] of points) {
       const point = { name, lat, lon, type, icao, iata, airportRef };
+      if (metadata?.[0] != null) point.elevationFt = metadata[0];
+      if (metadata?.[1] != null) point.variationDeg = metadata[1];
       for (const code of identifiers(point)) {
         if (!index.has(code)) index.set(code, []);
         index.get(code).push(point);
       }
     }
 
-    function find(name, near, airportOnly = false) {
+    function findPermanent(name, near, airportOnly = false) {
       let best = null;
       let bestDistance = Infinity;
       for (const point of index.get(name) || []) {
@@ -78,6 +80,8 @@
       return best;
     }
 
+    const find = (name, near, airportOnly = false) => findPermanent(name, near, airportOnly) || lookup(name, airportOnly);
+
     function resolveRoute(route, fallback) {
       const reference = route.navReference || fallback;
       const origin = find(route.origin, reference, true);
@@ -89,7 +93,7 @@
           destination = find(route.dest, near, true);
           endsAtDestination = leg.name === route.dest || !!destination && identifiers(destination).has(leg.name);
         }
-        const point = leg.kind === 'discontinuity' ? null : endsAtDestination ? destination : find(leg.name, near);
+        const point = leg.kind === 'discontinuity' ? null : endsAtDestination ? destination : leg.generatedFix || find(leg.name, near);
         if (point) near = point;
         return { ...leg, point };
       });
@@ -100,7 +104,7 @@
       return { origin, destination, waypoints };
     }
 
-    return { find, resolveRoute };
+    return { find, findPermanent, permanentMatches: name => index.get(name) || [], resolveRoute };
   }
 
   function routeProgress(route, activeIndex, fmc, speed, now) {

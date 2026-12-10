@@ -63,3 +63,7 @@ CLB／CRZ／DESは同じ性能計画を使用し、ページの表示だけで�
 ## 追加仕様 No.5
 
 PROGは4面。NAV STATUS、NAV OPTIONS、ALTN DEST（初期／近隣／詳細）、LATERAL OFFSETを共通モニターに接続した。Small FontとHighlightはセル内で切り替え、HOTFIX-001の位置を維持する。無操作・予約LSKの表示と全12アドレスの条件は[検証マトリックス](CDU_VERIFICATION_MATRIX.md)。
+
+## 追加仕様 No.6
+
+APPROACH REF、REF／TEMP／SUPP NAV DATA、両Summaryと4種の参照詳細、HOLD AT／RTE HOLD、FIX INFO 1/2・2/2、FMC COMMを共通Registryへ接続。D18-32は共通メッセージ優先順位とCDU配信として実装し、旧診断ログはInternal Logic Monitorから閲覧できる。D18-25～32提供文をDOCUMENTEDの根拠とし、F18図面はUNVERIFIED。[全体仕様](MASTER_CDU_SPECIFICATION.md)

@@ -1,0 +1,30 @@
+# Master Regression Test
+
+| 検証範囲 | テスト |
+|---|---|
+| Registry／Scratchpad | cdu-logic、system、arrival-reference。全12アドレス、入力と保留取引、優先順位 |
+| No.1～No.5 | browser、navigation-monitor、navigation-monitor-browser、navigation、performance、vertical-navigation、vertical-browser、system |
+| No.6 | arrival-reference、arrival-reference-browser。Approach、DB層、HOLD、FIX、ACARS、警報 |
+| HOTFIX-001 | hotfix-alignment。Chromium／WebKitのiPadサイズ、全登録画面、14行、LSK中心差1 CSS px以内 |
+| UI-002 | ui-002。Chromium／WebKitの寸法、Chromiumのタッチキー、EXEC／BRT、Backlight、MSG |
+| PWA | browser、service-worker。オフライン更新、旧／新キャッシュ分離、既存データ移行 |
+
+実機iPadのSafari／ホーム画面登録、機内モード更新、SG4原本の差分照合は **NOT TESTED**。実機運航・飛行計画・性能計算・整備判断には使用できない訓練用Simulatorとして評価する。
+
+[再現方法とNo.6の試験項目](CDU_TEST_CASES.md)
+
+## リリース前に残る照合
+
+| 項目 | 状態 |
+|---|---|
+| SG4 F18-25～32の桁位置と未確認LSK | UNVERIFIED。追加図面が必要 |
+| VREF、HOLDの保護空域・実機進入方式、ATA 22 G/Sの認定作動 | UNVERIFIED。訓練用の参照・幾何を実装 |
+| FIXのHeading／曲線レグの交点と有効資料がない飛行手順 | 対象外の経路では予測値を表示しない |
+| Winds Uplinkの風を用いたガイダンス | 受理と経路への関連づけを実装。実測風・MCP速度指令は独立 |
+| 実機iPad・ホーム画面起動・実機の機内モード | NOT TESTED |
+
+## No.6の実行結果
+
+79件すべて通過（失敗・キャンセル・スキップ0件）。ChromiumとWebKitで、iPad縦768×1024、横1024×768、Split View 375×900と320×900それぞれの67登録ページ・109表示についてHOTFIX-001の位置を確認した。UI-002、BITE、Fault Injection、Ver.3.0のデータ移行を回帰確認した。WebKitでは配信元遮断後にキャッシュからFIX INFOと保存状態を復元し、Chromiumではバージョンを切り替えて旧版と新版を分離できることを確認した。
+
+ブラウザー環境: Playwright、Chromium、Linux WebKit。テストコマンド: MCDU_TEST_WEBKIT=1 CHROMIUM_PATH=/usr/bin/chromium node --test --test-concurrency=2 tests/*.test.cjs

@@ -1,5 +1,13 @@
 # 変更履歴
 
+## Ver.4.0.1 — 追加仕様 No.6
+
+- APPROACH REFの重量、物理滑走路長、ACT ILS、訓練VREF、風補正、G/S許可を実装。
+- REF／TEMP／SUPP、個別参照、Summary、標高・磁気偏差・NDBを追加。
+- HOLD AT／RTE HOLD、EXIT EXEC、FIX INFO 2ページ、地図オーバーレイとルート転送を実装。
+- 国際線FMC COMM、Flight Plan／WindsのローカルUplink、CDUごとのMessage表示を統合。
+- Flight Completeを拡張し、PWAキャッシュを4.6.0に更新。未照合項目をMaster Verification Matrixに記録。
+
 ## Ver.4.0.1 — 追加仕様 No.5
 
 - PROGRESS 4ページ、通過履歴、共通RTA、NAV STATUS／NAV OPTIONSとANP/RNP監視を追加。

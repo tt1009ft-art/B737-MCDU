@@ -56,9 +56,7 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await lsk(page, 2, 'R');
     await textOnScreen(page, 'N3533');
     await lsk(page, 5, 'R');
-    await key(page, 'INIT REF');
-    await lsk(page, 1, 'R');
-    await lsk(page, 6, 'R');
+    await key(page, 'NEXT PAGE');
     await textOnScreen(page, 'ALIGNING');
     await textOnScreen(page, 'FMC POS / GPS');
     await page.getByText('Independent Fault Injection', { exact: true }).click();
@@ -93,10 +91,10 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('mcdu-v3')).sim.sequence === 1);
     await key(page, 'FIX');
     await enter(page, 'RJTT', 1, 'L');
-    await textOnScreen(page, 'RJTT / HND');
+    await textOnScreen(page, 'RJTT');
+    await textOnScreen(page, 'RADIAL / DIST');
     await enter(page, '090/20', 2, 'L');
-    await textOnScreen(page, 'ENTERED POINT');
-    assert.match(await display(page).innerText(), /E140/);
+    await textOnScreen(page, '090/20.0');
 
     await key(page, 'LEGS');
     await enter(page, 'RJBB', 1, 'L');
@@ -255,10 +253,14 @@ test('dual CDU views and transactional POS SHIFT on the simulator controls', { t
     await textOnScreen(page, 'APPLIED');
     await key(page, 'INIT REF');
     await lsk(page, 1, 'R');
+    await page.getByText('VNAV Training Controls', { exact: true }).click();
+    await page.locator('#cdu-style').selectOption('INTERNATIONAL');
     await lsk(page, 5, 'R');
     await textOnScreen(page, 'FMC COMM');
     await lsk(page, 2, 'L');
-    await textOnScreen(page, 'MESSAGES');
+    await textOnScreen(page, 'WINDS REQUEST');
+    await lsk(page, 6, 'L');
+    await textOnScreen(page, 'INIT/REF INDEX');
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
@@ -374,6 +376,8 @@ test('D18-04/05: INDEX conditions, REF/GATE errors, GPS time, internal fallback 
     await lsk(page, 6, 'R');
     await textOnScreen(page, 'NAV STATUS');
     await key(page, 'INIT REF');
+    await textOnScreen(page, 'APPROACH REF');
+    await lsk(page, 6, 'L');
     await page.locator('#ground').selectOption('ground');
     await lsk(page, 5, 'R');
     await textOnScreen(page, 'ACARS ON');
@@ -383,16 +387,19 @@ test('D18-04/05: INDEX conditions, REF/GATE errors, GPS time, internal fallback 
     await lsk(page, 2, 'L');
     await enter(page, 'A12', 3, 'L');
     await textOnScreen(page, 'ENTER REF AIRPORT');
+    await key(page, 'CLR');
     await key(page, 'DEL');
     await key(page, 'CLR');
     await enter(page, 'QQQQ', 2, 'L');
     await textOnScreen(page, 'AIRPORT NOT IN DB');
+    await key(page, 'CLR');
     await key(page, 'DEL');
     await key(page, 'CLR');
     await enter(page, 'HND', 2, 'L');
     await textOnScreen(page, 'N3533.0E13947.2');
     await enter(page, 'A12', 3, 'L');
     await textOnScreen(page, 'GATE NOT IN DB');
+    await key(page, 'CLR');
     await key(page, 'DEL');
     await key(page, 'CLR');
 
@@ -443,7 +450,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       if (file === 'sw.js') {
-        res.end(release === 'before' ? worker.replace('4.5.0', '4.4.0') : worker);
+        res.end(release === 'before' ? worker.replace('4.6.0', '4.5.0') : worker);
       } else {
         const contents = await fs.readFile(filename);
         if (file === 'index.html') {
@@ -490,13 +497,16 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   await observer.goto(origin + '/probe');
   await page.close();
   await observer.waitForFunction(async () => {
+    const registration = await navigator.serviceWorker.getRegistration(new URL('/simulator/', location.href));
+    if (registration?.active?.state !== 'activated' || registration.waiting) return false;
     const names = await caches.keys();
-    return names.some(name => name.endsWith(':4.5.0')) && !names.some(name => name.endsWith(':4.4.0'));
+    return names.some(name => name.endsWith(':4.6.0')) && !names.some(name => name.endsWith(':4.5.0'));
   });
   const updated = await context.newPage();
   await context.setOffline(true);
   await updated.goto(origin + '/simulator/');
   await textOnScreen(updated, 'MENU');
+  await updated.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await expectRelease(updated, 'after');
   await lsk(updated, 1, 'L');
   await key(updated, 'RTE');
@@ -548,6 +558,7 @@ test('PERF INIT and PERF LIMITS use shared weight state, phase bounds and local 
     await enter(page, '200', 2, 'L');
     await enter(page, '199', 2, 'R');
     await textOnScreen(page, 'MIN SPD ABOVE MAX');
+    await key(page, 'CLR');
     await key(page, 'DEL');
     await key(page, 'CLR');
     await enter(page, '250', 2, 'R');
@@ -617,6 +628,7 @@ test('N1 LIMIT and TAKEOFF REF keep actual controls separate and confirm, reject
     await textOnScreen(page, '□□');
     await enter(page, '3', 1, 'L');
     await textOnScreen(page, 'INVALID ENTRY');
+    await key(page, 'CLR');
     await key(page, 'DEL');
     await key(page, 'CLR');
     await enter(page, '5', 1, 'L');

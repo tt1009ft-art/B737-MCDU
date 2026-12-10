@@ -13,7 +13,9 @@
     'SID LIST', 'STAR LIST', 'SID INFO', 'STAR INFO', 'ILS FREQ', 'APPROACH LIST', 'LEGS', 'PERF INIT', 'PERF LIMITS',
     'N1 LIMIT', 'TAKEOFF REF', 'CLB', 'CRZ', 'DES', 'DES FORECASTS', 'VERT MODES', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS',
     'ALTERNATE DESTINATION', 'ALTN DETAIL', 'NEAREST AIRPORTS', 'LATERAL OFFSET', 'APPROACH REF', 'NAVIGATION REFERENCE',
-    'HOLD', 'FIX INFO', 'FMC COMM', 'MESSAGES', 'COMPANY ROUTE'
+    'TEMP NAV DATA', 'SUPP NAV DATA', 'NAV SUMMARY', 'SUPP SUMMARY',
+    'WAYPOINT REFERENCE', 'NAVAID REFERENCE', 'AIRPORT REFERENCE', 'RUNWAY REFERENCE',
+    'HOLD AT', 'HOLD', 'FIX INFO', 'FMC COMM', 'COMPANY ROUTE'
   ];
   const maintenance = [
     'MAINT INDEX', 'FMCS STATUS', 'CDS', 'CURRENT STATUS', 'FAULT HISTORY', 'GROUND TESTS',
@@ -21,7 +23,7 @@
   ];
   const paginated = new Set([
     'PROGRESS', 'IDENT', 'RTE 1', 'RTE 2', 'LEGS', 'PERF INIT', 'PERF LIMITS', 'TAKEOFF REF', 'DEP RUNWAYS', 'ARR RUNWAYS', 'SID LIST', 'STAR LIST',
-    'SID INFO', 'STAR INFO', 'ILS FREQ', 'APPROACH LIST', 'MESSAGES'
+    'SID INFO', 'STAR INFO', 'ILS FREQ', 'APPROACH LIST', 'NAV SUMMARY', 'SUPP SUMMARY', 'HOLD AT', 'HOLD', 'FIX INFO'
   ]);
   const definitions = Object.fromEntries(
     [['CDU', ['MENU', 'ACARS', 'DFDAU']], ['FMC', fmc], ['MAINT', maintenance]]
@@ -29,7 +31,7 @@
         access, classification: 'SIMULATED', title: ({
           'ALTERNATE DESTINATION': 'ALTN DEST',
           'ALTN DETAIL': 'ALTN DEST',
-          'NAVIGATION REFERENCE': 'NAV REFERENCE'
+          'NAVIGATION REFERENCE': 'REF NAV DATA'
         })[id] || id,
         key: Object.keys(keys).find(key => keys[key] === id) || null,
         selector: 'LSK 1–6 LEFT/RIGHT',

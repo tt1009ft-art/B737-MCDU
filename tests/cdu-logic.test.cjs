@@ -15,12 +15,12 @@ const plan = require('../systems/flight-plan');
 test('the reference index represents all 32 supplied topics and every runtime page reserves 12 keys', () => {
   assert.equal(Object.keys(spec.references).length, 32);
   assert.equal(spec.references['D18-02'].type, 'PREFLIGHT_STATE_MANAGER');
-  assert.equal(spec.references['D18-32'].status, 'ORIGINAL_REQUIRED');
+  assert.equal(spec.references['D18-32'].type, 'SHARED_MESSAGE_MANAGER');
   const variants = {
     IDENT: ['1','2'], PROGRESS: ['1','2','3','4'], 'N1 LIMIT': ['GROUND','AIR'], 'TAKEOFF REF': ['1','2'],
     CLB: ['ECON','MAX ANGLE','MAX RATE','MANUAL SPD','RTA','ENG OUT','CRZ'],
     CRZ: ['ECON','LRC','MANUAL SPD','RTA','ENG OUT'],
-    DES: ['PATH','SPD','MANUAL SPD','RTA','CRZ'], 'VERT MODES': ['CLB','CRZ','DES']
+    DES: ['PATH','SPD','MANUAL SPD','RTA','CRZ'], 'VERT MODES': ['CLB','CRZ','DES'], 'FIX INFO': ['1','2']
   };
   const expectedPages = Object.keys(registry.definitions).flatMap(name =>
     variants[name] ? variants[name].map(variant => name + '#' + variant) : [name]);

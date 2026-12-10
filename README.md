@@ -13,7 +13,7 @@ iPad の Safari で公開 URL を開き、「共有」から「ホーム画面�
 1. `Virtual Aircraft` の地図をタップするか、緯度・経度を十進度で入力します。高度 (ft)、真方位 (°)、Track、対地速度 (kt)、垂直速度を設定して `APPLY` を押します。Track が空欄なら Heading を初期進路として使います。空港・滑走路端からの位置設定、一時停止、時間加速も利用できます。座標を再設定した場合は IRS の再設定が必要です。
 2. `MENU → FMC → POS INIT` で GPS または参照空港の座標をスクラッチパッドへコピーし、`SET IRS POS` に入力します。手入力形式の例は `N3533.0E13946.0` です。IRS は約5秒で `NAV` になり、`POS REF` に各測位結果が表示されます。FMC は GPS を優先します。GPS が使えない場合は、受信条件に応じた無線補正またはアライン済み ADIRU を使います。位置が得られない場合は位置依存の計算欄が空欄になります。電源サイクル後は IRS を再設定します。
 3. `RTE` に出発・到着空港と経由地点を入力し、`ACTIVATE → EXEC` で有効化します。`LEGS` では区間の距離と初期真方位、`PROGRESS` では次地点と到着地までの距離・ETA、区間中心線に対する左右の Cross Track Error を確認できます。`NEXT LEG` でアクティブな区間を進めます。ETA は現在の対地速度を使う UTC の概算です。同じ識別子が複数ある場合は、直前の既知地点に最も近い候補を選びます。未収録の識別子は入力できますが、その地点を必要とする計算欄は空欄になります。
-4. `FIX INFO` に空港または無線航法施設を入力すると、機体からの方位・距離と施設からの真方位を確認できます。`RADIAL/DIST` に `090/20` のように入力すると、その施設から真方位 090°、20 NM の座標を表示します。
+4. FIX INFOの2ページで空港・無線航法施設・滑走路・Waypointを選択できます。SRPからFMC位置への方位・距離、090や/20といった入力のACT Routeとの交点を表示します。ABMや交点はRTE／LEGSのMODへコピーできます。
 5. `DEP ARR` で出発・到着空港を開きます。`DEP RUNWAYS` / `ARR RUNWAYS` では滑走路端、長さ (ft)、路面、収録されている真方位を確認して選択できます。`SID LIST` / `STAR LIST` で手順を選ぶと、`SID INFO` / `STAR INFO` に対応滑走路とトランジションが表示されます。到着側の `ILS FREQ` では滑走路端別にローカライザー識別子、周波数 (MHz)、磁方位の進入コースを確認できます。`APPROACH LIST` では公開索引の進入手順名を選択できます。複数ページは `NEXT PAGE` / `PREV PAGE` で切り替えます。活動中のルートに選択を反映するには `EXEC` を押します。
 
 `POS INIT` の参照空港と `RTE` の出発・到着空港は、ICAO の4文字コード（`RJTT`）と IATA の3文字コード（`HND`）のどちらでも指定できます。`LEGS`・`FIX INFO` も両方のコードを検索できます。空港と無線航法施設で識別子が重なる場合、`LEGS`・`FIX INFO` は近い候補を選びます。空港を指定するには収録されている ICAO コードを入力してください。対応コードの表示順は ICAO / IATA です。
@@ -61,3 +61,5 @@ Ver.3.0 の MCDU、性能入力、故障注入、CDS BITE を起点に、測地�
 PROGは4ページ。NAV STATUS／NAV OPTIONSで更新モードと選局・抑止を確認できます。RTAはPROGRESS 3/4から入力しEXECで確定します。ALTN DESTは近隣空港と代替先を表示し、LATERAL OFFSETは2L～4Lに距離と開始・終了点を入力してEXECで適用します。Navigation Training Controlsは手動選局・訓練気象・模擬RTA・手動シーケンス用です。
 
 世界のVOR／DME周波数は既存のOurAirports元CSVスナップショットと同じ2026-12-10 UTCの公開データです。ILSは既存のFAA NASR公開データです。進入索引の手順固有RNP、滑空角、ミスドアプローチレグは未収録です。
+
+追加仕様 No.6 の操作と検証範囲は [Master CDU Specification](docs/MASTER_CDU_SPECIFICATION.md) を参照してください。

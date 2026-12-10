@@ -46,3 +46,13 @@ F18-11～15 原本とのレイアウト照合、RTA 閉ループ制御、実機�
 - `tests/navigation-monitor-browser.test.cjs` はPROGRESS、便名制限、Flight Complete、手動RNP、PWAオフライン、NAV OPTIONS、手動選局、RTAステージとUplink、代替先、地図とEXEC／ERASEをiPad相当のブラウザーで検証する。
 - HOTFIX-001・UI-002テストを継続。LSK／画面位置はChromiumとWebKitで測定。実機iPadホーム画面での起動は別途確認。
 - No.5 の全スイートは67件通過、失敗・スキップともに0件。ChromiumとWebKitそれぞれで、iPad縦・横および2種類のSplit View幅において、登録59ページ・101表示のレイアウトを検証した。オフライン再起動、キャッシュ更新、Ver.3.0データ移行はChromiumで検証した。
+
+## 追加仕様 No.6
+
+| 機能 | 試験項目 |
+|---|---|
+| APPROACH REF | ACT滑走路／ILS、ft/m、G/S ON/OFFと色、候補・選択フォント、手入力重量とFLAP/SPD、0・5・20 kt、Flight Complete |
+| NAV Reference | Permanent照会、未知点フォーム、共有容量、日付、一時／補足の保存と削除、IDENT、PWA再起動 |
+| HOLD／FIX | HOLD AT、PPOS、14,000 ft、EXEC前後とFIX離脱、ABM、方位／円の交点、非交差、日付変更線、MOD転送、独立2ページ |
+| ACARS／Messages | 国際線アクセス、Flight Plan LOAD／ERASE／EXEC、Winds受信・失敗、FIFO、優先割り込み・承認、両CDUの入力エラー分離とProgram Pin警報 |
+| 回帰 | [Master Regression](MASTER_REGRESSION_TEST.md) |
