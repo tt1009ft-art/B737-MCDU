@@ -32,7 +32,9 @@
       }),
       cds: { ...hardware.components.cds, navigation: fmc.validity ? {
         position: guidance.position ?? null, flightPlanPath: guidance.flightPlanPath ?? [],
-        profilePoints: guidance.profilePoints ?? []
+        profilePoints: guidance.profilePoints ?? [], originalRoute: guidance.originalRouteGeometry ?? [],
+        activeOffsetRoute: guidance.offsetGeometry ?? null, pendingOffsetRoute: guidance.pendingOffsetGeometry ?? null,
+        offsetReference: guidance.offsetReference ?? null
       } : null, performance: fmc.validity ? {
         n1Bug: performance.n1Limit, v1: performance.v1, vr: performance.vr, v2: performance.v2
       } : null }

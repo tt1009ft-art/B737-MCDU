@@ -38,11 +38,21 @@ browser_slots = {
     "VERT MODES#CLB": {"1R", "2L", "3L"},
     "VERT MODES#CRZ": {"1L", "1R", "2L", "3R"},
     "VERT MODES#DES": {"1R", "2R", "3L"},
+    "PROGRESS#1": {"1L", "2L", "3L", "4L", "6R"},
+    "PROGRESS#2": {"3L", "4R", "6L"},
+    "PROGRESS#3": {"1L", "1R", "2R", "6L"},
+    "PROGRESS#4": {"2L", "2R"},
+    "NAV STATUS": {"1L", "5L", "6R"},
+    "NAV OPTIONS": {"1L", "2L", "3R"},
+    "ALTERNATE DESTINATION": {"1L", "1R", "6R"},
+    "ALTN DETAIL": {"5L", "6R"},
+    "NEAREST AIRPORTS": {"6R"},
+    "LATERAL OFFSET": {"2L", "3L", "4L", "6L"},
 }
 lines = [
     "# CDU VERIFICATION MATRIX",
     "",
-    "SG4 原本との照合は未実施。DOCUMENTED は依頼文と追加仕様 No.3・No.4 に明記された作動の範囲。原本未照合の既存作動と補助操作は SIMULATED または UNVERIFIED。VERSION や実機構成差は別途確認する。",
+    "SG4 原本との照合は未実施。DOCUMENTED は依頼文と追加仕様 No.3～No.5 に明記された作動の範囲。原本未照合の既存作動と補助操作は SIMULATED または UNVERIFIED。VERSION や実機構成差は別途確認する。",
     "",
     "REGISTRY はアドレス・定義の自動検証。PWA はブラウザーで該当フィールドの表示条件または操作を検証。ゲートの有効入力はテスト用フィクスチャで検証し、実アプリに架空ゲートを収録しない。",
     "",
@@ -72,8 +82,8 @@ def plain(value):
 for name, page in data["pages"].items():
     lines += [
         "", f"### {name}", "",
-        "| Reference Page | CDU Page | LSK Address | Display Condition | Input Condition | Action | State Transition | Message | Verification Status | Implementation Status | Test Status |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Reference Page | CDU Page | LSK Address | Display Condition | Font | Highlight | Input Condition | Action | State Transition / EXEC | Message | Verification Status | Implementation Status | Test Status |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for key, slot in page["lsk"].items():
         input_condition = " / ".join(filter(None, [slot["enabledWhen"], slot["inputFormat"], slot["validation"]]))
@@ -82,7 +92,7 @@ for name, page in data["pages"].items():
             plain(slot["nextPage"]) if slot["nextPage"] else None, slot["stateMutation"],
             "EXEC (pending)" if slot["requiresExec"] else None
         ]))
-        fields = [", ".join(page["source"]), name, key, slot["visibleWhen"], input_condition,
+        fields = [", ".join(page["source"]), name, key, slot["visibleWhen"], slot.get("fontState"), slot.get("highlightState"), input_condition,
                   action or None, transition or None, slot["message"], slot["verification"], slot["implementation"],
                   "REGISTRY / PWA" if key in browser_slots.get(name, set()) else "REGISTRY"]
         lines.append("| " + " | ".join(map(plain, fields)) + " |")

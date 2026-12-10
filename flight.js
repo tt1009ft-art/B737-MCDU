@@ -107,15 +107,22 @@
     const next = route.waypoints[activeIndex];
     const previous = activeIndex === 0 ? route.origin : route.waypoints[activeIndex - 1]?.point;
     const direct = course(fmc, next?.point);
-    let remaining = direct?.distance ?? null;
+    const pathType = next?.pathType || 'GREAT_CIRCLE';
+    const useHeading = ['HEADING', 'VA', 'VI', 'VM'].includes(pathType);
+    const headingPoint = useHeading && previous && Number.isFinite(next.headingDeg) ?
+      advance(previous, next.headingDeg, 1) : null;
+    let remaining = useHeading ? null : direct?.distance ?? null;
     for (let i = activeIndex + 1; remaining !== null && i < route.waypoints.length; i++) {
-      const segment = course(route.waypoints[i - 1].point, route.waypoints[i].point);
+      const following = route.waypoints[i];
+      const segment = ['HEADING', 'VA', 'VI', 'VM'].includes(following.pathType) ? null :
+        course(route.waypoints[i - 1].point, following.point);
       remaining = segment ? remaining + segment.distance : null;
     }
     return {
-      next, direct, remaining,
-      crossTrack: crossTrack(previous, next?.point, fmc),
-      nextEta: eta(direct?.distance, speed, now),
+      next, direct, remaining, pathType,
+      course: useHeading ? headingPoint && next.headingDeg : direct?.bearing ?? null,
+      crossTrack: crossTrack(previous, useHeading ? headingPoint : next?.point, fmc),
+      nextEta: useHeading ? null : eta(direct?.distance, speed, now),
       destinationEta: eta(remaining, speed, now)
     };
   }

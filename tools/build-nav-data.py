@@ -8,6 +8,23 @@ from pathlib import Path
 from airport_codes import airport_codes
 
 
+def published_frequency(text):
+    if not text or not text.isdigit():
+        return None
+    frequency = int(text) / 1000
+    return frequency if 100 <= frequency <= 1300 else None
+
+
+def navaid(location, row):
+    kind = row["type"]
+    record = location + [kind]
+    vor = published_frequency(row["frequency_khz"]) if kind.startswith("VOR") else None
+    dme = published_frequency(row["dme_frequency_khz"]) if "DME" in kind or "TAC" in kind else None
+    if vor is not None or dme is not None:
+        record += ["", "", None, [vor, dme]]
+    return record
+
+
 def records(path, airport):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
@@ -25,7 +42,7 @@ def records(path, airport):
                 continue
             if -90 <= lat <= 90 and -180 <= lon <= 180:
                 location = [code, round(lat, 6), round(lon, 6)]
-                yield location + (["APT", icao, iata, int(row["id"])] if airport else [row["type"]])
+                yield location + ["APT", icao, iata, int(row["id"])] if airport else navaid(location, row)
 
 
 parser = argparse.ArgumentParser(description=__doc__)

@@ -217,6 +217,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .flight-fields input{display:block;width:100%;padding:8px;color:#eee;background:#121715;border:1px solid #626a64;font-size:16px}
 .flight-actions select{width:auto;margin:0}
 .perf-candidate{font-size:0.74em}
+.cdu-data.cdu-line-centered{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.cdu-line-centered>span:last-child{text-align:right}
+#nav-weather-response{white-space:pre-wrap;overflow-wrap:anywhere}
 .perf-target{background:#bde5cd;color:#091b11;text-shadow:none}
 #mcp-lnav[aria-pressed="true"],#mcp-vnav[aria-pressed="true"]{border-color:#a6e4a4;color:#bde5cd}
 #perf-payload{width:100%;color:inherit;background:#121715;border:1px solid #626a64;font:14px monospace}
@@ -307,6 +310,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <p id="vnav-status"></p><p id="vnav-feedback" role="status"></p>
 </details>
 </section>
+<section class="controls" aria-labelledby="nav-training-heading">
+<details>
+<summary id="nav-training-heading">Navigation Training Controls</summary>
+<div class="flight-fields">
+<label>Navigation region<select id="nav-region"><option>AUTO</option><option>OCEANIC</option><option>ENROUTE</option><option>TERMINAL</option><option>APPROACH</option></select></label>
+<label>TAS (kt)<input id="nav-tas" type="number" min="0" max="700"></label>
+<label>CAS (kt)<input id="nav-cas" type="number" min="0" max="500"></label>
+<label>Static air temperature (°C)<input id="nav-sat" type="number" min="-100" max="60" step="0.1"></label>
+<label>Manual radio L ident<input id="nav-tune-L" maxlength="11" placeholder="IDENT or ILS/IDENT" autocapitalize="characters"></label>
+<label>Manual radio R ident<input id="nav-tune-R" maxlength="11" placeholder="IDENT or ILS/IDENT" autocapitalize="characters"></label>
+<label>Training weather airport<input id="nav-weather-id" maxlength="5" autocapitalize="characters"></label>
+<label>Training weather response<input id="nav-weather-text" maxlength="160"></label>
+<label>Local RTA uplink<input id="nav-rta-uplink" maxlength="20" placeholder="IDENT/HHMMSS"></label>
+</div>
+<div class="flight-actions">
+<button type="button" id="nav-sequence">NEXT LEG (SIM)</button>
+<button type="button" id="nav-weather-save">STORE TRAINING WEATHER</button>
+<button type="button" id="nav-rta-save">STORE LOCAL RTA</button>
+</div>
+<p id="nav-summary"></p><p id="nav-feedback" role="status"></p><p id="nav-rta-state"></p>
+<output id="nav-weather-response"></output>
+</details>
+</section>
 <section class="controls" aria-labelledby="aircraft-heading">
 <h2 id="aircraft-heading">Virtual Aircraft</h2>
 <p>Tap the map or enter coordinates. Press APPLY to update the simulated aircraft.</p>
@@ -334,6 +360,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <label for="sim-rate">Time Rate</label><select id="sim-rate"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select>
 </div>
 <p id="sim-feedback" role="status"></p>
+<p id="nav-display-key" hidden>Route: white · Offset pending: amber · Offset active: magenta</p>
 <output id="sim-position" aria-live="off"></output>
 <p id="nav-source"></p>
 <p id="terminal-source"></p>
@@ -360,6 +387,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="guidance/flight-phase.js"></script>
 <script src="guidance/vertical-profile.js"></script>
 <script src="guidance/vnav.js"></script>
+<script src="performance/rta.js"></script>
 <script src="performance/vertical.js"></script>
 <script src="systems/vertical-navigation.js"></script>
 <script src="systems/guidance.js"></script>
@@ -380,4 +408,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="systems/performance-controls.js"></script>
 <script src="display/pages/vertical.js"></script>
 <script src="systems/vertical-controls.js"></script>
+<script src="performance/navigation-predictions.js"></script>
+<script src="navigation/air-data.js"></script>
+<script src="navigation/navigation-performance.js"></script>
+<script src="navigation/lateral-offset.js"></script>
+<script src="systems/navigation-monitor.js"></script>
+<script src="display/pages/navigation-monitor.js"></script>
+<script src="systems/navigation-controls.js"></script>
 <script src="app.js"></script></body></html>

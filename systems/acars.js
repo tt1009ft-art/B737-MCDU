@@ -36,7 +36,30 @@
     return '';
   }
 
-  const api = { initial, request, receive, review, finish, report };
+  function flightReport(acars, configured, details, time) {
+    if (!configured) return 'ACARS NOT AVAILABLE';
+    acars.flightReport = { status: 'RECORDED LOCALLY', source: 'SIMULATED', time, details };
+    return '';
+  }
+
+  function weatherRequest(acars, configured, airports, time) {
+    if (!configured) return 'ACARS NOT AVAILABLE';
+    if (!airports.length) return 'NO AIRPORTS (SIM)';
+    if (['REQUESTED', 'RESPONSE_PENDING'].includes(acars.weather?.status)) return 'REQUEST ALREADY OPEN';
+    acars.weather = { status: 'REQUESTED', airports: [...new Set(airports)], time, source: 'TRAINING' };
+    return '';
+  }
+
+  function advanceWeather(acars, provider) {
+    if (acars.weather?.status === 'REQUESTED') acars.weather.status = 'RESPONSE_PENDING';
+    else if (acars.weather?.status === 'RESPONSE_PENDING') {
+      acars.weather.responses = acars.weather.airports.map(airport => ({ airport, text: provider(airport) ?? null }));
+      acars.weather.status = acars.weather.responses.some(report => report.text) ? 'RESPONSE_AVAILABLE' : 'FAILED';
+    } else return false;
+    return true;
+  }
+
+  const api = { initial, request, receive, review, finish, report, flightReport, weatherRequest, advanceWeather };
   if (typeof module === 'object') module.exports = api;
   else root.McduAcars = api;
 })(globalThis);

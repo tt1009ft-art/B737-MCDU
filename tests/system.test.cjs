@@ -71,8 +71,10 @@ test('GPS/ADIRU position estimates, radio ranges and the five modes', () => {
   assert.equal(run({}, { gpsL: true }).mode, 'ADIRU/GPS');
   assert.equal(run({}, { gpsL: true }).channels.gps.L.dataStatus, 'FAIL');
   assert.equal(run({ gps: true }).mode, 'ADIRU/DME/DME');
-  assert.equal(run({ gps: true }, {}, [first]).mode, 'ADIRU/DME/VOR');
-  assert.equal(run({ gps: true, vor: true }, {}, [first]).mode, 'ADIRU/DME/LOC');
+  const nearby = { id: 'C', lat: 0.1, lon: 0 };
+  assert.equal(run({ gps: true }, {}, [first]).mode, 'ADIRU ONLY');
+  assert.equal(run({ gps: true, loc: true }, {}, [nearby]).mode, 'ADIRU/DME/VOR');
+  assert.equal(run({ gps: true }, {}, [nearby]).mode, 'ADIRU/DME/LOC');
   const only = run({}, { gpsL: true, gpsR: true, radio: true });
   assert.equal(only.mode, 'ADIRU ONLY');
   assert.ok(only.uncertainty > 2);

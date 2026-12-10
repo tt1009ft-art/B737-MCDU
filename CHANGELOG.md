@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.4.0.1 — 追加仕様 No.5
+
+- PROGRESS 4ページ、通過履歴、共通RTA、NAV STATUS／NAV OPTIONSとANP/RNP監視を追加。
+- ALTN DESTに5枠・最寄り空港・個別レビューを追加。ローカル気象応答と模擬ACARSを共有。
+- LATERAL OFFSETのMOD／EXEC、OFST、球面上の経路と地図オーバーレイを追加。
+- 同梱済みOurAirports元スナップショットから公開VOR／DME周波数を取り込み、PWAキャッシュを `4.5.0` に更新。
+
 ## Ver.4.0.1 — 追加仕様 No.4
 
 - CLB／CRZ／DESの性能モード、DES FORECASTS、共通RTAと仮想機体との連動を追加。

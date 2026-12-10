@@ -55,6 +55,31 @@
     const status = el('sim-position');
     let coordinateEdited = false;
 
+    let displayRoutes = {};
+    function trace(points, color, dash) {
+      if (!points) return;
+      context.strokeStyle = color;
+      context.lineWidth = 2;
+      context.setLineDash(dash);
+      context.beginPath();
+      let previous = null;
+      for (const point of points) {
+        const current = point && project(point.lat, point.lon);
+        if (current && previous) {
+          const [x, y] = current;
+          const [priorX, priorY] = previous;
+          const adjustment = x - priorX > width / 2 ? -width : priorX - x > width / 2 ? width : 0;
+          for (const wrap of [-width, 0, width]) {
+            context.moveTo(priorX + wrap, priorY);
+            context.lineTo(x + wrap + adjustment, y);
+          }
+        }
+        previous = current;
+      }
+      context.stroke();
+      context.setLineDash([]);
+    }
+
     function refresh(snapshot = read()) {
       const { lat, lon, alt, heading, speed, track, verticalSpeed } = snapshot.position;
       gps.checked = snapshot.gpsEnabled;
@@ -62,6 +87,12 @@
       el('sim-pause').textContent = snapshot.paused ? 'RESUME' : 'PAUSE';
       el('sim-rate').value = String(snapshot.rate);
       context.drawImage(layer, 0, 0);
+      if (snapshot.displayRoutes) displayRoutes = snapshot.displayRoutes;
+      trace(displayRoutes.original, '#e2edef', []);
+      trace(displayRoutes.pending, '#ffbd55', [8, 5]);
+      trace(displayRoutes.active, '#f16ad6', []);
+      el('nav-display-key').hidden = !displayRoutes.original?.some(Boolean);
+      map.dataset.offset = displayRoutes.active ? 'active' : displayRoutes.pending ? 'pending' : 'none';
       const [x, y] = project(lat, lon);
       context.fillStyle = '#ffdc67';
       for (const center of [x - width, x, x + width]) {

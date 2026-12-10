@@ -9,7 +9,7 @@
     return canActivate ? 'ACTIVE' : 'ARMED';
   }
 
-  function evaluate(previous, requested, { progress, fmcPosition, speed, offset, fccAvailable = true, verticalInput }) {
+  function evaluate(previous, requested, { progress, fmcPosition, speed, offset = 0, offsetReference, fccAvailable = true, verticalInput }) {
     const lateralEligible = !!fmcPosition && !!progress?.next?.point &&
       Number.isFinite(progress.direct?.distance) && Number.isFinite(progress.crossTrack);
     const lnavEligible = lateralEligible && fccAvailable;
@@ -17,8 +17,8 @@
     const output = verticalInput ? vertical.evaluate(previous, requested.vnav, verticalInput, lnav, lnavEligible) : null;
     return {
       lnav, vnav: output?.state ?? 'OFF', vertical: output, lateralEligible: lnavEligible, verticalEligible: output?.eligible ?? false,
-      desiredTrack: lateralEligible ? progress.direct.bearing : null,
-      crossTrack: lateralEligible ? progress.crossTrack - offset : null,
+      desiredTrack: lateralEligible ? offsetReference?.desiredTrack ?? progress.course ?? progress.direct.bearing : null,
+      crossTrack: lateralEligible ? offsetReference?.crossTrack ?? progress.crossTrack - offset : null,
       targetAltitude: output?.targetAltitudeFt ?? null
     };
   }

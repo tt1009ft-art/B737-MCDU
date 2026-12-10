@@ -117,6 +117,7 @@ test('No.4 CDU review, modes, forecast entries and iPad offline remain independe
     await lsk(page, '6L');
     await lsk(page, '4L');
     await enter(page, '2R', 'KDEN/130000');
+    await key(page, 'EXEC');
     await lsk(page, '1R');
     await title(page, 'RTA DES');
     await text(page, 'RTA TIME ERROR');

@@ -4,8 +4,6 @@
   const nav = window.McduNavigation;
   const distance = value => Number.isFinite(value) ? value.toFixed(1) + ' NM' : '-----';
   const bearing = value => Number.isFinite(value) ? String(Math.round(value) % 360).padStart(3, '0') + '°T' : '---°T';
-  const offset = value => Number.isFinite(value) ?
-    (value < -0.05 ? 'L ' : value > 0.05 ? 'R ' : '') + distance(Math.abs(value)) : '-----';
   const airportCodes = airport => (airport?.icao || '----') + ' / ' + (airport?.iata || '---');
 
   function parseRadial(text) {
@@ -16,7 +14,7 @@
 
   function render(page, context, cells) {
     const { F, T, L, A, P } = cells;
-    const { route, database, flight, stored, snapshot, now, legPage, routePage, guidance, performance } = context;
+    const { route, database, flight, stored, snapshot, legPage, routePage, performance } = context;
     const coordinates = (label, point, copyAction) => {
       const [lat, lon] = nav.coordinateParts(point);
       return [copyAction && point ? { ...A(lat, copyAction), label } : T(label, lat), T('', lon)];
@@ -42,7 +40,8 @@
         return P([F('ORIGIN', 'route', 'origin', '□□□□', 'airport'), F('DEST', 'route', 'dest', '□□□□', 'airport')],
           [F('RUNWAY', 'route', 'rwy', '-----', 'rwy'), route.origin ? T('ORIG ICAO/IATA', airportCodes(origin)) : null],
           [T('ORIG / DEST', availability), F('FLT NO', 'route', 'flt')],
-          [T('DIRECT DIST', distance(direct?.distance)), T('TRUE BRG', bearing(direct?.bearing))],
+          [{ ...L('<ALTN DEST', 'ALTERNATE DESTINATION'), label: 'DIRECT ' + distance(direct?.distance) },
+          { ...L('OFFSET>', 'LATERAL OFFSET'), label: 'BRG ' + bearing(direct?.bearing) }],
           [T('FOUND / TOTAL', waypoints.filter(leg => leg.point).length + '/' + waypoints.length),
             route.dest ? T('DEST ICAO/IATA', airportCodes(destination)) : null],
           routeFooter('RTE 2'));
@@ -74,18 +73,6 @@
           return [F(active + measurement, 'leg', i, '-----', 'wp'), secondary];
         });
         return P(...legs, routeFooter('RTE 1'));
-      }
-
-      case 'PROGRESS': {
-        const resolved = stored.active ? database.resolveRoute(stored.active, snapshot.position) : { waypoints: [] };
-        const progress = window.McduFlight.routeProgress(resolved, flight.sequence, snapshot.fmc, flight.speed, now);
-        return P([T('ORIGIN', stored.active?.origin || '----'), T('DEST', stored.active?.dest || '----')],
-          [T('NEXT WPT', progress.next?.kind === 'discontinuity' ? 'DISCONTINUITY' : progress.next?.name || '-----'), T('FMC SOURCE', snapshot.source)],
-          [T('DIST TO NEXT', distance(progress.direct?.distance)), T('TRUE BRG', bearing(progress.direct?.bearing))],
-          [T('NEXT ETA UTC', progress.nextEta || '-----'), T('XTK', offset(guidance.crossTrack))],
-          [T('DEST DIST', distance(progress.remaining)), T('DEST ETA UTC', progress.destinationEta || '-----')],
-          [{ ...L('<LEGS', 'LEGS'), label: performance.fuelPredictionKg === null ? '' :
-            'SIM FUEL ' + performance.fuelPredictionKg + ' KG' }, progress.next && snapshot.fmc ? A('NEXT LEG>', 'sequence') : null]);
       }
 
       case 'FIX INFO': {

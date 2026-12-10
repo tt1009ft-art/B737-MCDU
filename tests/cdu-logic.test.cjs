@@ -17,7 +17,7 @@ test('the reference index represents all 32 supplied topics and every runtime pa
   assert.equal(spec.references['D18-02'].type, 'PREFLIGHT_STATE_MANAGER');
   assert.equal(spec.references['D18-32'].status, 'ORIGINAL_REQUIRED');
   const variants = {
-    IDENT: ['1','2'], 'N1 LIMIT': ['GROUND','AIR'], 'TAKEOFF REF': ['1','2'],
+    IDENT: ['1','2'], PROGRESS: ['1','2','3','4'], 'N1 LIMIT': ['GROUND','AIR'], 'TAKEOFF REF': ['1','2'],
     CLB: ['ECON','MAX ANGLE','MAX RATE','MANUAL SPD','RTA','ENG OUT','CRZ'],
     CRZ: ['ECON','LRC','MANUAL SPD','RTA','ENG OUT'],
     DES: ['PATH','SPD','MANUAL SPD','RTA','CRZ'], 'VERT MODES': ['CLB','CRZ','DES']

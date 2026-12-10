@@ -28,3 +28,9 @@ DFCS には速度・高度目標と、エンジンアウト入力で選ばれた
 ## No.4 — Vertical performance and guidance (SIMULATED)
 
 `systems/vertical-navigation.js` assembles performance, active/MOD route metrics and Virtual Aircraft telemetry. `guidance/flight-phase.js`, `guidance/vertical-profile.js` and `guidance/vnav.js` own phase transitions, profile geometry and engagement. `performance/vertical.js` holds speed modes, RTA and forecast entry validation. `navigation/wind-profile.js` interpolates wind vectors. `systems/interfaces.js` maps the resulting valid commands to DFCS, A/T and CDS without driving aircraft motion. The MCP/FCC path and CDU page access use independent controls. [VNAV](VNAV_LOGIC.md) and [Flight Phase Manager](FLIGHT_PHASE_MANAGER.md).
+
+## 追加仕様 No.5（SIMULATED）
+
+`systems/navigation-system.js` と `systems/radio.js` が選局、センサー状態、GNSS／慣性／無線補正を管理する。`navigation/navigation-performance.js` と `navigation/air-data.js` が精度要求と風・温度・速度を分離する。`systems/navigation-monitor.js` が既存の航路・性能・FMC Clockを集約し、`display/pages/navigation-monitor.js` の10画面に渡す。 `performance/navigation-predictions.js` がDTG／ETA／燃料と代替先予測、`performance/rta.js` が共通RTAを担当する。
+
+通過記録とEXECは `systems/flight-plan.js`、オフセット幾何とガイダンス参照は `navigation/lateral-offset.js`。CDS・地図への元経路、MOD、ACTの供給を分離する。OFSTは確定された有効なオフセットだけを表す。Navigation Displayは訓練用。

@@ -59,3 +59,7 @@ D18-11～15 の入力、画面遷移とローカル ACARS は [Performance Logic
 ## No.4 — CLB／CRZ／DES
 
 CLB／CRZ／DESは同じ性能計画を使用し、ページの表示だけではFlight PhaseやVNAV要求を変更しない。CLBのRTA 2R・CRZ CLB 3R／4R、DESのFORECASTS 6Lを提供仕様に基づき登録した。他のLSK、モード選択ページ、FORECASTS内の配置はSIMULATED／UNVERIFIED。12アドレスと各モードの条件は[検証マトリックス](CDU_VERIFICATION_MATRIX.md)。
+
+## 追加仕様 No.5
+
+PROGは4面。NAV STATUS、NAV OPTIONS、ALTN DEST（初期／近隣／詳細）、LATERAL OFFSETを共通モニターに接続した。Small FontとHighlightはセル内で切り替え、HOTFIX-001の位置を維持する。無操作・予約LSKの表示と全12アドレスの条件は[検証マトリックス](CDU_VERIFICATION_MATRIX.md)。

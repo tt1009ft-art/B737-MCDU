@@ -7,7 +7,7 @@
   const transactionTypes = Object.freeze({
     ROUTE_ACTIVATION: 'route', ROUTE_MODIFICATION: 'route', DIRECT_TO: null,
     PROCEDURE_CHANGE: 'route', HOLD_MODIFICATION: null, OFFSET_MODIFICATION: 'offset',
-    POSITION_SHIFT: 'posShift', PERFORMANCE_MODIFICATION: null, ALTERNATE_DESTINATION: 'alternate'
+    POSITION_SHIFT: 'posShift', REQUIRED_TIME_OF_ARRIVAL: 'rta', PERFORMANCE_MODIFICATION: null, ALTERNATE_DESTINATION: 'alternate'
   });
 
   function transactionList(db) {
@@ -63,6 +63,13 @@
   function erase(db) {
     db.draft = null;
     db.pending = {};
+    if (Object.hasOwn(db, 'offsetDraft')) db.offsetDraft = null;
+  }
+
+  function sameLegs(first, second) {
+    if (!first || !second) return false;
+    const names = route => [route.origin, ...route.legs.map(leg => leg.name), route.dest].join('/');
+    return names(first) === names(second);
   }
 
   function commit(db, { position, validate, apply }) {
@@ -71,22 +78,27 @@
     if (error) return error;
 
     if (modified) {
-      const names = r => [r.origin, ...r.legs.map(leg => leg.name), r.dest].join('/');
-      if (!db.active || names(modified) !== names(db.active)) {
+      if (!sameLegs(modified, db.active)) {
+        if (db.waypointHistory) db.waypointHistory = [];
         db.sim.sequence = 0;
         modified.navReference = position;
       }
       db.active = copy(modified);
     }
+    const partialOffset = !modified && !Object.hasOwn(db.pending, 'offset') ? db.offsetDraft : null;
     apply(db.pending);
     erase(db);
+    if (partialOffset) db.offsetDraft = partialOffset;
     return '';
   }
 
-  function sequence(db, resolved, automatic = false) {
+  function sequence(db, resolved, automatic = false, passage = null) {
     const next = resolved?.waypoints[db.sim.sequence];
     if (!next) return 'NO ACTIVE LEG';
     if (!next.point) return next.kind === 'discontinuity' ? 'ROUTE DISCONTINUITY' : 'WAYPOINT NOT IN DB';
+    if (passage) {
+      db.waypointHistory = [...(db.waypointHistory || []), { waypointId: next.name, ...passage }].slice(-30);
+    }
     if (automatic && resolved.waypoints[db.sim.sequence + 1]?.kind === 'discontinuity') {
       db.sim.sequence++;
       return 'ROUTE DISCONTINUITY';
@@ -95,7 +107,7 @@
     return '';
   }
 
-  const api = { route, pending, edit, activate, stage, erase, commit, sequence, transactionTypes, transactionList };
+  const api = { route, pending, edit, activate, stage, erase, commit, sameLegs, sequence, transactionTypes, transactionList };
   if (typeof module === 'object') module.exports = api;
   else root.McduFlightPlan = api;
 })(globalThis);

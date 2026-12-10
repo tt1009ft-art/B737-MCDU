@@ -53,7 +53,9 @@
     components.fcc = status(left.validity || right.validity, isFailed('fcc'), !boot);
     components.cds = status(left.validity || right.validity, isFailed('deu') || isFailed('du'), !boot);
     components.bite = status(left.validity || right.validity, false, ground && !boot, boot ? 'TEST' : ground ? 'READY' : 'INHIBITED');
-    return { components, source: source(cdu, selector), cdu, boot };
+    const navigationPrimary = selector === 'BOTH ON R' ? 'fmc2' : 'fmc1';
+    const navigationSecondary = selector === 'NORMAL' ? 'fmc2' : navigationPrimary;
+    return { components, source: source(cdu, selector), cdu, boot, navigationPrimary, navigationSecondary };
   }
 
   const api = { faultLabels, status, source, failed, read };

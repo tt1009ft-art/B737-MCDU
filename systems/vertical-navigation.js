@@ -84,7 +84,7 @@
       ? Math.max(0, activeAltitude - Math.min(cruiseFt, aircraft.altitudeFt + climbRateFpm * activeDistance / aircraft.groundSpeedKt * 60)) : null;
     const changedCruise = finite(plan.requestedCruiseAltitudeFt);
     const performancePlanValid = performance.usable(activePerf, perfDatabaseValid);
-    const model = { flightPhase, phasePage, schedules, speed, climbRateFpm, cruise, rta, strategy: plan.descentStrategy,
+    const model = { flightPhase, phasePage, schedules, speed, climbRateFpm, cruise, rta, rtaTarget: plan.rta, strategy: plan.descentStrategy,
       effectiveCruiseFt: intervention ? plan.requestedCruiseAltitudeFt : cruiseFt,
       requestAltitudeFt: plan.requestedCruiseAltitudeFt, performancePlanValid, distanceToTodNm: preparation.distanceToTodNm,
       profile: activeProfile, modifiedProfile, routeRevision, performanceRevision, pathCapture: flightRuntime.capture,

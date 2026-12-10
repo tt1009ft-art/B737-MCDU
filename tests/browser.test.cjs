@@ -84,10 +84,12 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await textOnScreen(page, 'JFK');
     await textOnScreen(page, 'NM');
     await key(page, 'PROG');
-    await textOnScreen(page, 'NEXT LEG>');
+    await textOnScreen(page, 'NAV STATUS>');
     assert.match(await display(page).innerText(), /\d{2}:\d{2}Z/);
+    await key(page, 'NEXT PAGE');
     assert.match(await display(page).innerText(), /[LR] \d+\.\d NM/);
-    await lsk(page, 6, 'R');
+    await page.getByText('Navigation Training Controls', { exact: true }).click();
+    await page.locator('#nav-sequence').click();
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('mcdu-v3')).sim.sequence === 1);
     await key(page, 'FIX');
     await enter(page, 'RJTT', 1, 'L');
@@ -251,6 +253,12 @@ test('dual CDU views and transactional POS SHIFT on the simulator controls', { t
     await page.locator('#cdu-source').selectOption('cdu');
     await textOnScreen(page, 'POS SHIFT');
     await textOnScreen(page, 'APPLIED');
+    await key(page, 'INIT REF');
+    await lsk(page, 1, 'R');
+    await lsk(page, 5, 'R');
+    await textOnScreen(page, 'FMC COMM');
+    await lsk(page, 2, 'L');
+    await textOnScreen(page, 'MESSAGES');
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
@@ -435,7 +443,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       if (file === 'sw.js') {
-        res.end(release === 'before' ? worker.replace('4.4.0', '4.3.0') : worker);
+        res.end(release === 'before' ? worker.replace('4.5.0', '4.4.0') : worker);
       } else {
         const contents = await fs.readFile(filename);
         if (file === 'index.html') {
@@ -483,7 +491,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   await page.close();
   await observer.waitForFunction(async () => {
     const names = await caches.keys();
-    return names.some(name => name.endsWith(':4.4.0')) && !names.some(name => name.endsWith(':4.3.0'));
+    return names.some(name => name.endsWith(':4.5.0')) && !names.some(name => name.endsWith(':4.4.0'));
   });
   const updated = await context.newPage();
   await context.setOffline(true);

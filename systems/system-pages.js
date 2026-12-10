@@ -2,50 +2,18 @@
   'use strict';
 
   function render(page, ctx, { F, T, L, A, P }) {
-    const { snapshot, options, hardware, stored, db, messagePage } = ctx;
-    const status = snapshot.channels;
+    const { snapshot, hardware, stored, db, messagePage } = ctx;
     const tentative = key => Object.hasOwn(stored.pending, key);
     const cancel = tentativeKeys => tentativeKeys.some(tentative) ? A('<CANCEL', 'erase-system', tentativeKeys) : null;
-    const option = (name, key) => A(name + ' ' + (options[key] ? 'INH' : 'AUTO'), 'inhibit', key);
     const [lat, lon] = window.McduNavigation.coordinateParts(snapshot.fmc);
     const integer = value => value === null || value === undefined ? '-----' : String(Math.round(value));
 
     switch (page) {
-      case 'NAV STATUS':
-        return { rows: P([T('UPDATE MODE', snapshot.mode), F('RNP (SIM)', 'settings', 'rnp', '-----', 'rnp')],
-          [T('FMC', hardware.source.toUpperCase()), T('ANP (SIM)', snapshot.uncertainty == null ? '-----' : snapshot.uncertainty.toFixed(2) + ' NM')],
-          [T('GPS L', status.gps.L.dataStatus), T('GPS R', status.gps.R.dataStatus)],
-          [T('ADIRU L', status.adiru.L.dataStatus), T('ADIRU R', status.adiru.R.dataStatus)],
-          [A('LNAV ' + ctx.guidance.lnav, 'guidance', 'lnav'), T('MCP VNAV', ctx.guidance.vnav)],
-          [L('<INDEX', 'INIT/REF INDEX'), L('OPTIONS>', 'NAV OPTIONS')]) };
-
-      case 'NAV OPTIONS':
-        return { rows: P([option('GPS', 'gps'), option('DME', 'dme')],
-          [option('VOR', 'vor'), option('LOC', 'loc')],
-          [T('DME', snapshot.signals.dme.map(item => item.station.id).join('/') || '-----'),
-            T('VOR / LOC', (snapshot.signals.vor?.station.id || '---') + '/' + (snapshot.signals.loc?.station.id || '---'))],
-          [L('<POS SHIFT', 'POS SHIFT'), L('NAV REF>', 'NAVIGATION REFERENCE')],
-          [L('<ALTN DEST', 'ALTERNATE DESTINATION'), L('OFFSET>', 'LATERAL OFFSET')],
-          [L('<NAV STATUS', 'NAV STATUS'), L('FMC COMM>', 'FMC COMM')]) };
-
       case 'POS SHIFT':
         return { rows: P([T('FMC POS', lat), T('', lon)],
           [F('ENTER POSITION', 'transaction', 'posShift', '----------------', 'irs')],
           [T('STATUS', tentative('posShift') ? 'EXEC TO APPLY' : stored.corrections[hardware.source] ? 'APPLIED' : 'READY')],
-          [], [cancel(['posShift'])], [L('<POS REF', 'POS REF'), L('NAV OPTIONS>', 'NAV OPTIONS')]) };
-
-      case 'ALTERNATE DESTINATION':
-        return { rows: P([F('ALTN AIRPORT', 'transaction', 'alternate', '□□□□', 'airport')],
-          [T('ACTIVE ALTN', stored.settings.alternate || '-----')],
-          [T('', tentative('alternate') ? 'EXEC TO APPLY' : '')],
-          [], [cancel(['alternate'])], [L('<NAV OPTIONS', 'NAV OPTIONS')]) };
-
-      case 'LATERAL OFFSET':
-        return { rows: P([F('L/R + NM', 'transaction', 'offset', '-----', 'offset')],
-          [T('ACTIVE OFFSET', stored.settings.offset || '-----')],
-          [T('GUIDANCE XTK', ctx.guidance.crossTrack === null ? '-----' : ctx.guidance.crossTrack.toFixed(1) + ' NM')],
-          [T('', tentative('offset') ? 'EXEC TO APPLY' : '')],
-          [cancel(['offset'])], [L('<NAV OPTIONS', 'NAV OPTIONS')]) };
+          [], [cancel(['posShift'])], [L('<NAV STATUS', 'NAV STATUS'), L('NAV OPTIONS>', 'NAV OPTIONS')]) };
 
       case 'NAVIGATION REFERENCE': {
         const query = stored.reference.query || '';
@@ -56,7 +24,7 @@
           [T('DATA TYPE', point?.type || (airway.length ? 'AIRWAY' : query ? 'NOT IN DB' : '-----'))],
           [T('POSITION', position[0]), T('', position[1])],
           [T('AIRWAY SEGMENTS', airway.length ? String(airway.length) : '-----'), L('NAV STATUS>', 'NAV STATUS')],
-          [L('<COMPANY RTE', 'COMPANY ROUTE')],
+          [L('<COMPANY RTE', 'COMPANY ROUTE'), L('FMC COMM>', 'FMC COMM')],
           [L('<NAV OPTIONS', 'NAV OPTIONS'), L('POS REF>', 'POS REF')]) };
       }
 

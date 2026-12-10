@@ -9,7 +9,7 @@
     const names = ['runways', 'ils', 'sid', 'star'];
     const catalog = {
       airports, navaids, waypoints: enroute.fixes, airways: enroute.airways,
-      approaches: approachData.airports
+      approaches: approachData.airports, approachDetails: approachData.navigation || {}
     };
     names.forEach((type, index) => {
       catalog[type] = Object.fromEntries(Object.entries(terminal.airports)
@@ -18,6 +18,10 @@
     return {
       ...flight.makeDatabase([...nav.points, ...enroute.fixes]),
       catalog,
+      approachDetails(route, airport) {
+        const approaches = catalog.approachDetails[airport?.icao || route?.dest];
+        return route?.app && approaches && Object.hasOwn(approaches, route.app) ? approaches[route.app] : null;
+      },
       indexAirway(name) {
         return Object.hasOwn(catalog.airways, name) ? catalog.airways[name] : [];
       },

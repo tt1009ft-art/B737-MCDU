@@ -12,7 +12,7 @@
     'DEP/ARR INDEX', 'DEPARTURES', 'ARRIVALS', 'DEP RUNWAYS', 'ARR RUNWAYS',
     'SID LIST', 'STAR LIST', 'SID INFO', 'STAR INFO', 'ILS FREQ', 'APPROACH LIST', 'LEGS', 'PERF INIT', 'PERF LIMITS',
     'N1 LIMIT', 'TAKEOFF REF', 'CLB', 'CRZ', 'DES', 'DES FORECASTS', 'VERT MODES', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS',
-    'ALTERNATE DESTINATION', 'LATERAL OFFSET', 'APPROACH REF', 'NAVIGATION REFERENCE',
+    'ALTERNATE DESTINATION', 'ALTN DETAIL', 'NEAREST AIRPORTS', 'LATERAL OFFSET', 'APPROACH REF', 'NAVIGATION REFERENCE',
     'HOLD', 'FIX INFO', 'FMC COMM', 'MESSAGES', 'COMPANY ROUTE'
   ];
   const maintenance = [
@@ -20,7 +20,7 @@
     'DU OPTICAL TEST', 'DU LOOP TEST', 'DEU SELF-TEST'
   ];
   const paginated = new Set([
-    'IDENT', 'RTE 1', 'RTE 2', 'LEGS', 'PERF INIT', 'PERF LIMITS', 'TAKEOFF REF', 'DEP RUNWAYS', 'ARR RUNWAYS', 'SID LIST', 'STAR LIST',
+    'PROGRESS', 'IDENT', 'RTE 1', 'RTE 2', 'LEGS', 'PERF INIT', 'PERF LIMITS', 'TAKEOFF REF', 'DEP RUNWAYS', 'ARR RUNWAYS', 'SID LIST', 'STAR LIST',
     'SID INFO', 'STAR INFO', 'ILS FREQ', 'APPROACH LIST', 'MESSAGES'
   ]);
   const definitions = Object.fromEntries(
@@ -28,6 +28,7 @@
       .flatMap(([access, pages]) => pages.map(id => [id, Object.freeze({
         access, classification: 'SIMULATED', title: ({
           'ALTERNATE DESTINATION': 'ALTN DEST',
+          'ALTN DETAIL': 'ALTN DEST',
           'NAVIGATION REFERENCE': 'NAV REFERENCE'
         })[id] || id,
         key: Object.keys(keys).find(key => keys[key] === id) || null,

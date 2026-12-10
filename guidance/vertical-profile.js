@@ -22,7 +22,7 @@
     let total = 0;
     const legs = [];
     for (const waypoint of route.waypoints) {
-      if (!waypoint.point || waypoint.kind === 'discontinuity') return null;
+      if (!waypoint.point || waypoint.kind === 'discontinuity' || ['HEADING', 'VA', 'VI', 'VM'].includes(waypoint.pathType)) return null;
       const course = nav.course(start, waypoint.point);
       if (!course || !finite(course.distance)) return null;
       legs.push({ start, waypoint, course, startNm: total });
@@ -133,14 +133,34 @@
       stepPoint: stepDistance === null ? null : point('STEP', 'STEP POINT', stepDistance, stepFt),
       plannedAltitudeFt: planned, verticalDeviationFt: altitudeFt - planned,
       extendedDeviationFt: altitudeFt - (positionNm >= tod ? planned : extended),
-      pathSlopeFtPerNm: segmentSlope, constraints };
+      pathSlopeFtPerNm: segmentSlope, descentAnchors: anchors, climbAnchor: finite(tc) && tc <= tod ?
+        { distance: positionNm, altitude: altitudeFt } : null, constraints };
+  }
+
+  function altitudeAt(profile, distance) {
+    if (!profile?.valid || !finite(distance)) return null;
+    const anchors = profile.descentAnchors;
+    const first = anchors[0];
+    const top = profile.topOfClimb;
+    const climb = profile.climbAnchor;
+    if (climb && top && distance >= climb.distance && distance < top.alongTrackDistanceNm) {
+      const fraction = (distance - climb.distance) / (top.alongTrackDistanceNm - climb.distance);
+      return climb.altitude + fraction * (top.altitudeFt - climb.altitude);
+    }
+    if (distance <= first.distance) return first.altitude;
+    const index = anchors.findIndex(anchor => anchor.distance >= distance);
+    if (index < 1) return null;
+    const before = anchors[index - 1];
+    const after = anchors[index];
+    const fraction = (distance - before.distance) / (after.distance - before.distance);
+    return before.altitude + fraction * (after.altitude - before.altitude);
   }
 
   function isCurrent(profile, routeRevision, performanceRevision) {
     return !!profile?.valid && profile.routeRevision === routeRevision && profile.performanceRevision === performanceRevision;
   }
 
-  const api = { feetPerNm, routeMetrics, distanceToWaypoint, topOfDescent, build, isCurrent,
+  const api = { feetPerNm, routeMetrics, distanceToWaypoint, topOfDescent, build, altitudeAt, isCurrent,
     predictionTime, verticalBearing, requiredVs };
   if (typeof module === 'object') module.exports = api;
   else root.McduVerticalProfile = api;

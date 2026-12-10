@@ -3,7 +3,7 @@
 
   const entries = typeof module === 'object' ? require('./inputs') : root.McduPerfInputs;
   const winds = typeof module === 'object' ? require('../navigation/wind-profile') : root.McduWindProfile;
-  const profile = typeof module === 'object' ? require('../guidance/vertical-profile') : root.McduVerticalProfile;
+  const rtaEngine = typeof module === 'object' ? require('./rta') : root.McduRta;
   const modes = {
     CLB: ['ECON', 'MAX ANGLE', 'MAX RATE', 'MANUAL SPD', 'RTA', 'ENG OUT'],
     CRZ: ['ECON', 'LRC', 'MANUAL SPD', 'RTA', 'ENG OUT'],
@@ -126,16 +126,7 @@
     return { ias: Math.round(clamp(base + scale * cost + 3 * mass - 0.8 * temperature, 200, 315)), mach: null };
   }
 
-  function rtaPrediction(target, metrics, now, groundSpeedKt, tolerance) {
-    const distance = target ? profile.distanceToWaypoint(metrics, target.waypoint) : null;
-    const etaUtc = profile.predictionTime(now, distance, groundSpeedKt);
-    if (etaUtc === null || !target) return { status: 'UNAVAILABLE', errorSeconds: null, etaUtc: null, speedCorrectionKt: 0 };
-    const errorSeconds = (etaUtc - target.utc) / 1000;
-    const timeLeft = (target.utc - now) / 1000;
-    return { status: Math.abs(errorSeconds) <= tolerance ? 'WITHIN TOL' : errorSeconds > 0 ? 'LATE' : 'EARLY',
-      errorSeconds, etaUtc, speedCorrectionKt: Math.abs(errorSeconds) <= tolerance ? 0 :
-        timeLeft > 0 ? clamp(distance * 3600 / timeLeft - groundSpeedKt, -15, 15) : 0 };
-  }
+  const rtaPrediction = rtaEngine.predict;
 
   function schedule(plan, phase, performance, altitudeFt, bounds, constraint, rta) {
     const mode = plan.selected[phase];

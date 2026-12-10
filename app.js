@@ -32,6 +32,10 @@
   const takeoff = window.McduTakeoff;
   const verticalPerf = window.McduVerticalPerformance;
   const verticalNav = window.McduVerticalNavigation;
+  const navigationMonitor = window.McduNavigationMonitor;
+  const navigationPredictions = window.McduNavigationPredictions;
+  const offsetEngine = window.McduOffset;
+  const rtaEngine = window.McduRta;
   const storageKey = 'mcdu-v3';
   const freshCdu = () => ({ page: 'MENU', pad: pad.create(), sub: '', result: '', leg: 0, route: 0, catalog: 0 });
   let cduId = 'cdu';
@@ -57,7 +61,8 @@
       faults: {}, drift: { L: 0, R: 0 }, options: {}, corrections: {}, settings: {},
       navBanks: ident.bankState(), fmcClocks: {}, customer: { acars: true },
       reference: {}, companyRoutes: {}, requests: { lnav: false, vnav: false },
-      routeRevision: 0, verticalPlan: verticalPerf.initial(), verticalAircraft: verticalNav.aircraftInputs(),
+      routeRevision: 0, waypointHistory: [], navReview: navigationMonitor.initial(),
+      offsetDraft: null, offsetActive: null, verticalPlan: verticalPerf.initial(), verticalAircraft: verticalNav.aircraftInputs(),
       mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC'
     };
   }
@@ -102,6 +107,12 @@
   const findAirport = (name, position) => database.find(name, position, true);
   const activeBank = () => !failed('navDatabase') ? fmcData.banks[db.navBanks.active] : null;
   refreshBank();
+  if (db.settings.alternate && !db.navReview.alternates.some(Boolean)) {
+    const id = db.settings.alternate;
+    db.navReview.alternates[0] = navigationMonitor.alternateEntry(id, database, db.sim) ||
+      { id, type: 'AIRPORT', point: null, via: 'DIRECT' };
+  }
+  db.offsetDraft = null;
 
   const F = (label, obj, key, blank = '-----', type = 'text') => ({ label, obj, key, blank, type });
   const T = (label, v) => ({ label, v });
@@ -116,7 +127,10 @@
     const snapshot = window.McduNavSystem.estimate({
       aircraft, hardware: state, catalog: radio, options: db.options, drift: db.drift,
       hours: db.sim.irs ? Math.max(0, now - (db.sim.irs.driftAt ?? db.sim.irs.ready)) / 3600000 : 0,
-      corrections: db.corrections
+      corrections: db.corrections, now, tuning: { manual: db.navReview.manualRadio,
+        ils: db.active?.arrRwy && /^ILS/.test(db.active?.app || '') ? {
+          airportRef: database.find(db.active.dest, aircraft.position, true)?.airportRef, runway: db.active.arrRwy
+        } : null }
     });
     return { ...snapshot, gpsEnabled: db.sim.gps, autoTrack: db.sim.track === null,
       simTime: now, rate: db.clock.rate, paused: db.clock.paused };
@@ -126,8 +140,9 @@
     const now = simTime();
     const state = physical();
     const snapshot = readAircraft(now, state);
-    const fmcClock = ident.fmcTime(now, !!snapshot.gps, db.fmcClocks[state.source]);
-    if (snapshot.gps) db.fmcClocks = {};
+    const gpsClockValid = Object.values(snapshot.channels.gps).some(channel => channel.valid);
+    const fmcClock = ident.fmcTime(now, gpsClockValid, db.fmcClocks[state.source]);
+    if (gpsClockValid) db.fmcClocks = {};
     for (const [id, item] of Object.entries(snapshot.channels.fmc)) {
       if (item.position) lastCalculated[id] = item.position;
     }
@@ -174,7 +189,7 @@
     }
     const { model: vertical, guidanceInputs } = verticalNav.read({
       preparation: prepared, flightRuntime: verticalRuntime, plan: db.verticalPlan, activePerf: performance,
-      storedPerf: db.perf, aircraft, mcp: db.mcp, now, routeRevision: db.routeRevision,
+      storedPerf: db.perf, aircraft, mcp: db.mcp, now: fmcClock.utc, routeRevision: db.routeRevision,
       constraint: perfEngine.constraint, adiru: { mode: snapshot.irsStatus,
         valid: Object.values(snapshot.channels.adiru).some(channel => channel.validity) },
       fmcValid: state.components[state.source].validity && state.components.fcc.validity, perfDatabaseValid: ident.modelVisible(failed),
@@ -183,25 +198,39 @@
     vertical.actual = aircraft;
     vertical.lastInputEvent = verticalRuntime.lastInputEvent ?? null;
     verticalRuntime.phase = vertical.flightPhase;
-    const off = db.settings.offset;
-    const offset = off ? Number(off.slice(1)) * (off[0] === 'R' ? 1 : -1) : 0;
+    const modifiedRoute = db.draft ? database.resolveRoute(db.draft, snapshot.position) : resolved;
+    const offsetStatus = offsetEngine.state(db.offsetActive, db.offsetDraft, db.pending, db.routeRevision,
+      db.sim.sequence, resolved, modifiedRoute);
+    const offsetReference = offsetEngine.reference(offsetStatus.active, db.sim.sequence, snapshot.fmc);
     const guidance = window.McduGuidance.evaluate(guidanceState, db.requests, {
-      progress, fmcPosition: snapshot.fmc, speed: snapshot.position.speed, offset,
+      progress, fmcPosition: snapshot.fmc, speed: snapshot.position.speed, offsetReference,
       fccAvailable: state.components.fcc.validity, verticalInput: guidanceInputs
     });
     guidanceState = guidance;
     verticalRuntime.capture = guidance.vertical.capture;
     guidance.position = snapshot.fmc;
+    guidance.offsetGeometry = offsetStatus.active?.geometry ?? null;
+    guidance.pendingOffsetGeometry = offsetStatus.pendingGeometry;
+    guidance.originalRouteGeometry = offsetStatus.originalGeometry;
+    guidance.offsetReference = offsetReference;
     guidance.flightPlanPath = resolved?.waypoints.map(item => item.point) ?? [];
     guidance.profilePoints = [vertical.profile.topOfClimb, vertical.profile.topOfDescent, vertical.profile.endOfDescent,
       vertical.profile.stepPoint, ...vertical.profile.constraints].filter(Boolean);
     guidance.lastFccRequest = verticalRuntime.lastFccRequest ?? null;
+    const monitoring = navigationMonitor.read({ snapshot, vertical, aircraft, progress, resolved, prepared, performance, flight: db.sim,
+      now, clockUtc: fmcClock.utc, settings: db.settings, review: db.navReview, database, route: db.active,
+      passage: db.waypointHistory.at(-1), constraint: perfEngine.constraint, rtaLimits: db.perf.phaseLimits[vertical.phasePage] });
+    monitoring.rtaSchedule = verticalPerf.schedule({ ...db.verticalPlan, selected: { ...db.verticalPlan.selected,
+      [vertical.phasePage]: 'RTA' } }, vertical.phasePage, performance, aircraft.altitudeFt,
+      db.perf.phaseLimits[vertical.phasePage], perfEngine.constraint(progress?.next?.constraint), vertical.rta);
+    snapshot.displayRoutes = { original: offsetStatus.originalGeometry, active: offsetStatus.active?.geometry ?? null,
+      pending: offsetStatus.pendingGeometry };
     const completion = preflight.completion(db, {
       position: snapshot.fmc, navigationReady: !!activeBank(), performanceReady: ident.modelVisible(failed),
       performanceComplete: performance.perfInitComplete
     });
     return { now, hardware: state, snapshot, resolved, progress, guidance, performance, fmcClock,
-      anp: snapshot.uncertainty, rnp: Number(db.settings.rnp) || null, completion, perfEnv, vertical,
+      anp: snapshot.uncertainty, rnp: monitoring.performance.lateralRnpNm, completion, perfEnv, vertical, monitoring, offsetStatus,
       arrivalRunwayValid: Number.isFinite(arrivalRunway?.alt), earlyDescent: verticalRuntime.earlyDescent,
       interfaces: window.McduInterfaces.read(state, guidance, performance) };
   }
@@ -224,6 +253,13 @@
     if (perfPage) return perfPage.render({ ...system, stored: db, catalog, onGround: ground() }, cells);
     const verticalPage = window.McduVerticalPages.render(page, { ...system, stored: db, state: cdu() }, cells);
     if (verticalPage) return verticalPage;
+    const reviewed = window.McduNavigationMonitorPages.render(page, {
+      ...system, state: cdu(), options: db.options, stored: db,
+      alternates: navigationMonitor.alternateSlots(db.navReview, database, !!activeBank()),
+      nearest: page === 'NEAREST AIRPORTS' ? nearestAlternates(system.snapshot.fmc) : [],
+      predictAlternate: target => navigationPredictions.alternate({ target, ...system.monitoring.alternateContext })
+    }, cells);
+    if (reviewed) return reviewed;
     const terminal = window.McduTerminalPages.render(page, {
       route: R(), database, position: system.snapshot.position, pageIndex: catalog
     }, cells);
@@ -234,7 +270,7 @@
     if (expanded) return expanded;
     const nav = navPages.render(page, {
       route: R(), database, flight: db.sim, stored: db, snapshot: system.snapshot,
-      now: system.now, legPage: leg, routePage: route, guidance: system.guidance, performance: system.performance
+      legPage: leg, routePage: route, performance: system.performance
     }, cells);
     return { rows: nav || legacyRows(page, system) };
   }
@@ -253,7 +289,7 @@
     const components = system.hardware.components;
     const status = id => components[id].dataStatus;
     switch(page){
-case'APPROACH REF':return P([T('GROSS WT',window.McduWeight.display(system.performance.grossWeightKg,db.perfConfig.weightUnit)||'-----'),T('FLAP/SPD','NOT CALC')],[],[],[],[],[L('<INDEX','INIT/REF INDEX')]);
+case'APPROACH REF':return P([T('GROSS WT',window.McduWeight.display(system.performance.grossWeightKg,db.perfConfig.weightUnit)||'-----'),T('FLAP/SPD','NOT CALC')],[],[],[],[],[L('<INDEX','INIT/REF INDEX'), L('ALTN DEST>','ALTERNATE DESTINATION')]);
 case'DEP/ARR INDEX':return P([L('<'+(r.origin||'DEP'),'DEPARTURES'),L((r.dest||'ARR')+'>','ARRIVALS')],[],[],[],[],[L('<ROUTE','RTE 1')]);
 case'HOLD':return P([F('HOLD AT','hold','name','-----','wp')],[F('INBD CRS','hold','course','---','course')],[A('<TURN '+(db.hold.turn||'R'),'turn')]);
 case'ACARS':return P([T('TRANSPORT','LOCAL TRAINING ONLY')], [T('PERF INIT',db.perfAcars.init.status)],
@@ -272,7 +308,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function value(field) {
     if (!field) return '';
     const { obj, key } = field;
-    if (obj === 'performance' || obj === 'vertical') return field.v === '' || field.v == null ? field.blank : String(field.v);
+    if (obj === 'performance' || obj === 'vertical' || obj === 'navReview') return field.v === '' || field.v == null ? field.blank : String(field.v);
     if (!obj || obj === 'ident' || obj === 'position') return field.v || '';
     let stored;
     if (obj === 'route') stored = R()[key];
@@ -286,14 +322,27 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     return String(stored || field.blank);
   }
 
-  function displayLine(className, left, right, styles = []) {
+  function displayLine(className, left, right, styles = [], parts = [], center = '') {
     const element = document.createElement('div');
     element.className = className;
     for (const [index, value] of [left, right].entries()) {
       const side = document.createElement('span');
-      side.textContent = value || '';
+      if (parts[index]) {
+        for (const part of parts[index]) {
+          const text = document.createElement('span');
+          text.textContent = part.text;
+          text.className = [part.small ? 'perf-candidate' : '', part.emphasis ? 'perf-target' : ''].filter(Boolean).join(' ');
+          side.append(text);
+        }
+      } else side.textContent = value || '';
       if (styles[index]) side.className = styles[index];
       element.append(side);
+    }
+    if (center) {
+      element.classList.add('cdu-line-centered');
+      const middle = document.createElement('span');
+      middle.textContent = center;
+      element.insertBefore(middle, element.lastChild);
     }
     return element;
   }
@@ -307,7 +356,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     return '1/1';
   }
 
-  function renderDisplay(title, indicator = '', slots = {}, scratchText = '') {
+  function renderDisplay(title, indicator = '', slots = {}, scratchText = '', centers = {}) {
     const rows = [displayLine('cdu-title', title, indicator)];
     const style = slot => slot?.cell?.emphasis ? 'perf-target' : slot?.cell?.smallValue ? 'perf-candidate' : '';
     for (let i = 1; i <= 6; i++) {
@@ -316,7 +365,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       rows.push(
         displayLine('cdu-label', left?.visible ? left.cell.label : '', right?.visible ? right.cell.label : ''),
         displayLine('cdu-data', left?.visible ? value(left.cell) : '', right?.visible ? value(right.cell) : '',
-          [style(left), style(right)])
+          [style(left), style(right)], [left?.cell?.parts, right?.cell?.parts], centers[i])
       );
     }
     const scratch = document.createElement('div');
@@ -335,13 +384,13 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       const prefix = ['RTE 1', 'RTE 2', 'LEGS'].includes(state.page)
         ? db.draft ? 'MOD ' : db.active ? 'ACT ' : '' : '';
       renderDisplay(prefix + (screen.title || registry.definitions[state.page].title), pageNumber(state, screen),
-        screen.slots, pad.display(state.pad));
+        screen.slots, pad.display(state.pad), screen.centers);
     } else {
       renderDisplay(boot && components[cduId].power && !components[cduId].failure ? 'SELF TEST' : '');
     }
     $('msg').className = power && (boot || pad.notice(state.pad)) ? 'on' : '';
     $('fail').className = power && boot ? 'on' : '';
-    $('ofst').className = power && (boot || db.settings.offset) ? 'on' : '';
+    $('ofst').className = power && !boot && system.offsetStatus.ofstAnnunciator ? 'on' : '';
     $('execbar').className = 'execbar' + (power && (boot || plan.pending(db)) ? ' on' : '');
     $('status').textContent = ['fmc1', 'fmc2', 'cdu', 'cdu2']
       .map(id => id.toUpperCase() + ': ' + (components[id].dataStatus === 'READY' ? 'OK' : components[id].dataStatus)).join('   ');
@@ -357,6 +406,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if ($('state').parentElement.open) {
       $('state').textContent = JSON.stringify({
         ...db, hardware: system.hardware, navigation: system.snapshot.channels,
+        navigationMonitoring: system.monitoring, offsetStatus: system.offsetStatus, radio: system.snapshot.signals,
         guidance: system.guidance, verticalNavigation: system.vertical, interfaces: system.interfaces, startupTests,
         performance: { ...system.performance, aircraftInputs: db.aircraftInputs },
         pendingTransactions: plan.transactionList(db), fmcClock: system.fmcClock, anp: system.anp, rnp: system.rnp,
@@ -366,6 +416,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
     panel?.refresh(system.snapshot);
     verticalControls?.refresh(system);
+    refreshNavigationControls(system);
     if (persist) save();
   }
 
@@ -385,8 +436,16 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     stopBite();
     pad.clearTransient(state.pad);
     if (state.page === 'PERF INIT' && !['PERF INIT','PERF LIMITS'].includes(page)) db.perf.initUndo = null;
+    if (page === 'NEAREST AIRPORTS') {
+      state.nearestReturn = state.page === 'ALTN DETAIL' ? 'ALTN DETAIL' : 'ALTERNATE DESTINATION';
+      state.previousAlternateReview = state.alternateReview;
+    }
     Object.assign(state, { page, catalog: 0, result: '' });
     if (page === 'RTE 1') state.route = 0;
+    if (page === 'LATERAL OFFSET' && !db.offsetActive && !db.offsetDraft && typeof db.settings.offset === 'string') {
+      const saved = offsetEngine.parse(db.settings.offset);
+      if (saved) db.offsetDraft = { ...saved, startWaypointId: null, endWaypointId: null };
+    }
     if (page === 'LEGS') state.leg = 0;
     if (['CDS', 'ACARS', 'DFDAU'].includes(page)) state.sub = page;
     draw();
@@ -407,6 +466,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function valid(field, input) {
     const n = Number(input);
     const numeric = /^\d+(\.\d+)?$/.test(input);
+    if (field.obj === 'navReview') return validNavigationEntry(field.key, input);
+    if (field.obj === 'route' && field.key === 'flt') return /^[A-Z0-9]{1,8}$/.test(input);
     if (field.obj === 'vertical') {
       const accepted = verticalPerf.parse(field.key, input) !== null;
       verticalRuntime.lastInputEvent = accepted ? null : field.key.startsWith('spd-') ? 'INVALID_SPEED_ENTRY' :
@@ -438,7 +499,6 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       case 'temp': return /^-?\d{1,2}$/.test(input);
       case 'irs': return !!navigation.readCoordinate(input);
       case 'radial': return !!navPages.parseRadial(input);
-      case 'offset': return /^[LR]\d{1,2}(?:\.\d)?$/.test(input) && Number(input.slice(1)) > 0 && Number(input.slice(1)) <= 20;
       default: return input.length <= 24;
     }
   }
@@ -447,6 +507,10 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const { key } = field;
     const value = deleting ? null : verticalPerf.parse(key, input);
     if (!deleting && value === null) return false;
+    if (key === 'rta') {
+      const target = value ? { waypoint: value.waypoint, utc: rtaEngine.time(input.split('/')[1], readSystem().fmcClock.utc) } : null;
+      return stageRta(target);
+    }
     if (key === 'cruiseAltitude') {
       const active = db.perf.cruiseAltitudeFt;
       const page = verticalPerf.cruiseChange(active, value);
@@ -495,6 +559,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function write(field, input, deleting) {
     const { obj, key } = field;
     if (obj === 'vertical') return writeVertical(field, input, deleting);
+    if (obj === 'navReview') return writeNavigationEntry(key, input, deleting);
     if (obj === 'performance') {
       const system = readSystem();
       const error = perfEngine.entry(db.perf, key, input, deleting, system.performance, system.perfEnv);
@@ -532,6 +597,10 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         delete db.pos.gate;
       }
     }
+    const alignmentSender = obj === 'pos' && key === 'irs' && !deleting ? physical() : null;
+    if (alignmentSender && !alignmentSender.components[alignmentSender.navigationPrimary].validity) {
+      return { text: 'FMC ALIGN INHIBITED (SIM)', category: 'CONDITION' };
+    }
     if (['route', 'leg', 'constraint', 'via'].includes(obj)) {
       if (obj === 'via' && !deleting && input !== 'DIRECT') {
         const current = R();
@@ -550,21 +619,233 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       if (obj === 'pos' && key === 'irs') {
         flight.align(db.sim, deleting ? null : navigation.readCoordinate(input), simTime());
         db.corrections = {};
+        if (db.sim.irs) db.sim.irs.sourceFmc = alignmentSender?.navigationPrimary ?? null;
       }
     }
     log('SET ' + obj + '.' + key);
     return true;
   }
 
+  let nearestCache = null;
+  let navigationControls;
+  function nearestAlternates(position) {
+    if (!position || !activeBank()) return [];
+    if (nearestCache?.lat === position.lat && nearestCache.lon === position.lon && nearestCache.database === database) {
+      return nearestCache.results;
+    }
+    const results = navigationPredictions.nearest(position, database.catalog.airports).map(point => ({
+      id: point.icao || point.name, point, type: 'AIRPORT', via: 'DIRECT'
+    }));
+    nearestCache = { lat: position.lat, lon: position.lon, database, results };
+    return results;
+  }
+
+  function validNavigationEntry(key, input) {
+    if (key.startsWith('alternate-')) return /^[A-Z0-9]{1,5}$/.test(input);
+    if (key.includes('-inhibit-')) return /^[A-Z0-9]{1,7}$/.test(input);
+    if (key === 'offset-distance') return !!offsetEngine.parse(input);
+    if (key === 'offset-start' || key === 'offset-end') return /^[A-Z0-9]{1,6}$/.test(input);
+    if (key === 'rta-wpt') return /^[A-Z0-9]{1,7}$/.test(input);
+    if (key === 'rta-time') return rtaEngine.time(input, 0) !== null;
+    if (key === 'rnp-lateral') return /^\d{1,2}(?:\.\d{1,2})?$/.test(input) && +input >= 0.01 && +input <= 20;
+    return key === 'rnp-vertical' && /^\d{2,4}$/.test(input) && +input >= 10 && +input <= 9999;
+  }
+
+  function routeForNavigation(system) {
+    return db.draft ? database.resolveRoute(db.draft, system.snapshot.position) : system.resolved;
+  }
+
+  function stageRta(target, system = readSystem()) {
+    const sequence = db.draft && !plan.sameLegs(db.active, db.draft) ? 0 : db.sim.sequence;
+    const error = navigationMonitor.validateRta(target, routeForNavigation(system), sequence);
+    if (error) return { text: error, category: 'CONDITION' };
+    plan.stage(db, 'rta', target);
+    return true;
+  }
+
+  function editOffset(key, input, deleting, system) {
+    const current = db.offsetDraft || system.offsetStatus.active;
+    if (key === 'offset-distance' && deleting) {
+      db.offsetDraft = null;
+      delete db.settings.offset;
+      if (system.offsetStatus.active) plan.stage(db, 'offset', null);
+      else delete db.pending.offset;
+      return true;
+    }
+    if (key !== 'offset-distance' && !current) return false;
+    const draft = { startWaypointId: current?.startWaypointId ?? null, endWaypointId: current?.endWaypointId ?? null,
+      direction: current?.direction, distanceTenthsNm: current?.distanceTenthsNm };
+    const route = routeForNavigation(system);
+    const sequence = db.draft && !plan.sameLegs(db.active, db.draft) ? 0 : db.sim.sequence;
+    if (key === 'offset-distance') Object.assign(draft, offsetEngine.parse(input));
+    else {
+      const attribute = key === 'offset-start' ? 'startWaypointId' : 'endWaypointId';
+      if (!deleting) {
+        const exists = database.find(input, system.snapshot.position) || offsetEngine.routeContains(route, input);
+        const error = offsetEngine.checkWaypoint(route, input, sequence, exists);
+        if (error) return { text: error, category: 'CONDITION' };
+      }
+      draft[attribute] = deleting ? null : input;
+    }
+    let geometry;
+    if (draft.startWaypointId && draft.endWaypointId) {
+      geometry = offsetEngine.build(draft, route, sequence);
+      if (geometry.error) return { text: geometry.error, category: 'CONDITION' };
+    }
+    db.offsetDraft = draft;
+    if (geometry) plan.stage(db, 'offset', draft);
+    else delete db.pending.offset;
+    return true;
+  }
+
+  function writeNavigationEntry(key, input, deleting) {
+    const system = readSystem();
+    if (key.startsWith('alternate-')) {
+      const index = Number(key.at(-1));
+      const value = deleting ? null : navigationMonitor.alternateEntry(input, database, system.snapshot.fmc || system.snapshot.position);
+      if (!deleting && !value) return { text: 'IDENT NOT IN DB (SIM)', category: 'DATABASE' };
+      db.navReview.alternates[index] = value;
+      delete db.settings.alternate;
+      return true;
+    }
+    if (key.includes('-inhibit-')) {
+      const [type, , index] = key.split('-');
+      const ids = db.options[type + 'Ids'] || [null, null];
+      if (!deleting && !radio[type].some(station => station.id === input)) return { text: 'NAVAID NOT IN DB (SIM)', category: 'DATABASE' };
+      if (!deleting && ids.some((id, i) => id === input && i !== Number(index))) return { text: 'ALREADY INHIBITED (SIM)', category: 'CONDITION' };
+      ids[Number(index)] = deleting ? null : input;
+      db.options[type + 'Ids'] = ids;
+      return true;
+    }
+    if (key.startsWith('offset-')) return editOffset(key, input, deleting, system);
+    if (key.startsWith('rnp-')) {
+      const setting = key === 'rnp-lateral' ? 'rnp' : 'rnpVertical';
+      if (deleting) delete db.settings[setting];
+      else db.settings[setting] = Number(input);
+      return true;
+    }
+    const current = Object.hasOwn(db.pending, 'rta') ? db.pending.rta : db.verticalPlan.rta;
+    if (key === 'rta-wpt') return stageRta(deleting ? null :
+      { waypoint: input, utc: current?.waypoint === input ? current.utc : null }, system);
+    if (key === 'rta-time' && current?.waypoint) return stageRta({ waypoint: current.waypoint,
+      utc: deleting ? null : rtaEngine.time(input, system.fmcClock.utc) }, system);
+    return false;
+  }
+
+  function sequenceWaypoint(automatic, system = readSystem()) {
+    if (!available()) return;
+    const before = db.sim.sequence;
+    const position = system.snapshot.position;
+    const error = plan.sequence(db, system.resolved, automatic, { passedAtUtc: system.fmcClock.utc,
+      altitudeFt: position.alt, headingDeg: position.heading, fuelWeightKg: system.performance.actualFuelWeightKg });
+    if (error) notify(error, 'ERROR', error === 'WAYPOINT NOT IN DB' ? 'DATABASE' : 'CONDITION');
+    if (before !== db.sim.sequence) log(automatic ? 'AUTO SEQUENCE' : 'NEXT LEG (SIM)');
+    draw();
+  }
+
+  function handleNavigationAction(action, arg) {
+    const state = cdu();
+    const system = readSystem();
+    let error = '';
+    if (action === 'nav-alternate') {
+      state.alternateReview = arg;
+      go('ALTN DETAIL');
+      return;
+    }
+    if (action === 'nav-previous-alternate') {
+      state.alternateReview = state.previousAlternateReview;
+      go(state.nearestReturn || 'ALTERNATE DESTINATION');
+      return;
+    }
+    if (action === 'nav-alternate-via') {
+      const selection = state.alternateReview;
+      const chosen = selection?.nearest ? selection.target : db.navReview.alternates[selection?.index ?? 0];
+      if (chosen) chosen.via = chosen.via === 'MISAPP' ? 'DIRECT' : 'MISAPP';
+    } else if (action === 'nav-erase') {
+      delete db.pending[arg];
+      if (arg === 'offset') {
+        db.offsetDraft = null;
+        delete db.settings.offset;
+      }
+    } else if (action === 'nav-load-rta') {
+      const result = stageRta(db.perfAcars.rtaUplink, system);
+      if (result === true) delete db.perfAcars.rtaUplink;
+      else error = result.text;
+    } else if (action === 'nav-flight-report') {
+      error = acars.flightReport(db.perfAcars, db.customer.acars, {
+        flightNumber: db.active?.flt || db.initial.flt || '', origin: db.active?.origin || db.initial.origin,
+        destination: db.active?.dest || db.initial.dest, fuelWeightKg: system.performance.actualFuelWeightKg
+      }, system.fmcClock.utc);
+    } else if (action === 'nav-weather') {
+      const targets = state.page === 'NEAREST AIRPORTS' ? nearestAlternates(system.snapshot.fmc) : db.navReview.alternates.filter(Boolean);
+      const destination = findAirport(db.active?.dest || db.initial.dest, system.snapshot.position);
+      const airports = targets.filter(target => target.type === 'AIRPORT')
+        .map(target => findAirport(target.id, system.snapshot.position)).filter(Boolean).map(airport => airport.icao || airport.name);
+      error = acars.weatherRequest(db.perfAcars, db.customer.acars,
+        destination ? [destination.icao || destination.name, ...airports] : airports, system.fmcClock.utc);
+    }
+    if (error) notify(error, 'ADVISORY', 'CONDITION');
+    draw();
+  }
+
+  function refreshNavigationControls(system) {
+    navigationControls?.refresh(system);
+  }
+
+  function mountNavigationControls() {
+    navigationControls = window.McduNavigationControls.mount({
+      read: () => ({ review: db.navReview, region: db.settings.navRegion, acars: db.perfAcars }),
+      setAir: (key, value) => { db.navReview.air[key] = value; draw(); },
+      setRegion: value => { db.settings.navRegion = value; draw(); },
+      tune: (side, value) => {
+        const parsed = window.McduRadio.parseManual(value);
+        const stations = parsed?.type ? radio[parsed.type] : [...radio.vor, ...radio.loc];
+        if (value && (!parsed || !stations.some(station => station.id === parsed.identifier))) return 'NAVAID NOT IN DATABASE (SIM)';
+        db.navReview.manualRadio[side] = value;
+        draw();
+        return value ? side + ' RADIO MANUAL (SIM)' : side + ' RADIO AUTO (SIM)';
+      },
+      storeWeather: (id, value) => {
+        const airport = findAirport(id, db.sim);
+        if (!airport || !value) return 'ENTER AIRPORT AND TRAINING WEATHER';
+        db.navReview.trainingWeather[airport.icao || airport.name] = value;
+        save();
+        return 'TRAINING WEATHER SAVED LOCALLY';
+      },
+      storeRta: value => {
+        if (!db.customer.acars) return 'ACARS NOT AVAILABLE';
+        const parsed = verticalPerf.parse('rta', value);
+        if (!parsed) return 'USE IDENT/HHMM[SS] FOR LOCAL RTA';
+        const system = readSystem();
+        db.perfAcars.rtaUplink = { waypoint: parsed.waypoint,
+          utc: rtaEngine.time(value.split('/')[1], system.fmcClock.utc) };
+        draw();
+        return 'LOCAL RTA UPLINK AVAILABLE';
+      },
+      sequence: () => sequenceWaypoint(false)
+    });
+  }
+
   function execute() {
     if (!plan.pending(db) || !available()) return;
     const { snapshot } = readSystem();
     const routeChanged = !!db.draft;
+    const revisedRoute = db.draft ? database.resolveRoute(db.draft, snapshot.position) : db.active ?
+      database.resolveRoute(db.active, snapshot.position) : null;
+    const sequence = db.draft && !plan.sameLegs(db.active, db.draft) ? 0 : db.sim.sequence;
     let shift;
+    let activatedOffset;
     const error = plan.commit(db, {
       position: snapshot.fmc || snapshot.position,
       validate: pending => {
-        if (pending.alternate && !database.find(pending.alternate, snapshot.position, true)) return 'AIRPORT NOT IN DB';
+        if (Object.hasOwn(pending, 'rta')) {
+          const error = navigationMonitor.validateRta(pending.rta, revisedRoute, sequence);
+          if (error) return error;
+        }
+        if (pending.offset) {
+          activatedOffset = offsetEngine.build(pending.offset, revisedRoute, sequence);
+          if (activatedOffset.error) return activatedOffset.error;
+        }
         if (!pending.posShift?.value) return '';
         const current = snapshot.channels.fmc[pending.posShift.fmc].rawPosition;
         if (!current) return 'NO FMC POSITION';
@@ -576,8 +857,11 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
           if (shift) db.corrections[pending.posShift.fmc] = { distance: shift.distance, bearing: shift.bearing || 0 };
           else delete db.corrections[pending.posShift.fmc];
         }
-        for (const key of ['alternate', 'offset']) {
-          if (Object.hasOwn(pending, key)) db.settings[key] = pending[key];
+        if (Object.hasOwn(pending, 'rta')) db.verticalPlan.rta = pending.rta;
+        if (Object.hasOwn(pending, 'offset')) {
+          db.offsetActive = activatedOffset ? { ...pending.offset, ...activatedOffset,
+            sourceRouteRevision: db.routeRevision + Number(routeChanged) } : null;
+          delete db.settings.offset;
         }
       }
     });
@@ -620,19 +904,21 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       case 'gps': pad.data(state.pad, encoded(snapshot().gps)); break;
       case 'ref': pad.data(state.pad, encoded(findAirport(db.pos.ref, snapshot().position))); break;
       case 'gate': pad.data(state.pad, encoded(preflight.gate(gates, findAirport(db.pos.ref, snapshot().position), db.pos.gate))); break;
+      case 'nav-flight-report':
+      case 'nav-weather':
+      case 'nav-alternate':
+      case 'nav-previous-alternate':
+      case 'nav-alternate-via':
+      case 'nav-erase':
+      case 'nav-load-rta':
+        handleNavigationAction(cell.action, cell.arg);
+        return;
       case 'configure-acars': if (ground()) db.customer.acars = !db.customer.acars; break;
       case 'terminal-choice':
         write({ obj: 'route', key: cell.arg.field }, cell.arg.value, false);
         pad.data(state.pad);
         go(cell.arg.section);
         return;
-      case 'sequence':
-        {
-          const error = plan.sequence(db, readSystem().resolved);
-          if (error) notify(error, 'ERROR', error === 'WAYPOINT NOT IN DB' ? 'DATABASE' : 'CONDITION');
-          else log('NEXT LEG');
-        }
-        break;
       case 'activate': notify(plan.activate(db), 'ERROR', 'CONDITION'); break;
       case 'erase': plan.erase(db); break;
       case 'erase-system': for (const key of cell.arg) delete db.pending[key]; break;
@@ -1040,7 +1326,15 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       else db.perf[key] = value;
       draw();
     },
-    event: event => { perfState.environmentEvent(db.perf, event, ground()); log(event); draw(); },
+    event: event => {
+      perfState.environmentEvent(db.perf, event, ground());
+      if (event === 'FLIGHT_COMPLETE') {
+        for (const route of [db.initial, db.active, db.draft].filter(Boolean)) delete route.flt;
+        db.waypointHistory = [];
+      }
+      log(event);
+      draw();
+    },
     receiveTraining, trainTakeoff,
     rejectTraining: kind => {
       const error = acars.finish(db.perfAcars, kind, false);
@@ -1090,6 +1384,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       if (available()) go(readSystem().vertical.phasePage);
     }
   });
+  mountNavigationControls();
   on(true);
   setInterval(() => {
     const system = readSystem();
@@ -1105,17 +1400,19 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       draw();
       return;
     }
+    const distanceToSequence = system.guidance.offsetReference?.sequencingDistance ?? system.progress?.direct?.distance;
     const canSequence = !db.clock.paused && system.guidance.lnav === 'ACTIVE' &&
-      system.progress?.direct?.distance <= 0.5;
-    if (canSequence) {
-      plan.sequence(db, system.resolved, true);
-      log('AUTO SEQUENCE');
-      draw();
-    } else if (live() && ['CLB','CRZ','DES','DES FORECASTS','VERT MODES','POS INIT', 'POS REF', 'POS SHIFT', 'FIX INFO', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS', 'FMC COMM', 'LATERAL OFFSET'].includes(cdu().page)) {
+      Number.isFinite(distanceToSequence) && distanceToSequence <= 0.5 &&
+      !['HEADING', 'VA', 'VI', 'VM'].includes(system.progress?.pathType);
+    const weatherChanged = acars.advanceWeather(db.perfAcars, id => db.navReview.trainingWeather[id]);
+    if (canSequence) sequenceWaypoint(true, system);
+    else if (weatherChanged) draw();
+    else if (live() && ['CLB','CRZ','DES','DES FORECASTS','VERT MODES','POS INIT', 'POS REF', 'POS SHIFT', 'FIX INFO', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS', 'FMC COMM', 'LATERAL OFFSET', 'ALTERNATE DESTINATION', 'NEAREST AIRPORTS', 'ALTN DETAIL'].includes(cdu().page)) {
       draw(false, system);
     } else {
       panel.refresh(system.snapshot);
       verticalControls.refresh(system);
+      refreshNavigationControls(system);
     }
   }, 1000);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

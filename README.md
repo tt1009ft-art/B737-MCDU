@@ -55,3 +55,9 @@ Ver.3.0 の MCDU、性能入力、故障注入、CDS BITE を起点に、測地�
 - 航法演算とスナップショット。`node --test tests/navigation.test.cjs`
 - Chromium での画面・PWA。`python3 -m http.server 3000` を起動し、Playwright が利用できる環境で `node --test tests/browser.test.cjs` を実行します。`CHROMIUM_PATH` で Chromium の実行ファイルを指定できます。
 - iPad 実機では、Safari からのホーム画面追加、機内モードでの再起動、地図タップ、キー操作を確認します。自動テストは iPad 相当のビューポートとタッチ入力を使います。
+
+## No.5 航法モニター
+
+PROGは4ページ。NAV STATUS／NAV OPTIONSで更新モードと選局・抑止を確認できます。RTAはPROGRESS 3/4から入力しEXECで確定します。ALTN DESTは近隣空港と代替先を表示し、LATERAL OFFSETは2L～4Lに距離と開始・終了点を入力してEXECで適用します。Navigation Training Controlsは手動選局・訓練気象・模擬RTA・手動シーケンス用です。
+
+世界のVOR／DME周波数は既存のOurAirports元CSVスナップショットと同じ2026-12-10 UTCの公開データです。ILSは既存のFAA NASR公開データです。進入索引の手順固有RNP、滑空角、ミスドアプローチレグは未収録です。

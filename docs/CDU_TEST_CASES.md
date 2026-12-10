@@ -39,3 +39,10 @@ F18-11～15 原本とのレイアウト照合、RTA 閉ループ制御、実機�
 | UI／PWA | iPad相当キー操作、HOTFIX-001の全ページ座標、UI-002、Ver.3データ移行、PWAキャッシュ更新 |
 
 `tests/vertical-navigation.test.cjs` と `tests/vertical-browser.test.cjs` がNo.4の計算・画面のケースを含む。
+
+## 追加仕様 No.5
+
+- 計算・状態の単体試験は `tests/navigation-monitor.test.cjs`。モード選択・受信抑止・空域RNP、航路のDTG、通過記録、風とTAS、UTCとRTA、代替先、距離刻みとオフセット幾何を含む。
+- `tests/navigation-monitor-browser.test.cjs` はPROGRESS、便名制限、Flight Complete、手動RNP、PWAオフライン、NAV OPTIONS、手動選局、RTAステージとUplink、代替先、地図とEXEC／ERASEをiPad相当のブラウザーで検証する。
+- HOTFIX-001・UI-002テストを継続。LSK／画面位置はChromiumとWebKitで測定。実機iPadホーム画面での起動は別途確認。
+- No.5 の全スイートは67件通過、失敗・スキップともに0件。ChromiumとWebKitそれぞれで、iPad縦・横および2種類のSplit View幅において、登録59ページ・101表示のレイアウトを検証した。オフライン再起動、キャッシュ更新、Ver.3.0データ移行はChromiumで検証した。
