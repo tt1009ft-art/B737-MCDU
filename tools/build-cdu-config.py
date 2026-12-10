@@ -112,4 +112,5 @@ lines += ["", "## 共通 System Logic", "", "| Reference | Function | Verificati
 for ref, topics in data.get("systemLogic", {}).items():
     for topic, classification in topics.items():
         lines.append(f"| {ref} | {topic} | {classification} |")
+lines += ["", "## HOTFIX-002～007", "", "共通FMCソース、電源、DME/GPSと航法演算の照合状況は [Emergency System Verification](EMERGENCY_SYSTEM_VERIFICATION.md) を参照。"]
 Path("docs/CDU_VERIFICATION_MATRIX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

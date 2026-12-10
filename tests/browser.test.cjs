@@ -240,7 +240,7 @@ test('dual CDU views and transactional POS SHIFT on the simulator controls', { t
     await key(page, 'INIT REF');
     await lsk(page, 1, 'R');
     await lsk(page, 4, 'R');
-    await textOnScreen(page, 'FMC2');
+    await textOnScreen(page, 'FMC1');
     await page.locator('#source').selectOption({ label: 'BOTH ON L' });
     await lsk(page, 1, 'L');
     await key(page, 'INIT REF');
@@ -455,7 +455,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       if (file === 'sw.js') {
-        res.end(release === 'before' ? worker.replace('4.9.0', '4.8.0') : worker);
+        res.end(release === 'before' ? worker.replace('4.10.0', '4.9.0') : worker);
       } else {
         const contents = await fs.readFile(filename);
         if (file === 'index.html') {
@@ -510,8 +510,8 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
     if (registration?.active?.state !== 'activated' || registration.waiting ||
         window.fixturePreviousWorker.state !== 'redundant' || registration.active === window.fixturePreviousWorker) return false;
     const names = await caches.keys();
-    const current = names.find(name => name.endsWith(':4.9.0'));
-    if (!current || names.some(name => name.endsWith(':4.8.0'))) return false;
+    const current = names.find(name => name.endsWith(':4.10.0'));
+    if (!current || names.some(name => name.endsWith(':4.9.0'))) return false;
     const cache = await caches.open(current);
     const html = await cache.match(new URL('index.html', registration.scope));
     const script = await cache.match(new URL('app.js', registration.scope));

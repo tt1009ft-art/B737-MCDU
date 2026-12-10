@@ -157,12 +157,28 @@
   const ground = () => $('ground').value === 'ground';
   const fault = () => $('fault').value;
   const failed = id => hardware.failed(db.faults, id, fault());
-  const primary = () => hardware.source(cduId, $('source').value);
-  const secondary = () => primary() === 'fmc1' ? 'fmc2' : 'fmc1';
+  const primary = () => hardware.sources($('source').value).primary;
   const physical = () => hardware.read({
     power, boot, faults: db.faults, selector: $('source').value, cdu: cduId, legacy: fault(), ground: ground()
   });
   const available = () => physical().components[primary()].validity;
+  const syncFmcAlerts = state => {
+    const selected = state.components[state.routing.primary];
+    const active = !state.boot && selected.power;
+    const alerts = [
+      ['single-fmc', state.singleFmc, 'SINGLE FMC OPERATION', 'ADVISORY'],
+      ['invalid-program', active && selected.programInvalid && !selected.failure, 'OP PROGRAM INVALID', 'ALERTING']
+    ];
+    for (const [id, enabled, text, category] of alerts) {
+      const conditionId = id + '-' + state.routing.primary;
+      messageManager.resolve(messages, id + '-' + state.routing.secondary);
+      if (enabled) messageManager.add(messages, { text, category, conditionId,
+        createdAtUtc: simTime(), sourceFmc: state.routing.primary });
+      else messageManager.resolve(messages, conditionId);
+    }
+    messageManager.resolve(messages, 'fmc-unavailable-' + state.routing.secondary);
+    if (!active || selected.validity) messageManager.resolve(messages, 'fmc-unavailable-' + state.routing.primary);
+  };
   const live = () => physical().components[cduId].validity;
   const notify = (text, kind = 'ERROR', category = kind, policy = {}) =>
     pad.message(cdu().pad, text, kind, category, { createdAtUtc: simTime(), sourceFmc: primary(), ...policy });
@@ -199,7 +215,7 @@
       corrections: db.corrections, now, tuning: { manual: db.navReview.manualRadio,
         frequencies: Object.fromEntries(navRadio.sides.map(side => [side, db.navRadio[side].manual ? db.navRadio[side].activeKHz : null])),
         adfKHz: db.settings.adfKHz,
-        gpsBias: { L: failed('gpsBiasL'), R: failed('gpsBiasR') },
+        onGround: ground(),
         ils: db.active?.arrRwy && /\bILS\b/.test(db.active?.app || '') ? {
           airportRef: database.find(db.active.dest, aircraft.position, true)?.airportRef, runway: db.active.arrRwy
         } : null }
@@ -245,8 +261,8 @@
     const arrivalRunway = arrival(db.active, resolved);
     const departureElevationFt = perfRoute.rwy
       ? database.initialPosition(perfRoute.origin, perfRoute.rwy, path.origin)?.alt : null;
-    const prepareVertical = (route, runway, sequence) => verticalNav.prepare({
-      plan: db.verticalPlan, runtime: verticalRuntime, mcp: db.mcp, aircraft, position: snapshot.fmc,
+    const prepareVertical = (route, runway, sequence, position = snapshot.fmc) => verticalNav.prepare({
+      plan: db.verticalPlan, runtime: verticalRuntime, mcp: db.mcp, aircraft, position,
       route, runway, sequence, departureElevationFt, activeCruiseFt: db.perf.cruiseAltitudeFt,
       uploaded: route === resolved && uploadedWinds(fmcClock.utc, sequence, route)
     });
@@ -260,14 +276,15 @@
       const pending = prepareVertical(modified, arrival(db.draft, modified), db.sim.sequence);
       modification = { metrics: pending.metrics, endFt: pending.endFt, source: pending.endSource, angle: pending.angle };
     }
-    const { model: vertical, guidanceInputs } = verticalNav.read({
+    const verticalInputs = {
       preparation: prepared, flightRuntime: verticalRuntime, plan: db.verticalPlan, activePerf: performance,
       storedPerf: db.perf, aircraft, mcp: db.mcp, now: fmcClock.utc, routeRevision: db.routeRevision,
       constraint: perfEngine.constraint, adiru: { mode: snapshot.irsStatus,
         valid: Object.values(snapshot.channels.adiru).some(channel => channel.validity) },
-      fmcValid: state.components[state.source].validity && state.components.fcc.validity, perfDatabaseValid: ident.modelVisible(failed),
+      fmcValid: state.components[state.routing.dfcs].validity && state.components.fcc.validity, perfDatabaseValid: ident.modelVisible(failed),
       armed: db.requests.vnav, modified: modification
-    });
+    };
+    const { model: vertical, guidanceInputs } = verticalNav.read(verticalInputs);
     vertical.actual = aircraft;
     vertical.lastInputEvent = verticalRuntime.lastInputEvent ?? null;
     verticalRuntime.phase = vertical.flightPhase;
@@ -298,6 +315,26 @@
     monitoring.rtaSchedule = verticalPerf.schedule({ ...db.verticalPlan, selected: { ...db.verticalPlan.selected,
       [vertical.phasePage]: 'RTA' } }, vertical.phasePage, performance, aircraft.altitudeFt,
       db.perf.phaseLimits[vertical.phasePage], perfEngine.constraint(progress?.next?.constraint), vertical.rta);
+    // The FO display reads its own FMC in NORMAL. When it is displaying a
+    // different solution, project the common route and forecast from that solution.
+    let ndData = { vertical, monitoring };
+    const ndSource = state.routing.nd[db.efis.side];
+    if (ndSource !== state.source && screenNavigator?.active() === 'nd') {
+      const channel = snapshot.channels.fmc[ndSource];
+      const ndSnapshot = { ...snapshot, fmc: channel.position, mode: channel.mode,
+        uncertainty: channel.uncertainty, verticalUncertaintyFt: channel.verticalUncertaintyFt };
+      const ndClock = ident.fmcTime(now, gpsClockValid, db.fmcClocks[ndSource]);
+      const ndPrepared = prepareVertical(resolved, arrivalRunway, db.sim.sequence, channel.position);
+      const ndVertical = verticalNav.read({ ...verticalInputs, preparation: ndPrepared,
+        flightRuntime: { ...verticalRuntime }, now: ndClock.utc, fmcValid: channel.validity, modified: null }).model;
+      ndVertical.actual = aircraft;
+      const ndProgress = resolved ? flight.routeProgress(resolved, db.sim.sequence, channel.position, snapshot.position.speed, now) : null;
+      const ndMonitoring = navigationMonitor.read({ snapshot: ndSnapshot, vertical: ndVertical, aircraft, progress: ndProgress,
+        resolved, prepared: ndPrepared, performance, flight: db.sim, now, clockUtc: ndClock.utc, settings: db.settings,
+        review: db.navReview, database, route: db.active, passage: db.waypointHistory.at(-1), constraint: perfEngine.constraint,
+        rtaLimits: db.perf.phaseLimits[ndVertical.phasePage] });
+      ndData = { vertical: ndVertical, monitoring: ndMonitoring };
+    }
     const completion = preflight.completion(db, {
       position: snapshot.fmc, navigationReady: !!activeBank(), performanceReady: ident.modelVisible(failed),
       performanceComplete: performance.perfInitComplete
@@ -332,8 +369,8 @@
       inactiveRoute: !db.active && !db.draft ? path : null, progress, guidance, performance, fmcClock, approach, fixContext, holdingData,
       holdingStatus: holding.status(db.holding, db.pending.hold, Object.hasOwn(db.pending, 'holdExit')),
       anp: snapshot.uncertainty, rnp: monitoring.performance.lateralRnpNm, completion, perfEnv, vertical, monitoring, offsetStatus,
-      arrivalRunwayValid: Number.isFinite(arrivalRunway?.alt), earlyDescent: verticalRuntime.earlyDescent,
-      interfaces: window.McduInterfaces.read(state, guidance, performance) };
+      ndData, arrivalRunwayValid: Number.isFinite(arrivalRunway?.alt), earlyDescent: verticalRuntime.earlyDescent,
+      interfaces: window.McduInterfaces.read(state, guidance, performance, snapshot, db.efis.side) };
   }
 
   function planReview(system) {
@@ -342,8 +379,11 @@
     const activeIndex = variant === 'ACT' ? db.sim.sequence : 0;
     const key = [db.routeRevision, variant, ...(route?.waypoints ?? []).map(leg =>
       leg.point ? leg.name + ':' + leg.point.lat + ',' + leg.point.lon : '-')].join('|');
-    if (db.efis.mode === 'PLAN' && (ndReview.revision !== key || !ndReview.anchor && !route?.waypoints.some(leg => leg.point))) {
-      ndReview = { revision: key, index: ndBus.selection(ndReview, route, key, activeIndex), anchor: system.snapshot.fmc };
+    const source = system.hardware.routing.nd[db.efis.side];
+    const hasReviewFix = route?.waypoints.some(leg => leg.point);
+    if (db.efis.mode === 'PLAN' && (ndReview.revision !== key || !hasReviewFix && (!ndReview.anchor || ndReview.source !== source))) {
+      ndReview = { revision: key, index: ndBus.selection(ndReview, route, key, activeIndex), source,
+        anchor: system.snapshot.channels.fmc[source].position };
     }
     return { route, activeIndex, key,
       index: ndBus.reviewMode(db.efis, route) ? ndBus.selection(ndReview, route, key, activeIndex) : null };
@@ -360,7 +400,10 @@
   }
 
   function ndFrame(system, review) {
-    const { offsetStatus, guidance, monitoring } = system;
+    const { offsetStatus, guidance, ndData } = system;
+    const profile = ndData.vertical.profile;
+    const profilePoints = [profile.topOfClimb, profile.topOfDescent, profile.endOfDescent, profile.stepPoint,
+      ...profile.constraints].filter(Boolean);
     const committed = db.holding.entries.filter(hold => hold.revision === db.routeRevision && !hold.completed &&
       hold.id !== db.holding.flying?.hold.id && (hold.ppos || hold.routeIndex >= db.sim.sequence));
     const pending = db.pending.hold;
@@ -371,7 +414,7 @@
       activeRoute: system.resolved, modRoute: system.modifiedRoute, inactiveRoute: system.inactiveRoute, catalog: database.catalog,
       radioDetails: window.MCDU_RADIO_DETAILS,
       extraPoints: extras.map(point => ({ ...point, kind: { AIRPORT: 'ARPT', NAVAID: 'STA', WAYPOINT: 'WPT' }[point.type] })),
-      profile: guidance.profilePoints, legTimes: monitoring.summary.legTimes, fixes: guidance.fixOverlays,
+      profile: profilePoints, legTimes: ndData.monitoring.summary.legTimes, fixes: guidance.fixOverlays,
       holdPath: guidance.holdGeometry, holdStatus: system.holdingStatus,
       reviewHolds: holds.map(hold => ({ path: holding.geometry(hold, hold.targetSpeedKt ?? Math.max(100, system.snapshot.position.speed)) })),
       activeOffset: guidance.offsetGeometry, pendingOffset: guidance.pendingOffsetGeometry,
@@ -392,7 +435,7 @@
       navRadio.instruments(receiver, system.snapshot.position, db.navRadio[onside].courseDeg) : { state: 'NCD' };
     const activeTest = navRadio.testAt(radioRuntime.tests[onside], system.now);
     const radioTest = system.hardware.components['navPanel' + onside].validity && activeTest?.type === mode ? activeTest : null;
-    const frame = ndBus.read(ndTransport, db.efis, system, {
+    const frame = ndBus.read(ndTransport, db.efis, { ...system, ...system.ndData }, {
       active: system.resolved, reviewRoute: review.route, reviewKey: review.key, reviewActiveIndex: review.activeIndex,
       review: ndReview, revision: db.routeRevision, activeIndex: db.sim.sequence, databaseValid: !!activeBank(),
       variationDeg: db.settings.ndVariation, radioInstrument, radioTest, selectedHeadingTrue: db.mcp.selectedHeadingTrue,
@@ -726,6 +769,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function draw(persist = true, system = readSystem()) {
     syncPinMessage();
     const state = cdu();
+    syncFmcAlerts(system.hardware);
     const alerts = messageManager.displayState(messages, cduId);
     const components = system.hardware.components;
     const cduVisible = screenNavigator?.active() !== 'nd';
@@ -754,8 +798,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       .map(id => id.toUpperCase() + ': ' + (components[id].dataStatus === 'READY' ? 'OK' : components[id].dataStatus)).join('   ');
     const sourceWarning = components.fmc1.programInvalid && primary() === 'fmc1' && components.fmc2.validity
       ? ' — BOTH ON RIGHT' : '';
-    $('warning').textContent = power && !boot && (alerts.warning || !components[primary()].validity ||
-      !components[secondary()].validity && $('source').value === 'NORMAL') ? 'FMC WARNING (SIM)' + sourceWarning : '';
+    $('warning').textContent = (system.hardware.fmcWarning || power && !boot && alerts.warning) ?
+      'FMC WARNING (SIM)' + sourceWarning : '';
     $('acars-annunciation').textContent = power && !boot && acarsState().rx.some(item => !item.read && item.category !== 'FMC') ?
       'ACARS MESSAGE' : '';
     $('acars-call').textContent = power && !boot && (acarsState().active.length || cdu().subsystem.held.ACARS) ? 'CALL' : '';
@@ -794,7 +838,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function go(page, options = {}) {
     const state = cdu();
     if (registry.definitions[page].access === 'FMC' && !available()) {
-      notify(physical().components[primary()].programInvalid ? 'OP PROGRAM INVALID' : 'FMC NOT AVAILABLE', 'SYSTEM');
+      if (!physical().components[primary()].programInvalid) {
+        notify('FMC NOT AVAILABLE', 'SYSTEM', 'SYSTEM', { conditionId: 'fmc-unavailable-' + primary() });
+      }
       draw();
       return;
     }
@@ -856,7 +902,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   function connect() {
     if (!available()) {
-      notify(physical().components[primary()].programInvalid ? 'OP PROGRAM INVALID' : 'FMC NOT AVAILABLE', 'SYSTEM');
+      if (!physical().components[primary()].programInvalid) {
+        notify('FMC NOT AVAILABLE', 'SYSTEM', 'SYSTEM', { conditionId: 'fmc-unavailable-' + primary() });
+      }
       draw();
       return;
     }
@@ -864,7 +912,6 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const resume = held?.page === 'MENU' ? cdu().fmcReturn : held;
     cdu().sub = 'FMC';
     go(resume?.page || 'IDENT', { returning: true, catalog: resume?.catalog });
-    if (!physical().components[secondary()].validity) notify('SINGLE FMC OPERATION', 'ADVISORY');
     draw();
   }
 
@@ -2104,13 +2151,13 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     draw();
     bootTimer = setTimeout(() => {
       boot = false;
-      const current = physical().components;
+      const state = physical();
+      const current = state.components;
       startupTests = ident.bite(failed, {
-        activeBank: activeBank(), ownFmc: current[primary()].validity,
-        otherFmc: current[secondary()].validity, cdu: current[cduId].validity
+        activeBank: activeBank(), ownFmc: current[state.routing.primary].validity,
+        otherFmc: current[state.routing.secondary].validity, cdu: current[cduId].validity
       });
-      if (current[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM', 'SYSTEM', { conditionId: 'invalid-program-' + cduId });
-      else verifyNavDate();
+      if (current[state.routing.primary].validity) verifyNavDate();
       draw();
     }, 1100);
   }
@@ -2127,18 +2174,20 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     draw();
   }
 
+  function releaseUnavailableFmc() {
+    if (available()) return;
+    for (const [id, state] of Object.entries(cdus)) {
+      if (registry.definitions[state.page].access === 'FMC') Object.assign(state, freshCdu(id));
+    }
+  }
+
   function faultsChanged() {
     stopBite();
     cdu().result = '';
     refreshBank();
-    if (boot) { draw(); return; }
-    verifyNavDate();
-    if (!available()) {
-      if (cdu().sub === 'FMC') Object.assign(cdu(), freshCdu());
-      if (physical().components[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM', 'SYSTEM', { conditionId: 'invalid-program-' + cduId });
-    } else {
-      messageManager.resolve(messages, 'invalid-program-' + cduId);
-      if (!physical().components[secondary()].validity && cdu().sub === 'FMC') notify('SINGLE FMC OPERATION', 'ADVISORY');
+    if (!boot) {
+      releaseUnavailableFmc();
+      if (available()) verifyNavDate();
     }
     draw();
   }
@@ -2171,11 +2220,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   };
   $('source').onchange = () => {
     if (boot) { draw(); return; }
+    releaseUnavailableFmc();
     cdu().sub = '';
-    messageManager.resolve(messages, 'invalid-program-' + cduId);
     go('MENU');
-    if (physical().components[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM', 'SYSTEM', { conditionId: 'invalid-program-' + cduId });
-    draw();
   };
   $('cdu-source').onchange = () => {
     stopBite();

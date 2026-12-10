@@ -17,9 +17,11 @@
     navReceiverL: 'NAV 1 receiver', navReceiverR: 'NAV 2 receiver',
     dmeReceiverL: 'DME 1 interrogator', dmeReceiverR: 'DME 2 interrogator',
     adfReceiverL: 'ADF 1 receiver (SIM)', adfReceiverR: 'ADF 2 receiver (SIM)',
-    gpsBiasL: 'GPS L training position error', gpsBiasR: 'GPS R training position error',
-    busL: 'Electrical L', busR: 'Electrical R', fmc1: 'FMC 1', fmc2: 'FMC 2',
-    cdu: 'CDU 1', cdu2: 'CDU 2', gpsL: 'GPS L', gpsR: 'GPS R',
+    dmeReceiverDcL: 'DME 1 power unavailable (SIM)', dmeReceiverDcR: 'DME 2 power unavailable (SIM)',
+    gpsBiasL: 'GPS L undetected bias (SIM)', gpsBiasR: 'GPS R undetected bias (SIM)',
+    gpsDegradedL: 'GPS L detected degradation (SIM)', gpsDegradedR: 'GPS R detected degradation (SIM)',
+    busL: 'AC Standby Bus', busR: 'AC Transfer Bus 2', fmc1: 'FMC 1', fmc2: 'FMC 2',
+    cdu: 'CDU 1', cdu2: 'CDU 2', gpsL: 'GPS L signal fail', gpsR: 'GPS R signal fail',
     adiruL: 'ADIRU L', adiruR: 'ADIRU R', radio: 'Radio navigation', fcc: 'Flight control computer (SIM)'
   };
 
@@ -28,10 +30,36 @@
       dataStatus: failure ? 'FAIL' : !power ? 'OFF' : dataStatus };
   }
 
-  function source(cdu, selector) {
-    if (selector === 'BOTH ON L') return 'fmc1';
-    if (selector === 'BOTH ON R') return 'fmc2';
-    return cdu === 'cdu2' ? 'fmc2' : 'fmc1';
+  const standby = 'AC_STANDBY';
+  const transfer2 = 'AC_TRANSFER_2';
+  const both = Object.freeze([standby, transfer2]);
+
+  // FMC/CDU buses follow the supplied scope. The other LRU feeds retain the
+  // existing training supplies under explicit names pending ATA verification.
+  const powerSources = Object.freeze({
+    fmc1: standby, fmc2: transfer2, cdu: standby, cdu2: transfer2,
+    gpsL: standby, gpsR: transfer2, adiruL: standby, adiruR: transfer2,
+    navPanelL: standby, navPanelR: transfer2,
+    navReceiverL: standby, navReceiverR: transfer2,
+    adfReceiverL: standby, adfReceiverR: transfer2,
+    dmeReceiverL: standby, dmeReceiverR: transfer2,
+    sourceSelect: both, radio: both, fcc: both, cds: both, bite: both
+  });
+  const powerLossFaults = {
+    navPanelL: 'navPanelDcL', navPanelR: 'navPanelDcR',
+    dmeReceiverL: 'dmeReceiverDcL', dmeReceiverR: 'dmeReceiverDcR'
+  };
+  const radioEquipment = new Set(['navReceiverL', 'navReceiverR', 'adfReceiverL', 'adfReceiverR', 'dmeReceiverL', 'dmeReceiverR']);
+
+  function sources(selector) {
+    const forced = selector === 'BOTH ON R' ? 'fmc2' : selector === 'BOTH ON L' ? 'fmc1' : null;
+    const primary = forced ?? 'fmc1';
+    return {
+      primary, secondary: primary === 'fmc1' ? 'fmc2' : 'fmc1',
+      cdu: { cdu: primary, cdu2: primary },
+      nd: { CAPT: forced ?? 'fmc1', FO: forced ?? 'fmc2' },
+      dfcs: forced ?? 'fmc1', autothrottle: forced ?? 'fmc1'
+    };
   }
 
   function failed(faults, id, legacy) {
@@ -40,13 +68,16 @@
 
   function read({ power, boot, faults, selector, cdu, legacy, ground }) {
     const isFailed = id => failed(faults, id, legacy);
-    const left = status(power, isFailed('busL'));
-    const right = status(power, isFailed('busR'));
-    const bus = id => (id.endsWith('2') || id.endsWith('R') ? right : left).validity;
-    const component = id => status(bus(id), isFailed(id), !boot, boot ? 'TEST' : 'READY');
-    const components = Object.fromEntries(
-      ['fmc1', 'fmc2', 'cdu', 'cdu2', 'gpsL', 'gpsR', 'adiruL', 'adiruR'].map(id => [id, component(id)])
-    );
+    const buses = { [standby]: status(power, isFailed('busL')), [transfer2]: status(power, isFailed('busR')) };
+    const busPowered = feed => [].concat(feed).some(name => buses[name].validity);
+    const components = Object.fromEntries(Object.entries(powerSources).map(([id, feed]) => {
+      const supply = busPowered(feed) && !isFailed(powerLossFaults[id]);
+      const failure = id === 'cds' ? isFailed('deu') || isFailed('du') :
+        isFailed(id) || radioEquipment.has(id) && isFailed('radio');
+      const validity = (id === 'sourceSelect' || !boot) && (id !== 'bite' || ground);
+      const dataStatus = boot && id !== 'sourceSelect' ? 'TEST' : id === 'bite' && !ground ? 'INHIBITED' : 'READY';
+      return [id, { ...status(supply, failure, validity, dataStatus), powerSource: feed }];
+    }));
     for (const id of ['fmc1', 'fmc2']) {
       const fmc = components[id];
       fmc.programInvalid = isFailed(id + 'Ofp');
@@ -55,26 +86,22 @@
         fmc.dataStatus = 'OP PROGRAM INVALID';
       }
     }
-    components.electricalL = left;
-    components.electricalR = right;
-    components.sourceSelect = status(left.validity || right.validity);
-    components.radio = status(left.validity || right.validity, isFailed('radio'), !boot, boot ? 'TEST' : 'READY');
     for (const side of ['L', 'R']) {
-      const supply = side === 'L' ? left : right;
-      components['navPanel' + side] = status(supply.validity && !isFailed('navPanelDc' + side), isFailed('navPanel' + side), !boot);
-      components['navReceiver' + side] = status(supply.validity, isFailed('radio') || isFailed('navReceiver' + side), !boot);
-      components['adfReceiver' + side] = status(supply.validity, isFailed('radio') || isFailed('adfReceiver' + side), !boot);
-      components['dmeReceiver' + side] = status(supply.validity, isFailed('radio') || isFailed('dmeReceiver' + side), !boot);
+      const gps = components['gps' + side];
+      gps.detectedDegradation = isFailed('gpsDegraded' + side);
+      gps.undetectedBias = isFailed('gpsBias' + side);
     }
-    components.fcc = status(left.validity || right.validity, isFailed('fcc'), !boot);
-    components.cds = status(left.validity || right.validity, isFailed('deu') || isFailed('du'), !boot);
-    components.bite = status(left.validity || right.validity, false, ground && !boot, boot ? 'TEST' : ground ? 'READY' : 'INHIBITED');
-    const navigationPrimary = selector === 'BOTH ON R' ? 'fmc2' : 'fmc1';
-    const navigationSecondary = selector === 'NORMAL' ? 'fmc2' : navigationPrimary;
-    return { components, source: source(cdu, selector), cdu, boot, navigationPrimary, navigationSecondary };
+    components.electricalL = buses[standby];
+    components.electricalR = buses[transfer2];
+    const routing = sources(selector);
+    const primaryAvailable = components[routing.primary].validity;
+    const singleFmc = power && !boot && primaryAvailable && !components[routing.secondary].validity;
+    return { components, buses, routing, source: routing.cdu[cdu] ?? routing.primary, cdu, boot,
+      navigationPrimary: routing.primary, navigationSecondary: routing.secondary, singleFmc,
+      fmcWarning: power && !boot && (!primaryAvailable || singleFmc && selector === 'NORMAL') };
   }
 
-  const api = { faultLabels, status, source, failed, read };
+  const api = { faultLabels, status, powerSources, sources, failed, read };
   if (typeof module === 'object') module.exports = api;
   else root.McduHardware = api;
 })(globalThis);

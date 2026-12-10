@@ -1,5 +1,15 @@
 # 変更履歴
 
+## Ver.4.0.2 — Emergency System Logic Correction
+
+- HOTFIX-002：FMC Source Selectの両CDU共通ルーティング、独立Interface Source、Primary/Peer故障とSINGLE FMC OPERATIONを修正。
+- HOTFIX-003：DME 1/2の電源・故障・有効性、測位候補とNAV STATUSの一致を修正。
+- HOTFIX-004：GPSの信号喪失、検出精度劣化、未検出Biasを分離し、ANP/RNP監視を更新。
+- HOTFIX-005：DME測距・VOR Radial・LOC偏差とADIRUから訓練用の推定位置を演算。GPS ONLY (SIM)を訓練用フォールバックとして扱う。
+- HOTFIX-006：VOR/LOC Manual TuneとDME Auto Tune、受信範囲・更新範囲、暫定LOC進入条件を分離。
+- HOTFIX-007：AC Standby／AC Transfer Bus 2をComponent別の電源表で評価。旧保存キーと14行CDUのレイアウトを継承。
+- Service Worker 4.10.0。実機資料との照合状況、訓練用近似、試験は[検証マトリックス](docs/EMERGENCY_SYSTEM_VERIFICATION.md)に記録。
+
 ## Ver.4.0.1 — ACARS-001
 
 - 既存の14行CDUにACARS、AOC JAL、ATS、装備選択式SATCOMを統合。FMCと各通信サブシステムの画面・入力を分離。

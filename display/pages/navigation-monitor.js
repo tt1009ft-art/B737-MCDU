@@ -114,11 +114,12 @@
       };
       const dme = (number, sensor) => {
         const item = radio.dmeDisplay(sensor);
-        return showParts('DME ' + number, [{ text: item.text ?? (item.identifier || ''), small: item.small, emphasis: item.highlight },
+        const label = sensor?.id?.startsWith('DME:FAILED:') ? 'DME ' + (sensor.receiverUnit === 'L' ? '1' : '2') + ' UNIT' : 'DME ' + number;
+        return showParts(label, [{ text: item.text ?? (item.identifier || ''), small: item.small, emphasis: item.highlight },
           { text: item.frequency === '' || item.frequency == null ? '' : ' ' + frequency(item.frequency), small: item.small }]);
       };
       const used = type => Object.values(snapshot.channels[type]).filter(sensor => sensor.usedForNavigation && !sensor.inhibited)
-        .map(sensor => sensor.identifier).join(' ');
+        .map(sensor => sensor.identifier + (sensor.integrity === 'DETECTED_DEGRADATION' ? ' DEGRADED' : '')).join(' ');
       return { title: 'NAV STATUS ' + ctx.hardware.source.toUpperCase(),
         rows: P([receiver('L', snapshot.signals.receivers.L), receiver('R', snapshot.signals.receivers.R)],
         ...Array.from({ length: 3 }, (_, index) => [dme(index * 2 + 1, snapshot.signals.dmeStatus[index * 2]),

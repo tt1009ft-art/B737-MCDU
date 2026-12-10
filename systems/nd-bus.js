@@ -45,7 +45,7 @@
 
   function read(transport, config, system, route, faults, acknowledgement) {
     const navDisplay = system.hardware.components.cds;
-    const source = system.hardware.source;
+    const source = system.hardware.routing?.nd[config.side] ?? system.hardware.source;
     const channel = system.snapshot.channels.fmc[source];
     const hasPower = navDisplay.power;
     const position = channel?.position ?? null;
@@ -65,9 +65,10 @@
     const mapHidden = mapDataStatus !== 'VALID' || !rangeDataValid;
     const vertical = symbols.vertical(system.vertical, system.onGround, faults.vertical, mapDataStatus === 'VALID');
     const performance = system.monitoring.performance;
+    const lateralAnp = system.hardware.routing ? channel?.uncertainty ?? null : performance.lateralAnpNm;
     const alerts = [];
-    if (Number.isFinite(performance.lateralAnpNm) && Number.isFinite(performance.lateralRnpNm) &&
-        performance.lateralAnpNm > performance.lateralRnpNm) alerts.push('UNABLE REQD NAV PERF - RNP');
+    if (Number.isFinite(lateralAnp) && Number.isFinite(performance.lateralRnpNm) &&
+        lateralAnp > performance.lateralRnpNm) alerts.push('UNABLE REQD NAV PERF - RNP');
     if (transport.rangePending && !rangeDataValid) alerts.push('MAP RANGE DISAGREE');
     if (mapDataStatus !== 'VALID') alerts.push('MAP');
     if (vertical.flag) alerts.push('VTK');
@@ -86,7 +87,7 @@
       displayFormat: planMode ? 'PLAN' : config.mapFormat + ' ' + config.mode,
       verticalDeviationStatus: vertical.status, verticalDeviationFt: vertical.ft,
       verticalDeviationValid: vertical.draw, alerts, weatherAllowed: efis.weatherAllowed(config),
-      lateralAnpNm: performance.lateralAnpNm, lateralRnpNm: performance.lateralRnpNm,
+      lateralAnpNm: lateralAnp, lateralRnpNm: performance.lateralRnpNm,
       northReference: variation === null ? 'TRUE' : 'MAG', variationDeg: variation,
       orientationTrue: planMode ? 0 : track, orientationDisplay: planMode ? 0 : convert(track),
       position, center: planMode ? reviewFix?.point ?? route.review.anchor : position, reviewLegIndex: index,

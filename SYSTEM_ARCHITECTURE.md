@@ -10,10 +10,10 @@
 
 | 区分 | コンポーネント | 実装と入出力 |
 |---|---|---|
-| SIMULATED | Electrical Power | `systems/hardware.js`。主電源から左右バスに分配。バス故障と起動テストを別々に評価 |
-| SIMULATED | FMC 1 / FMC 2 | `systems/hardware.js` と `systems/navigation-system.js`。各計算機の電源・状態と推定位置を個別評価 |
+| SIMULATED | Electrical Power | `systems/hardware.js`。Component別の電源表でAC Standby Bus／AC Transfer Bus 2を評価。バス故障、個別電源喪失、起動テストを分離 |
+| SIMULATED | FMC 1 / FMC 2 | `systems/hardware.js` と `systems/navigation-system.js`。各計算機の電源・状態と推定位置を個別評価。`navigation/radio-fix.js` で測定値から位置を求め補正 |
 | SIMULATED | CDU 1 / CDU 2 | `app.js` の独立 CDU セッション。共有筐体を選択。ページ、サブシステム、スクラッチパッド、エラー、ページ番号は各セッションに保持 |
-| SIMULATED | FMC Source Select | `systems/hardware.js`。NORMAL は CDU と同じ側。BOTH ON L/R は左右指定。失敗時は選択側の利用不可を表示 |
+| SIMULATED | FMC Source Select | `systems/hardware.js`。NORMAL／BOTH ON Lは両CDUがFMC 1、BOTH ON Rは両CDUがFMC 2。物理CDUの選択と分離 |
 | SIMULATED | GPS L/R・ADIRU L/R | `systems/navigation-system.js`。左右位置・受信状態・故障・ドリフトを個別評価。POS INIT の座標は共通入力 |
 | SIMULATED | Virtual Aircraft / Clock | `flight.js`、`systems/clock.js`。真位置と加速・一時停止可能な UTC シミュレーション時刻を提供 |
 | SIMULATED | Radio Navigation | `systems/radio.js`。DME・VOR・LOC の候補、範囲、幾何条件、Inhibit を評価 |
@@ -25,12 +25,16 @@
 | SIMULATED | Maintenance BITE / Fault Injection | `systems/maintenance.js`、`systems/fault-injection.js`。試験条件、結果、履歴、独立故障を管理 |
 | SIMULATED | CDU Registry | `systems/page-registry.js` と各ページモジュール。画面は共通状態と各 CDU のセッションから組み立てる |
 
-FMC 位置、CDU、GPS、ADIRU、左右電源、無線、CDS、BITE には個別の `power`、`failure`、`validity`、`dataStatus` を持つ。DFCS と Autothrottle の接続状態は選択中 FMC と利用可能な目標値から生成する。ソフトウェア機能は独立計算モジュールであり、航法 DB、性能、ルート管理、ガイダンスの専用電源や個別故障スイッチは未実装。
+FMC 位置、CDU、GPS、ADIRU、左右電源、無線、CDS、BITE には個別の `power`、`failure`、`validity`、`dataStatus` を持つ。ND、DFCS、Autothrottleのソースは個別のInterface Routingとして保持し、選択物理CDUに依存させない。各Interfaceの詳細な実機切替条件はUNVERIFIED。ソフトウェア機能は独立計算モジュールであり、航法 DB、性能、ルート管理、ガイダンスの専用電源や個別故障スイッチは未実装。
 
 ## 状態の流れ
 
-`app.js` が DOM 入力と保存状態を管理し、真位置 → センサー → 各 FMC の解 → 選択中 FMC → Active Route に対する Guidance → CDU/外部インターフェイスという順で評価する。MOD ルートと未 EXEC の設定は編集画面に表示し、Active Guidance への供給はコミット後に切り替える。左右 FMC のルートデータはこのリリースでは共通で、実機の Crossfill プロトコルを模擬するものではない。
+`app.js` が DOM 入力と保存状態を管理し、真位置 → センサー → 各 FMC の解 → Primary FMCと各Interfaceのソース選択 → Active Routeに対するGuidance・Prediction → CDU/外部インターフェイスという順で評価する。MOD ルートと未 EXEC の設定は編集画面に表示し、Active Guidance への供給はコミット後に切り替える。左右 FMC のルートデータはこのリリースでは共通で、実機の Crossfill プロトコルを模擬するものではない。
 
 保存先は同じオリジンの `localStorage["mcdu-v3"]`。旧版のルート、性能、位置入力、故障履歴と互換性を保つ。未確定の MOD と設定トランザクションは起動時に破棄する。Service Worker はスコープ別に全スクリプトと同梱データを事前キャッシュする。
 
 **UNVERIFIED / 未実装** — 個別バスの実機電気シーケンス、FMC ごとの独立した Route Copy/Crossfill、実機相当の DFCS/A/T 閉ループ制御、実機 CDU 2 の同時並列表示。iPad 実機 Safari は未検証。
+
+## HOTFIX-002～007（Ver.4.0.2）
+
+FMC/CDUの電源表とソース選択、DMEの独立したPower/Failure/Validity、GPS Integrity、観測値を使う航法位置補正については [Emergency System Verification](docs/EMERGENCY_SYSTEM_VERIFICATION.md) に根拠と試験を記録する。旧 `busL/busR` と `gpsBiasL/R` の保存キーを維持し、新規の故障キーを追加する。

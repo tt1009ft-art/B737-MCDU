@@ -43,3 +43,7 @@ Chromiumはオフライン再起動と旧／新キャッシュの分離、WebKit
 PWA更新では配信元を遮断する前に、旧画面のHTMLとJavaScriptが同じ版に保たれ、新しいService Workerに切り替わってから4.8.0の両資産が揃うことを確認する。Chromiumは新バージョンのオフライン起動と既存ルートの復元、Linux WebKitは同梱無線データの読み込みとNAV周波数転送を検証する。
 
 最終結果は100件通過。並列実行で時間切れだったWebKitの2件と、配信元遮断で再検証したChromiumのPWA更新を含む。WebKitの整列試験はiPad縦・横・Split View 2幅で67登録ページと109画面表示を確認した。
+
+## Ver.4.0.2（HOTFIX-002～007）
+
+FMC source、DME受信機故障・Manual Tune、GPS integrity、ANP/RNPの変更は [Emergency System Verification](EMERGENCY_SYSTEM_VERIFICATION.md) を参照。NDは個別ソースの位置・予測・ANPを使用する。SG原図と実機Interfaceの割当はUNVERIFIED。

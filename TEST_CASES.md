@@ -28,3 +28,7 @@ CHROMIUM_PATH=/usr/bin/chromium node --test tests/*.test.cjs
 ## UNVERIFIED — リリース前の実機チェック
 
 iPad 実機 Safari で同じ HTTPS URL を開く。ホーム画面追加後の初回オンライン起動、キャッシュ確認、機内モードで再起動、オンライン復帰後の旧版からの更新を確認する。ブラウザー自動化は実機操作の代替確認であり、実機 Safari および実機 FMC との一致は未検証。
+
+## HOTFIX-002～007
+
+`emergency-navigation.test.cjs` はSource routing、故障・電源、DME測距・Manual Tune、GPS Integrity、ANP/RNP、球面交点を検証する。`emergency-navigation-browser.test.cjs` は両CDUのソース・警報、FO ND、DMEの両FAIL表示、GPS RNP警報と回復を検証する。試験結果は [Emergency System Verification](docs/EMERGENCY_SYSTEM_VERIFICATION.md) に記録する。

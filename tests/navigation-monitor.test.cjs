@@ -34,11 +34,11 @@ test('D17-24 compares eligible sensor uncertainty with independent range, inhibi
   const check = (options = {}, faults = {}, selection = 'NORMAL', irsStatus = 'NAV') => sensors.estimate({
     aircraft: { position, gps:position, irs:{ lat:0.01,lon:0 }, irsStatus },
     hardware: hardware.read({ power:true, boot:false, ground:false, selector:selection, cdu:'cdu2', faults }),
-    catalog, options, drift:{ L:0.9,R:0.7 }, hours:1, corrections:{}, now:when
+    catalog, options, drift:{ L:0.9,R:0.7 }, hours:1, corrections:{}, now:when, tuning:{ manual:{L:'ABC'} }
   });
   const nominal = check();
   assert.equal(nominal.mode,'ADIRU/GPS');
-  assert.equal(nominal.channels.gps.R.usedForNavigation,true);
+  assert.equal(nominal.channels.gps.L.usedForNavigation,true);
   assert.equal(nominal.signals.tunedByFmc,'fmc1');
   assert.equal(nominal.fmc.alt === position.alt,false);
   const noGps = check({ gps:true });
@@ -48,7 +48,7 @@ test('D17-24 compares eligible sensor uncertainty with independent range, inhibi
   assert.equal(noGps.mode,'ADIRU/DME/DME');
   assert.equal(noGps.signals.dmeStatus.filter(sensor => sensor.usedForNavigation).length,2);
   const specific = check({ gps:true, dmeIds:['DSE',null] });
-  assert.equal(specific.mode,'ADIRU/DME/LOC');
+  assert.equal(specific.mode,'ADIRU/DME/VOR');
   assert.equal(specific.signals.dmeStatus.find(sensor => sensor.identifier === 'DSE').valid,true);
   assert.equal(check({ gps:true, loc:true, dmeIds:['DSE',null] }).mode,'ADIRU/DME/VOR');
   assert.equal(check({ gps:true, dme:true, vor:true, loc:true }, {}, 'BOTH ON R').mode,'ADIRU ONLY');

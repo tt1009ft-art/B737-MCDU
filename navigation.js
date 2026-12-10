@@ -71,7 +71,7 @@
     return Number.isFinite(arrival.getTime()) ? arrival.toISOString().slice(11, 16) + 'Z' : null;
   }
 
-  const api = { normalizeHeading, course, advance, crossTrack, coordinateParts, readCoordinate, eta };
+  const api = { normalizeHeading, normalizeLongitude, course, advance, crossTrack, coordinateParts, readCoordinate, eta };
   if (typeof module === 'object') module.exports = api;
   else root.McduNavigation = api;
 })(globalThis);

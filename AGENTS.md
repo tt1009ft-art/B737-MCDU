@@ -23,3 +23,5 @@
 - ND-001は共有FMC、単一時計、CDSのソフトウェアバスを使う。SG3／4提供文の範囲のみDOCUMENTEDとし、APP／VOR全シンボル、ARINC 429、実機警報遅延等を未照合として記録する。
 - No.8はNDとEFIS、NAV、輝度操作を別部品として管理する。F図、受信範囲、VOR BITE時間の資料照合状況と、FAA NASR・OurAirportsの追加データをNo.8仕様書に記録する。
 - No.9のACARSはアプリ内の地上局だけを使用し、会社のACCEPTとFMCのEXECを分離する。CDUの色・フォントは共通Rendererを使う。ACARSのLSKを変更したら `node tools/build-acars-config.cjs` の後で `python3 tools/build-cdu-config.py` を実行する。
+
+- HOTFIX-002～007では両CDUのPrimary FMC参照、個別Interface Source、DME Power/Failure、GPS Integrity、Component別電源を区別する。測距による位置演算および未確認LOC条件はSIMULATED。検証状況は`docs/EMERGENCY_SYSTEM_VERIFICATION.md`で管理する。

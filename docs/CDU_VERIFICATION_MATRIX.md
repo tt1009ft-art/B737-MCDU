@@ -2365,3 +2365,7 @@ D18-01 の Power Up/BITE は MENU 外の状態機械で実装。D18-02 は Prefl
 
 | Reference | Function | Verification |
 |---|---|---|
+
+## HOTFIX-002～007
+
+共通FMCソース、電源、DME/GPSと航法演算の照合状況は [Emergency System Verification](EMERGENCY_SYSTEM_VERIFICATION.md) を参照。

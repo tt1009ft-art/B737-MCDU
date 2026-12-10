@@ -2,7 +2,7 @@
   'use strict';
 
   function enabled(faults, id, legacy) {
-    return !!faults[id] || legacy === id;
+    return !!id && (!!faults[id] || legacy === id);
   }
 
   function driftRate(value, previous) {

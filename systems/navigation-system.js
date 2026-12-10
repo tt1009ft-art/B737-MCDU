@@ -3,41 +3,76 @@
 
   const nav = typeof module === 'object' ? require('../navigation.js') : root.McduNavigation;
   const radio = typeof module === 'object' ? require('./radio.js') : root.McduRadio;
+  const radioFix = typeof module === 'object' ? require('../navigation/radio-fix.js') : root.McduRadioFix;
+  const gpsUncertainty = Object.freeze({ nominal: 0.01, degraded: 0.85 });
 
   function withData(hardware, position, emptyStatus) {
     return { ...hardware, validity: hardware.validity && !!position, position,
       dataStatus: hardware.validity ? position ? 'VALID' : emptyStatus : hardware.dataStatus };
   }
 
-  function solve(irs, gps, signals, drift = 0, preferredMode = null) {
+  function blend(prior, fix, weight) {
+    const displacement = nav.course(prior, fix);
+    return displacement.bearing === null ? prior : nav.advance(prior, displacement.bearing, displacement.distance * weight);
+  }
+
+  function solve(irs, gps, signals) {
+    const gpsAnp = 0.07 + (gps?.uncertaintyNm ?? gpsUncertainty.nominal);
     if (!irs) return gps
-      ? { mode: 'GPS ONLY (SIM)', position: gps.position || gps, uncertainty: 0.10, ids: [gps.id] }
+      ? { mode: 'GPS ONLY (SIM)', position: gps.position, uncertainty: Math.max(0.10, gpsAnp),
+        ids: [gps.id], trainingFallback: true }
       : { mode: 'NO POSITION', position: null, uncertainty: null, ids: [] };
-    const position = irs.position || irs;
-    const gpsPosition = gps?.position || gps;
-    const candidates = [{ mode: 'ADIRU ONLY', position, uncertainty: 0.42 + drift, ids: [irs.id] }];
-    const add = (mode, uncertainty, sensors, fix) => {
-      candidates.push({ mode: 'ADIRU/' + mode, position: fix, uncertainty, ids: [irs.id, ...sensors.map(sensor => sensor.id)] });
+
+    const prior = irs.position;
+    const inertialAnp = irs.uncertaintyNm;
+    const candidates = [{ mode: 'ADIRU ONLY', position: prior, uncertainty: inertialAnp, ids: [irs.id] }];
+    const add = (mode, sensors, fix, position, uncertainty) => candidates.push({
+      mode: 'ADIRU/' + mode, position, uncertainty, ids: [irs.id, ...sensors.map(sensor => sensor.id)],
+      measurementFix: fix
+    });
+    const addRadio = (mode, sensors, fix, radioAnp) => {
+      if (!fix || !Number.isFinite(radioAnp) || radioAnp >= inertialAnp) return;
+      // Scalar training correction, using the prior to choose ambiguous solutions.
+      const weight = inertialAnp ** 2 / (inertialAnp ** 2 + radioAnp ** 2);
+      add(mode, sensors, fix, { ...blend(prior, fix, weight), alt: prior.alt }, inertialAnp * Math.sqrt(1 - weight));
     };
-    if (gpsPosition) {
-      const adjustment = nav.course(gpsPosition, position);
-      const blended = adjustment?.bearing == null ? gpsPosition :
-        nav.advance(gpsPosition, adjustment.bearing, Math.min(0.03, adjustment.distance * 0.02));
-      add('GPS', 0.07 + (gps.uncertaintyNm ?? 0.01), [gps], { ...blended,
-        alt: Number.isFinite(position.alt) ? position.alt * 0.1 + (gpsPosition.alt ?? position.alt) * 0.9 : gpsPosition.alt });
+    if (gps) {
+      const position = blend(gps.position, prior, 0.02);
+      add('GPS', [gps], gps.position, { ...position, alt: 0.9 * gps.position.alt + 0.1 * prior.alt }, gpsAnp);
     }
-    const bounded = range => signals.dme.find(item => item.distance <= range);
-    if (signals.pair && signals.pair.every(item => item.distance <= radio.limits.pair)) {
-      const [first, second] = signals.pair;
-      const angle = radio.angularDifference(first.bearing, second.bearing);
-      add('DME/DME', 0.18 + 0.085 / Math.sin(angle * Math.PI / 180) +
-        (first.distance + second.distance) * 0.00045, signals.pair);
+
+    for (const [i, first] of signals.dme.entries()) {
+      for (const second of signals.dme.slice(i + 1)) {
+        if (first.receiverUnit === second.receiverUnit) continue;
+        const point = radioFix.circles(first, second, prior);
+        if (!point) continue;
+        const a = nav.course(point, first.station).bearing;
+        const b = nav.course(point, second.station).bearing;
+        const angle = a === null || b === null ? 0 : radio.angularDifference(a, b);
+        if (angle < 25 || angle > 155) continue;
+        const uncertainty = 0.18 + 0.085 / Math.sin(angle * Math.PI / 180) +
+          (first.slantRangeNm + second.slantRangeNm) * 0.00045;
+        addRadio('DME/DME', [first, second], point, uncertainty);
+      }
+
+      if (first.slantRangeNm <= radio.limits.vor) for (const vor of signals.vor) {
+        const point = radioFix.rangeAndRadial(first, vor.station, vor.radialDeg, prior, radio.limits.vor);
+        if (point) addRadio('DME/VOR', [first, vor], point, 0.34 + nav.course(point, vor.station).distance * 0.004);
+      }
+
+      if (first.slantRangeNm <= radio.limits.loc) for (const loc of signals.loc) {
+        const { threshold, bearing } = loc.station;
+        const aglFt = prior.alt - threshold.alt;
+        if (!Number.isFinite(aglFt) || aglFt < radio.finalApproach.minimumAglFt ||
+            aglFt > radio.finalApproach.maximumAglFt || !Number.isFinite(loc.deviationDeg)) continue;
+        const point = radioFix.rangeAndRadial(first, loc.station, bearing + 180 + loc.deviationDeg, prior, radio.limits.loc);
+        if (!point) continue;
+        const final = nav.course(point, threshold);
+        if (final.bearing === null || final.distance > radio.limits.loc || radio.angularDifference(bearing, final.bearing) > 12) continue;
+        addRadio('DME/LOC', [first, loc], point, 0.23 + nav.course(point, loc.station).distance * 0.004);
+      }
     }
-    const vorDme = bounded(radio.limits.vor);
-    if (signals.vor && signals.vor.distance <= radio.limits.vor && vorDme) add('DME/VOR', 0.34 + signals.vor.distance * 0.004, [vorDme, signals.vor]);
-    const locDme = bounded(radio.limits.loc);
-    if (signals.loc && signals.loc.distance <= radio.limits.loc && locDme) add('DME/LOC', 0.23 + signals.loc.distance * 0.004, [locDme, signals.loc]);
-    return candidates.find(item => item.mode === preferredMode) || candidates.reduce((best, item) => item.uncertainty < best.uncertainty ? item : best);
+    return candidates.reduce((best, item) => item.uncertainty < best.uncertainty ? item : best);
   }
 
   function channel(hardware, type, id, position, emptyStatus, inhibited, now, uncertaintyNm) {
@@ -45,7 +80,21 @@
     return { ...data, id, identifier: id, type, available: hardware.power, valid: data.validity,
       inhibited, usedForNavigation: false, latitude: position?.lat ?? null, longitude: position?.lon ?? null,
       frequencyMHz: null, rangeNm: null, bearingDeg: null, uncertaintyNm: position ? uncertaintyNm : null,
-      ssm: hardware.failure ? 'FAIL' : position ? 'NORMAL' : 'NCD', lastUpdateUtc: position ? now ?? null : null };
+      ssm: !hardware.power ? 'NCD' : hardware.failure ? 'FAIL' : position ? 'NORMAL' : 'NCD',
+      lastUpdateUtc: position ? now ?? null : null };
+  }
+
+  function gpsChannel(satellite, aircraft, side, inhibited, now) {
+    const { position } = aircraft;
+    const degraded = satellite.detectedDegradation;
+    const biasDistance = satellite.undetectedBias ? 2 : 0.025;
+    const fix = satellite.validity && aircraft.gps ? { ...nav.advance(position, side === 'L' ? 35 : 215, biasDistance),
+      alt: position.alt + (side === 'L' ? 8 : -8) } : null;
+    const sensor = channel(satellite, 'GPS', 'GPS ' + side, fix, 'OFFLINE', inhibited, now,
+      degraded ? gpsUncertainty.degraded : gpsUncertainty.nominal);
+    if (fix && degraded) sensor.dataStatus = 'DEGRADED';
+    return { ...sensor, integrity: !satellite.power ? 'UNAVAILABLE' : satellite.failure ? 'SIGNAL_FAIL' :
+      !fix ? 'UNAVAILABLE' : degraded ? 'DETECTED_DEGRADATION' : 'NORMAL' };
   }
 
   function estimate({ aircraft, hardware, catalog, options, drift, hours, corrections, tuning, now }) {
@@ -55,16 +104,14 @@
     const gps = {};
     for (const side of ['L', 'R']) {
       const inertial = components['adiru' + side];
-      const satellite = components['gps' + side];
       const driftNm = (drift[side] || 0) * hours;
-      const drifted = aircraft.irsStatus === 'NAV' && aircraft.irs
-        ? { ...nav.advance(aircraft.irs, side === 'L' ? 85 : 265, driftNm),
-          alt: position.alt + (side === 'L' ? 1 : -1) * (25 + driftNm * 12) } : null;
-      adiru[side] = channel(inertial, 'ADIRU', 'ADIRU ' + side, inertial.validity ? drifted : null,
-        aircraft.irsStatus, false, now, 0.42 + (drift[side] || 0) * hours);
-      const fix = satellite.validity && aircraft.gps ? { ...nav.advance(position, side === 'L' ? 35 : 215, tuning?.gpsBias?.[side] ? 2 : 0.025),
-        alt: position.alt + (side === 'L' ? 8 : -8) } : null;
-      gps[side] = channel(satellite, 'GPS', 'GPS ' + side, fix, 'OFFLINE', !!options.gps, now, 0.01);
+      const drifted = aircraft.irsStatus === 'NAV' && aircraft.irs && inertial.validity ? {
+        ...nav.advance(aircraft.irs, side === 'L' ? 85 : 265, driftNm),
+        alt: position.alt + (side === 'L' ? 1 : -1) * (25 + driftNm * 12)
+      } : null;
+      adiru[side] = channel(inertial, 'ADIRU', 'ADIRU ' + side, drifted,
+        aircraft.irsStatus, false, now, 0.42 + driftNm);
+      gps[side] = gpsChannel(components['gps' + side], aircraft, side, !!options.gps, now);
     }
     const primary = hardware.navigationPrimary ?? hardware.source;
     const signals = radio.observe(position, catalog, components.radio, options, {
@@ -73,40 +120,36 @@
       adfs: { L: components.adfReceiverL, R: components.adfReceiverR }, primary, enabled: components[primary].validity
     }, now);
     const fmc = {};
-    const choose = (channels, side, other) => [channels[side], channels[other]].find(item => item.valid && !item.inhibited);
-    const solutionFor = (id, side, other, mode) => {
-      if (!components[id].validity) return { mode: components[id].dataStatus, position: null, uncertainty: null, ids: [] };
-      const inertial = choose(adiru, side, other);
-      const satellite = choose(gps, side, other);
-      return solve(inertial, satellite, signals, inertial ? inertial.uncertaintyNm - 0.42 : 0, mode);
-    };
-    const firstSide = primary === 'fmc1' ? 'L' : 'R';
-    const otherSide = firstSide === 'L' ? 'R' : 'L';
-    const otherFmc = primary === 'fmc1' ? 'fmc2' : 'fmc1';
-    const master = solutionFor(primary, firstSide, otherSide);
-    const solutions = { [primary]: master, [otherFmc]: solutionFor(otherFmc, otherSide, firstSide, master.mode) };
-    for (const [id, side] of [['fmc1', 'L'], ['fmc2', 'R']]) {
-      const decision = solutions[id];
-      const radioFix = !decision.position && decision.ids.length > 0;
-      const raw = radioFix ? nav.advance(position, side === 'L' ? 45 : 225, decision.uncertainty * 0.22) : decision.position;
-      const rawPosition = raw ? { ...raw, alt: raw.alt ?? position.alt + (side === 'L' ? 20 : -20) } : null;
+    const usable = item => item.valid && !item.inhibited;
+    const chooseAdiru = (side, other) => [adiru[side], adiru[other]].find(usable);
+    const chooseGps = (side, other) => [gps[side], gps[other]].filter(usable)
+      .sort((a, b) => a.uncertaintyNm - b.uncertaintyNm)[0];
+    for (const [id, side, other] of [['fmc1', 'L', 'R'], ['fmc2', 'R', 'L']]) {
+      const decision = components[id].validity ? solve(chooseAdiru(side, other), chooseGps(side, other), signals) :
+        { mode: components[id].dataStatus, position: null, uncertainty: null, ids: [] };
+      const rawPosition = decision.position;
       const adjustment = corrections[id];
-      const estimate = rawPosition && adjustment ? { ...nav.advance(rawPosition, adjustment.bearing, adjustment.distance),
+      const position = rawPosition && adjustment ? { ...nav.advance(rawPosition, adjustment.bearing, adjustment.distance),
         alt: rawPosition.alt } : rawPosition;
-      fmc[id] = { ...withData(components[id], estimate, 'NO POSITION'), rawPosition, mode: decision.mode,
-        uncertainty: decision.uncertainty, verticalUncertaintyFt: estimate ? 55 + decision.uncertainty * 70 : null,
+      fmc[id] = { ...withData(components[id], position, 'NO POSITION'), rawPosition, mode: decision.mode,
+        measurementFix: decision.measurementFix ?? null, trainingFallback: !!decision.trainingFallback,
+        uncertainty: decision.uncertainty, verticalUncertaintyFt: position ? 55 + decision.uncertainty * 70 : null,
         used: decision.ids };
     }
+
     const selected = fmc[hardware.source];
     const preferred = hardware.source === 'fmc1' ? 'L' : 'R';
     const alternate = preferred === 'L' ? 'R' : 'L';
     const selectedIrs = adiru[preferred];
     for (const sensor of [...Object.values(gps), ...Object.values(adiru), ...signals.dmeStatus,
-      signals.vor, signals.loc, ...Object.values(signals.receivers)].filter(Boolean)) {
+      ...Object.values(signals.receivers)].filter(Boolean)) {
       sensor.usedForNavigation = selected.used.includes(sensor.id);
     }
+    // Display the measurements actually used by this FMC before spare or failed entries.
+    signals.dmeStatus = signals.dmeStatus.sort((a, b) => Number(b.usedForNavigation) - Number(a.usedForNavigation) ||
+      Number(b.frequencySsm === 'FAIL') - Number(a.frequencySsm === 'FAIL')).slice(0, 6);
     return {
-      position, gps: choose(gps, preferred, alternate)?.position ?? null,
+      position, gps: chooseGps(preferred, alternate)?.position ?? null,
       irs: selectedIrs.position || adiru[alternate].position,
       irsStatus: selectedIrs.position || adiru[alternate].position ? 'NAV' : selectedIrs.dataStatus,
       fmc: selected.position, mode: selected.mode, uncertainty: selected.uncertainty,

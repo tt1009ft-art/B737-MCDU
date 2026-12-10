@@ -54,3 +54,7 @@ PLANのレビューはルート改訂に関連付けた別インデックスで�
 `ui/panels/nav-control-panel.js` から `systems/nav-radio.js` の左右別kHz記録へ入力する。TFR後の選局は `systems/radio.js` が公開DBと照合し、`systems/navigation-system.js` の受信機とFMC Snapshotに渡る。左右の28V供給、パネル、受信機、DMEは `systems/hardware.js` の独立した状態を使う。BITEとMaster Dim/Testは共通時計の経過で表示状態を変更する。NAV STATUSとNDは共通Snapshotを使い、EFIS表示選択とNAV受信設定は独立する。
 
 `systems/nd-bus.js` は地図データと無線偏差を分ける。`display/nd/symbology.js` が表示境界とPOS記号の重なりを判定し、既存のNDレンダラーと空間索引が描画する。元データと単一時計はMCDUと共有する。 [ND-002](ND-002.md) · [EFIS-001](EFIS-001.md) · [NAV-001](NAV-001.md)
+
+## Ver.4.0.2 — Emergency System Logic Correction
+
+`systems/hardware.js` のComponent別電源表とInterface Routingを使用する。両CDUのFMCデータはNORMAL／BOTH ON LでFMC 1、BOTH ON RでFMC 2。ND・DFCS・A/Tの出力ソースは個別に評価（SIMULATED、配線図未照合）。`systems/radio.js` は独立したDME受信状態、測距、手動選局されたVOR/LOCの観測値を提供し、`navigation/radio-fix.js` により位置を演算する。ADIRUとGPS Integrity、測位モード、ANP、NAV STATUSは`systems/navigation-system.js`の共通Snapshotで評価する。既存保存キーを継承しキャッシュ4.10.0に更新。詳細は [Verification Matrix](EMERGENCY_SYSTEM_VERIFICATION.md)。

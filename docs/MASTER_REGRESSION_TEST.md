@@ -28,3 +28,7 @@
 79件すべて通過（失敗・キャンセル・スキップ0件）。ChromiumとWebKitで、iPad縦768×1024、横1024×768、Split View 375×900と320×900それぞれの67登録ページ・109表示についてHOTFIX-001の位置を確認した。UI-002、BITE、Fault Injection、Ver.3.0のデータ移行を回帰確認した。WebKitでは配信元遮断後にキャッシュからFIX INFOと保存状態を復元し、Chromiumではバージョンを切り替えて旧版と新版を分離できることを確認した。
 
 ブラウザー環境: Playwright、Chromium、Linux WebKit。テストコマンド: MCDU_TEST_WEBKIT=1 CHROMIUM_PATH=/usr/bin/chromium node --test --test-concurrency=2 tests/*.test.cjs
+
+## Ver.4.0.2 HOTFIX-002～007
+
+全124件（既存115件と新規9件）が最終的にPASS。実機iPad／SG原本はNOT TESTED。テスト内訳、再試験、近似モデルと残りの照合は [Emergency System Verification](EMERGENCY_SYSTEM_VERIFICATION.md) に記載。

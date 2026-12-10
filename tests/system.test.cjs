@@ -23,7 +23,7 @@ test('power up, dual/single FMC and CDU, source select and independent bus fault
   assert.equal(off.components.fmc1.dataStatus, 'OFF');
   assert.equal(state({ boot: true }).components.cdu.dataStatus, 'TEST');
   const dual = state({ cdu: 'cdu2' });
-  assert.equal(dual.source, 'fmc2');
+  assert.equal(dual.source, 'fmc1');
   assert.equal(dual.components.fmc1.validity && dual.components.fmc2.validity, true);
   const side = state({ faults: { fmc1: true, cdu2: true }, selector: 'BOTH ON R' });
   assert.equal(side.source, 'fmc2');
@@ -55,14 +55,14 @@ test('simulation time pauses and accelerates without discontinuity; track and ve
 test('GPS/ADIRU position estimates, radio ranges and the five modes', () => {
   const position = { lat: 0, lon: 0, alt: 6500, speed: 200, track: 90 };
   const inertial = { lat: 0.05, lon: 0 };
-  const first = { id: 'A', lat: 0, lon: 1 };
-  const second = { id: 'B', lat: 1, lon: 0 };
-  const vor = { id: 'V', lat: 0.3, lon: 0 };
-  const loc = { id: 'LOC', lat: 0, lon: 0.1, bearing: 90 };
+  const first = { id: 'A', lat: 0, lon: 1, frequency: 110.5 };
+  const second = { id: 'B', lat: 1, lon: 0, frequency: 112.5 };
+  const vor = { id: 'V', lat: 0.3, lon: 0, frequency: 113 };
+  const loc = { id: 'LOC', lat: 0, lon: 0.1, bearing: 90, frequency: 110.5 };
   const run = (options = {}, faults = {}, dme = [first, second], corrections = {}) => navSystem.estimate({
     aircraft: { position, gps: position, irs: inertial, irsStatus: 'NAV' },
     hardware: state({ faults }), catalog: { dme, vor: [vor], loc: [loc] },
-    options, drift: { L: 1, R: 0 }, hours: 2, corrections
+    options, drift: { L: 1, R: 0 }, hours: 2, corrections, tuning: { manual: { L: 'VOR/V' } }
   });
   const both = run();
   assert.equal(both.mode, 'ADIRU/GPS');
@@ -71,10 +71,10 @@ test('GPS/ADIRU position estimates, radio ranges and the five modes', () => {
   assert.equal(run({}, { gpsL: true }).mode, 'ADIRU/GPS');
   assert.equal(run({}, { gpsL: true }).channels.gps.L.dataStatus, 'FAIL');
   assert.equal(run({ gps: true }).mode, 'ADIRU/DME/DME');
-  const nearby = { id: 'C', lat: 0.1, lon: 0 };
+  const nearby = { id: 'C', lat: 0.08, lon: 0.04, frequency: 112.5 };
   assert.equal(run({ gps: true }, {}, [first]).mode, 'ADIRU ONLY');
   assert.equal(run({ gps: true, loc: true }, {}, [nearby]).mode, 'ADIRU/DME/VOR');
-  assert.equal(run({ gps: true }, {}, [nearby]).mode, 'ADIRU/DME/LOC');
+  assert.equal(run({ gps: true }, {}, [nearby]).mode, 'ADIRU/DME/VOR');
   const only = run({}, { gpsL: true, gpsR: true, radio: true });
   assert.equal(only.mode, 'ADIRU ONLY');
   assert.ok(only.uncertainty > 2);
