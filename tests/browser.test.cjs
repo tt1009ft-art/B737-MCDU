@@ -435,9 +435,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       if (file === 'sw.js') {
-        res.end(release === 'before' ? worker.replace('4.2.1-hotfix-001', '4.2.0')
-          .replace('// Let the current worker finish serving open pages before activating this release.',
-            'await self.skipWaiting();') : worker);
+        res.end(release === 'before' ? worker.replace('4.2.2-ui-002', '4.2.1-hotfix-001') : worker);
       } else {
         const contents = await fs.readFile(filename);
         if (file === 'index.html') {
@@ -485,7 +483,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   await page.close();
   await observer.waitForFunction(async () => {
     const names = await caches.keys();
-    return names.some(name => name.endsWith(':4.2.1-hotfix-001')) && !names.some(name => name.endsWith(':4.2.0'));
+    return names.some(name => name.endsWith(':4.2.2-ui-002')) && !names.some(name => name.endsWith(':4.2.1-hotfix-001'));
   });
   const updated = await context.newPage();
   await context.setOffline(true);

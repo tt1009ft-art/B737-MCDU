@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const cacheName = cachePrefix + '4.2.1-hotfix-001';
+const cacheName = cachePrefix + '4.2.2-ui-002';
 const files = [
   './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
   './navigation.js', './flight.js', './navigation-pages.js', './terminal-pages.js', './aircraft-panel.js',

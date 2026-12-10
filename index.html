@@ -1,5 +1,44 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111315"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>B737 MCDU Simulator Ver.4.0.1</title><style>
-*{box-sizing:border-box}body{background:#111315;color:#ddd;font:14px Arial;margin:0;padding:16px 5px;touch-action:manipulation}.unit{max-width:510px;margin:auto;padding:17px 13px 22px;background:linear-gradient(115deg,#535653,#303330 24%,#3d403d 70%,#272a27);border:3px solid #202220;border-radius:13px;box-shadow:inset 2px 2px 3px #777,inset -3px -3px 4px #141514,0 8px 15px #000;position:relative}button{color:#e7e7db;font-weight:600;cursor:pointer;touch-action:manipulation;user-select:none;background:linear-gradient(145deg,#454743,#282a27 40%,#1e201e);border:1px solid #101110;border-top-color:#73766e;border-left-color:#60625c;border-radius:5px;box-shadow:0 3px 0 #111,0 4px 4px #151515,inset 0 0 0 1px #333;min-height:36px;padding:3px;line-height:1.05;text-shadow:0 1px 2px #000}button:active{transform:translateY(3px);box-shadow:inset 0 2px 5px #000}.screw{position:absolute;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,#8b8c83,#343731 45%,#77796f);color:#151713;text-align:center}
+*{box-sizing:border-box}body{background:#111315;color:#ddd;font:14px Arial;margin:0;padding:16px 5px;touch-action:manipulation}button{color:#e7e7db;font-weight:600;cursor:pointer;touch-action:manipulation;user-select:none;background:linear-gradient(145deg,#454743,#282a27 40%,#1e201e);border:1px solid #101110;border-top-color:#73766e;border-left-color:#60625c;border-radius:5px;box-shadow:0 3px 0 #111,0 4px 4px #151515,inset 0 0 0 1px #333;min-height:36px;padding:3px;line-height:1.05;text-shadow:0 1px 2px #000}button:active{transform:translateY(3px);box-shadow:inset 0 2px 5px #000}
+:root{
+  --cdu-enclosure:#718894;
+  --cdu-shadow:#405761;
+  --cdu-highlight:#91a6af;
+  --cdu-key-surface:#121f25;
+  --cdu-key-border:#a7b8bd;
+  --cdu-key-text:#e8eeee;
+  --cdu-display-bg:#030a08;
+  --cdu-lsk-surface:#17262d;
+  --cdu-lsk-marking:#d0dbde;
+}
+.unit{
+  --cdu-key-gap:7px;
+  /* Eight rows and seven gaps fit the original 428px key deck. */
+  --cdu-key-height:calc((428px - 7 * var(--cdu-key-gap)) / 8);
+  --cdu-brt-size:clamp(22px,6vw,30px);
+  max-width:510px;
+  margin:auto;
+  padding:17px 13px 22px;
+  position:relative;
+  background:
+    linear-gradient(110deg,#bfd1da45,transparent 36%,#182d382e),
+    repeating-linear-gradient(0deg,#dbe8eb0c 0 1px,transparent 1px 3px),
+    linear-gradient(155deg,var(--cdu-highlight),var(--cdu-enclosure) 38%,var(--cdu-shadow));
+  border:3px solid #344b55;
+  border-radius:13px;
+  box-shadow:inset 2px 2px 3px #c0d0d6,inset -3px -3px 5px #293f4a,0 8px 15px #000;
+}
+.unit button{
+  color:var(--cdu-key-text);
+  background:linear-gradient(155deg,#31434b,var(--cdu-key-surface) 43%,#0b151a);
+  border-color:#536973;
+  border-top-color:var(--cdu-key-border);
+  border-left-color:var(--cdu-key-border);
+  box-shadow:0 3px 0 #263b44,0 4px 4px #162830c4,inset 0 0 0 1px #09171f;
+}
+.unit button:active{box-shadow:inset 0 2px 5px #000}
+.unit button:focus-visible,.brt-recess:focus-within{outline:2px solid #f9f8da;outline-offset:2px}
+.screw{position:absolute;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,var(--cdu-highlight),#3a515d 50%,#849ca7);color:#1d3139;text-align:center;box-shadow:0 1px 2px #243d48}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .upper{
   --cdu-line-height:17px;
@@ -16,16 +55,38 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 .lsks,.cdu-display-grid{display:grid;grid-template-rows:var(--cdu-rows)}
 .lsks{padding-block:calc(var(--cdu-bezel-inset) + var(--cdu-screen-inset))}
-.lsks>button{min-height:20px;height:24px;align-self:center}
+.unit .lsks>button{
+  min-height:20px;
+  height:24px;
+  align-self:center;
+  position:relative;
+  isolation:isolate;
+  color:var(--cdu-lsk-marking);
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+.lsks>button::before{
+  content:"";
+  position:absolute;
+  inset:2px -1px;
+  z-index:-1;
+  border:1px solid #637b86;
+  border-top-color:var(--cdu-key-border);
+  border-radius:4px;
+  background:linear-gradient(150deg,#34484f,var(--cdu-lsk-surface) 65%,#0c181e);
+  box-shadow:0 2px 0 #29404b,0 3px 3px #152933,inset 0 -1px 2px #0b161a;
+}
+.lsks>button:active::before{box-shadow:inset 0 2px 4px #030b10}
 .lsks>button:nth-child(1){grid-row:3}
 .lsks>button:nth-child(2){grid-row:5}
 .lsks>button:nth-child(3){grid-row:7}
 .lsks>button:nth-child(4){grid-row:9}
 .lsks>button:nth-child(5){grid-row:11}
 .lsks>button:nth-child(6){grid-row:13}
-.bezel{container-type:inline-size;background:linear-gradient(135deg,#141614,#555951);padding:var(--cdu-bezel-inset);border-radius:9px;box-shadow:inset 2px 3px 6px #000,0 1px 1px #777}
+.bezel{container-type:inline-size;background:linear-gradient(135deg,#19292f,#516773);padding:var(--cdu-bezel-inset);border-radius:9px;box-shadow:inset 2px 3px 6px #000,0 1px 1px var(--cdu-highlight)}
 .screen{
-  background:radial-gradient(ellipse at center,#0d1712,#020604 85%);
+  background:linear-gradient(150deg,#96aead0f,transparent 35%),radial-gradient(ellipse at center,#0d1712,var(--cdu-display-bg) 85%);
   border-radius:5px;
   padding:var(--cdu-screen-inset) 7px;
   height:calc(var(--cdu-line-count) * var(--cdu-line-height) + 2 * var(--cdu-screen-inset));
@@ -54,7 +115,103 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   overflow:hidden;
 }
 .display-blank>*{visibility:hidden}
-.ann{display:flex;justify-content:space-between;padding:10px 6px 6px;font-size:10px;color:#20221f;font-weight:bold}.on{color:#f9f8da!important;text-shadow:0 0 7px #ffffb0}.func{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:9px}.func button{font-size:10px;white-space:pre-line}.keyboard{display:grid;grid-template-columns:3fr 5fr;gap:16px;margin-top:16px}.nums,.letters{display:grid;gap:7px}.nums{grid-template-columns:repeat(3,1fr);align-content:end}.nums button{border-radius:50%;aspect-ratio:1;font-size:18px}.letters{grid-template-columns:repeat(5,1fr)}.letters button{font-size:16px}.letters .special{font-size:10px}.execbar{height:5px;width:80%;margin:0 auto 5px;background:#151a12}.execbar.on{background:#f7f4a1;box-shadow:0 0 7px #e5ed87}.backlit button{color:#e5f5db;text-shadow:0 0 5px #a6e4a4}.controls{max-width:510px;margin:16px auto;padding:12px;background:#222725;border-radius:8px;font-size:12px}select{width:100%;background:#121715;color:#eee;border:1px solid #626a64;padding:9px;margin:5px 0 10px}label{display:block;margin-top:8px}.du{height:90px;border:5px solid #454944;border-radius:5px;background:#050a07;display:grid;place-items:center;font:12px monospace}.foot{text-align:center;font-size:10px;color:#a8b0aa}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.ann{
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr) 24px;
+  grid-template-areas:"fail offset message";
+  gap:6px;
+  padding:10px 0 6px;
+  font-size:10px;
+  font-weight:bold;
+  color:#273d47;
+  text-align:center;
+}
+#fail{grid-area:fail}
+#msg{grid-area:message}
+#ofst{grid-area:offset}
+.on{color:#f9f8da!important;text-shadow:0 0 7px #ffffb0}
+
+.keypad{display:grid;gap:var(--cdu-key-gap);margin-top:9px}
+.func,.keyboard,.nums,.letters{display:grid;gap:var(--cdu-key-gap)}
+.func{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,var(--cdu-key-height))}
+.keyboard{
+  grid-template-columns:minmax(0,3fr) minmax(0,5fr);
+  grid-template-rows:repeat(6,var(--cdu-key-height));
+  column-gap:clamp(7px,2.5vw,12px);
+}
+.func button,.func-lower button{
+  min-width:0;
+  padding:2px;
+  font-size:clamp(9px,2.3vw,10px);
+  white-space:pre-line;
+}
+.func-lower{
+  display:grid;
+  gap:var(--cdu-key-gap);
+  grid-column:1;
+  grid-row:1 / 3;
+  grid-template:repeat(2,var(--cdu-key-height)) / repeat(2,minmax(0,1fr));
+}
+.nums{
+  grid-column:1;
+  grid-row:3 / 7;
+  grid-template:repeat(4,var(--cdu-key-height)) / repeat(3,minmax(0,1fr));
+  justify-items:center;
+  align-items:end;
+}
+.nums button{
+  border-radius:50%;
+  aspect-ratio:1;
+  width:100%;
+  max-width:var(--cdu-key-height);
+  min-height:0;
+  font-size:clamp(13px,4vw,18px);
+}
+.letters{
+  grid-column:2;
+  grid-row:1 / 7;
+  grid-template:repeat(6,var(--cdu-key-height)) / repeat(5,minmax(0,1fr));
+}
+.letters button{font-size:clamp(13px,3.5vw,16px);min-width:0}
+.letters .special{font-size:clamp(9px,2.3vw,10px)}
+.execbar{height:5px;width:80%;margin:0 auto 5px;background:#101d22;border-radius:1px}
+.execbar.on{background:#f7f4a1;box-shadow:0 0 7px #e5ed87}
+.unit.backlit button{color:#e5f5db;text-shadow:0 0 5px #a6e4a4}
+
+.brt-control{
+  display:grid;
+  grid-template-rows:minmax(0,1fr) 14px;
+  justify-items:center;
+  min-width:0;
+}
+.brt-recess{
+  display:grid;
+  place-items:center;
+  position:relative;
+  width:min(100%,42px);
+  border-radius:50%;
+}
+.brt-cap{
+  width:var(--cdu-brt-size);
+  aspect-ratio:1;
+  position:relative;
+  border-radius:50%;
+  background:radial-gradient(circle at 39% 28%,#e2e9e9,#a5b2b8 65%,#71838c);
+  border:1px solid #e1e9ea;
+  box-shadow:0 0 0 2px #1c2e35,0 0 0 3px #4b616b,0 3px 4px 3px #1c2a32;
+}
+.brt-mark{position:absolute;inset:0;transform:rotate(var(--cdu-brt-angle,135deg))}
+.brt-mark::before{content:"";position:absolute;top:3px;left:calc(50% - 1px);width:2px;height:25%;background:#354854;border-radius:1px}
+#brt{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.unit .brt-toggle{
+  min-height:0;
+  width:min(100%,42px);
+  border:0;
+  border-radius:2px;
+  background:none;
+  box-shadow:none;
+}
+.controls{max-width:510px;margin:16px auto;padding:12px;background:#222725;border-radius:8px;font-size:12px}select{width:100%;background:#121715;color:#eee;border:1px solid #626a64;padding:9px;margin:5px 0 10px}label{display:block;margin-top:8px}.du{height:90px;border:5px solid #454944;border-radius:5px;background:#050a07;display:grid;place-items:center;font:12px monospace}.foot{text-align:center;font-size:10px;color:#a8b0aa}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 
 .flight-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:4px 10px}
 .flight-fields input{display:block;width:100%;padding:8px;color:#eee;background:#121715;border:1px solid #626a64;font-size:16px}
@@ -64,7 +221,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .flight-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
 .flight-actions label{margin:0}
 #sim-feedback{min-height:1.2em}
-</style></head><body><div class="unit" id="unit"><span class="screw" style="top:7px;left:7px">−</span><span class="screw" style="top:7px;right:7px">−</span><div class="upper"><div class="lsks" id="l"></div><div class="bezel"><div class="screen cdu-display-grid" id="display"></div></div><div class="lsks" id="r"></div></div><div class="ann"><span id="fail">FAIL</span><span id="msg">MSG</span><span id="ofst">OFST</span></div><div class="func" id="f"></div><div class="keyboard"><div class="nums" id="n"></div><div class="letters" id="a"></div></div><div style="text-align:right;margin-top:18px">BRT <input id="brt" type="range" min="15" max="100" value="100" style="width:75px"></div><span class="screw" style="bottom:7px;left:7px">−</span><span class="screw" style="bottom:7px;right:7px">−</span></div><div class="controls"><b>TRAINING CONTROL · V4.0.1 PWA</b> <button id="reset">RESET</button><pre id="status"></pre><button id="power">POWER OFF</button> <button id="cycle">POWER CYCLE</button><label><input type="checkbox" id="night"> Key Backlight</label><label>FMC Source Select Switch</label><select id="source"><option>NORMAL</option><option>BOTH ON L</option><option>BOTH ON R</option></select><label for="cdu-source">CDU Select</label><select id="cdu-source"><option value="cdu">CDU 1</option><option value="cdu2">CDU 2</option></select><label>Fault Injection</label><select id="fault"><option value="normal">NORMAL — NO FAULT</option><option value="fmc1">FMC 1 FAIL</option><option value="fmc2">FMC 2 FAIL</option><option value="cdu">MCDU FAIL</option><option value="deu">DEU 1 FAULT</option><option value="du">CAPT OUTBD DU FAULT</option></select><details><summary>Independent Fault Injection</summary>
+</style></head><body><div class="unit" id="unit"><span class="screw" style="top:7px;left:7px">−</span><span class="screw" style="top:7px;right:7px">−</span><div class="upper"><div class="lsks" id="l"></div><div class="bezel"><div class="screen cdu-display-grid" id="display"></div></div><div class="lsks" id="r"></div></div><div class="ann"><span id="fail">FAIL</span><span id="ofst">OFST</span><span id="msg">MSG</span></div>
+<div class="keypad">
+  <div class="func" id="f"></div>
+  <div class="keyboard">
+    <div class="func-lower" id="f-lower"></div>
+    <div class="nums" id="n"></div>
+    <div class="letters" id="a"></div>
+  </div>
+</div>
+<template id="brt-control">
+  <div class="brt-control">
+    <div class="brt-recess">
+      <span class="brt-cap" aria-hidden="true"><span class="brt-mark"></span></span>
+      <input id="brt" type="range" min="15" max="100" value="100" aria-label="CDU brightness">
+    </div>
+    <button class="brt-toggle" id="brt-toggle" type="button">BRT</button>
+  </div>
+</template><span class="screw" style="bottom:7px;left:7px">−</span><span class="screw" style="bottom:7px;right:7px">−</span></div><div class="controls"><b>TRAINING CONTROL · V4.0.1 PWA</b> <button id="reset">RESET</button><pre id="status"></pre><button id="power">POWER OFF</button> <button id="cycle">POWER CYCLE</button><label><input type="checkbox" id="night"> Key Backlight</label><label>FMC Source Select Switch</label><select id="source"><option>NORMAL</option><option>BOTH ON L</option><option>BOTH ON R</option></select><label for="cdu-source">CDU Select</label><select id="cdu-source"><option value="cdu">CDU 1</option><option value="cdu2">CDU 2</option></select><label>Fault Injection</label><select id="fault"><option value="normal">NORMAL — NO FAULT</option><option value="fmc1">FMC 1 FAIL</option><option value="fmc2">FMC 2 FAIL</option><option value="cdu">MCDU FAIL</option><option value="deu">DEU 1 FAULT</option><option value="du">CAPT OUTBD DU FAULT</option></select><details><summary>Independent Fault Injection</summary>
 <div id="system-faults"></div>
 <label>ADIRU L drift (NM/h)<input type="number" id="drift-L" min="0" max="20" step="any"></label>
 <label>ADIRU R drift (NM/h)<input type="number" id="drift-R" min="0" max="20" step="any"></label>

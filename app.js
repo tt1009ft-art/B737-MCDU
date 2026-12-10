@@ -564,18 +564,27 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     button('l', '—', () => lsk(i, 0)).setAttribute('aria-label', 'LSK ' + (i + 1) + 'L');
     button('r', '—', () => lsk(i, 1)).setAttribute('aria-label', 'LSK ' + (i + 1) + 'R');
   }
-  for (const name of ['INIT REF','RTE','CLB','CRZ','DES','BRT','MENU','LEGS','DEP ARR','HOLD','PROG','EXEC','N1 LIMIT','FIX','PREV PAGE','NEXT PAGE']) {
-    const element = button('f', name.replace(' ', '\n'), () => {
-      if (name !== 'BRT') { key(name); return; }
-      $('brt').value = $('brt').value === '100' ? 50 : 100;
-      $('brt').oninput();
-    });
+  function renderFunctionKey(parent, name) {
+    if (name === 'BRT') {
+      $(parent).append($('brt-control').content.cloneNode(true));
+      return;
+    }
+    const element = button(parent, name.replace(' ', '\n'), () => key(name));
     if (name === 'EXEC') {
       const bar = document.createElement('div');
       bar.id = 'execbar';
       bar.className = 'execbar';
       element.prepend(bar);
     }
+  }
+  for (const name of [
+    'INIT REF', 'RTE', 'CLB', 'CRZ', 'DES', 'BRT',
+    'MENU', 'LEGS', 'DEP ARR', 'HOLD', 'PROG', 'EXEC'
+  ]) {
+    renderFunctionKey('f', name);
+  }
+  for (const name of ['N1 LIMIT', 'FIX', 'PREV PAGE', 'NEXT PAGE']) {
+    renderFunctionKey('f-lower', name);
   }
   for (const name of [...'123456789.0', '+/-']) button('n', name, () => key(name));
   for (const name of [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'SP', 'DEL', '/', 'CLR']) {
@@ -648,7 +657,19 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   $('power').onclick = () => power ? off() : on();
   $('cycle').onclick = () => { off(); on(); };
-  $('brt').oninput = () => { $('display').style.opacity = $('brt').value / 100; };
+  const brightness = $('brt');
+  function updateBrightness() {
+    const value = brightness.valueAsNumber;
+    const range = (value - Number(brightness.min)) / (Number(brightness.max) - Number(brightness.min));
+    $('display').style.opacity = value / 100;
+    brightness.parentElement.style.setProperty('--cdu-brt-angle', (range * 270 - 135) + 'deg');
+  }
+  brightness.addEventListener('input', updateBrightness);
+  $('brt-toggle').onclick = () => {
+    brightness.value = brightness.value === '100' ? 50 : 100;
+    updateBrightness();
+  };
+  updateBrightness();
   $('night').onchange = () => $('unit').classList.toggle('backlit', $('night').checked);
   $('state').parentElement.addEventListener('toggle', () => draw(false));
   $('fault').onchange = () => {
