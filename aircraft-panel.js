@@ -119,6 +119,10 @@
     gps.addEventListener('change', () => setGps(gps.checked));
     el('nav-source').textContent = `OurAirports · ${data.updated} UTC · ${data.airports.toLocaleString()} airports (${data.iataAirports.toLocaleString()} with IATA) · ${data.navaids.toLocaleString()} navaids`;
 
+    const terminal = window.MCDU_TERMINAL_DATA;
+    el('terminal-source').textContent =
+      `Runways: OurAirports ${terminal.runwaysUpdated} UTC · US ILS/SID/STAR: FAA NASR ${terminal.faaEffective}`;
+
     sync();
     return { refresh, sync };
   }

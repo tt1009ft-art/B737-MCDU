@@ -49,8 +49,8 @@
 
   function makeDatabase(points) {
     const index = new Map();
-    for (const [name, lat, lon, type, icao = '', iata = ''] of points) {
-      const point = { name, lat, lon, type, icao, iata };
+    for (const [name, lat, lon, type, icao = '', iata = '', airportRef = null] of points) {
+      const point = { name, lat, lon, type, icao, iata, airportRef };
       for (const code of identifiers(point)) {
         if (!index.has(code)) index.set(code, []);
         index.get(code).push(point);

@@ -1,5 +1,5 @@
 
-(()=>{const $=id=>document.getElementById(id),copy=x=>JSON.parse(JSON.stringify(x)),newRoute=()=>({legs:[]});let page='MENU',scratch='',err='',power=true,boot=false,sub='',armed=false,token=0,result='',lp=0,rp=0;
+(()=>{const $=id=>document.getElementById(id),copy=x=>JSON.parse(JSON.stringify(x)),newRoute=()=>({legs:[]});let page='MENU',scratch='',err='',power=true,boot=false,sub='',armed=false,token=0,result='',lp=0,rp=0,terminalPage=0;
 const navigation=window.McduNavigation,flightModel=window.McduFlight,navPages=window.McduNavigationPages;
 const navigationData=window.MCDU_NAV_DATA,database=flightModel.makeDatabase(navigationData.points);
 let panel;
@@ -10,7 +10,11 @@ function readAircraft(now=Date.now()){
  return {...flightModel.readFlight(db.sim,now,{powered:power,fmcAvailable:!boot&&available()}),gpsEnabled:db.sim.gps};
 }
 function copyPosition(point){return point?navigation.coordinateParts(point).join(''):''}
-function rows(){
+function terminalView(){
+ return window.McduTerminalPages.render(page,{route:R(),database,position:readAircraft().position,pageIndex:terminalPage},{F,T,L,A,P});
+}
+function rows(terminal=terminalView()){
+ if(terminal)return terminal.rows;
  let r=R();
  const now=Date.now();
  const flightRows=navPages.render(page,{route:r,database,flight:db.sim,stored:db,snapshot:readAircraft(now),
@@ -24,8 +28,6 @@ case'N1 LIMIT':return P([F('SEL/OAT','perf','oat'),T('N1','NOT CALC')],[A('<TO',
 case'TAKEOFF REF':return P([F('FLAPS','perf','flaps','□□','flaps'),F('V1','perf','v1','---','speed')],[null,F('VR','perf','vr','---','speed')],[F('CG','perf','cg','--.-%','cg'),F('V2','perf','v2','---','speed')],[T('TRIM','NOT CALC')],[],[L('<INDEX','INIT/REF INDEX')]);
 case'APPROACH REF':return P([T('GROSS WT',db.perf.gw||'-----'),T('FLAP/SPD','NOT CALC')],[],[],[],[],[L('<INDEX','INIT/REF INDEX')]);
 case'DEP/ARR INDEX':return P([L('<'+(r.origin||'DEP'),'DEPARTURES'),L((r.dest||'ARR')+'>','ARRIVALS')],[],[],[],[],[L('<ROUTE','RTE 1')]);
-case'DEPARTURES':return P([F('RUNWAY','route','rwy','-----','rwy'),F('SID (DEMO)','route','sid')],[],[],[],[],[L('<INDEX','DEP/ARR INDEX')]);
-case'ARRIVALS':return P([F('STAR (DEMO)','route','star'),F('APPROACH','route','app')],[],[],[],[],[L('<INDEX','DEP/ARR INDEX')]);
 case'CLB':case'CRZ':case'DES':return P([F('CRZ ALT','perf','alt','-----','alt')],[F('TGT SPD','perf',page+'spd','---','speed')],[],[],[],[L('<PERF INIT','PERF INIT')]);
 case'HOLD':return P([F('HOLD AT','hold','name','-----','wp')],[F('INBD CRS','hold','course','---','course')],[A('<TURN '+(db.hold.turn||'R'),'turn')]);
 case'ACARS':case'DFDAU':return P([T('','OFFLINE / NOT IMPLEMENTED')],[],[],[],[],[L('<MENU','MENU')]);
@@ -39,8 +41,8 @@ case'DU OPTICAL TEST':return P(...['red','green','blue','stripe'].map(x=>[A('<'+
 case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T('TEST RESULT',result||'READY')],[],[],[L('<INDEX','GROUND TESTS')]);default:return P()}}
 function val(c){if(!c)return '';if(!c.obj)return c.v||'';return String((c.obj==='route'?R()[c.key]:c.obj==='leg'?R().legs[c.key]?.name:c.obj==='constraint'?R().legs[c.key]?.constraint:db[c.obj][c.key])||c.blank)}
 function line(a,b,small=false){let e=document.createElement('div');e.className='line'+(small?' small':'');for(let v of [a,b]){let t=document.createElement('span');t.textContent=v||'';e.append(t)}return e}
-function draw(persist=true){let e=$('display');e.replaceChildren();if(power&&boot&&fault()!=='cdu')e.append(line('SELF TEST',''));else if(live()){let title=['RTE 1','RTE 2','LEGS'].includes(page)?(db.draft?'MOD ':db.active?'ACT ':'')+page:page;e.append(line(title,page==='RTE 1'?'1/'+(2+Math.floor(R().legs.length/5)):page==='RTE 2'?(rp+2)+'/'+(2+Math.floor(R().legs.length/5)):page==='LEGS'?(lp+1)+'/'+(1+Math.floor(R().legs.length/5)):'1/1'));for(let r of rows()){let d=document.createElement('div');d.className='drow';d.append(line(r[0]?.label,r[1]?.label,true),line(val(r[0]),val(r[1])));e.append(d)}let s=document.createElement('div');s.className='scratch';s.textContent=err||scratch;e.append(s)}$('msg').className=power&&(boot||err)?'on':'';$('fail').className=power&&boot?'on':'';$('ofst').className=power&&boot?'on':'';$('execbar').className='execbar'+(power&&(boot||armed)?' on':'');$('status').textContent=['fmc1','fmc2','cdu'].map(k=>k.toUpperCase()+': '+(!power?'OFF':boot?'TEST':fault()===k?'FAIL':'OK')).join('   ');$('warning').textContent=power&&(!available()||fault()===secondary()&&$('source').value==='NORMAL')?'FMC WARNING (SIM)':'';$('power').textContent=power?'POWER OFF':'POWER ON';$('state').textContent=JSON.stringify({primary:primary(),sub,armed,...db},null,2);panel?.refresh();if(persist)save()}
-function go(x){token++;page=x;err='';result='';if(x==='RTE 1')rp=0;if(x==='LEGS')lp=0;if(['CDS','ACARS','DFDAU'].includes(x))sub=x;draw()}
+function draw(persist=true){const terminal=terminalView();let e=$('display');e.replaceChildren();if(power&&boot&&fault()!=='cdu')e.append(line('SELF TEST',''));else if(live()){let title=['RTE 1','RTE 2','LEGS'].includes(page)?(db.draft?'MOD ':db.active?'ACT ':'')+page:page;e.append(line(title,terminal?terminal.indicator:page==='RTE 1'?'1/'+(2+Math.floor(R().legs.length/5)):page==='RTE 2'?(rp+2)+'/'+(2+Math.floor(R().legs.length/5)):page==='LEGS'?(lp+1)+'/'+(1+Math.floor(R().legs.length/5)):'1/1'));for(let r of rows(terminal)){let d=document.createElement('div');d.className='drow';d.append(line(r[0]?.label,r[1]?.label,true),line(val(r[0]),val(r[1])));e.append(d)}let s=document.createElement('div');s.className='scratch';s.textContent=err||scratch;e.append(s)}$('msg').className=power&&(boot||err)?'on':'';$('fail').className=power&&boot?'on':'';$('ofst').className=power&&boot?'on':'';$('execbar').className='execbar'+(power&&(boot||armed)?' on':'');$('status').textContent=['fmc1','fmc2','cdu'].map(k=>k.toUpperCase()+': '+(!power?'OFF':boot?'TEST':fault()===k?'FAIL':'OK')).join('   ');$('warning').textContent=power&&(!available()||fault()===secondary()&&$('source').value==='NORMAL')?'FMC WARNING (SIM)':'';$('power').textContent=power?'POWER OFF':'POWER ON';$('state').textContent=JSON.stringify({primary:primary(),sub,armed,...db},null,2);panel?.refresh();if(persist)save()}
+function go(x){token++;page=x;terminalPage=0;err='';result='';if(x==='RTE 1')rp=0;if(x==='LEGS')lp=0;if(['CDS','ACARS','DFDAU'].includes(x))sub=x;draw()}
 function connect(){if(!available()){err='FMC NOT AVAILABLE';draw();return}sub='FMC';go('IDENT');if(fault()===secondary())err='SINGLE FMC OPERATION';draw()}
 function valid(c,v){let n=Number(v),num=/^\d+(\.\d+)?$/.test(v);switch(c.type){case'airport':return /^[A-Z]{3,4}$/.test(v);case'wp':return /^[A-Z0-9]{2,7}$/.test(v);case'rwy':return /^(0[1-9]|[12]\d|3[0-6])[LRC]?$/.test(v);case'weight':return num&&n>0&&n<100;case'reserve':return num&&n>=0&&n<30;case'ci':return /^\d+$/.test(v)&&n<=999;case'alt':return /^(FL\d{2,3}|\d{3,5})$/.test(v);case'speed':return /^\d{2,3}$/.test(v)&&n>0&&n<=400;case'flaps':return ['1','5','10','15','25'].includes(v);case'cg':return num&&n>0&&n<100;case'course':return /^\d{1,3}$/.test(v)&&n<=360;case'constraint':return /^(\d{2,3})?\/(FL\d{2,3}|\d{3,5})[AB]?$/.test(v);case'wind':return /^\d{3}\/\d{1,3}$/.test(v);case'temp':return /^-?\d{1,2}$/.test(v);case'irs':return !!navigation.readCoordinate(v);case'radial':return !!navPages.parseRadial(v);default:return v.length<=24}}
 function write(c,v,del){if(['route','leg','constraint'].includes(c.obj)){if(c.obj==='leg'&&(c.key>R().legs.length||del&&c.key===R().legs.length)||c.obj==='constraint'&&!R().legs[c.key])return false;if(db.active&&!db.draft)db.draft=copy(db.active);if(db.active)armed=true;let r=R();if(c.obj==='route')r[c.key]=del?'':v;else if(c.obj==='leg'){if(del)r.legs.splice(c.key,1);else if(r.legs[c.key])r.legs[c.key].name=v;else r.legs.push({name:v,via:'DIRECT',constraint:''})}else r.legs[c.key].constraint=del?'':v}else{if(del)delete db[c.obj][c.key];else db[c.obj][c.key]=v;
@@ -48,6 +50,11 @@ function write(c,v,del){if(['route','leg','constraint'].includes(c.obj)){if(c.ob
  if(c.obj==='perf'&&!del){if(c.key==='zfw')db.perf.gw=(Number(v)+5).toFixed(1);if(c.key==='gw'&&Number(v)>5)db.perf.zfw=(Number(v)-5).toFixed(1)}}log('SET '+c.obj+'.'+c.key);return true}
 function lsk(i,j){if(!live())return;if(err){err='';draw();return}let c=rows()[i][j];if(!c)return;if(c.to){if(c.to==='GROUND TESTS'&&!ground()){err='TEST INHIBITED';draw();return}go(c.to);return}if(c.obj){if(!scratch){let v=val(c);scratch=v===c.blank?'':v}else if((scratch==='DELETE'||valid(c,scratch))&&write(c,scratch,scratch==='DELETE'))scratch='';else err='INVALID ENTRY'}else switch(c.action){case'connect':connect();return;case'gps':scratch=copyPosition(readAircraft().gps);break;
  case'ref':scratch=copyPosition(database.find(db.pos.ref,readAircraft().position,true));break;
+ case'terminal-choice':
+   write({obj:'route',key:c.arg.field},c.arg.value,false);
+   scratch='';
+   go(c.arg.section);
+   return;
  case'sequence':db.sim.sequence++;log('NEXT LEG');break;case'activate':if(!R().origin||!R().dest)err='ENTER ORIGIN/DEST';else{db.draft=copy(R());armed=true}break;case'erase':db.draft=null;armed=false;break;case'mode':db.perf.mode=c.arg;break;case'turn':db.hold.turn=db.hold.turn==='L'?'R':'L';break;case'optical':if(!ground()){err='TEST INHIBITED';break}result=c.arg.toUpperCase();$('du').textContent='';$('du').style.background=c.arg==='stripe'?'repeating-linear-gradient(90deg,white 0 10px,black 10px 20px)':c.arg;break;case'test':if(!ground()){err='TEST INHIBITED';break}if(result==='IN PROGRESS')break;result='IN PROGRESS';let t=++token;setTimeout(()=>{if(t!==token||!live())return;result=(page==='DU LOOP TEST'&&fault()==='du'||page==='DEU SELF-TEST'&&fault()==='deu')?'FAIL (SIM)':'PASS (SIM)';log(page+' '+result);draw()},1800);break}draw()}
 function executeRoute(){
  if(!armed||!db.draft||!available())return;
@@ -64,7 +71,11 @@ function executeRoute(){
  log('EXEC');
 }
 const fn={'INIT REF':'INIT/REF INDEX','RTE':'RTE 1','CLB':'CLB','CRZ':'CRZ','DES':'DES','LEGS':'LEGS','DEP ARR':'DEP/ARR INDEX','HOLD':'HOLD','PROG':'PROGRESS','N1 LIMIT':'N1 LIMIT','FIX':'FIX INFO'};
-function key(k){if(!live())return;if(k==='MENU'){go('MENU');return}if(fn[k]){if(!available()){err='FMC NOT AVAILABLE';draw();return}if(sub!=='FMC'){connect();return}go(fn[k]);return}if(k==='EXEC'){executeRoute()}else if(k==='NEXT PAGE'||k==='PREV PAGE'){let d=k==='NEXT PAGE'?1:-1;if(page==='RTE 1'&&d===1)go('RTE 2');else if(page==='RTE 2'){if(d===-1&&rp===0)go('RTE 1');else rp=Math.max(0,Math.min(Math.floor(R().legs.length/5),rp+d))}else if(page==='LEGS')lp=Math.max(0,Math.min(Math.floor(R().legs.length/5),lp+d))}else if(k==='CLR'){if(err)err='';else scratch=scratch==='DELETE'?'':scratch.slice(0,-1)}else if(k==='DEL'){scratch='DELETE';err=''}else{err='';if(scratch==='DELETE')scratch='';if(k==='+/-')scratch=scratch.startsWith('-')?scratch.slice(1):'-'+scratch;else if(scratch.length<24)scratch+=k==='SP'?' ':k}draw()}
+function key(k){if(!live())return;if(k==='MENU'){go('MENU');return}if(fn[k]){if(!available()){err='FMC NOT AVAILABLE';draw();return}if(sub!=='FMC'){connect();return}go(fn[k]);return}if(k==='EXEC'){executeRoute()}else if(k==='NEXT PAGE'||k==='PREV PAGE'){let d=k==='NEXT PAGE'?1:-1;if(page==='RTE 1'&&d===1)go('RTE 2');else if(page==='RTE 2'){if(d===-1&&rp===0)go('RTE 1');else rp=Math.max(0,Math.min(Math.floor(R().legs.length/5),rp+d))}else if(page==='LEGS')lp=Math.max(0,Math.min(Math.floor(R().legs.length/5),lp+d))
+ else {
+   const terminal=terminalView();
+   if(terminal)terminalPage=Math.max(0,Math.min(terminal.total-1,terminalPage+d));
+ }}else if(k==='CLR'){if(err)err='';else scratch=scratch==='DELETE'?'':scratch.slice(0,-1)}else if(k==='DEL'){scratch='DELETE';err=''}else{err='';if(scratch==='DELETE')scratch='';if(k==='+/-')scratch=scratch.startsWith('-')?scratch.slice(1):'-'+scratch;else if(scratch.length<24)scratch+=k==='SP'?' ':k}draw()}
 function b(parent,label,cb){let x=document.createElement('button');x.textContent=label;x.onclick=cb;$(parent).append(x);return x}for(let i=0;i<6;i++){b('l','—',()=>lsk(i,0)).setAttribute('aria-label','LSK '+(i+1)+'L');b('r','—',()=>lsk(i,1)).setAttribute('aria-label','LSK '+(i+1)+'R')}
 ['INIT REF','RTE','CLB','CRZ','DES','BRT','MENU','LEGS','DEP ARR','HOLD','PROG','EXEC','N1 LIMIT','FIX','PREV PAGE','NEXT PAGE'].forEach(k=>{let x=b('f',k.replace(' ','\n'),()=>{if(k==='BRT'){$('brt').value=$('brt').value==='100'?50:100;$('brt').oninput()}else key(k)});if(k==='EXEC'){let a=document.createElement('div');a.id='execbar';a.className='execbar';x.prepend(a)}});
 '123456789.0'.split('').concat('+/-').forEach(k=>b('n',k,()=>key(k)));'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').concat(['SP','DEL','/','CLR']).forEach(k=>{let x=b('a',k,()=>key(k));if(k.length>1)x.className='special'});

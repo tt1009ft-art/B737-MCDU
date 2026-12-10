@@ -152,6 +152,45 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await lsk(page, 2, 'L');
     await enter(page, 'OCA', 2, 'L');
     await textOnScreen(page, '---- / OCA');
+
+    // These catalogs and their route selections must work without network access.
+    await key(page, 'DEP ARR');
+    await lsk(page, 1, 'L');
+    await lsk(page, 2, 'L');
+    await textOnScreen(page, 'DEP RUNWAYS');
+    await textOnScreen(page, '8202 FT');
+    await key(page, 'NEXT PAGE');
+    await textOnScreen(page, '34R');
+
+    await key(page, 'RTE');
+    await enter(page, 'SFO', 1, 'L');
+    await key(page, 'DEP ARR');
+    await lsk(page, 1, 'L');
+    await lsk(page, 2, 'R');
+    await textOnScreen(page, 'CIITY3');
+    await lsk(page, 1, 'L');
+    await lsk(page, 4, 'R');
+    await textOnScreen(page, 'DEDHD');
+    await key(page, 'NEXT PAGE');
+    await textOnScreen(page, 'TIPRE');
+
+    await key(page, 'DEP ARR');
+    await lsk(page, 1, 'R');
+    await lsk(page, 2, 'R');
+    await textOnScreen(page, 'CAMRN5');
+    await lsk(page, 1, 'L');
+    await lsk(page, 2, 'L');
+    await lsk(page, 1, 'L');
+    await lsk(page, 3, 'R');
+    await textOnScreen(page, '04L HIQ');
+    await textOnScreen(page, '110.90 MHZ');
+    await key(page, 'NEXT PAGE');
+    await textOnScreen(page, '31R RTH');
+    await key(page, 'EXEC');
+    await page.waitForFunction(() => {
+      const { active } = JSON.parse(localStorage.getItem('mcdu-v3'));
+      return active?.sid === 'CIITY3' && active.star === 'CAMRN5' && active.arrRwy === '04L';
+    });
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

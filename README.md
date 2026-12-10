@@ -14,6 +14,7 @@ iPad の Safari で公開 URL を開き、「共有」から「ホーム画面�
 2. `MENU → FMC → POS INIT` で GPS または参照空港の座標をスクラッチパッドへコピーし、`SET IRS POS` に入力します。手入力形式の例は `N3533.0E13946.0` です。IRS は約5秒で `NAV` になり、`POS REF` に各測位結果が表示されます。FMC は GPS を優先し、`GPS available` をオフにするとアライン済み IRS を使用します。両方が利用できない場合は位置依存の計算欄が空欄になります。電源サイクル後は IRS を再設定します。
 3. `RTE` に出発・到着空港と経由地点を入力し、`ACTIVATE → EXEC` で有効化します。`LEGS` では区間の距離と初期真方位、`PROGRESS` では次地点と到着地までの距離・ETA、区間中心線に対する左右の Cross Track Error を確認できます。`NEXT LEG` でアクティブな区間を進めます。ETA は現在の対地速度を使う UTC の概算です。同じ識別子が複数ある場合は、直前の既知地点に最も近い候補を選びます。未収録の識別子は入力できますが、その地点を必要とする計算欄は空欄になります。
 4. `FIX INFO` に空港または無線航法施設を入力すると、機体からの方位・距離と施設からの真方位を確認できます。`RADIAL/DIST` に `090/20` のように入力すると、その施設から真方位 090°、20 NM の座標を表示します。
+5. `DEP ARR` で出発・到着空港を開きます。`DEP RUNWAYS` / `ARR RUNWAYS` では滑走路端、長さ (ft)、路面、収録されている真方位を確認して選択できます。`SID LIST` / `STAR LIST` で手順を選ぶと、`SID INFO` / `STAR INFO` に対応滑走路とトランジションが表示されます。到着側の `ILS FREQ` では滑走路端別にローカライザー識別子、周波数 (MHz)、磁方位の進入コースを確認できます。複数ページは `NEXT PAGE` / `PREV PAGE` で切り替えます。活動中のルートに選択を反映するには `EXEC` を押します。
 
 `POS INIT` の参照空港と `RTE` の出発・到着空港は、ICAO の4文字コード（`RJTT`）と IATA の3文字コード（`HND`）のどちらでも指定できます。`LEGS`・`FIX INFO` も両方のコードを検索できます。空港と無線航法施設で識別子が重なる場合、`LEGS`・`FIX INFO` は近い候補を選びます。空港を指定するには収録されている ICAO コードを入力してください。対応コードの表示順は ICAO / IATA です。
 
@@ -25,11 +26,20 @@ iPad の Safari で公開 URL を開き、「共有」から「ホーム画面�
 | 更新日 | 2026-12-10 UTC。両 CSV の配信時 `Last-Modified` は 02:53:57 UTC |
 | 世界の空港 | 22,953 件。閉鎖施設を除外し、ICAO、IATA、または従来の4英字 GPS・施設識別子で指定できる施設を収録 |
 | コード収録件数 | ICAO 10,762 件、IATA 9,054 件（両方を収録する施設を含む）。各コードは配布元の `icao_code`・`iata_code` の列から取得。コードのない欄は空欄扱い |
+| 世界の滑走路 | [OurAirports Open Data](https://ourairports.com/data/) の `runways.csv`（Public Domain）。2026-12-10 02:53:57 UTC 更新。収録空港に対応する 37,806 滑走路端。非閉鎖で番号 01～36 の滑走路端を収録 |
+| 米国の ILS・SID・STAR | [FAA NASR 2026-11-26 有効サイクル](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/2026-11-26) の公開 CSV（米国政府作成データ）。米国と照合できた空港の ILS / ILS-DME 1,274 件、空港別 SID 1,600 件、空港別 STAR 1,787 件。ILS は配信スナップショットの値 |
 | 世界の無線航法施設 | 10,795 件。VOR、DME、NDB などの識別子と位置を収録。識別子は英数字2～7文字 |
 | 世界地図 | [Natural Earth 1:110m Land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)。[Public Domain](https://www.naturalearthdata.com/about/terms-of-use/) |
-| 範囲 | 空港・無線航法施設の識別子と座標。AIRAC、航空路、RNAV 専用フィックス、SID、STAR、計器進入手順は収録範囲外。既存の手順入力はデモ用 |
+| 手順の範囲 | SID・STAR は識別子、対応滑走路、トランジションの一覧。実飛行の経路・制約の自動展開、ILS 誘導、計器進入手順の実装は対象外。収録のない空港では該当一覧に `NO DATA` と表示 |
 
-更新時は公式配布ページから CSV を取得し、配信の更新日時を確認して `python3 tools/build-nav-data.py <CSVのディレクトリ> <更新日YYYY-MM-DD> data/nav-data.js` を実行します。収録件数と更新日を README に反映し、`sw.js` のキャッシュ名の版を上げます。
+更新時は公式配布ページからデータを取得して再生成します。両方の生成に同じ `airports.csv` を使用します。
+
+```sh
+python3 -B tools/build-nav-data.py <OurAirportsのCSVディレクトリ> <更新日> data/nav-data.js
+python3 -B tools/build-terminal-data.py <airports.csv> <runways.csv> <FAAのZIPディレクトリ> <滑走路更新日> <FAA有効日> data/terminal-data.js
+```
+
+FAA NASR の個別 CSV グループを `APT.zip`、`ILS.zip`、`DP.zip`、`STAR.zip` の名前で配置します。収録件数と日付を README に反映し、`sw.js` のキャッシュ名の版を上げます。
 
 ## 実装と回帰テスト
 

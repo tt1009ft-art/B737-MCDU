@@ -5,13 +5,7 @@ import json
 import re
 from pathlib import Path
 
-
-def airport_codes(row):
-    icao = row["icao_code"] if re.fullmatch("[A-Z]{4}", row["icao_code"]) else ""
-    iata = row["iata_code"] if re.fullmatch("[A-Z]{3}", row["iata_code"]) else ""
-    legacy = row["icao_code"] or row["gps_code"] or row["ident"]
-    legacy = legacy if re.fullmatch("[A-Z]{4}", legacy) else ""
-    return icao or legacy or iata, icao, iata
+from airport_codes import airport_codes
 
 
 def records(path, airport):
@@ -31,7 +25,7 @@ def records(path, airport):
                 continue
             if -90 <= lat <= 90 and -180 <= lon <= 180:
                 location = [code, round(lat, 6), round(lon, 6)]
-                yield location + (["APT", icao, iata] if airport else [row["type"]])
+                yield location + (["APT", icao, iata, int(row["id"])] if airport else [row["type"]])
 
 
 parser = argparse.ArgumentParser(description=__doc__)

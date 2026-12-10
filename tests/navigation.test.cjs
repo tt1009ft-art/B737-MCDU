@@ -115,3 +115,32 @@ test('public offline snapshot covers the stated record counts and continents', (
   assert.equal(database.find('OCA', null, true)?.icao, '');
   assert.equal(database.find('OCA', null, true)?.iata, 'OCA');
 });
+
+test('worldwide runway ends and FAA terminal records are linked to airport identities', () => {
+  const sandbox = { window: {} };
+  for (const path of ['../data/nav-data.js', '../data/terminal-data.js']) {
+    vm.runInNewContext(fs.readFileSync(require.resolve(path), 'utf8'), sandbox);
+  }
+  const { MCDU_NAV_DATA, MCDU_TERMINAL_DATA } = sandbox.window;
+  const database = flight.makeDatabase(MCDU_NAV_DATA.points);
+  const records = MCDU_TERMINAL_DATA.airports;
+  const airportRefs = new Set(MCDU_NAV_DATA.points.filter(row => row[3] === 'APT').map(row => String(row[6])));
+  const counts = [0, 0, 0, 0];
+  for (const [ref, groups] of Object.entries(records)) {
+    assert.ok(airportRefs.has(ref));
+    groups.forEach((entries, i) => { counts[i] += entries.length; });
+  }
+  assert.deepEqual(counts, Object.values(MCDU_TERMINAL_DATA.counts));
+  const catalog = code => records[database.find(code, null, true).airportRef];
+  const [runways, ils, sids, stars] = catalog('JFK');
+  assert.ok(runways.some(([name, length]) => name === '04L' && length === 12079));
+  assert.ok(ils.some(([runway, localizer, freq]) => runway === '04L' && localizer === 'HIQ' && freq === '110.90'));
+  assert.ok(sids.some(([name, ends, transitions]) =>
+    name === 'DEEZZ6' && ends.includes('04R') && transitions.includes('CANDR')));
+  assert.ok(stars.some(([name, ends]) => name === 'PARCH4' && ends.includes('22L')));
+  assert.ok(catalog('SFO')[0].some(([name]) => name === '01L'));
+  for (const code of ['HND', 'LHR', 'JNB', 'GRU', 'SYD']) {
+    assert.ok(catalog(code)[0].length);
+    assert.equal(catalog(code)[1].length, 0);
+  }
+});
