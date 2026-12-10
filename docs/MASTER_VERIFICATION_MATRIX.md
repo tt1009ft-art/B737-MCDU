@@ -15,3 +15,11 @@ No.10 reference: supplied SG3/SG4/SG1 excerpts and specifications. Original SG/F
 | Authorized ATIS | adapter implemented; production NOT CONNECTED | ATIS-001, ATIS_PROVIDER_REQUIREMENTS |
 | Existing safety-related aircraft/performance details | UNVERIFIED | EMERGENCY_SYSTEM_VERIFICATION, earlier matrices |
 | Physical iPad and actual aircraft equipment | NOT TESTED | unavailable |
+
+## No.10 regression result (2026-12-11 JST)
+
+- Node.js logic: 94/94 PASS (86 existing + 8 new).
+- Existing browser tests: 35/35 PASS; the two initial failures were resolved and rerun (ACARS timing, legacy alignment status).
+- HOTFIX-001: 3/3 PASS. Chromium and WebKit each covered 137 registered pages, 200 views per viewport at 768×1024, 1024×768, 375×900 and 320×900. WebKit initially timed out at 200 seconds after registry growth, then passed in isolated replay with the expanded test budget.
+- No.10 browser tests: 3/3 PASS, including actual touch swipes, ACMS held page, BITE abort, MSU pull and printer report persistence.
+- Total 135 distinct tests passed across the completed runs. Physical iPad/Safari Home Screen, real-world equipment and original technical figures NOT TESTED.
