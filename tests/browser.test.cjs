@@ -50,7 +50,8 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await textOnScreen(page, 'OURAIRPORTS');
     await lsk(page, 6, 'R');
     await textOnScreen(page, 'A12');
-    await enter(page, 'RJTT', 2, 'L');
+    await enter(page, 'HND', 2, 'L');
+    await textOnScreen(page, 'RJTT / HND');
     await lsk(page, 2, 'R');
     await textOnScreen(page, 'N3533');
     await lsk(page, 5, 'R');
@@ -65,15 +66,16 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
 
     await key(page, 'RTE');
     await enter(page, 'RJTT', 1, 'L');
-    await enter(page, 'KJFK', 1, 'R');
+    await enter(page, 'JFK', 1, 'R');
     await textOnScreen(page, 'DB/DB');
+    await textOnScreen(page, 'KJFK / JFK');
     await key(page, 'NEXT PAGE');
     await enter(page, 'RJAA', 1, 'R');
     await lsk(page, 6, 'R');
     await key(page, 'EXEC');
     await key(page, 'LEGS');
     await textOnScreen(page, 'RJAA');
-    await textOnScreen(page, 'KJFK');
+    await textOnScreen(page, 'JFK');
     await textOnScreen(page, 'NM');
     await key(page, 'PROG');
     await textOnScreen(page, 'NEXT LEG>');
@@ -83,6 +85,7 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('mcdu-v3')).sim.sequence === 1);
     await key(page, 'FIX');
     await enter(page, 'RJTT', 1, 'L');
+    await textOnScreen(page, 'RJTT / HND');
     await enter(page, '090/20', 2, 'L');
     await textOnScreen(page, 'ENTERED POINT');
     assert.match(await display(page).innerText(), /E140/);
@@ -143,6 +146,12 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await key(page, 'INIT REF');
     await lsk(page, 3, 'L');
     await textOnScreen(page, '67.0');
+    await key(page, 'INIT REF');
+    await lsk(page, 2, 'L');
+    await key(page, 'DEL');
+    await lsk(page, 2, 'L');
+    await enter(page, 'OCA', 2, 'L');
+    await textOnScreen(page, '---- / OCA');
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

@@ -117,7 +117,7 @@
       feedback.textContent = 'Current position copied into the fields.';
     });
     gps.addEventListener('change', () => setGps(gps.checked));
-    el('nav-source').textContent = `OurAirports · ${data.updated} UTC · ${data.airports.toLocaleString()} airports · ${data.navaids.toLocaleString()} navaids`;
+    el('nav-source').textContent = `OurAirports · ${data.updated} UTC · ${data.airports.toLocaleString()} airports (${data.iataAirports.toLocaleString()} with IATA) · ${data.navaids.toLocaleString()} navaids`;
 
     sync();
     return { refresh, sync };

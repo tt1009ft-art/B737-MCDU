@@ -15,13 +15,16 @@ iPad の Safari で公開 URL を開き、「共有」から「ホーム画面�
 3. `RTE` に出発・到着空港と経由地点を入力し、`ACTIVATE → EXEC` で有効化します。`LEGS` では区間の距離と初期真方位、`PROGRESS` では次地点と到着地までの距離・ETA、区間中心線に対する左右の Cross Track Error を確認できます。`NEXT LEG` でアクティブな区間を進めます。ETA は現在の対地速度を使う UTC の概算です。同じ識別子が複数ある場合は、直前の既知地点に最も近い候補を選びます。未収録の識別子は入力できますが、その地点を必要とする計算欄は空欄になります。
 4. `FIX INFO` に空港または無線航法施設を入力すると、機体からの方位・距離と施設からの真方位を確認できます。`RADIAL/DIST` に `090/20` のように入力すると、その施設から真方位 090°、20 NM の座標を表示します。
 
+`POS INIT` の参照空港と `RTE` の出発・到着空港は、ICAO の4文字コード（`RJTT`）と IATA の3文字コード（`HND`）のどちらでも指定できます。`LEGS`・`FIX INFO` も両方のコードを検索できます。空港と無線航法施設で識別子が重なる場合、`LEGS`・`FIX INFO` は近い候補を選びます。空港を指定するには収録されている ICAO コードを入力してください。対応コードの表示順は ICAO / IATA です。
+
 ## 航法データと世界地図
 
 | 項目 | 内容 |
 |---|---|
 | 出典と再配布条件 | [OurAirports Open Data](https://ourairports.com/data/) の `airports.csv` と `navaids.csv`。Public Domain として公開 |
 | 更新日 | 2026-12-10 UTC。両 CSV の配信時 `Last-Modified` は 02:53:57 UTC |
-| 世界の空港 | 22,151 件。閉鎖施設を除外し、ICAO・GPS・施設識別子の優先順で4英字の識別子が得られる施設を収録 |
+| 世界の空港 | 22,953 件。閉鎖施設を除外し、ICAO、IATA、または従来の4英字 GPS・施設識別子で指定できる施設を収録 |
+| コード収録件数 | ICAO 10,762 件、IATA 9,054 件（両方を収録する施設を含む）。各コードは配布元の `icao_code`・`iata_code` の列から取得。コードのない欄は空欄扱い |
 | 世界の無線航法施設 | 10,795 件。VOR、DME、NDB などの識別子と位置を収録。識別子は英数字2～7文字 |
 | 世界地図 | [Natural Earth 1:110m Land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)。[Public Domain](https://www.naturalearthdata.com/about/terms-of-use/) |
 | 範囲 | 空港・無線航法施設の識別子と座標。AIRAC、航空路、RNAV 専用フィックス、SID、STAR、計器進入手順は収録範囲外。既存の手順入力はデモ用 |

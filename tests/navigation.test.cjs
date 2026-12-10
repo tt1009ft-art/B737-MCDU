@@ -76,14 +76,42 @@ test('route planning resolves repeated identifiers and leaves gaps uncomputed', 
   assert.equal(flight.routeProgress(route, 2, point(0, 0), 200, 0).crossTrack, null);
 });
 
+test('ICAO and IATA resolve to the same airport and do not duplicate the final leg', () => {
+  const database = flight.makeDatabase([
+    ['RJTT', 35.55, 139.78, 'APT', 'RJTT', 'HND'],
+    ['KJFK', 40.64, -73.78, 'APT', 'KJFK', 'JFK'],
+    ['JFK', 40.63, -73.77, 'VOR']
+  ]);
+  assert.equal(database.find('JFK', point(40.63, -73.77)).type, 'VOR');
+  assert.equal(database.find('JFK', point(40.63, -73.77), true), database.find('KJFK', null, true));
+  const route = database.resolveRoute({
+    origin: 'HND', dest: 'KJFK', legs: [{ name: 'JFK' }]
+  }, point(35.6, 140));
+  assert.equal(route.origin.icao, 'RJTT');
+  assert.equal(route.destination.iata, 'JFK');
+  assert.equal(route.waypoints[0].point, route.destination);
+  assert.equal(route.waypoints.length, 1);
+});
+
 test('public offline snapshot covers the stated record counts and continents', () => {
   const sandbox = { window: {} };
   vm.runInNewContext(fs.readFileSync(require.resolve('../data/nav-data.js'), 'utf8'), sandbox);
   const data = sandbox.window.MCDU_NAV_DATA;
-  assert.equal(data.airports, data.points.filter(row => row[3] === 'APT').length);
+  const airports = data.points.filter(row => row[3] === 'APT');
+  assert.equal(data.airports, airports.length);
+  assert.equal(data.icaoAirports, airports.filter(row => row[4]).length);
+  assert.equal(data.iataAirports, airports.filter(row => row[5]).length);
+  assert.ok(airports.every(row => !row[4] || /^[A-Z]{4}$/.test(row[4])));
+  assert.ok(airports.every(row => !row[5] || /^[A-Z]{3}$/.test(row[5])));
   assert.equal(data.navaids, data.points.length - data.airports);
   const database = flight.makeDatabase(data.points);
-  for (const icao of ['RJTT', 'KJFK', 'EGLL', 'YSSY', 'FAOR', 'SBGR', 'NZAA']) {
-    assert.equal(database.find(icao, null, true)?.type, 'APT');
+  const expected = [['RJTT', 'HND'], ['KJFK', 'JFK'], ['EGLL', 'LHR'], ['YSSY', 'SYD'],
+    ['FAOR', 'JNB'], ['SBGR', 'GRU'], ['NZAA', 'AKL']];
+  for (const [icao, iata] of expected) {
+    const airport = database.find(icao, null, true);
+    assert.equal(airport?.iata, iata);
+    assert.equal(database.find(iata, null, true), airport);
   }
+  assert.equal(database.find('OCA', null, true)?.icao, '');
+  assert.equal(database.find('OCA', null, true)?.iata, 'OCA');
 });

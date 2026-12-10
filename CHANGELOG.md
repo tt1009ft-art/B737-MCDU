@@ -2,6 +2,7 @@
 
 ## Ver.4.0
 
+- 世界の空港を 22,953 件に拡充。IATA の3文字コードと ICAO の4文字コードで検索でき、POS INIT・RTE・FIX INFO で対応コードを確認可能。到着空港を両方のコードで指定した場合は、同じ空港が末尾に重複しないようにした。
 - Ver.3.0 の MCDU 筐体、物理キー風の操作、性能入力、CDS BITE、Fault Injection、FMC ソース切り替えを継承。
 - OurAirports の 2026-12-10 UTC スナップショットと Natural Earth の世界地図を同梱。
 - 地図と数値入力による仮想機体設定、GPS／IRS／FMC の連動、FMC の測位ソース表示を追加。

@@ -43,11 +43,18 @@
     flight.irs = reference ? { ...reference, at: now, ready: now + alignmentTime } : null;
   }
 
+  function identifiers({ name, icao, iata }) {
+    return new Set([name, icao, iata].filter(Boolean));
+  }
+
   function makeDatabase(points) {
     const index = new Map();
-    for (const [name, lat, lon, type] of points) {
-      if (!index.has(name)) index.set(name, []);
-      index.get(name).push({ name, lat, lon, type });
+    for (const [name, lat, lon, type, icao = '', iata = ''] of points) {
+      const point = { name, lat, lon, type, icao, iata };
+      for (const code of identifiers(point)) {
+        if (!index.has(code)) index.set(code, []);
+        index.get(code).push(point);
+      }
     }
 
     function find(name, near, airportOnly = false) {
@@ -67,16 +74,21 @@
       const reference = route.navReference || fallback;
       const origin = find(route.origin, reference, true);
       let near = origin || reference;
+      let destination = null;
+      let endsAtDestination = false;
       const waypoints = route.legs.map((leg, index) => {
-        const isDestination = index === route.legs.length - 1 && leg.name === route.dest;
-        const point = find(leg.name, near, isDestination);
+        if (route.dest && index === route.legs.length - 1) {
+          destination = find(route.dest, near, true);
+          endsAtDestination = leg.name === route.dest || !!destination && identifiers(destination).has(leg.name);
+        }
+        const point = endsAtDestination ? destination : find(leg.name, near);
         if (point) near = point;
         return { ...leg, point };
       });
-      if (route.dest && route.dest !== waypoints[waypoints.length - 1]?.name) {
-        waypoints.push({ name: route.dest, point: find(route.dest, near, true), destination: true });
+      if (route.dest && !endsAtDestination) {
+        destination = find(route.dest, near, true);
+        waypoints.push({ name: route.dest, point: destination, destination: true });
       }
-      const destination = route.dest ? waypoints[waypoints.length - 1]?.point : null;
       return { origin, destination, waypoints };
     }
 

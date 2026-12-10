@@ -6,6 +6,7 @@
   const bearing = value => Number.isFinite(value) ? String(Math.round(value) % 360).padStart(3, '0') + '°T' : '---°T';
   const offset = value => Number.isFinite(value) ?
     (value < -0.05 ? 'L ' : value > 0.05 ? 'R ' : '') + distance(Math.abs(value)) : '-----';
+  const airportCodes = airport => (airport?.icao || '----') + ' / ' + (airport?.iata || '---');
 
   function parseRadial(text) {
     const match = /^(\d{1,3})\/(\d{1,4}(?:\.\d)?)$/.exec(text);
@@ -34,7 +35,7 @@
       case 'POS INIT': {
         const reference = database.find(stored.pos.ref, snapshot.position, true);
         return P(coordinates('SET POSITION', flight),
-          [F('REF AIRPORT', 'pos', 'ref', '□□□□', 'icao'), reference ? A('COPY REF>', 'ref') :
+          [F('REF AIRPORT', 'pos', 'ref', '□□□□', 'airport'), reference ? { ...A('COPY REF>', 'ref'), label: airportCodes(reference) } :
             T('', stored.pos.ref ? 'NOT IN DB' : '')],
           [F('GATE', 'pos', 'gate'), L('POS REF>', 'POS REF')],
           coordinates('GPS POS', snapshot.gps, 'gps'),
@@ -53,11 +54,12 @@
         const { origin, destination, waypoints } = database.resolveRoute(route, snapshot.position);
         const direct = nav.course(origin, destination);
         const availability = route.origin || route.dest ? (origin ? 'DB' : '---') + '/' + (destination ? 'DB' : '---') : '';
-        return P([F('ORIGIN', 'route', 'origin', '□□□□', 'icao'), F('DEST', 'route', 'dest', '□□□□', 'icao')],
-          [F('RUNWAY', 'route', 'rwy', '-----', 'rwy')],
+        return P([F('ORIGIN', 'route', 'origin', '□□□□', 'airport'), F('DEST', 'route', 'dest', '□□□□', 'airport')],
+          [F('RUNWAY', 'route', 'rwy', '-----', 'rwy'), route.origin ? T('ORIG ICAO/IATA', airportCodes(origin)) : null],
           [T('ORIG / DEST', availability), F('FLT NO', 'route', 'flt')],
           [T('DIRECT DIST', distance(direct?.distance)), T('TRUE BRG', bearing(direct?.bearing))],
-          [T('FOUND / TOTAL', waypoints.filter(leg => leg.point).length + '/' + waypoints.length)],
+          [T('FOUND / TOTAL', waypoints.filter(leg => leg.point).length + '/' + waypoints.length),
+            route.dest ? T('DEST ICAO/IATA', airportCodes(destination)) : null],
           routeFooter('RTE 2'));
       }
 
@@ -101,7 +103,9 @@
         const fromFix = nav.course(fix, snapshot.fmc);
         const radial = parseRadial(stored.fix.rad);
         const target = fix && radial ? nav.advance(fix, radial.bearing, radial.distance) : null;
-        return P([F('FIX', 'fix', 'name', '□□□□□', 'wp'), T('DATA', fix?.type || (stored.fix.name ? 'NOT IN DB' : ''))],
+        const fixData = fix?.type === 'APT' ? T('ICAO / IATA', airportCodes(fix)) :
+          T('DATA', fix?.type || (stored.fix.name ? 'NOT IN DB' : ''));
+        return P([F('FIX', 'fix', 'name', '□□□□□', 'wp'), fixData],
           [F('RADIAL/DIST', 'fix', 'rad', '---/----', 'radial')],
           [T('BRG TO FIX', bearing(fromAircraft?.bearing)), T('DIST TO FIX', distance(fromAircraft?.distance))],
           [T('RADIAL FROM FIX', bearing(fromFix?.bearing))],
