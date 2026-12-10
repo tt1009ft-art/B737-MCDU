@@ -1,0 +1,16 @@
+# System Architecture — CDU Page Logic 更新差分
+
+機器の構成と推定航法は[既存 System Architecture](../SYSTEM_ARCHITECTURE.md)を継承。
+
+| 区分 | モジュール | 役割 |
+|---|---|---|
+| SIMULATED | Page Registry / LSK | `config/cdu-page-spec.json` と `systems/cdu-lsk.js`。アドレス、表示と書込可否を同じステートから決める |
+| SIMULATED | CDU 1 / CDU 2 | 各セッションの画面、スクラッチパッド、エラー、ページ送りを独立させる |
+| SIMULATED | NAV Database | `systems/fmc-database.js`。統合バンク、FAA 2612 地域バンク、欠落時の空カタログを分離 |
+| SIMULATED | FMC 1 / FMC 2 | 各受信機と FMC の推定位置、OFP フラグ、時計。GPS Source に復帰したとき内蔵時計の手動差分を解除 |
+| SIMULATED | Position and Preflight | 共通真位置・推定位置・On Ground・RNP と訓練 ANP、位置/ルート/性能の達成判定、永続化した LAST POS |
+| SIMULATED | EXEC / Maintenance | ルートと複数の保留設定、BITE 項目と既存の CDS BITE を個別評価 |
+| DOCUMENTED | Public data semantics | FAA d-TPP に明記された 2612 の有効範囲。統合データには期限の推測値を設定しない |
+| UNVERIFIED | Real aircraft details | 左右 FMC のバンク同期、個別 OFP の Cross Compare、GPS 時計の実機同期方式、実機警告の厳密なタイミング |
+
+保存形式は `localStorage["mcdu-v3"]` の互換拡張。既存状態が存在すれば不足キーに初期値を補う。CDU セッションや未確定編集は起動で初期化する。電源断時に主側の最後の有効な FMC 位置を保存する。Ground/Air、真位置、航法推定、時刻は画面コードから独立して取得する。

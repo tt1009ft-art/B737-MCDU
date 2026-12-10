@@ -4,6 +4,26 @@
   const copy = value => JSON.parse(JSON.stringify(value));
   const route = db => db.draft || db.active || db.initial;
   const pending = db => !!db.draft || Object.keys(db.pending).length > 0;
+  const transactionTypes = Object.freeze({
+    ROUTE_ACTIVATION: 'route', ROUTE_MODIFICATION: 'route', DIRECT_TO: null,
+    PROCEDURE_CHANGE: 'route', HOLD_MODIFICATION: null, OFFSET_MODIFICATION: 'offset',
+    POSITION_SHIFT: 'posShift', PERFORMANCE_MODIFICATION: null, ALTERNATE_DESTINATION: 'alternate'
+  });
+
+  function transactionList(db) {
+    const types = [];
+    if (db.draft) {
+      const original = db.active || db.initial;
+      types.push(db.active ? 'ROUTE_MODIFICATION' : 'ROUTE_ACTIVATION');
+      if (['rwy', 'arrRwy', 'sid', 'star', 'app'].some(key => db.draft[key] !== original[key])) {
+        types.push('PROCEDURE_CHANGE');
+      }
+    }
+    for (const [type, key] of Object.entries(transactionTypes)) {
+      if (key && key !== 'route' && Object.hasOwn(db.pending, key)) types.push(type);
+    }
+    return types;
+  }
 
   function edit(db, field, value, deleting) {
     const current = route(db);
@@ -75,7 +95,7 @@
     return '';
   }
 
-  const api = { route, pending, edit, activate, stage, erase, commit, sequence };
+  const api = { route, pending, edit, activate, stage, erase, commit, sequence, transactionTypes, transactionList };
   if (typeof module === 'object') module.exports = api;
   else root.McduFlightPlan = api;
 })(globalThis);

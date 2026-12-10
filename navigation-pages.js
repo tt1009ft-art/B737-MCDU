@@ -16,7 +16,7 @@
 
   function render(page, context, cells) {
     const { F, T, L, A, P } = cells;
-    const { route, database, flight, stored, snapshot, now, navDate, legPage, routePage, guidance } = context;
+    const { route, database, flight, stored, snapshot, now, legPage, routePage, guidance } = context;
     const coordinates = (label, point, copyAction) => {
       const [lat, lon] = nav.coordinateParts(point);
       return [copyAction && point ? { ...A(lat, copyAction), label } : T(label, lat), T('', lon)];
@@ -27,22 +27,6 @@
     ];
 
     switch (page) {
-      case 'IDENT':
-        return P([T('MODEL', '737-800'), T('ENG RATING', 'CFM56-7B')],
-          [T('NAV DATA', 'OURAIRPORTS')], [T('DATA UPDATED', navDate)], [], [],
-          [L('<INDEX', 'INIT/REF INDEX'), L('POS INIT>', 'POS INIT')]);
-
-      case 'POS INIT': {
-        const reference = database.find(stored.pos.ref, snapshot.position, true);
-        return P(coordinates('SET POSITION', flight),
-          [F('REF AIRPORT', 'pos', 'ref', '□□□□', 'airport'), reference ? { ...A('COPY REF>', 'ref'), label: airportCodes(reference) } :
-            T('', stored.pos.ref ? 'NOT IN DB' : '')],
-          [F('GATE', 'pos', 'gate'), L('POS REF>', 'POS REF')],
-          coordinates('GPS POS', snapshot.gps, 'gps'),
-          [T('IRS', snapshot.irsStatus), F('SET IRS POS', 'pos', 'irs', '□□□□□□□□', 'irs')],
-          [L('<INDEX', 'INIT/REF INDEX'), L('ROUTE>', 'RTE 1')]);
-      }
-
       case 'POS REF':
         return P(coordinates('FMC POS / ' + snapshot.source, snapshot.fmc),
           coordinates('GPS POS', snapshot.gps, 'gps'), coordinates('IRS POS', snapshot.irs),

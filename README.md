@@ -43,7 +43,7 @@ FAA NASR の個別 CSV グループを `APT.zip`、`ILS.zip`、`DP.zip`、`STAR.
 
 ## 実装と回帰テスト
 
-[システム構成](SYSTEM_ARCHITECTURE.md)、[FMC の動作](FMC_LOGIC.md)、[CDU の操作](CDU_SPEC.md)、[航法データと更新](NAVIGATION.md)、[機体モデル](AIRCRAFT_MODEL.md)、[故障マトリックス](FAULT_MATRIX.md)、[試験項目](TEST_CASES.md)、[変更履歴](CHANGELOG.md)を参照してください。
+[システム構成](SYSTEM_ARCHITECTURE.md)、[FMC の動作](FMC_LOGIC.md)、[CDU Page Logic と操作](docs/CDU_LOGIC_SPEC.md)、[航法データと更新](NAVIGATION.md)、[機体モデル](AIRCRAFT_MODEL.md)、[故障マトリックス](FAULT_MATRIX.md)、[試験項目](docs/CDU_TEST_CASES.md)、[変更履歴](CHANGELOG.md)を参照してください。
 
 Ver.3.0 の MCDU、性能入力、故障注入、CDS BITE を起点に、測地演算（`navigation.js`）、機体・測位・航法データ（`flight.js`）、航法画面（`navigation-pages.js`）を追加しています。
 

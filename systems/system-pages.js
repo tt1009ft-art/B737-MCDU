@@ -12,8 +12,8 @@
 
     switch (page) {
       case 'NAV STATUS':
-        return { rows: P([T('UPDATE MODE', snapshot.mode)],
-          [T('FMC', hardware.source.toUpperCase()), T('UNCERTAINTY', snapshot.uncertainty == null ? '-----' : snapshot.uncertainty.toFixed(2) + ' NM')],
+        return { rows: P([T('UPDATE MODE', snapshot.mode), F('RNP (SIM)', 'settings', 'rnp', '-----', 'rnp')],
+          [T('FMC', hardware.source.toUpperCase()), T('ANP (SIM)', snapshot.uncertainty == null ? '-----' : snapshot.uncertainty.toFixed(2) + ' NM')],
           [T('GPS L', status.gps.L.dataStatus), T('GPS R', status.gps.R.dataStatus)],
           [T('ADIRU L', status.adiru.L.dataStatus), T('ADIRU R', status.adiru.R.dataStatus)],
           [A('LNAV ' + ctx.guidance.lnav, 'guidance', 'lnav'), A('VNAV ' + ctx.guidance.vnav, 'guidance', 'vnav')],
@@ -55,9 +55,9 @@
         return { rows: P([F('IDENT / AIRWAY', 'reference', 'query', '-----', 'wp')],
           [T('DATA TYPE', point?.type || (airway.length ? 'AIRWAY' : query ? 'NOT IN DB' : '-----'))],
           [T('POSITION', position[0]), T('', position[1])],
-          [T('AIRWAY SEGMENTS', airway.length ? String(airway.length) : '-----')],
+          [T('AIRWAY SEGMENTS', airway.length ? String(airway.length) : '-----'), L('NAV STATUS>', 'NAV STATUS')],
           [L('<COMPANY RTE', 'COMPANY ROUTE')],
-          [L('<NAV OPTIONS', 'NAV OPTIONS')]) };
+          [L('<NAV OPTIONS', 'NAV OPTIONS'), L('POS REF>', 'POS REF')]) };
       }
 
       case 'FMC COMM':

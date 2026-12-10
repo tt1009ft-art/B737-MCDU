@@ -1,4 +1,6 @@
-# CDU SPEC
+# CDU SPEC — Ver.4.0 統合時の参照
+
+D18-01～05 更新後の LSK 配置は [CDU Page Logic Specification](docs/CDU_LOGIC_SPEC.md) と [検証マトリックス](docs/CDU_VERIFICATION_MATRIX.md) が正本です。以下は統合時の履歴です。
 
 ## SIMULATED — ページと操作
 

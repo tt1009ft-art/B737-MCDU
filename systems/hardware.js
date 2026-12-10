@@ -4,6 +4,11 @@
   const faultInjection = typeof module === 'object' ? require('./fault-injection.js') : root.McduFaultInjection;
 
   const faultLabels = {
+    fmc1Ofp: 'FMC 1 OFP invalid', fmc2Ofp: 'FMC 2 OFP invalid',
+    airframePin: 'Airframe program pin parity', enginePin: 'Engine program pin parity',
+    performanceDatabase: 'Performance database missing', pinPerformanceMismatch: 'Pin performance data mismatch',
+    navDatabase: 'Navigation database missing', navCrossCompare: 'Navigation database cross compare',
+    ofpCrossCompare: 'OFP cross compare',
     busL: 'Electrical L', busR: 'Electrical R', fmc1: 'FMC 1', fmc2: 'FMC 2',
     cdu: 'CDU 1', cdu2: 'CDU 2', gpsL: 'GPS L', gpsR: 'GPS R',
     adiruL: 'ADIRU L', adiruR: 'ADIRU R', radio: 'Radio navigation'
@@ -33,6 +38,14 @@
     const components = Object.fromEntries(
       ['fmc1', 'fmc2', 'cdu', 'cdu2', 'gpsL', 'gpsR', 'adiruL', 'adiruR'].map(id => [id, component(id)])
     );
+    for (const id of ['fmc1', 'fmc2']) {
+      const fmc = components[id];
+      fmc.programInvalid = isFailed(id + 'Ofp');
+      if (fmc.validity && fmc.programInvalid) {
+        fmc.validity = false;
+        fmc.dataStatus = 'OP PROGRAM INVALID';
+      }
+    }
     components.electricalL = left;
     components.electricalR = right;
     components.sourceSelect = status(left.validity || right.validity);

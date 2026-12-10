@@ -33,6 +33,7 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
       }));
     });
     await page.goto(url);
+    await textOnScreen(page, 'MENU');
     await page.waitForFunction(() => document.getElementById('offline').textContent === 'Offline cache ready' &&
       navigator.serviceWorker.controller);
     await page.locator('#world-map').tap();
@@ -51,11 +52,13 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await lsk(page, 6, 'R');
     await textOnScreen(page, 'A12');
     await enter(page, 'HND', 2, 'L');
-    await textOnScreen(page, 'RJTT / HND');
+    await textOnScreen(page, 'AIRPORT POSITION');
     await lsk(page, 2, 'R');
     await textOnScreen(page, 'N3533');
     await lsk(page, 5, 'R');
-    await lsk(page, 3, 'R');
+    await key(page, 'INIT REF');
+    await lsk(page, 1, 'R');
+    await lsk(page, 6, 'R');
     await textOnScreen(page, 'ALIGNING');
     await textOnScreen(page, 'FMC POS / GPS');
     await page.getByText('Independent Fault Injection', { exact: true }).click();
@@ -154,7 +157,7 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await key(page, 'DEL');
     await lsk(page, 2, 'L');
     await enter(page, 'OCA', 2, 'L');
-    await textOnScreen(page, '---- / OCA');
+    await textOnScreen(page, 'N2519.5');
 
     // These catalogs and their route selections must work without network access.
     await key(page, 'DEP ARR');
@@ -215,9 +218,11 @@ test('dual CDU views and transactional POS SHIFT on the simulator controls', { t
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(url);
+    await textOnScreen(page, 'MENU');
     await lsk(page, 1, 'L');
     await key(page, 'INIT REF');
     await lsk(page, 1, 'R');
+    await lsk(page, 4, 'R');
     await textOnScreen(page, 'GPS ONLY (SIM)');
     await textOnScreen(page, 'FMC1');
     await lsk(page, 6, 'R');
@@ -234,16 +239,171 @@ test('dual CDU views and transactional POS SHIFT on the simulator controls', { t
     await lsk(page, 1, 'L');
     await key(page, 'INIT REF');
     await lsk(page, 1, 'R');
+    await lsk(page, 4, 'R');
     await textOnScreen(page, 'FMC2');
     await page.locator('#source').selectOption({ label: 'BOTH ON L' });
     await lsk(page, 1, 'L');
     await key(page, 'INIT REF');
     await lsk(page, 1, 'R');
+    await lsk(page, 4, 'R');
     await textOnScreen(page, 'FMC1');
 
     await page.locator('#cdu-source').selectOption('cdu');
     await textOnScreen(page, 'POS SHIFT');
     await textOnScreen(page, 'APPLIED');
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('D18-01/03: cold BITE, display-only MENU status, program/data flags and IDENT subpages', { timeout: 60000 }, async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 810, height: 1080 }, hasTouch: true });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.addInitScript(() => {
+      if (localStorage.getItem('mcdu-v3')) return;
+      const utc = Date.UTC(2027, 0, 1, 12);
+      localStorage.setItem('mcdu-v3', JSON.stringify({ clock: { wallTime: Date.now(), simulationTime: utc, rate: 1, paused: true } }));
+    });
+    await page.goto(url);
+    await textOnScreen(page, 'SELF TEST');
+    await textOnScreen(page, 'MENU');
+    await page.getByText('Internal Logic Monitor', { exact: true }).click();
+    await page.waitForFunction(() => document.getElementById('state').textContent.includes('startupTests'));
+    const startup = JSON.parse(await page.locator('#state').textContent()).startupTests;
+    assert.equal(Object.keys(startup).length, 6);
+    assert.equal(startup['MCDU Internal BITE'], 'PASS');
+
+    await key(page, 'X');
+    await lsk(page, 1, 'R');
+    assert.equal(await page.locator('.scratch').textContent(), 'X');
+    await key(page, 'CLR');
+    await key(page, 'RTE'); // A mode key with no active FMC opens IDENT.
+    await textOnScreen(page, '737-800');
+    await textOnScreen(page, 'CFM56-7B');
+    await key(page, 'NEXT PAGE');
+    await textOnScreen(page, '2/2');
+    await lsk(page, 1, 'L');
+    await textOnScreen(page, 'PERF DEFAULTS');
+    await lsk(page, 6, 'L');
+    await textOnScreen(page, '1/2');
+    await key(page, 'NEXT PAGE');
+    await key(page, 'PREV PAGE');
+    await textOnScreen(page, 'OURAIRPORTS');
+    await enter(page, 'SIPART', 5, 'L');
+    await textOnScreen(page, 'SIPART NOT AVAILABLE');
+    await key(page, 'CLR');
+
+    await page.getByText('Independent Fault Injection', { exact: true }).click();
+    for (const id of ['airframePin','enginePin','performanceDatabase','pinPerformanceMismatch']) {
+      await page.locator('#fault-' + id).check();
+      assert.doesNotMatch(await display(page).innerText(), /737-800|CFM56-7B/);
+      await page.locator('#fault-' + id).uncheck();
+    }
+    await page.locator('#fault-navDatabase').check();
+    assert.doesNotMatch(await display(page).innerText(), /OURAIRPORTS|^NAV DATA\n/m);
+    await page.locator('#fault-navDatabase').uncheck();
+
+    await page.locator('#ground').selectOption('air');
+    await enter(page, 'SWAP', 3, 'R');
+    await textOnScreen(page, 'DB SWAP INHIBITED');
+    assert.match(await display(page).innerText(), /OURAIRPORTS/);
+    await key(page, 'CLR');
+    await page.locator('#ground').selectOption('ground');
+    await lsk(page, 3, 'R');
+    await textOnScreen(page, 'FAA 2612');
+    await textOnScreen(page, 'NAV DATA OUT DATE');
+    await page.locator('#cycle').click();
+    await textOnScreen(page, 'MENU');
+    await textOnScreen(page, 'NAV DATA OUT DATE');
+    await key(page, 'CLR');
+    await lsk(page, 1, 'L');
+    await enter(page, 'SWAP', 3, 'R');
+    await textOnScreen(page, 'OURAIRPORTS');
+
+    await page.locator('#fault-fmc1Ofp').check();
+    await textOnScreen(page, 'OP PROGRAM INVALID');
+    await textOnScreen(page, 'MENU');
+    assert.doesNotMatch(await display(page).innerText(), /<FMC/);
+    assert.match(await page.locator('#warning').innerText(), /BOTH ON RIGHT/);
+    await page.locator('#source').selectOption('BOTH ON R');
+    await lsk(page, 1, 'L');
+    await textOnScreen(page, 'SINGLE FMC OPERATION');
+    await page.locator('#fault-cdu').check();
+    assert.equal(await display(page).innerText(), '');
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('D18-04/05: INDEX conditions, REF/GATE errors, GPS time, internal fallback and LAST POS', { timeout: 65000 }, async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 810, height: 1080 }, hasTouch: true });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(url);
+    await textOnScreen(page, 'MENU');
+    await lsk(page, 1, 'L');
+    await key(page, 'INIT REF');
+    await textOnScreen(page, 'SEL CONFIG>');
+    await textOnScreen(page, 'MAINT>');
+    await lsk(page, 6, 'R');
+    await textOnScreen(page, 'MAINT INDEX');
+    await key(page, 'INIT REF');
+    for (const [speed, allowed] of [['19.9',true],['20',false],['35',false]]) {
+      await page.locator('#sim-speed').fill(speed);
+      await page.getByRole('button', { name: 'APPLY' }).click();
+      assert.equal((await display(page).innerText()).includes('MAINT>'), allowed);
+    }
+
+    await page.locator('#ground').selectOption('air');
+    assert.doesNotMatch(await display(page).innerText(), /SEL CONFIG>|MAINT>/);
+    await lsk(page, 6, 'R');
+    await textOnScreen(page, 'NAV STATUS');
+    await key(page, 'INIT REF');
+    await page.locator('#ground').selectOption('ground');
+    await lsk(page, 5, 'R');
+    await textOnScreen(page, 'ACARS ON');
+    await lsk(page, 1, 'L');
+    await lsk(page, 6, 'L');
+    assert.doesNotMatch(await display(page).innerText(), /ACARS>/);
+    await lsk(page, 2, 'L');
+    await enter(page, 'A12', 3, 'L');
+    await textOnScreen(page, 'ENTER REF AIRPORT');
+    await key(page, 'DEL');
+    await key(page, 'CLR');
+    await enter(page, 'QQQQ', 2, 'L');
+    await textOnScreen(page, 'AIRPORT NOT IN DB');
+    await key(page, 'DEL');
+    await key(page, 'CLR');
+    await enter(page, 'HND', 2, 'L');
+    await textOnScreen(page, 'N3533.0E13947.2');
+    await enter(page, 'A12', 3, 'L');
+    await textOnScreen(page, 'GATE NOT IN DB');
+    await key(page, 'DEL');
+    await key(page, 'CLR');
+
+    await textOnScreen(page, 'TIME / GPS');
+    await enter(page, '1530', 5, 'L');
+    await textOnScreen(page, 'CLOCK SET INHIBITED');
+    await key(page, 'CLR');
+    await page.locator('#sim-gps').uncheck();
+    await textOnScreen(page, 'TIME / INTERNAL');
+    await lsk(page, 5, 'L');
+    await textOnScreen(page, '15:30Z');
+    await page.locator('#sim-gps').check();
+    await textOnScreen(page, 'TIME / GPS');
+    await page.locator('#cycle').click();
+    await textOnScreen(page, 'MENU');
+    await lsk(page, 1, 'L');
+    await lsk(page, 6, 'R');
+    await textOnScreen(page, 'LAST POS');
+    assert.ok(await page.evaluate(() => !!JSON.parse(localStorage.getItem('mcdu-v3')).pos.last));
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

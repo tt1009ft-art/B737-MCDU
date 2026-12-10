@@ -7,8 +7,17 @@
   const flight = window.McduFlight;
   const navigationData = window.MCDU_NAV_DATA;
   const terminalData = window.MCDU_TERMINAL_DATA;
-  const database = window.McduDatabase.build(navigationData, terminalData, window.MCDU_ENROUTE_DATA, window.MCDU_APPROACH_DATA);
-  const radio = window.McduRadio.catalog(database.catalog.navaids, terminalData.airports, database.catalog.airports);
+  const fmcData = window.McduFmcDatabase.build({
+    world: navigationData, terminal: terminalData, enroute: window.MCDU_ENROUTE_DATA,
+    approach: window.MCDU_APPROACH_DATA, buildDatabase: window.McduDatabase.build, buildRadio: window.McduRadio.catalog
+  });
+  let { database, radio } = fmcData.load('world');
+  const ident = window.McduIdent;
+  const preflight = window.McduPreflight;
+  const pad = window.McduScratchpad;
+  const lskEngine = window.McduLsk;
+  const pageSpec = window.MCDU_PAGE_SPEC;
+  const gates = new Map();
   const clock = window.McduClock;
   const hardware = window.McduHardware;
   const maintenance = window.McduMaintenance;
@@ -17,7 +26,7 @@
   const registry = window.McduPageRegistry;
   const navPages = window.McduNavigationPages;
   const storageKey = 'mcdu-v3';
-  const freshCdu = () => ({ page: 'MENU', scratch: '', err: '', sub: '', result: '', leg: 0, route: 0, catalog: 0 });
+  const freshCdu = () => ({ page: 'MENU', pad: pad.create(), sub: '', result: '', leg: 0, route: 0, catalog: 0 });
   let cduId = 'cdu';
   let cdus = { cdu: freshCdu(), cdu2: freshCdu() };
   const cdu = () => cdus[cduId];
@@ -26,6 +35,8 @@
   let bootTimer = 0;
   let biteTimer = 0;
   let panel;
+  let lastCalculated = {};
+  let startupTests = {};
   let guidanceState = { lnav: 'OFF', vnav: 'OFF' };
 
   function initialState(wall = Date.now()) {
@@ -34,6 +45,7 @@
       initial: { legs: [] }, active: null, draft: null, pending: {},
       perf: {}, pos: {}, hold: {}, fix: {}, history: [], logs: [],
       faults: {}, drift: { L: 0, R: 0 }, options: {}, corrections: {}, settings: {},
+      navBanks: ident.bankState(), fmcClocks: {}, customer: { acars: true },
       reference: {}, companyRoutes: {}, requests: { lnav: false, vnav: false }, perfMode: 'CRZ'
     };
   }
@@ -44,6 +56,11 @@
     if (stored) db = { ...db, ...stored, sim: { ...db.sim, ...stored.sim },
       drift: { ...db.drift, ...stored.drift }, draft: null, pending: {} };
   } catch {}
+  function refreshBank() {
+    const wanted = failed('navDatabase') ? 'missing' : db.navBanks.active;
+    ({ database, radio } = fmcData.load(wanted));
+  }
+
   function save() {
     try { localStorage.setItem(storageKey, JSON.stringify(db)); } catch {}
   }
@@ -65,6 +82,10 @@
   });
   const available = () => physical().components[primary()].validity;
   const live = () => physical().components[cduId].validity;
+  const notify = (text, kind = 'ERROR', category = kind) => pad.message(cdu().pad, text, kind, category);
+  const findAirport = (name, position) => database.find(name, position, true);
+  const activeBank = () => !failed('navDatabase') ? fmcData.banks[db.navBanks.active] : null;
+  refreshBank();
 
   const F = (label, obj, key, blank = '-----', type = 'text') => ({ label, obj, key, blank, type });
   const T = (label, v) => ({ label, v });
@@ -89,6 +110,11 @@
     const now = simTime();
     const state = physical();
     const snapshot = readAircraft(now, state);
+    const fmcClock = ident.fmcTime(now, !!snapshot.gps, db.fmcClocks[state.source]);
+    if (snapshot.gps) db.fmcClocks = {};
+    for (const [id, item] of Object.entries(snapshot.channels.fmc)) {
+      if (item.position) lastCalculated[id] = item.position;
+    }
     const resolved = db.active ? database.resolveRoute(db.active, snapshot.position) : null;
     const progress = resolved ? flight.routeProgress(resolved, db.sim.sequence, snapshot.fmc, snapshot.position.speed, now) : null;
     const performance = window.McduPerformance.read(db.perf, db.perfMode, progress?.next);
@@ -98,12 +124,25 @@
       progress, fmcPosition: snapshot.fmc, performance, speed: snapshot.position.speed, offset
     });
     guidanceState = guidance;
-    return { now, hardware: state, snapshot, resolved, progress, guidance, performance,
+    const completion = preflight.completion(db, {
+      position: snapshot.fmc, navigationReady: !!activeBank(), performanceReady: ident.modelVisible(failed)
+    });
+    return { now, hardware: state, snapshot, resolved, progress, guidance, performance, fmcClock,
+      anp: snapshot.uncertainty, rnp: Number(db.settings.rnp) || null, completion,
       interfaces: window.McduInterfaces.read(state, guidance, performance) };
   }
 
-  function view(system) {
+  function pageRows(system) {
     const { page, catalog, leg, route } = cdu();
+    const active = activeBank();
+    const modelVisible = ident.modelVisible(failed);
+    const initial = window.McduPreflightPages.render(page, {
+      ...system, ground: ground(), stored: db, state: cdu(), active,
+      inactive: fmcData.banks[db.navBanks.inactive],
+      reference: findAirport(db.pos.ref, system.snapshot.position), gates, modelVisible,
+      configuredAcars: db.customer.acars
+    }, cells);
+    if (initial) return initial;
     const terminal = window.McduTerminalPages.render(page, {
       route: R(), database, position: system.snapshot.position, pageIndex: catalog
     }, cells);
@@ -114,9 +153,17 @@
     if (expanded) return expanded;
     const nav = navPages.render(page, {
       route: R(), database, flight: db.sim, stored: db, snapshot: system.snapshot,
-      now: system.now, navDate: navigationData.updated, legPage: leg, routePage: route, guidance: system.guidance
+      now: system.now, legPage: leg, routePage: route, guidance: system.guidance
     }, cells);
     return { rows: nav || legacyRows(page, system) };
+  }
+
+  function view(system) {
+    const screen = pageRows(system);
+    const page = cdu().page;
+    const cduReady = system.hardware.components[cduId].validity;
+    const pageReady = registry.definitions[page].access !== 'FMC' || system.hardware.components[primary()].validity;
+    return { ...screen, slots: lskEngine.bind(pageSpec, screen.variant || page, screen.rows, cduReady && pageReady) };
   }
 
   function legacyRows(page, system) {
@@ -125,8 +172,6 @@
     const components = system.hardware.components;
     const status = id => components[id].dataStatus;
     switch(page){
-    case'MENU':return P([available()?A('<FMC','connect'):null,T('',cdu().sub==='FMC'?'<ACT>':'')],[L('<ACARS','ACARS')],[L('<DFDAU','DFDAU')],[L('<CDS','CDS'),T('',cdu().sub==='CDS'?'<ACT>':'')]);
-case'INIT/REF INDEX':return P([L('<IDENT','IDENT'),L('NAV STATUS>','NAV STATUS')],[L('<POS','POS INIT'),L('POS REF>','POS REF')],[L('<PERF','PERF INIT'),L('NAV OPTIONS>','NAV OPTIONS')],[L('<TAKEOFF','TAKEOFF REF')],[L('<APPROACH','APPROACH REF')],[L('<MAINT','MAINT INDEX'),L('FMC COMM>','FMC COMM')]);
 case'PERF INIT':return P([F('GR WT','perf','gw','□□□.□','weight'),F('CRZ ALT','perf','alt','□□□□□','alt')],[T('FUEL','5.0 DEMO'),F('CRZ WIND','perf','wind','---/---','wind')],[F('ZFW','perf','zfw','□□□.□','weight'),F('ISA DEV','perf','isa','---','temp')],[F('RESERVES','perf','res','□□.□','reserve')],[F('COST INDEX','perf','ci','□□□□','ci')],[L('<INDEX','INIT/REF INDEX'),L('N1 LIMIT>','N1 LIMIT')]);
 case'N1 LIMIT':return P([F('SEL/OAT','perf','oat'),T('N1','NOT CALC')],[A('<TO','mode','TO')],[A('<TO-1','mode','TO-1')],[A('<TO-2','mode','TO-2'),F('SIM N1 TGT','perf','n1Target','-----','n1')],[T('MODE',db.perf.mode||'TO'),F('SIM N1 LIMIT','perf','n1Limit','-----','n1')],[L('<PERF INIT','PERF INIT'),L('TAKEOFF>','TAKEOFF REF')]);
 case'TAKEOFF REF':return P([F('FLAPS','perf','flaps','□□','flaps'),F('V1','perf','v1','---','speed')],[null,F('VR','perf','vr','---','speed')],[F('CG','perf','cg','--.-%','cg'),F('V2','perf','v2','---','speed')],[T('TRIM','NOT CALC')],[],[L('<INDEX','INIT/REF INDEX')]);
@@ -147,7 +192,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function value(field) {
     if (!field) return '';
     const { obj, key } = field;
-    if (!obj) return field.v || '';
+    if (!obj || obj === 'ident' || obj === 'position') return field.v || '';
     let stored;
     if (obj === 'route') stored = R()[key];
     else if (obj === 'leg') stored = R().legs[key]?.name;
@@ -191,30 +236,38 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       const prefix = ['RTE 1', 'RTE 2', 'LEGS'].includes(state.page)
         ? db.draft ? 'MOD ' : db.active ? 'ACT ' : '' : '';
       display.append(line(prefix + registry.definitions[state.page].title, pageNumber(state, screen)));
-      for (const [left, right] of screen.rows) {
+      for (let i = 1; i <= 6; i++) {
+        const left = screen.slots[i + 'L'];
+        const right = screen.slots[i + 'R'];
         const row = document.createElement('div');
         row.className = 'drow';
-        row.append(line(left?.label, right?.label, true), line(value(left), value(right)));
+        row.append(line(left.visible ? left.cell.label : '', right.visible ? right.cell.label : '', true),
+          line(left.visible ? value(left.cell) : '', right.visible ? value(right.cell) : ''));
         display.append(row);
       }
       const scratch = document.createElement('div');
       scratch.className = 'scratch';
-      scratch.textContent = state.err || state.scratch;
+      scratch.textContent = pad.display(state.pad);
       display.append(scratch);
     }
-    $('msg').className = power && (boot || state.err) ? 'on' : '';
+    $('msg').className = power && (boot || pad.notice(state.pad)) ? 'on' : '';
     $('fail').className = power && boot ? 'on' : '';
     $('ofst').className = power && (boot || db.settings.offset) ? 'on' : '';
     $('execbar').className = 'execbar' + (power && (boot || plan.pending(db)) ? ' on' : '');
     $('status').textContent = ['fmc1', 'fmc2', 'cdu', 'cdu2']
       .map(id => id.toUpperCase() + ': ' + (components[id].dataStatus === 'READY' ? 'OK' : components[id].dataStatus)).join('   ');
-    $('warning').textContent = power && (!components[primary()].validity ||
-      !components[secondary()].validity && $('source').value === 'NORMAL') ? 'FMC WARNING (SIM)' : '';
+    const sourceWarning = components.fmc1.programInvalid && primary() === 'fmc1' && components.fmc2.validity
+      ? ' — BOTH ON RIGHT' : '';
+    $('warning').textContent = power && !boot && (!components[primary()].validity ||
+      !components[secondary()].validity && $('source').value === 'NORMAL') ? 'FMC WARNING (SIM)' + sourceWarning : '';
     $('power').textContent = power ? 'POWER OFF' : 'POWER ON';
     if ($('state').parentElement.open) {
       $('state').textContent = JSON.stringify({
         ...db, hardware: system.hardware, navigation: system.snapshot.channels,
-        guidance: system.guidance, interfaces: system.interfaces
+        guidance: system.guidance, interfaces: system.interfaces, startupTests,
+        pendingTransactions: plan.transactionList(db), fmcClock: system.fmcClock, anp: system.anp, rnp: system.rnp,
+        scratchpad: state.pad, messageCategory: state.pad.categories[pad.notice(state.pad)] || null,
+        preflight: system.completion
       }, null, 2);
     }
     panel?.refresh(system.snapshot);
@@ -224,12 +277,19 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function go(page) {
     const state = cdu();
     if (registry.definitions[page].access === 'FMC' && !available()) {
-      state.err = 'FMC NOT AVAILABLE';
+      notify(physical().components[primary()].programInvalid ? 'OP PROGRAM INVALID' : 'FMC NOT AVAILABLE', 'SYSTEM');
+      draw();
+      return;
+    }
+    if (page === 'MAINT INDEX' && preflight.nextIndex(ground(), db.sim.speed) !== 'MAINT INDEX' ||
+        page === 'SELECTABLE CONFIGURATION' && !ground() || page === 'ACARS' && !db.customer.acars) {
+      notify('PAGE NOT AVAILABLE', 'ERROR', 'CONDITION');
       draw();
       return;
     }
     stopBite();
-    Object.assign(state, { page, catalog: 0, err: '', result: '' });
+    pad.clearTransient(state.pad);
+    Object.assign(state, { page, catalog: 0, result: '' });
     if (page === 'RTE 1') state.route = 0;
     if (page === 'LEGS') state.leg = 0;
     if (['CDS', 'ACARS', 'DFDAU'].includes(page)) state.sub = page;
@@ -238,13 +298,13 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   function connect() {
     if (!available()) {
-      cdu().err = 'FMC NOT AVAILABLE';
+      notify(physical().components[primary()].programInvalid ? 'OP PROGRAM INVALID' : 'FMC NOT AVAILABLE', 'SYSTEM');
       draw();
       return;
     }
     cdu().sub = 'FMC';
     go('IDENT');
-    if (!physical().components[secondary()].validity) cdu().err = 'SINGLE FMC OPERATION';
+    if (!physical().components[secondary()].validity) notify('SINGLE FMC OPERATION', 'ADVISORY');
     draw();
   }
 
@@ -252,6 +312,11 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const n = Number(input);
     const numeric = /^\d+(\.\d+)?$/.test(input);
     switch (field.type) {
+      case 'time': return !!ident.timeEntry(input, simTime());
+      case 'swap': return input === 'SWAP';
+      case 'sipart': return input === 'SIPART';
+      case 'gate': return /^[A-Z0-9]{1,6}$/.test(input);
+      case 'rnp': return numeric && n >= 0.1 && n <= 20;
       case 'airport': return /^[A-Z]{3,4}$/.test(input);
       case 'wp': return /^[A-Z0-9]{2,7}$/.test(input);
       case 'airway': return input === 'DIRECT' || database.indexAirway(input).length > 0;
@@ -277,6 +342,36 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   function write(field, input, deleting) {
     const { obj, key } = field;
+    if (obj === 'ident') {
+      if (key === 'sipart') {
+        notify('SIPART NOT AVAILABLE', 'ADVISORY', 'DATABASE');
+        return true;
+      }
+      const error = ident.swap(db.navBanks, ground(), fmcData.banks, failed('navDatabase'));
+      if (error) return { text: error, category: 'CONDITION' };
+      refreshBank();
+      verifyNavDate();
+      log('NAV DATABASE SWAPPED');
+      return true;
+    }
+    if (obj === 'position') {
+      const { fmcClock } = readSystem();
+      if (fmcClock.source === 'GPS') return { text: 'CLOCK SET INHIBITED', category: 'CONDITION' };
+      db.fmcClocks[primary()] = ident.timeEntry(input, simTime());
+      log('FMC INTERNAL CLOCK SET');
+      return true;
+    }
+    if (obj === 'pos' && ['ref', 'gate'].includes(key)) {
+      const near = readAircraft().position;
+      if (!deleting) {
+        const result = preflight.setPositionEntry({ key, input, reference: findAirport(db.pos.ref, near),
+          findAirport: id => findAirport(id, near), gates });
+        if (result.error) return { text: result.error, category: result.category };
+      }
+      if (key === 'ref' && (deleting || findAirport(db.pos.ref, near)?.airportRef !== findAirport(input, near)?.airportRef)) {
+        delete db.pos.gate;
+      }
+    }
     if (['route', 'leg', 'constraint', 'via'].includes(obj)) {
       if (obj === 'via' && !deleting && input !== 'DIRECT') {
         const current = R();
@@ -329,7 +424,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         }
       }
     });
-    cdu().err = error;
+    notify(error);
     if (!error) log('EXEC');
   }
 
@@ -340,7 +435,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   function bite(action, color) {
     const state = cdu();
-    if (!ground()) { state.err = 'TEST INHIBITED'; return; }
+    if (!ground()) { notify('TEST INHIBITED', 'ERROR', 'CONDITION'); return; }
     if (action === 'optical') {
       state.result = color.toUpperCase();
       $('du').textContent = '';
@@ -362,18 +457,23 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const snapshot = () => readAircraft();
     switch (cell.action) {
       case 'connect': connect(); return;
-      case 'gps': state.scratch = encoded(snapshot().gps); break;
-      case 'ref': state.scratch = encoded(database.find(db.pos.ref, snapshot().position, true)); break;
+      case 'gps': pad.data(state.pad, encoded(snapshot().gps)); break;
+      case 'ref': pad.data(state.pad, encoded(findAirport(db.pos.ref, snapshot().position))); break;
+      case 'gate': pad.data(state.pad, encoded(preflight.gate(gates, findAirport(db.pos.ref, snapshot().position), db.pos.gate))); break;
+      case 'configure-acars': if (ground()) db.customer.acars = !db.customer.acars; break;
       case 'terminal-choice':
         write({ obj: 'route', key: cell.arg.field }, cell.arg.value, false);
-        state.scratch = '';
+        pad.data(state.pad);
         go(cell.arg.section);
         return;
       case 'sequence':
-        state.err = plan.sequence(db, readSystem().resolved);
-        if (!state.err) log('NEXT LEG');
+        {
+          const error = plan.sequence(db, readSystem().resolved);
+          if (error) notify(error, 'ERROR', error === 'WAYPOINT NOT IN DB' ? 'DATABASE' : 'CONDITION');
+          else log('NEXT LEG');
+        }
         break;
-      case 'activate': state.err = plan.activate(db); break;
+      case 'activate': notify(plan.activate(db), 'ERROR', 'CONDITION'); break;
       case 'erase': plan.erase(db); break;
       case 'erase-system': for (const key of cell.arg) delete db.pending[key]; break;
       case 'mode': db.perf.mode = cell.arg; break;
@@ -402,22 +502,19 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function lsk(row, side) {
     if (!live()) return;
     const state = cdu();
-    if (state.err) { state.err = ''; draw(); return; }
-    const cell = view(readSystem()).rows[row][side];
-    if (!cell) return;
-    if (cell.to) {
-      if (cell.to === 'GROUND TESTS' && !ground()) { state.err = 'TEST INHIBITED'; draw(); return; }
-      go(cell.to);
-      return;
-    }
-    if (!cell.obj) { action(cell); return; }
-    if (!state.scratch) {
-      const current = value(cell);
-      state.scratch = current === cell.blank ? '' : current;
-    } else if ((state.scratch === 'DELETE' || valid(cell, state.scratch)) &&
-        write(cell, state.scratch, state.scratch === 'DELETE')) state.scratch = '';
-    else state.err = 'INVALID ENTRY';
-    draw();
+    const key = row + 1 + (side === 0 ? 'L' : 'R');
+    const slot = view(readSystem()).slots[key];
+    lskEngine.operate(slot, state.pad.entry, {
+      dismissMessage: () => pad.clearNotice(state.pad),
+      open: page => {
+        if (page === 'GROUND TESTS' && !ground()) notify('TEST INHIBITED', 'ERROR', 'CONDITION');
+        else go(page);
+      },
+      action, value, valid, write,
+      copy: text => pad.data(state.pad, text),
+      error: (text, category) => notify(text, 'ERROR', category)
+    });
+    if (slot.enabled) draw();
   }
 
   function changePage(direction) {
@@ -439,7 +536,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const state = cdu();
     if (name === 'MENU') { go('MENU'); return; }
     if (registry.keys[name]) {
-      if (!available()) { state.err = 'FMC NOT AVAILABLE'; draw(); return; }
+      if (!available()) { connect(); return; }
       if (state.sub !== 'FMC') { connect(); return; }
       if (['CLB', 'CRZ', 'DES'].includes(name)) db.perfMode = name;
       go(registry.keys[name]);
@@ -447,18 +544,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
     if (name === 'EXEC') execute();
     else if (name === 'NEXT PAGE' || name === 'PREV PAGE') changePage(name === 'NEXT PAGE' ? 1 : -1);
-    else if (name === 'CLR') {
-      if (state.err) state.err = '';
-      else state.scratch = state.scratch === 'DELETE' ? '' : state.scratch.slice(0, -1);
-    } else if (name === 'DEL') {
-      state.scratch = 'DELETE';
-      state.err = '';
-    } else {
-      state.err = '';
-      if (state.scratch === 'DELETE') state.scratch = '';
-      if (name === '+/-') state.scratch = state.scratch.startsWith('-') ? state.scratch.slice(1) : '-' + state.scratch;
-      else if (state.scratch.length < 24) state.scratch += name === 'SP' ? ' ' : name;
-    }
+    else pad.press(state.pad, name);
     draw();
   }
 
@@ -492,24 +578,45 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if (name.length > 1) element.className = 'special';
   }
 
-  function on() {
+  function verifyNavDate() {
+    if (ident.validity(activeBank(), readSystem().fmcClock.utc) === 'OUTDATED') {
+      notify('NAV DATA OUT DATE', 'SYSTEM', 'DATABASE');
+    } else if (cdu().pad.messages.SYSTEM === 'NAV DATA OUT DATE') notify('', 'SYSTEM');
+  }
+
+  function on(cold = false) {
     clearTimeout(bootTimer);
     stopBite();
-    flight.align(db.sim, null, simTime());
-    delete db.pos.irs;
-    db.corrections = {};
+    if (!cold) {
+      flight.align(db.sim, null, simTime());
+      delete db.pos.irs;
+      db.corrections = {};
+    }
     cdus = { cdu: freshCdu(), cdu2: freshCdu() };
+    lastCalculated = {};
+    startupTests = {};
     power = true;
     boot = true;
     plan.erase(db);
     log('Power up / BITE');
     draw();
-    bootTimer = setTimeout(() => { boot = false; draw(); }, 1100);
+    bootTimer = setTimeout(() => {
+      boot = false;
+      const current = physical().components;
+      startupTests = ident.bite(failed, {
+        activeBank: activeBank(), ownFmc: current[primary()].validity,
+        otherFmc: current[secondary()].validity, cdu: current[cduId].validity
+      });
+      if (current[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM');
+      else verifyNavDate();
+      draw();
+    }, 1100);
   }
 
   function off() {
     clearTimeout(bootTimer);
     stopBite();
+    if (power && lastCalculated[primary()]) db.pos.last = lastCalculated[primary()];
     power = false;
     boot = false;
     draw();
@@ -518,9 +625,15 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function faultsChanged() {
     stopBite();
     cdu().result = '';
+    refreshBank();
     if (boot) { draw(); return; }
-    if (!available() && cdu().sub === 'FMC') Object.assign(cdu(), freshCdu());
-    else if (!physical().components[secondary()].validity && cdu().sub === 'FMC') cdu().err = 'SINGLE FMC OPERATION';
+    if (!available()) {
+      if (cdu().sub === 'FMC') Object.assign(cdu(), freshCdu());
+      if (physical().components[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM');
+    } else {
+      if (cdu().pad.messages.SYSTEM === 'OP PROGRAM INVALID') notify('', 'SYSTEM');
+      if (!physical().components[secondary()].validity && cdu().sub === 'FMC') notify('SINGLE FMC OPERATION', 'ADVISORY');
+    }
     draw();
   }
 
@@ -529,7 +642,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   $('power').onclick = () => power ? off() : on();
-  $('cycle').onclick = on;
+  $('cycle').onclick = () => { off(); on(); };
   $('brt').oninput = () => { $('display').style.opacity = $('brt').value / 100; };
   $('night').onchange = () => $('unit').classList.toggle('backlit', $('night').checked);
   $('state').parentElement.addEventListener('toggle', () => draw(false));
@@ -541,7 +654,10 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   $('source').onchange = () => {
     if (boot) { draw(); return; }
     cdu().sub = '';
+    notify('', 'SYSTEM');
     go('MENU');
+    if (physical().components[primary()].programInvalid) notify('OP PROGRAM INVALID', 'SYSTEM');
+    draw();
   };
   $('cdu-source').onchange = () => {
     stopBite();
@@ -555,7 +671,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     cdu().result = '';
     if (!ground() && cdu().page.includes('TEST')) {
       cdu().page = 'CDS';
-      cdu().err = 'TEST INHIBITED';
+      notify('TEST INHIBITED', 'ERROR', 'CONDITION');
     }
     draw();
   };
@@ -588,6 +704,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   $('reset').onclick = () => {
     db = initialState();
+    refreshBank();
     cduId = 'cdu';
     for (const control of faultControls) control.checked = false;
     $('drift-L').value = 0;
@@ -636,7 +753,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
   });
 
-  draw();
+  on(true);
   setInterval(() => {
     const system = readSystem();
     const canSequence = !db.clock.paused && system.guidance.lnav === 'ACTIVE' &&

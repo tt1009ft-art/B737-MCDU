@@ -6,10 +6,11 @@ const vm = require('node:vm');
 test('a new cache precaches all script dependencies and retires only the same scope', async () => {
   const scope = 'https://example.test/simulator/';
   const namespace = 'mcdu-pwa:' + scope + ':';
-  const oldName = namespace + '4.0.2';
+  const oldName = namespace + '4.1.0';
+  const olderName = namespace + '4.0.2';
   const anotherApp = 'mcdu-pwa:https://example.test/other/:4.0.2';
   const legacyName = 'mcdu-v3-pwa-legacy';
-  const cached = new Set([oldName, anotherApp, legacyName, 'unrelated']);
+  const cached = new Set([oldName, olderName, anotherApp, legacyName, 'unrelated']);
   const assets = new Map();
   const legacy = new Set([scope + 'index.html', 'https://example.test/other/index.html']);
   const listeners = {};
@@ -53,6 +54,7 @@ test('a new cache precaches all script dependencies and retires only the same sc
   await fire('activate');
   assert.ok(claim);
   assert.equal(cached.has(oldName), false);
+  assert.equal(cached.has(olderName), false);
   assert.equal(cached.has(anotherApp) && cached.has('unrelated'), true);
   assert.deepEqual([...legacy], ['https://example.test/other/index.html']);
   const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');

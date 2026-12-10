@@ -7,3 +7,7 @@
 - 航法センサー、真位置、FMC の推定位置、Active と MOD のルートを区別する。
 - スクリプトやデータを追加したら Service Worker の資産一覧とキャッシュ版を更新する。テストは TEST_CASES.md に従う。
 - 実機運航、飛行計画、整備の判断に使用できない訓練用シミュレーターとする。
+
+- CDU のアドレスは `config/cdu-page-spec.json` を更新する。変更後は `python3 tools/build-cdu-config.py` でブラウザー資産とマトリックスを再生成する。
+- D18-01～05 の DOCUMENTED は提供文の範囲。SG4 原本の照合状況と既存の SIMULATED / UNVERIFIED 作動を分けて記録する。予約済み LSK に資料なしで実機仕様を割り当てない。
+- CDU の試験と資料要件は `docs/CDU_TEST_CASES.md` と `docs/CDU_VERIFICATION_MATRIX.md` に記録する。
