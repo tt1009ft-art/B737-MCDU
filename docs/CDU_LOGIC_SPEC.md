@@ -2,15 +2,15 @@
 
 ## 資料の扱い
 
-- **DOCUMENTED** は提供された依頼文の D18-01～05 から確認できる作動。SG4 原本そのものは未照合。
+- **DOCUMENTED** は提供された依頼文と追加仕様 No.3 の D18-01～05・D18-11～15 から確認できる作動。SG4 原本そのものは未照合。
 - **SIMULATED** は訓練用の実装。時間、合成航法解、診断結果、公開データバンクの操作、補助ページはこの区分。
-- **UNVERIFIED** は実機への一致を確認できていない作動。D18-06～32 の個別 LSK、OFP の内部状態機械、実機メッセージの文言を含む。
+- **UNVERIFIED** は実機への一致を確認できていない作動。D18-06～10・D18-16～32 の個別 LSK、OFP の内部状態機械、実機メッセージの文言を含む。
 
 [検証マトリックス](CDU_VERIFICATION_MATRIX.md)は32の資料ページを追跡する。D18-02 は Preflight Manager として実装し、独立した CDU 画面を割り当てない。
 
 ## LSK とスクラッチパッド
 
-`config/cdu-page-spec.json` に55画面・サブページ型の 1L～6R（計660アドレス）を記録する。IDENT 1/2 と 2/2 は別定義。可変件数の RTE 2、LEGS、カタログ、MESSAGES はページ番号を適用して12アドレスを毎ページ生成する。
+`config/cdu-page-spec.json` に58画面・サブページ型の 1L～6R（計696アドレス）を記録する。IDENT と TAKEOFF REF の 1/2・2/2、および N1 LIMIT の地上・空中は別定義。可変件数の RTE 2、LEGS、カタログ、MESSAGES はページ番号を適用して12アドレスを毎ページ生成する。
 
 アドレスごとの静的定義と現在のシステム状態から、`systems/cdu-lsk.js` が表示、可否、書式、コピー、入力、削除、遷移を評価する。条件付きセルはページの定義から解決する。表示専用の MENU 右側には操作を割り当てない。予約枠は空欄で操作不可。各 CDU は独立した `EMPTY` / `DATA_ENTRY` / `DELETE_REQUEST` を持ち、別に SYSTEM、ADVISORY、ERROR を保持する。CLR は最優先メッセージを解除し、次にデータを削る。入力内容はメッセージに隠れていても保持する。エラー分類は FORMAT、DATABASE、CONDITION を区別する。
 
@@ -43,7 +43,7 @@
 | 4 | POS INIT、真位置、GPS、FMC 時計と LAST POS を接続 | D18-05 提供条件を実装。実ゲートデータは未提供 |
 | 5 | POS REF/SHIFT と有効期間付きバンクを共通状態に接続 | D18-06 LSK は UNVERIFIED |
 | 6 | 既存 RTE、DEP/ARR、LEGS、EXEC を同じ LSK Engine で実行 | D18-07～10 原本待ち |
-| 7 | 既存 Performance、LNAV、VNAV の訓練動作を維持 | D18-11～18 原本待ち。実機の性能値は未保証 |
+| 7 | PERF INIT、PERF LIMITS、N1 LIMIT、TAKEOFF REF を更新。既存 LNAV/VNAV に性能目標を接続 | D18-11～15 提供文の範囲・F18 原本待ち。D18-16～18 は原本待ち |
 | 8 | 既存 PROGRESS、NAV STATUS、HOLD、FIX を登録。モデルの ANP と訓練用 RNP を NAV STATUS に接続 | D18-19～32 個別 LSK、RNP 警報、一致は未検証 |
 | 9 | 起動診断6項目を分離。既存 CDS BITE と故障注入を回帰試験 | 実機 BITE 診断、Cross Compare 詳細は未提供 |
 | 10 | Unit、iPad 相当 Chromium、オフライン、Service Worker を検証 | iPad 実機 Safari は未検証 |
@@ -51,3 +51,7 @@
 ## 追加提供が必要な資料
 
 D18-01～05 と F18-01/03/04 の共有許可済み原本または関連抜粋、D18-06～32 の LSK 表・画面遷移・書式・メッセージ・障害動作が必要。特に IDENT の未定義枠と実在ソフト識別子、DB 交換操作、POS REF/SHIFT と TIME の正式な動作、実ゲートデータの根拠、各操作の EXEC/ERASE 要否、航空機構成依存条件、ANP/RNP の監視条件を確認する。非公開資料のコピーはリポジトリに含めない。
+
+## 追加仕様 No.3
+
+D18-11～15 の入力、画面遷移とローカル ACARS は [Performance Logic](PERFORMANCE_LOGIC.md) を参照。重量と燃料、N1、TAKEOFF REF の詳細は [Weight and Fuel](WEIGHT_AND_FUEL.md)、[Thrust Limit](THRUST_LIMIT_LOGIC.md)、[Takeoff Reference](TAKEOFF_REFERENCE.md)。

@@ -16,9 +16,11 @@ test('the reference index represents all 32 supplied topics and every runtime pa
   assert.equal(Object.keys(spec.references).length, 32);
   assert.equal(spec.references['D18-02'].type, 'PREFLIGHT_STATE_MANAGER');
   assert.equal(spec.references['D18-32'].status, 'ORIGINAL_REQUIRED');
-  assert.equal(Object.keys(spec.pages).length, Object.keys(registry.definitions).length + 1);
+  assert.equal(Object.keys(spec.pages).length, Object.keys(registry.definitions).length + 3);
   for (const name of Object.keys(registry.definitions)) {
     if (name === 'IDENT') assert.ok(spec.pages['IDENT#1'] && spec.pages['IDENT#2']);
+    else if (name === 'TAKEOFF REF') assert.ok(spec.pages['TAKEOFF REF#1'] && spec.pages['TAKEOFF REF#2']);
+    else if (name === 'N1 LIMIT') assert.ok(spec.pages['N1 LIMIT#GROUND'] && spec.pages['N1 LIMIT#AIR']);
     else assert.ok(spec.pages[name], name);
   }
   for (const page of Object.values(spec.pages)) {

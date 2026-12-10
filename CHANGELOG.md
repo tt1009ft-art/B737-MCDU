@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.4.0 — Performance Initialization / N1 LIMIT / TAKEOFF REF
+
+- PERF INIT と PERF LIMITS の LSK を更新。kg 正規化の重量、PLAN／FQIS、CI、共通 CRZ ALT、温度・風・速度制限を実装。
+- N1 LIMIT の地上・空中、TO-B 構成、独立した SEL/OAT、同じ条件の訓練候補による CLB 選択を追加。
+- TAKEOFF REF 2ページと QRH、V-Speed の個別承認、GW/TOW、リビジョン失効、滑走路と加速高度を追加。
+- ブラウザー内の模擬 ACARS を追加。実機性能表なしの数値を認定値として表示しない。D18-11～15 の追加仕様に基づく作動と原本未照合条件を仕様書へ記録。
+
 ## Ver.4.0.1 — UI-002
 
 - ブルーグレーの金属調筐体に変更し、Function Key、円形数字キーと英字キーを仕様の行構成に再配置。

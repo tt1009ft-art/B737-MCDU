@@ -15,3 +15,15 @@
 | Regressions | 既存キー/LSK、Ver.3.0 移行、BITE、Fault Injection、RTE/LEGS、世界地図、IATA、手順選択、オフライン起動、Cache Update | 既存 Chromium と Service Worker 試験 |
 
 基準確認は変更前17件通過。更新後の最終実行は28件通過、失敗0件。自動タッチ環境は iPad Mini 相当の Chromium。実機 iPad の Safari、ホーム画面登録、機内モード更新、SG4 原本比較は未検証。
+
+## 追加仕様 No.3 — Performance
+
+| 範囲 | 確認内容 | テスト |
+|---|---|---|
+| PERF INIT | GW↔ZFW・kg/lb・FQIS 無効・PLAN 優先と解除・独立 CG/Reserve・CI境界・予測前提・CRZ ALT 共有・°C/°F・TRANS 優先・FLIGHT COMPLETE | performance 単体、PERF Chromium |
+| PERF LIMITS | 5/30秒境界、範囲外、フェーズ別 min/max、レグ制約との競合、ローカル report | performance 単体、PERF Chromium |
+| N1 LIMIT | 地上/空中、TO/TO-1/TO-2、TO-B 条件、ACT/SEL、同条件の自動 CLB、AUTO と空中モード、数値限界と実 N1 の分離 | performance 単体、TAKEOFF Chromium |
+| TAKEOFF REF | フラップ、CG/trim 前提、候補小文字と個別承認、QRH、GW/TOW、ACARS 受信/拒否/承認、条件変更後 STALE、航法滑走路、風/傾斜、加速高度2種と境界、NEXT/PREV | performance 単体、TAKEOFF Chromium |
+| 回帰 | 既存 BITE、Fault Injection、航法・EXEC、POS 画面、タッチ画面とキャッシュ更新、保存形式移行 | 全テスト |
+
+F18-11～15 原本とのレイアウト照合、RTA 閉ループ制御、実機の性能値と警報条件、iPad 実機 Safari は未検証。

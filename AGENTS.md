@@ -11,3 +11,7 @@
 - CDU のアドレスは `config/cdu-page-spec.json` を更新する。変更後は `python3 tools/build-cdu-config.py` でブラウザー資産とマトリックスを再生成する。
 - D18-01～05 の DOCUMENTED は提供文の範囲。SG4 原本の照合状況と既存の SIMULATED / UNVERIFIED 作動を分けて記録する。予約済み LSK に資料なしで実機仕様を割り当てない。
 - CDU の試験と資料要件は `docs/CDU_TEST_CASES.md` と `docs/CDU_VERIFICATION_MATRIX.md` に記録する。
+
+- D18-11～15 の DOCUMENTED は追加仕様 No.3 の提供文の範囲。F18-11～15 の配置と OEM の性能計算は未照合。書式・表示条件・状態の改修は CDU の定義とテストへ反映する。
+- 性能の質量は kg、温度は °C を正本とする。合成予測、手入力データ、ローカル ACARS を識別する。飛行計画・離陸性能の実計算に使える V-Speed、N1、トリムを仮定しない。
+- 模擬 ACARS はブラウザー内に閉じる。受信状態、承認と失効、EXEC を別々に管理する。

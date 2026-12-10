@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const cacheName = cachePrefix + '4.2.2-ui-002';
+const cacheName = cachePrefix + '4.3.0';
 const files = [
   './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
   './navigation.js', './flight.js', './navigation-pages.js', './terminal-pages.js', './aircraft-panel.js',
@@ -10,7 +10,11 @@ const files = [
   './systems/performance.js', './systems/guidance.js', './systems/interfaces.js',
   './systems/page-registry.js', './systems/system-pages.js', './config/cdu-page-spec.js', './config/cdu-page-spec.json',
   './systems/scratchpad.js', './systems/cdu-lsk.js', './systems/preflight.js',
-  './systems/fmc-ident.js', './systems/fmc-database.js', './systems/preflight-pages.js'
+  './systems/fmc-ident.js', './systems/fmc-database.js', './systems/preflight-pages.js',
+  './performance/weight.js', './performance/inputs.js', './performance/takeoff.js',
+  './performance/state.js', './performance/engine-model.js', './systems/fqis.js',
+  './systems/acars.js', './display/pages/perf-init.js', './display/pages/perf-limits.js',
+  './display/pages/n1-limit.js', './display/pages/takeoff-ref.js', './systems/performance-controls.js'
 ];
 const urls = files.map(path => new URL(path, scope).href);
 const homeUrl = new URL(scope);

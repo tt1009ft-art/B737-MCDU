@@ -5,11 +5,11 @@
     return !onGround ? 'NAV STATUS' : speed < 20 ? 'MAINT INDEX' : null;
   }
 
-  function completion(stored, { position, navigationReady, performanceReady }) {
+  function completion(stored, { position, navigationReady, performanceReady, performanceComplete }) {
     const complete = {
       airplaneInitialPosition: !!position && !!stored.pos.irs,
       routeStructure: !!stored.active?.origin && !!stored.active?.dest && navigationReady,
-      performanceData: !!stored.perf.gw && !!stored.perf.alt && performanceReady
+      performanceData: (performanceComplete ?? (!!stored.perf.gw && !!stored.perf.alt)) && performanceReady
     };
     return { ...complete, complete: Object.values(complete).every(Boolean) };
   }

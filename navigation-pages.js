@@ -16,14 +16,15 @@
 
   function render(page, context, cells) {
     const { F, T, L, A, P } = cells;
-    const { route, database, flight, stored, snapshot, now, legPage, routePage, guidance } = context;
+    const { route, database, flight, stored, snapshot, now, legPage, routePage, guidance, performance } = context;
     const coordinates = (label, point, copyAction) => {
       const [lat, lon] = nav.coordinateParts(point);
       return [copyAction && point ? { ...A(lat, copyAction), label } : T(label, lat), T('', lon)];
     };
     const routeFooter = fallback => [
       stored.draft ? A('<ERASE', 'erase') : L('<' + fallback, fallback),
-      stored.active ? L('PERF INIT>', 'PERF INIT') : A('ACTIVATE>', 'activate')
+      stored.active ? fallback === 'RTE 1' && page === 'RTE 2' ? L('TAKEOFF>', 'TAKEOFF REF') :
+        L('PERF INIT>', 'PERF INIT') : A('ACTIVATE>', 'activate')
     ];
 
     switch (page) {
@@ -67,8 +68,10 @@
           const active = waypoint && route === stored.active && flight.sequence === i ? 'ACT ' : '';
           const measurement = segment ? bearing(segment.bearing) + ' ' + distance(segment.distance) :
             waypoint && !waypoint.point ? 'NOT IN DB' : '';
-          return [F(active + measurement, 'leg', i, '-----', 'wp'), editable ?
-            F('SPD/ALT', 'constraint', i, '---/-----', 'constraint') : waypoint?.destination ? T('DEST', waypoint.name) : null];
+          const secondary = editable ? F('SPD/ALT', 'constraint', i, '---/-----', 'constraint') :
+            waypoint?.destination ? T('DEST', waypoint.name) : i === waypoints.length && performance.cruiseAltitudeFt !== null
+              ? T('CRZ ALT', String(performance.cruiseAltitudeFt)) : null;
+          return [F(active + measurement, 'leg', i, '-----', 'wp'), secondary];
         });
         return P(...legs, routeFooter('RTE 1'));
       }
@@ -81,7 +84,8 @@
           [T('DIST TO NEXT', distance(progress.direct?.distance)), T('TRUE BRG', bearing(progress.direct?.bearing))],
           [T('NEXT ETA UTC', progress.nextEta || '-----'), T('XTK', offset(guidance.crossTrack))],
           [T('DEST DIST', distance(progress.remaining)), T('DEST ETA UTC', progress.destinationEta || '-----')],
-          [L('<LEGS', 'LEGS'), progress.next && snapshot.fmc ? A('NEXT LEG>', 'sequence') : null]);
+          [{ ...L('<LEGS', 'LEGS'), label: performance.fuelPredictionKg === null ? '' :
+            'SIM FUEL ' + performance.fuelPredictionKg + ' KG' }, progress.next && snapshot.fmc ? A('NEXT LEG>', 'sequence') : null]);
       }
 
       case 'FIX INFO': {

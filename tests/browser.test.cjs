@@ -435,7 +435,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       if (file === 'sw.js') {
-        res.end(release === 'before' ? worker.replace('4.2.2-ui-002', '4.2.1-hotfix-001') : worker);
+        res.end(release === 'before' ? worker.replace('4.3.0', '4.2.2-ui-002') : worker);
       } else {
         const contents = await fs.readFile(filename);
         if (file === 'index.html') {
@@ -483,7 +483,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   await page.close();
   await observer.waitForFunction(async () => {
     const names = await caches.keys();
-    return names.some(name => name.endsWith(':4.2.2-ui-002')) && !names.some(name => name.endsWith(':4.2.1-hotfix-001'));
+    return names.some(name => name.endsWith(':4.3.0')) && !names.some(name => name.endsWith(':4.2.2-ui-002'));
   });
   const updated = await context.newPage();
   await context.setOffline(true);
@@ -493,4 +493,176 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   await lsk(updated, 1, 'L');
   await key(updated, 'RTE');
   await textOnScreen(updated, 'RJTT / HND');
+});
+
+test('PERF INIT and PERF LIMITS use shared weight state, phase bounds and local PERF uplink', { timeout: 65000 }, async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 810, height: 1080 }, hasTouch: true });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(url);
+    await textOnScreen(page, 'MENU');
+    await lsk(page, 1, 'L');
+    await key(page, 'INIT REF');
+    await lsk(page, 3, 'L');
+    await textOnScreen(page, 'PLAN/FUEL KG');
+    await enter(page, '60.0', 3, 'L');
+    await textOnScreen(page, '65.0/---');
+    await enter(page, '6.2', 2, 'L');
+    await textOnScreen(page, '66.2/---');
+    await page.getByText('Performance Training Controls', { exact: true }).click();
+    await page.locator('#perf-engine-start').click();
+    await textOnScreen(page, '65.0/---');
+    await enter(page, '68.0/24', 1, 'L');
+    await textOnScreen(page, '68.0/24');
+    await textOnScreen(page, '63.0');
+    await page.locator('#perf-unit').selectOption('LB');
+    await textOnScreen(page, '149.9/24');
+    await page.locator('#perf-unit').selectOption('KG');
+    await textOnScreen(page, '68.0/24');
+    await enter(page, 'FL350', 1, 'R');
+    await textOnScreen(page, '35000');
+    await key(page, '+/-');
+    await enter(page, '22F', 3, 'R');
+    await textOnScreen(page, '-30');
+
+    await lsk(page, 5, 'R');
+    await page.locator('#perf-payload').fill(JSON.stringify({ costIndex: 25, reserveFuelWeightKg: 2000 }));
+    await page.locator('#perf-receive').click();
+    await textOnScreen(page, '<LOAD');
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('mcdu-v3')).perf.costIndex), null);
+    await lsk(page, 6, 'L');
+    await textOnScreen(page, '25');
+    await key(page, 'NEXT PAGE');
+    await textOnScreen(page, 'PERF LIMITS');
+    await enter(page, '5', 1, 'L');
+    await enter(page, '200', 2, 'L');
+    await enter(page, '199', 2, 'R');
+    await textOnScreen(page, 'MIN SPD ABOVE MAX');
+    await key(page, 'DEL');
+    await key(page, 'CLR');
+    await enter(page, '250', 2, 'R');
+    await lsk(page, 5, 'L');
+    assert.match(await page.locator('#perf-acars-state').innerText(), /RECORDED LOCALLY/);
+    await key(page, 'PREV PAGE');
+    await textOnScreen(page, 'PERF INIT');
+
+    await key(page, 'CLB');
+    await textOnScreen(page, '35000');
+    await enter(page, '240', 2, 'L');
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('mcdu-v3')).sim.speed), 0);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('N1 LIMIT and TAKEOFF REF keep actual controls separate and confirm, reject and stale local results', { timeout: 85000 }, async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 810, height: 1080 }, hasTouch: true });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(url);
+    await textOnScreen(page, 'MENU');
+    await lsk(page, 1, 'L');
+    await key(page, 'RTE');
+    await enter(page, 'HND', 1, 'L');
+    await enter(page, 'JFK', 1, 'R');
+    await enter(page, '04', 2, 'L');
+    await lsk(page, 6, 'R');
+    await key(page, 'EXEC');
+    await lsk(page, 6, 'R');
+    await textOnScreen(page, 'PERF INIT');
+    await enter(page, '67', 1, 'L');
+
+    await key(page, 'N1 LIMIT');
+    await textOnScreen(page, '<TO ACT');
+    assert.doesNotMatch(await display(page).innerText(), /TO-B/);
+    await page.getByText('Performance Training Controls', { exact: true }).click();
+    await page.locator('#perf-bump').check();
+    await textOnScreen(page, '<TO-B');
+    await lsk(page, 3, 'L');
+    await textOnScreen(page, '<TO-1 ACT');
+    await lsk(page, 4, 'L');
+    await textOnScreen(page, '<TO-2 ACT');
+    await lsk(page, 2, 'L');
+    await lsk(page, 3, 'R');
+    await textOnScreen(page, 'CLB-1 SEL');
+    await page.locator('#perf-n1l').fill('65');
+    await page.locator('#perf-n1l').press('Tab');
+    await page.locator('#perf-n1-value').fill('96');
+    await page.locator('#perf-save-n1').click();
+    await textOnScreen(page, '96.0');
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('mcdu-v3')).aircraftInputs.actualEngine1N1), 65);
+
+    await page.locator('#ground').selectOption('air');
+    await textOnScreen(page, '<AUTO ACT');
+    for (const [row, mode] of [[2,'GA'],[3,'CON'],[4,'CLB'],[5,'CRZ']]) {
+      await lsk(page, row, 'L');
+      await textOnScreen(page, '<' + mode + ' SEL');
+    }
+    await page.locator('#ground').selectOption('ground');
+    await lsk(page, 6, 'R');
+    await textOnScreen(page, 'TAKEOFF REF');
+    await textOnScreen(page, '□□');
+    await enter(page, '3', 1, 'L');
+    await textOnScreen(page, 'INVALID ENTRY');
+    await key(page, 'DEL');
+    await key(page, 'CLR');
+    await enter(page, '5', 1, 'L');
+    await enter(page, '24', 3, 'L');
+    await page.locator('#perf-payload').fill('{"v1":121,"vr":125,"v2":130,"trim":5.0}');
+    await page.locator('#perf-stage').click();
+    await textOnScreen(page, '125');
+    assert.ok(await page.locator('.perf-candidate').filter({ hasText: '125' }).count());
+    await lsk(page, 2, 'R');
+    assert.equal(await page.locator('.perf-candidate').filter({ hasText: '125' }).count(), 0);
+    assert.ok(await page.locator('.perf-candidate').filter({ hasText: '121' }).count());
+    assert.match(await page.locator('#perf-display').innerText(), /V1\/VR\/V2 ---\/125\/---/);
+    await lsk(page, 6, 'R');
+    await textOnScreen(page, 'QRH ON');
+    assert.doesNotMatch(await display(page).innerText(), /125/);
+    await lsk(page, 6, 'R');
+    await textOnScreen(page, 'QRH OFF');
+    await textOnScreen(page, '125');
+
+    await key(page, 'NEXT PAGE');
+    await textOnScreen(page, '2/2');
+    await textOnScreen(page, '/035');
+    await enter(page, '400', 4, 'L');
+    await enter(page, '9999', 4, 'R');
+    await enter(page, 'U0.5', 2, 'L');
+    await textOnScreen(page, 'U0.5/035');
+    await enter(page, '45/20C', 2, 'R');
+    await textOnScreen(page, '45/20');
+
+    await key(page, 'PREV PAGE');
+    await textOnScreen(page, 'STALE');
+    assert.match(await display(page).innerText(), /67.0\/67.0/);
+    await lsk(page, 4, 'L');
+    assert.doesNotMatch(await display(page).innerText(), /ACCEPT>/);
+    await lsk(page, 5, 'R');
+    await page.locator('#perf-uplink-kind').selectOption('takeoff');
+    await page.locator('#perf-payload').fill('{"v1":124,"vr":128,"v2":132,"towKg":67000}');
+    await page.locator('#perf-receive').click();
+    await textOnScreen(page, 'ACCEPT>');
+    await lsk(page, 4, 'L');
+    assert.match(await page.locator('#perf-acars-state').innerText(), /TAKEOFF REJECTED/);
+    await lsk(page, 4, 'L');
+    await page.locator('#perf-receive').click();
+    await lsk(page, 5, 'R');
+    assert.match(await page.locator('#perf-display').innerText(), /124\/128\/132/);
+    await lsk(page, 4, 'L');
+    await page.locator('#perf-receive').click();
+    await enter(page, '10', 1, 'L');
+    await textOnScreen(page, 'UPLINK STALE');
+    assert.doesNotMatch(await display(page).innerText(), /ACCEPT>/);
+    await lsk(page, 4, 'L');
+    assert.match(await page.locator('#perf-acars-state').innerText(), /TAKEOFF REJECTED/);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
 });

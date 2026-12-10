@@ -13,11 +13,17 @@ browser_slots = {
     "IDENT#2": {"1L", "6L"},
     "INIT/REF INDEX": {"1R", "2L", "3L", "4R", "5R", "6R"},
     "POS INIT": {"1R", "2L", "2R", "3L", "3R", "5L", "5R"},
+    "PERF INIT": {"1L", "1R", "2L", "3L", "3R", "5R", "6L"},
+    "PERF LIMITS": {"1L", "2L", "2R", "5L"},
+    "N1 LIMIT#GROUND": {"1R", "2L", "3L", "3R", "4L", "5L", "6R"},
+    "N1 LIMIT#AIR": {"1L", "2L", "3L", "4L", "5L"},
+    "TAKEOFF REF#1": {"1L", "1R", "2R", "3L", "4L", "4R", "5R", "6R"},
+    "TAKEOFF REF#2": {"2L", "2R", "4L", "4R"},
 }
 lines = [
     "# CDU VERIFICATION MATRIX",
     "",
-    "SG4 原本との照合は未実施。DOCUMENTED は依頼文に明記された作動の範囲。原本未照合の既存作動と補助操作は SIMULATED または UNVERIFIED。VERSION や実機構成差は別途確認する。",
+    "SG4 原本との照合は未実施。DOCUMENTED は依頼文と追加仕様 No.3 に明記された作動の範囲。原本未照合の既存作動と補助操作は SIMULATED または UNVERIFIED。VERSION や実機構成差は別途確認する。",
     "",
     "REGISTRY はアドレス・定義の自動検証。PWA はブラウザーで該当フィールドの表示条件または操作を検証。ゲートの有効入力はテスト用フィクスチャで検証し、実アプリに架空ゲートを収録しない。",
     "",

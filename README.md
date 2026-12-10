@@ -41,6 +41,11 @@ python3 -B tools/build-terminal-data.py <airports.csv> <runways.csv> <FAAのZIP�
 
 FAA NASR の個別 CSV グループを `APT.zip`、`ILS.zip`、`DP.zip`、`STAR.zip` の名前で配置します。FAA の FIX/AWY も取り込む場合はインポート元に `FIX.zip` と `AWY.zip` を置き、`python3 -B tools/build-enroute-data.py <FAAのZIPディレクトリ> <FAA有効日> data/enroute-data.js` を実行します。d-TPP の索引は `python3 -B tools/build-approach-data.py <airports.csv> <d-TPP_Metafile.xml> data/approach-data.js` で生成します。収録件数と日付を README に反映し、`sw.js` のキャッシュ名の版を上げます。
 
+## 性能訓練
+
+PERF INIT と PERF LIMITS は NEXT/PREV PAGE で切り替えます。N1 LIMIT は Ground/Air で切り替わり、TAKEOFF REF は2ページです。
+重量単位、仮想 FQIS、入力した訓練用 N1／V-Speed、ローカル ACARS は **Performance Training Controls** から操作できます。[性能の操作とデータ出典](docs/PERFORMANCE_LOGIC.md)
+
 ## 実装と回帰テスト
 
 [システム構成](SYSTEM_ARCHITECTURE.md)、[FMC の動作](FMC_LOGIC.md)、[CDU Page Logic と操作](docs/CDU_LOGIC_SPEC.md)、[航法データと更新](NAVIGATION.md)、[機体モデル](AIRCRAFT_MODEL.md)、[故障マトリックス](FAULT_MATRIX.md)、[試験項目](docs/CDU_TEST_CASES.md)、[変更履歴](CHANGELOG.md)を参照してください。

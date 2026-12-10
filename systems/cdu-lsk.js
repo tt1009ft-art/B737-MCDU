@@ -29,8 +29,9 @@
     if (cell.to) return handlers.open(cell.to);
     if (!cell.obj) return handlers.action(cell);
     if (kind === 'EMPTY') {
+      if (cell.selectAction) return handlers.action(cell.selectAction);
       if (cell.copy !== false) {
-        const value = handlers.value(cell);
+        const value = cell.copyValue ?? handlers.value(cell);
         handlers.copy(value === cell.blank ? '' : value);
       }
       return;

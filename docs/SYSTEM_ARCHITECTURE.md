@@ -14,3 +14,13 @@
 | UNVERIFIED | Real aircraft details | 左右 FMC のバンク同期、個別 OFP の Cross Compare、GPS 時計の実機同期方式、実機警告の厳密なタイミング |
 
 保存形式は `localStorage["mcdu-v3"]` の互換拡張。既存状態が存在すれば不足キーに初期値を補う。CDU セッションや未確定編集は起動で初期化する。電源断時に主側の最後の有効な FMC 位置を保存する。Ground/Air、真位置、航法推定、時刻は画面コードから独立して取得する。
+
+## 追加仕様 No.3
+
+`performance/` は単一の正規化状態、重量/燃料と入力検証、エンジン候補、離陸計算結果のリビジョンを分担する。
+`systems/performance.js` が Virtual Aircraft/FQIS、航法 DB、ACT Route、Phase、設定と入力を結合する。
+`systems/acars.js` は通信の状態遷移とローカルレポートを保持する。受信値の承認時は状態複製上の全項目を検証してから確定。
+`display/pages/` は PERF INIT / PERF LIMITS / N1 LIMIT / TAKEOFF REF の共通 LSK を生成する。
+
+重量は kg、気温は °C、入力単位の変換は境界で一回。CDS/A/T の N1 は参照値であり実際の仮想 N1 とは独立。
+DFCS には速度・高度目標と、エンジンアウト入力で選ばれた加速高度参照を渡す。CDS の V-Speed は現行リビジョンの確定値を使用する。

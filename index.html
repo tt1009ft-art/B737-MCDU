@@ -216,6 +216,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .flight-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:4px 10px}
 .flight-fields input{display:block;width:100%;padding:8px;color:#eee;background:#121715;border:1px solid #626a64;font-size:16px}
 .flight-actions select{width:auto;margin:0}
+.perf-candidate{font-size:0.74em}
+#perf-payload{width:100%;color:inherit;background:#121715;border:1px solid #626a64;font:14px monospace}
 .map-frame{margin:10px 0;border:1px solid #626a64;background:#13242d}
 #world-map{display:block;width:100%;height:auto;cursor:crosshair}
 .flight-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -242,7 +244,44 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div id="system-faults"></div>
 <label>ADIRU L drift (NM/h)<input type="number" id="drift-L" min="0" max="20" step="any"></label>
 <label>ADIRU R drift (NM/h)<input type="number" id="drift-R" min="0" max="20" step="any"></label>
-</details><label>Air / Ground</label><select id="ground"><option value="ground">GROUND</option><option value="air">AIR</option></select><div id="warning"></div><p>SIMULATED DISPLAY UNIT</p><div class="du" id="du">DU STANDBY</div><details><summary>Internal Logic Monitor</summary><pre id="state"></pre></details><p id="offline"></p></div><section class="controls" aria-labelledby="aircraft-heading">
+</details><label>Air / Ground</label><select id="ground"><option value="ground">GROUND</option><option value="air">AIR</option></select><div id="warning"></div><p>SIMULATED DISPLAY UNIT</p><div class="du" id="du">DU STANDBY</div><p id="perf-display"></p><details id="perf-training"><summary>Performance Training Controls</summary>
+<p>Simulation inputs only. CDU weights use thousands of the selected unit. FQIS and local uplink weights use kg.</p>
+<div class="flight-fields">
+<label>CDU weight unit<select id="perf-unit"><option value="KG">kg</option><option value="LB">lb</option></select></label>
+<label>Default cruise CG (% MAC)<input id="perf-cruise-cg" type="number" min="1" max="99" step="any"></label>
+<label>Virtual fuel (kg)<input id="perf-fuel" type="number" min="0" max="300000" step="any"></label>
+<label>Virtual OAT (°C)<input id="perf-oat" type="number" min="-100" max="80" step="any"></label>
+<label>Actual engine 1 N1 (%)<input id="perf-n1l" type="number" min="0" max="110" step="any"></label>
+<label>Actual engine 2 N1 (%)<input id="perf-n1r" type="number" min="0" max="110" step="any"></label>
+<label>Actual flap position<input id="perf-actual-flaps" type="number" min="0" max="40" step="any"></label>
+<label>Actual stabilizer position<input id="perf-actual-trim" type="number" min="-5" max="20" step="any"></label>
+<label>Runway condition<select id="perf-surface"><option value="">Unspecified</option><option>DRY</option><option>WET</option><option>CONTAMINATED</option></select></label>
+</div>
+<label><input id="perf-bump" type="checkbox"> TO-B configuration</label>
+<label><input id="perf-fuel-valid" type="checkbox"> FQIS valid</label>
+<label><input id="perf-tat-valid" type="checkbox"> Air data valid</label>
+<label><input id="perf-engine-out" type="checkbox"> Engine-out training state</label>
+<div class="flight-actions">
+<button id="perf-engine-start" type="button">ENGINE START EVENT</button>
+<button id="perf-flight-complete" type="button">FLIGHT COMPLETE EVENT</button>
+</div>
+<div class="flight-fields">
+<label>Training N1 mode<select id="perf-n1-mode"></select></label>
+<label>Training N1 limit (%)<input id="perf-n1-value" type="number" min="0.1" max="110" step="any"></label>
+<label>Comparable thrust (training units)<input id="perf-thrust" type="number" min="0.1" step="any"></label>
+</div>
+<div class="flight-actions"><button id="perf-save-n1" type="button">STORE TRAINING N1</button></div>
+<label>Local uplink kind<select id="perf-uplink-kind"><option value="init">PERF INIT</option><option value="takeoff">TAKEOFF</option></select></label>
+<label>Local uplink or training candidate data (JSON)<textarea id="perf-payload" rows="3" placeholder='{"v1":125,"vr":130,"v2":135}'></textarea></label>
+<div class="flight-actions">
+<button id="perf-receive" type="button">RECEIVE LOCAL UPLINK</button>
+<button id="perf-discard" type="button">DISCARD LOCAL REQUEST</button>
+<button id="perf-stage" type="button">STAGE TRAINING CANDIDATES</button>
+</div>
+<p id="perf-acars-state"></p>
+<p id="perf-training-status" role="status"></p>
+</details>
+<details><summary>Internal Logic Monitor</summary><pre id="state"></pre></details><p id="offline"></p></div><section class="controls" aria-labelledby="aircraft-heading">
 <h2 id="aircraft-heading">Virtual Aircraft</h2>
 <p>Tap the map or enter coordinates. Press APPLY to update the simulated aircraft.</p>
 <div class="map-frame"><canvas id="world-map" width="960" height="480" aria-label="World map. Use the latitude and longitude fields for keyboard position entry."></canvas></div>
@@ -272,7 +311,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <output id="sim-position" aria-live="off"></output>
 <p id="nav-source"></p>
 <p id="terminal-source"></p>
-</section><div class="foot">737 NG · TRAINING ONLY · NOT FOR FLIGHT OPERATIONS, PLANNING OR MAINTENANCE</div>
+</section><div class="foot">737 NG · TRAINING ONLY · NOT FOR FLIGHT OPERATIONS, PLANNING, TAKEOFF CALCULATIONS OR MAINTENANCE</div>
 <script src="data/nav-data.js"></script><script src="data/terminal-data.js"></script><script src="data/world-land.js"></script><script src="data/enroute-data.js"></script><script src="data/approach-data.js"></script>
 <script src="navigation.js"></script><script src="flight.js"></script><script src="navigation-pages.js"></script><script src="terminal-pages.js"></script>
 <script src="aircraft-panel.js"></script><script src="systems/clock.js"></script>
@@ -283,6 +322,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="systems/navigation-system.js"></script>
 <script src="systems/nav-database.js"></script>
 <script src="systems/flight-plan.js"></script>
+<script src="performance/weight.js"></script>
+<script src="performance/inputs.js"></script>
+<script src="performance/takeoff.js"></script>
+<script src="performance/state.js"></script>
+<script src="performance/engine-model.js"></script>
+<script src="systems/fqis.js"></script>
+<script src="systems/acars.js"></script>
 <script src="systems/performance.js"></script>
 <script src="systems/guidance.js"></script>
 <script src="systems/interfaces.js"></script>
@@ -295,4 +341,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="systems/fmc-ident.js"></script>
 <script src="systems/fmc-database.js"></script>
 <script src="systems/preflight-pages.js"></script>
+<script src="display/pages/perf-init.js"></script>
+<script src="display/pages/perf-limits.js"></script>
+<script src="display/pages/n1-limit.js"></script>
+<script src="display/pages/takeoff-ref.js"></script>
+<script src="systems/performance-controls.js"></script>
 <script src="app.js"></script></body></html>
