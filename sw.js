@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const cacheName = cachePrefix + '4.8.0';
+const cacheName = cachePrefix + '4.9.0';
 const files = [
   './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
   './navigation.js', './flight.js', './navigation-pages.js', './terminal-pages.js', './aircraft-panel.js',
@@ -13,7 +13,8 @@ const files = [
   './systems/fmc-ident.js', './systems/fmc-database.js', './systems/preflight-pages.js',
   './performance/weight.js', './performance/inputs.js', './performance/takeoff.js',
   './performance/state.js', './performance/engine-model.js', './systems/fqis.js',
-  './systems/acars.js', './display/pages/perf-init.js', './display/pages/perf-limits.js',
+  './systems/acars.js', './systems/acars/virtual-ground-station.js', './systems/acars/datalink.js',
+  './systems/acars/aoc.js', './display/pages/acars.js', './core/subsystem-manager.js', './display/pages/perf-init.js', './display/pages/perf-limits.js',
   './display/pages/n1-limit.js', './display/pages/takeoff-ref.js', './systems/performance-controls.js',
   './navigation/wind-profile.js', './guidance/flight-phase.js', './guidance/vertical-profile.js',
   './guidance/vnav.js', './performance/vertical.js', './systems/vertical-navigation.js',

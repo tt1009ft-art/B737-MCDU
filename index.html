@@ -376,6 +376,37 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <p id="nav-source"></p>
 <p id="terminal-source"></p>
 </section><div class="foot">737 NG · TRAINING ONLY · NOT FOR FLIGHT OPERATIONS, PLANNING, TAKEOFF CALCULATIONS OR MAINTENANCE</div>
+<p><output id="acars-annunciation" aria-live="polite"></output> <output id="acars-call"></output></p>
+<details id="acars-training">
+<summary>ACARS Training Configuration</summary>
+<p>Local training data · Virtual Ground Station</p>
+<label><input id="acars-mu" type="checkbox"> MU normal</label>
+<label><input id="acars-vhf" type="checkbox"> VHF data link available</label>
+<label><input id="acars-sat" type="checkbox"> SATCOM link available</label>
+<label><input id="acars-voice" type="checkbox"> VHF voice mode</label>
+<label><input id="acars-equipped" type="checkbox"> SATCOM equipped</label>
+<label>VHF link state <select id="acars-vhf-state"></select></label>
+<label>SATCOM link state <select id="acars-sat-state"></select></label>
+<label>Response delay (ms) <input id="acars-delay" type="number" min="300" max="30000" step="100"></label>
+<label><input id="acars-full" type="checkbox"> Downlink queue full</label>
+<label><input id="acars-invalid" type="checkbox"> Invalid uplink</label>
+<label><input id="acars-printer-fail" type="checkbox"> Printer failure</label>
+<label><input id="acars-silence" type="checkbox"> Ground station no response</label>
+<label><input id="acars-auto" type="checkbox"> Automatic FMC training replies</label>
+<label>Training uplink <select id="acars-inject-kind"><option>FMC FLT PLAN</option><option>FMC WINDS</option>
+<option>FLT PLAN</option><option>WEATHER</option><option>FREE TEXT</option><option>WT &amp; BLNC</option>
+<option>ATIS</option><option>SPOT NUMBER</option></select></label><button type="button" id="acars-inject">Inject training uplink</button>
+<label>OOOI event <select id="acars-event-kind"><option value="OUT">BLOCK OUT</option><option value="OFF">TAKEOFF</option>
+<option value="ON">LANDING</option><option value="IN">BLOCK IN</option></select></label>
+<button type="button" id="acars-event">Record training event</button>
+<label>Scenario <select id="acars-scenario-kind"><option value="preflight">Preflight</option>
+<option value="flight-plan">Flight plan modification</option><option value="weather">Weather request</option>
+<option value="failure">Communication failure</option><option value="arrival">Arrival</option><option value="advisory">Advisory priority</option>
+<option value="interrupt">FMC data link interruption</option></select></label>
+<button type="button" id="acars-scenario">Set up scenario</button>
+<p><output id="acars-link-readout"></output></p><p><output id="acars-training-result" aria-live="polite"></output></p>
+<details><summary>Virtual Printer</summary><pre id="acars-printer"></pre></details>
+</details>
 <details class="panel"><summary>FMC Communication Training</summary>
 <button type="button" id="comm-open" hidden>FMC COMM</button>
 <label><input id="comm-waypoints" type="checkbox"> 40-waypoint training configuration</label>
@@ -532,6 +563,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="systems/vertical-navigation.js"></script>
 <script src="systems/guidance.js"></script>
 <script src="systems/interfaces.js"></script>
+<script src="systems/acars/virtual-ground-station.js"></script>
+<script src="systems/acars/datalink.js"></script>
+<script src="core/subsystem-manager.js"></script>
+<script src="display/pages/acars.js"></script>
+<script src="systems/acars/aoc.js"></script>
 <script src="systems/page-registry.js"></script>
 <script src="systems/system-pages.js"></script>
 <script src="config/cdu-page-spec.js"></script>

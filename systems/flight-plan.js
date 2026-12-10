@@ -3,10 +3,11 @@
 
   const copy = value => JSON.parse(JSON.stringify(value));
   const route = db => db.draft || db.active || db.initial;
-  const pending = db => !!db.draft || Object.keys(db.pending).length > 0;
+  const pending = db => (db.draft || Object.keys(db.pending).length > 0) &&
+    (!db.pending.routeLoad || db.pending.routeLoad.activated === true);
   const transactionTypes = Object.freeze({
     ROUTE_ACTIVATION: 'route', ROUTE_MODIFICATION: 'route', DIRECT_TO: null,
-    PROCEDURE_CHANGE: 'route', HOLD_MODIFICATION: 'hold', HOLD_EXIT: 'holdExit', ACARS_DATA_LOAD: 'routeLoad', OFFSET_MODIFICATION: 'offset',
+    PROCEDURE_CHANGE: 'route', HOLD_MODIFICATION: 'hold', HOLD_EXIT: 'holdExit', ACARS_DATA_LOAD: 'routeLoad', ACARS_WIND_LOAD: 'windLoad', OFFSET_MODIFICATION: 'offset',
     POSITION_SHIFT: 'posShift', REQUIRED_TIME_OF_ARRIVAL: 'rta', PERFORMANCE_MODIFICATION: null, ALTERNATE_DESTINATION: 'alternate'
   });
 

@@ -22,3 +22,4 @@
 - No.6のD18-25～32のDOCUMENTEDは提供仕様に基づく。F18の実機書式、HOLDの保護空域、G/S捕捉、実機VREF、警報の実機解除条件は未照合。補足・一時航法を公的DBに連結して永続変更しない。
 - ND-001は共有FMC、単一時計、CDSのソフトウェアバスを使う。SG3／4提供文の範囲のみDOCUMENTEDとし、APP／VOR全シンボル、ARINC 429、実機警報遅延等を未照合として記録する。
 - No.8はNDとEFIS、NAV、輝度操作を別部品として管理する。F図、受信範囲、VOR BITE時間の資料照合状況と、FAA NASR・OurAirportsの追加データをNo.8仕様書に記録する。
+- No.9のACARSはアプリ内の地上局だけを使用し、会社のACCEPTとFMCのEXECを分離する。CDUの色・フォントは共通Rendererを使う。ACARSのLSKを変更したら `node tools/build-acars-config.cjs` の後で `python3 tools/build-cdu-config.py` を実行する。

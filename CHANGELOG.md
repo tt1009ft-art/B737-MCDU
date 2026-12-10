@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.4.0.1 — ACARS-001
+
+- 既存の14行CDUにACARS、AOC JAL、ATS、装備選択式SATCOMを統合。FMCと各通信サブシステムの画面・入力を分離。
+- 仮想地上局、リンク故障、会社便情報と重量、気象・ATIS、Free Text、OOOI、受信／送信履歴、Virtual Printerと優先Advisoryを追加。
+- FMCのFlight Plan／Windを共通Datalinkから取得可能にし、LOAD、ACTIVATE、EXEC、ERASE、DELの長押し、共通予測への連動を実装。
+- PWAキャッシュを4.9.0へ更新。資料照合状況と訓練用近似はACARS-001仕様書に記録。
+
 ## Ver.4.0.1 — ND-002／EFIS-001／NAV-001
 
 - ND、EFIS、NAV、輝度操作を分離。新しいEFISのトグルと同軸ダイヤル、7種類のND表示、POSオーバーレイを実装。

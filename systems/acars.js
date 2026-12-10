@@ -37,6 +37,26 @@
     return '';
   }
 
+  function interruptReview(acars, kind, now) {
+    const item = acars[kind];
+    if (item?.status !== 'REVIEW_PENDING') return false;
+    item.status = 'UPLINK_RECEIVED';
+    item.resumeAt = now + 30000;
+    return true;
+  }
+
+  function deferReview(acars, kind, now) {
+    if (Number.isFinite(acars[kind]?.resumeAt)) acars[kind].resumeAt = now + 30000;
+  }
+
+  function resumeReview(acars, kind, now) {
+    const item = acars[kind];
+    if (!Number.isFinite(item?.resumeAt) || item.status !== 'UPLINK_RECEIVED' || now < item.resumeAt) return false;
+    delete item.resumeAt;
+    review(acars, kind);
+    return true;
+  }
+
   function report(acars, configured, limits, time) {
     if (!configured) return 'ACARS NOT AVAILABLE';
     acars.report = { status: 'RECORDED LOCALLY', time, limits: JSON.parse(JSON.stringify(limits)) };
@@ -84,28 +104,42 @@
   }
 
   function routeUplink(input, database, near, companyRoutes) {
-    if (typeof input?.companyRoute === 'string' && !Object.hasOwn(companyRoutes, input.companyRoute)) return null;
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
+    if (input.companyRoute && !Object.hasOwn(companyRoutes, input.companyRoute)) return null;
     const company = input?.companyRoute && companyRoutes[input.companyRoute];
     const value = { ...company, ...input };
     if (!/^[A-Z0-9]{2,7}$/.test(value.origin ?? '') || !/^[A-Z0-9]{2,7}$/.test(value.dest ?? '') ||
         value.flt != null && !/^[A-Z0-9]{1,8}$/.test(value.flt) ||
         !Array.isArray(value.legs) || value.legs.length > 200) return null;
     const legs = [];
+    const seen = new Set();
     for (const item of value.legs) {
       const name = typeof item === 'string' ? item : item?.name;
       const via = item?.via || 'DIRECT';
       const constraint = item?.constraint || '';
-      if (!/^[A-Z0-9]{1,7}$/.test(name ?? '') || via !== 'DIRECT' && !database.indexAirway(via).length ||
+      if (name === 'DISCO' || item?.kind === 'discontinuity' || seen.has(name) ||
+          !/^[A-Z0-9]{1,7}$/.test(name ?? '') || via !== 'DIRECT' && !database.indexAirway(via).length ||
           constraint && !/^(\d{2,3})?\/(FL\d{2,3}|\d{3,5})[AB]?$/.test(constraint)) return null;
       const previous = legs.at(-1)?.name || value.origin;
       if (via !== 'DIRECT' && !database.indexAirway(via).some(([first, last]) =>
         first === previous && last === name || first === name && last === previous)) return null;
+      seen.add(name);
       legs.push({ name, via, constraint });
     }
     const route = { origin: value.origin, dest: value.dest, flt: value.flt || '', legs,
       companyRoute: input.companyRoute || '', navReference: near };
     const resolved = database.resolveRoute(route, near);
-    return resolved.origin && resolved.destination && resolved.waypoints.every(leg => leg.point) ? route : null;
+    if (!resolved.origin || !resolved.destination || resolved.waypoints.some(leg => !leg.point)) return null;
+    const { origin, destination } = resolved;
+    const catalog = database.catalog;
+    for (const [key, type, airport] of [['rwy','runways',origin],['arrRwy','runways',destination],
+      ['sid','sid',origin],['star','star',destination],['app','approaches',destination]]) {
+      if (!value[key]) continue;
+      const records = catalog?.[type]?.[key === 'app' ? airport.icao : airport.airportRef] ?? [];
+      if (!records.some(item => (Array.isArray(item) ? item[0] : item) === value[key])) return null;
+      route[key] = value[key];
+    }
+    return route;
   }
 
   function windsUplink(input, route) {
@@ -125,7 +159,7 @@
     return result;
   }
 
-  const api = { initial, request, receive, review, finish, report, flightReport, weatherRequest, advanceWeather, receiveRta, acceptRta, fail, routeUplink, windsUplink };
+  const api = { initial, request, receive, review, finish, report, flightReport, weatherRequest, advanceWeather, receiveRta, acceptRta, fail, routeUplink, windsUplink, interruptReview, deferReview, resumeReview };
   if (typeof module === 'object') module.exports = api;
   else root.McduAcars = api;
 })(globalThis);

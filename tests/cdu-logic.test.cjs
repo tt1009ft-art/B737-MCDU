@@ -24,7 +24,8 @@ test('the reference index represents all 32 supplied topics and every runtime pa
   };
   const expectedPages = Object.keys(registry.definitions).flatMap(name =>
     variants[name] ? variants[name].map(variant => name + '#' + variant) : [name]);
-  assert.deepEqual(Object.keys(spec.pages).sort(), expectedPages.sort());
+  const acarsVariants = Object.keys(require('../display/pages/acars').variants);
+  assert.deepEqual(Object.keys(spec.pages).sort(), [...expectedPages, ...acarsVariants].sort());
   assert.equal(spec.pages['DES#PATH'].lsk['6L'].nextPage, 'DES FORECASTS');
   assert.equal(spec.pages['CLB#CRZ'].lsk['3R'].verification, 'DOCUMENTED');
   assert.equal(spec.pages['CRZ#LRC'].lsk['2L'].verification, 'UNVERIFIED');

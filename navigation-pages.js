@@ -8,12 +8,15 @@
 
   function render(page, context, cells) {
     const { F, T, L, A, P } = cells;
-    const { route, database, flight, stored, snapshot, legPage, routePage, performance, ndReview } = context;
+    const { route, database, flight, stored, snapshot, legPage, routePage, performance, ndReview, comm = {}, datalink } = context;
     const coordinates = (label, point, copyAction) => {
       const [lat, lon] = nav.coordinateParts(point);
       return [copyAction && point ? { ...A(lat, copyAction), label } : T(label, lat), T('', lon)];
     };
-    const routeFooter = fallback => stored.perfAcars?.flightPlan?.status === 'REVIEW_PENDING' && !stored.draft ? [
+    const winds = stored.perfAcars?.winds;
+    const windLoad = stored.pending?.windLoad;
+    const routeFooter = fallback => stored.pending?.routeLoad && !stored.pending.routeLoad.activated ?
+      [A('<ERASE', 'erase'), A('ACTIVATE>', 'comm-activate-route')] : stored.perfAcars?.flightPlan?.status === 'REVIEW_PENDING' && !stored.draft ? [
       A('<REJECT UPLINK', 'comm-reject', 'flightPlan'), A('LOAD>', 'comm-load-route')
     ] : [
       stored.draft ? A('<ERASE', 'erase') : L('<' + fallback, fallback),
@@ -38,9 +41,30 @@
           [T('ORIG / DEST', availability), F('FLT NO', 'route', 'flt')],
           [{ ...L('<ALTN DEST', 'ALTERNATE DESTINATION'), label: 'DIRECT ' + distance(direct?.distance) },
           { ...L('OFFSET>', 'LATERAL OFFSET'), label: 'BRG ' + bearing(direct?.bearing) }],
-          [T('FOUND / TOTAL', waypoints.filter(leg => leg.point).length + '/' + waypoints.length),
+          [comm.configured ? comm.blocked ? T('DATALINK', comm.blocked) : A('<FLT PLAN REQUEST', 'comm-request', 'flightPlan') :
+            T('FOUND / TOTAL', waypoints.filter(leg => leg.point).length + '/' + waypoints.length),
             route.dest ? T('DEST ICAO/IATA', airportCodes(destination)) : null],
           routeFooter('RTE 2'));
+      }
+
+      case 'RTE DATA': {
+        const plan = stored.verticalPlan.enrouteWind;
+        const displayed = stored.pending?.windLoad ? winds?.payload :
+          plan?.revision === stored.routeRevision ? plan.entries : [];
+        const legs = database.resolveRoute(stored.active || route, snapshot.position).waypoints;
+        const index = (context.catalog || 0) * 5;
+        const rows = Array.from({ length: 5 }, (_, i) => {
+          const item = legs[index + i];
+          if (!item) return [];
+          const wind = displayed?.find(data => data.waypoint === item.name &&
+            data.validFromUtc <= context.windUtc && context.windUtc <= data.validUntilUtc);
+          return [T(i ? '' : 'WAYPOINT', item.name), T(i ? '' : 'FORECAST WIND', wind ?
+            String(wind.directionDeg).padStart(3, '0') + '/' + wind.speedKt + ' ' + wind.altitudeFt : '')];
+        });
+        return { title: windLoad ? 'MOD RTE DATA' : 'RTE DATA', total: Math.max(1, Math.ceil(legs.length / 5)), rows: P(...rows,
+          [windLoad ? A('<ERASE', 'comm-erase-winds') : L('<LEGS', 'LEGS'), !comm.configured ? null :
+            windLoad ? null : winds?.status === 'REVIEW_PENDING' ? A('LOAD>', 'comm-winds-accept') :
+              comm.blocked ? T('DATALINK', comm.blocked) : A('REQUEST>', 'comm-request', 'winds')]) };
       }
 
       case 'RTE 2':
@@ -73,6 +97,8 @@
         });
         const footer = routeFooter('RTE 1');
         if (isLegs && ndReview) footer[1] = A('MAP CTR STEP>', 'nd-review-step');
+        else if (isLegs && comm.configured && stored.active && !stored.draft &&
+            stored.perfAcars.flightPlan.status !== 'REVIEW_PENDING') footer[1] = L('RTE DATA>', 'RTE DATA');
         return P(...legs, footer);
       }
 

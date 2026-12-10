@@ -31,7 +31,8 @@
     settings, review, database, route, passage, constraint, rtaLimits }) {
     const procedure = database.approachDetails(route, resolved?.destination);
     const summary = pred.flightProgress({ route: resolved, progress, metrics: prepared.metrics, sequence: flight.sequence,
-      speed: aircraft.groundSpeedKt, now: clockUtc, performance, vertical, wind: aircraft.wind, passage });
+      speed: aircraft.groundSpeedKt, now: clockUtc, performance, vertical, wind: vertical.forecastWind || aircraft.wind, passage,
+      forecastWind: vertical.forecastWind });
     const alternateContext = { position: snapshot.fmc, destination: resolved?.destination, routeRemaining: summary.destination?.distanceNm,
       procedure, performance, speed: aircraft.groundSpeedKt, now: clockUtc, wind: aircraft.wind };
     const restriction = vertical.phasePage === 'CRZ' || aircraft.onGround ? null : vertical.schedules[vertical.phasePage].restriction;

@@ -9,6 +9,7 @@
     performanceDatabase: 'Performance database missing', pinPerformanceMismatch: 'Pin performance data mismatch',
     navDatabase: 'Navigation database missing', navCrossCompare: 'Navigation database cross compare',
     ofpCrossCompare: 'OFP cross compare',
+    acarsMu: 'ACARS Management Unit',
     ndMap: 'ND map data invalid (SIM)', ndMapNcd: 'ND map data NCD (SIM)',
     ndRange: 'ND range response missing (SIM)', ndVertical: 'ND vertical data invalid (SIM)',
     navPanelL: 'NAV 1 control panel', navPanelR: 'NAV 2 control panel',

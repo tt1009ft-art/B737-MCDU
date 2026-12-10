@@ -6,6 +6,7 @@
     LEGS: 'LEGS', 'DEP ARR': 'DEP/ARR INDEX', HOLD: 'HOLD', PROG: 'PROGRESS',
     'N1 LIMIT': 'N1 LIMIT', FIX: 'FIX INFO'
   });
+  const communication = typeof module === 'object' ? require('../display/pages/acars') : root.McduAcarsPages;
   const fmc = [
     'IDENT', 'PERF DEFAULTS', 'SW OPTIONS', 'DATALINK CONFIG', 'MODEL/ENGINE DATA',
     'SELECTABLE CONFIGURATION', 'INIT/REF INDEX', 'POS INIT', 'POS REF', 'POS SHIFT', 'RTE 1', 'RTE 2',
@@ -15,7 +16,7 @@
     'ALTERNATE DESTINATION', 'ALTN DETAIL', 'NEAREST AIRPORTS', 'LATERAL OFFSET', 'APPROACH REF', 'NAVIGATION REFERENCE',
     'TEMP NAV DATA', 'SUPP NAV DATA', 'NAV SUMMARY', 'SUPP SUMMARY',
     'WAYPOINT REFERENCE', 'NAVAID REFERENCE', 'AIRPORT REFERENCE', 'RUNWAY REFERENCE',
-    'HOLD AT', 'HOLD', 'FIX INFO', 'FMC COMM', 'COMPANY ROUTE'
+    'HOLD AT', 'HOLD', 'FIX INFO', 'FMC COMM', 'RTE DATA', 'COMPANY ROUTE'
   ];
   const maintenance = [
     'MAINT INDEX', 'FMCS STATUS', 'CDS', 'CURRENT STATUS', 'FAULT HISTORY', 'GROUND TESTS',
@@ -26,7 +27,7 @@
     'SID INFO', 'STAR INFO', 'ILS FREQ', 'APPROACH LIST', 'NAV SUMMARY', 'SUPP SUMMARY', 'HOLD AT', 'HOLD', 'FIX INFO'
   ]);
   const definitions = Object.fromEntries(
-    [['CDU', ['MENU', 'ACARS', 'DFDAU']], ['FMC', fmc], ['MAINT', maintenance]]
+    [['CDU', ['MENU', 'DFDAU', ...Object.keys(communication.maps)]], ['FMC', fmc], ['MAINT', maintenance]]
       .flatMap(([access, pages]) => pages.map(id => [id, Object.freeze({
         access, classification: 'SIMULATED', title: ({
           'ALTERNATE DESTINATION': 'ALTN DEST',

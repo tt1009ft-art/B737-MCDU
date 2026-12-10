@@ -35,6 +35,12 @@
   const perfState = window.McduPerfState;
   const fqis = window.McduFqis;
   const acars = window.McduAcars;
+  const datalink = window.McduDatalink;
+  const aoc = window.McduAoc;
+  const acarsPages = window.McduAcarsPages;
+  const subsystem = window.McduSubsystem;
+  const isAcars = page => Object.hasOwn(acarsPages.maps, page);
+  let uplinkLoading = null;
   const takeoff = window.McduTakeoff;
   const verticalPerf = window.McduVerticalPerformance;
   const verticalNav = window.McduVerticalNavigation;
@@ -56,7 +62,7 @@
   let efisControls;
   let fuelSample = null;
   let messages = messageManager.create();
-  const freshCdu = (id = cduId) => ({ page: 'MENU', pad: pad.create(messages, id), sub: '', result: '', leg: 0, route: 0, catalog: 0 });
+  const freshCdu = (id = cduId) => ({ page: 'MENU', pad: pad.create(messages, id), sub: '', subsystem: subsystem.initial(), acars: aoc.initial(), result: '', leg: 0, route: 0, catalog: 0 });
   let cduId = 'cdu';
   let cdus = { cdu: freshCdu('cdu'), cdu2: freshCdu('cdu2') };
   const cdu = () => cdus[cduId];
@@ -75,7 +81,7 @@
     return {
       sim: flight.initialFlight(wall), clock: clock.create(wall),
       initial: { legs: [] }, active: null, draft: null, pending: {},
-      perf: perfState.initial(), aircraftInputs: fqis.defaultInputs(), perfAcars: acars.initial(),
+      perf: perfState.initial(), aircraftInputs: fqis.defaultInputs(), perfAcars: { ...acars.initial(), link: datalink.initial() },
       perfConfig: { ...perfState.config }, pos: {}, hold: {}, fix: {}, history: [], logs: [],
       faults: {}, drift: { L: 0, R: 0 }, options: {}, corrections: {}, settings: {},
       navBanks: ident.bankState(), fmcClocks: {}, customer: { acars: true },
@@ -107,7 +113,18 @@
   db.navRadio = navRadio.preferences(db.navRadio);
   db.efis = ndBus.preferences(hadStoredEfis ? db.efis : { rangeNm: db.settings.ndDefaultRange });
   db.perf = perfState.migrate(db.perf);
-  db.perfAcars = { ...acars.initial(), ...db.perfAcars };
+  db.perfAcars = { ...acars.initial(), ...db.perfAcars, link: datalink.restore(db.perfAcars?.link) };
+  const acarsState = () => db.perfAcars.link;
+  const acarsPower = () => db.customer.acars && power && !boot &&
+    (physical().components.electricalL.validity || physical().components.electricalR.validity) && !failed('acarsMu');
+  const datalinkBlocked = () => datalink.inhibit(acarsState(), acarsPower());
+  const datalinkMessage = () => datalink.inactive(acarsState(), Date.now(), cduId, acarsPower());
+  const transferInProgress = () => uplinkLoading && Date.now() < uplinkLoading.until;
+  const uplinkValue = kind => db.perfAcars[kind];
+  const windDescent = system => ['DESCENT','CRUISE_DESCENT','APPROACH'].includes(system.vertical.flightPhase);
+  const windAvailable = (system, target) => Number.isFinite(system.performance.cruiseAltitudeFt) &&
+    !!system.resolved?.waypoints.some(leg => leg.point) && (target === 'DES' || !windDescent(system));
+  const acarsRouteAllowed = () => db.customer.acars && configuredComm();
   db.holding.flying = null;
   if (!hadFixInfo && db.fix?.name) {
     const legacyFix = database.findPermanent(db.fix.name, db.sim);
@@ -230,7 +247,8 @@
       ? database.initialPosition(perfRoute.origin, perfRoute.rwy, path.origin)?.alt : null;
     const prepareVertical = (route, runway, sequence) => verticalNav.prepare({
       plan: db.verticalPlan, runtime: verticalRuntime, mcp: db.mcp, aircraft, position: snapshot.fmc,
-      route, runway, sequence, departureElevationFt, activeCruiseFt: db.perf.cruiseAltitudeFt
+      route, runway, sequence, departureElevationFt, activeCruiseFt: db.perf.cruiseAltitudeFt,
+      uploaded: route === resolved && uploadedWinds(fmcClock.utc, sequence, route)
     });
     const prepared = prepareVertical(resolved, arrivalRunway, db.sim.sequence);
     const thrustPhase = prepared.flightPhase === 'GO_AROUND' ? 'GA' : prepared.phasePage;
@@ -514,15 +532,63 @@
     ].filter(Boolean).join(' · ');
   }
 
+  function uploadedWinds(utc, sequence, route) {
+    const source = db.verticalPlan.enrouteWind;
+    if (!route || source?.revision !== db.routeRevision) return [];
+    const entries = source.entries.filter(item => item.validFromUtc <= utc && utc <= item.validUntilUtc);
+    const waypoint = route.waypoints[sequence]?.name;
+    const upcoming = route.waypoints.slice(sequence).find(leg => entries.some(item => item.waypoint === leg.name));
+    const target = entries.some(item => item.waypoint === waypoint) ? waypoint : upcoming?.name;
+    return entries.filter(item => item.waypoint === target).map(item => ({
+      altitudeFt: item.altitudeFt, direction: item.directionDeg, speed: item.speedKt, valid: true
+    }));
+  }
+
+  function acarsContext(system = readSystem()) {
+    const route = db.active || db.initial;
+    const point = system.snapshot.position;
+    const airport = name => findAirport(name, point);
+    const prediction = system.monitoring.summary.destination;
+    const state = cdu();
+    return {
+      state, session: state.acars, linkState: acarsState(), now: Date.now(), utc: system.fmcClock.utc, captainUtc: system.now,
+      powered: acarsPower(), configuredComm: configuredComm(), airborne: !system.onGround, airport, go,
+      back: acarsBack, flight: {
+        route, flight: route.flt || '', from: airport(route.origin)?.icao || '', to: airport(route.dest)?.icao || '',
+        eta: prediction?.etaUtc, etaFuel: prediction?.predictedFuelKg, fuel: system.performance.actualFuelWeightKg,
+        zfw: system.performance.zeroFuelWeightKg, alt: point.alt, position: point,
+        wind: system.monitoring.air.wind, sat: system.monitoring.air.satC, flow: db.aircraftInputs.fuelFlowKgPerHour
+      }
+    };
+  }
+
+  function acarsBack() {
+    const state = cdu();
+    const previous = state.subsystem.acarsHistory.pop();
+    if (!previous) { go('MENU'); return; }
+    go(previous.page, { returning: true, catalog: previous.catalog });
+  }
+
+  function acarsMessage() {
+    const state = cdu();
+    const unit = acarsState();
+    return unit.rx.find(item => item.id === state.acars.messageId &&
+      (state.page !== 'ATS ATIS REVIEW' || item.atis)) ||
+      (state.page === 'ATS ATIS REVIEW' ? unit.rx.findLast(item => item.atis) : null);
+  }
+
   function pageRows(system) {
     const { page, catalog, leg, route } = cdu();
+    if (isAcars(page)) return acarsPages.render(page, acarsContext(system), cells);
+    const comm = { configured: configuredComm(), blocked: datalinkBlocked() };
     const active = activeBank();
     const modelVisible = ident.modelVisible(failed);
     const initial = window.McduPreflightPages.render(page, {
       ...system, ground: ground(), stored: db, state: cdu(), active,
       inactive: fmcData.banks[db.navBanks.inactive],
       reference: findAirport(db.pos.ref, system.snapshot.position), gates, modelVisible,
-      configuredAcars: db.customer.acars
+      configuredAcars: db.customer.acars, satcom: acarsState().config.satcom,
+      acarsRequest: acarsState().active.length > 0, subsystemStatus: (id, request) => subsystem.status(cdu().subsystem, id, request)
     }, cells);
     if (initial) return initial;
     const perfPage = {
@@ -530,7 +596,7 @@
       'N1 LIMIT': window.McduN1LimitPage, 'TAKEOFF REF': window.McduTakeoffPage
     }[page];
     if (perfPage) return perfPage.render({ ...system, stored: db, catalog, onGround: ground() }, cells);
-    const verticalPage = window.McduVerticalPages.render(page, { ...system, stored: db, state: cdu() }, cells);
+    const verticalPage = window.McduVerticalPages.render(page, { ...system, stored: db, state: cdu(), comm }, cells);
     if (verticalPage) return verticalPage;
     const reviewed = window.McduNavigationMonitorPages.render(page, {
       ...system, state: cdu(), options: db.options, stored: db,
@@ -540,7 +606,7 @@
     }, cells);
     if (reviewed) return reviewed;
     const arrivalReference = window.McduArrivalReferencePages.render(page, {
-      db, state: cdu(), system, route: R(), onGround: ground(), configuredComm: configuredComm(),
+      db, state: cdu(), system, route: R(), onGround: ground(), configuredComm: configuredComm(), comm,
       holdingSelected: selectedHolding(), holdingPages: holdEntries().length
     }, cells);
     if (arrivalReference) return arrivalReference;
@@ -555,10 +621,10 @@
     const review = page === 'LEGS' ? planReview(system) : null;
     const nav = navPages.render(page, {
       route: R(), database, flight: db.sim, stored: db, snapshot: system.snapshot,
-      legPage: leg, routePage: route, performance: system.performance,
+      legPage: leg, routePage: route, performance: system.performance, comm, catalog, windUtc: system.fmcClock.utc,
       ndReview: review?.index != null ? review : null
     }, cells);
-    return { rows: nav || legacyRows(page, system) };
+    return Array.isArray(nav) || !nav ? { rows: nav || legacyRows(page, system) } : nav;
   }
 
   function view(system) {
@@ -576,9 +642,6 @@
     const status = id => components[id].dataStatus;
     switch(page){
 case'DEP/ARR INDEX':return P([L('<'+(r.origin||'DEP'),'DEPARTURES'),L((r.dest||'ARR')+'>','ARRIVALS')],[],[],[],[],[L('<ROUTE','RTE 1')]);
-case'ACARS':return P([T('TRANSPORT','LOCAL TRAINING ONLY')], [T('PERF INIT',db.perfAcars.init.status)],
-  [T('TAKEOFF DATA',db.perfAcars.takeoff.status)], [T('PERF LIMITS REPORT',db.perfAcars.report?.status||'NONE')],
-  [configuredComm() ? L('<FMC COMM','FMC COMM') : null], [L('<MENU','MENU')]);
 case'DFDAU':return P([T('','OFFLINE / NOT IMPLEMENTED')],[],[],[],[],[L('<MENU','MENU')]);
 case'MAINT INDEX':return P([L('<CDS','CDS')],[L('<FMCS STATUS','FMCS STATUS')],[],[],[],[L('<INDEX','INIT/REF INDEX')]);
 case'FMCS STATUS':return P([T('FMC 1',status('fmc1')),T('CDU 1',status('cdu'))],[T('FMC 2',status('fmc2')),T('CDU 2',status('cdu2'))],[T('SOURCE',$('source').value)],[],[],[L('<INDEX','MAINT INDEX')]);
@@ -592,7 +655,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function value(field) {
     if (!field) return '';
     const { obj, key } = field;
-    if (obj === 'performance' || obj === 'vertical' || obj === 'navReview' || obj === 'arrivalReference') return field.v === '' || field.v == null ? field.blank : String(field.v);
+    if (obj === 'performance' || obj === 'vertical' || obj === 'navReview' || obj === 'arrivalReference' || obj === 'acars') return field.v === '' || field.v == null ? field.blank : String(field.v);
     if (!obj || obj === 'ident' || obj === 'position') return field.v || '';
     let stored;
     if (obj === 'route') stored = R()[key];
@@ -667,11 +730,19 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const components = system.hardware.components;
     const cduVisible = screenNavigator?.active() !== 'nd';
     if (cduVisible && components[cduId].validity) {
+      if (['RCVD MESSAGE','ATS ATIS REVIEW'].includes(state.page)) {
+        const record = acarsMessage();
+        if (datalink.readPage(record, state.catalog)) {
+          acarsState().active = acarsState().active.filter(item => item.id !== record.id || item.code !== 'MESSAGE RECEIVED');
+          if (!persist) save();
+        }
+      }
       const screen = view(system);
       const prefix = ['RTE 1', 'RTE 2', 'LEGS'].includes(state.page)
         ? db.draft ? 'MOD ' : db.active ? 'ACT ' : '' : '';
       renderDisplay(prefix + (screen.title || registry.definitions[state.page].title), pageNumber(state, screen),
-        screen.slots, pad.display(state.pad), screen.centers);
+        screen.slots, isAcars(state.page) ? state.acars.entryError ||
+          (state.pad.entry.kind === 'EMPTY' ? datalinkMessage() : pad.display(state.pad)) : pad.display(state.pad), screen.centers);
     } else if (cduVisible) {
       renderDisplay(boot && components[cduId].power && !components[cduId].failure ? 'SELF TEST' : '');
     }
@@ -685,6 +756,10 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       ? ' — BOTH ON RIGHT' : '';
     $('warning').textContent = power && !boot && (alerts.warning || !components[primary()].validity ||
       !components[secondary()].validity && $('source').value === 'NORMAL') ? 'FMC WARNING (SIM)' + sourceWarning : '';
+    $('acars-annunciation').textContent = power && !boot && acarsState().rx.some(item => !item.read && item.category !== 'FMC') ?
+      'ACARS MESSAGE' : '';
+    $('acars-call').textContent = power && !boot && (acarsState().active.length || cdu().subsystem.held.ACARS) ? 'CALL' : '';
+    refreshAcarsMonitor();
     $('comm-open').hidden = !configuredComm();
     $('power').textContent = power ? 'POWER OFF' : 'POWER ON';
     const performanceDisplay = system.interfaces.cds.performance;
@@ -716,7 +791,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if (persist) save();
   }
 
-  function go(page) {
+  function go(page, options = {}) {
     const state = cdu();
     if (registry.definitions[page].access === 'FMC' && !available()) {
       notify(physical().components[primary()].programInvalid ? 'OP PROGRAM INVALID' : 'FMC NOT AVAILABLE', 'SYSTEM');
@@ -724,12 +799,33 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       return;
     }
     if (page === 'MAINT INDEX' && preflight.nextIndex(ground(), db.sim.speed) !== 'MAINT INDEX' ||
-        page === 'SELECTABLE CONFIGURATION' && !ground() || page === 'ACARS' && !db.customer.acars ||
+        page === 'SELECTABLE CONFIGURATION' && !ground() || isAcars(page) && (!db.customer.acars || page === 'SATCOM STATUS' && !acarsState().config.satcom) ||
         page === 'FMC COMM' && !configuredComm()) {
       notify('PAGE NOT AVAILABLE', 'ERROR', 'CONDITION');
       draw();
       return;
     }
+    const current = state.page;
+    const outgoing = { page: current, catalog: state.catalog, pad: state.pad };
+    const targetSystem = page === 'SATCOM STATUS' ? 'SATCOM' : isAcars(page) ? 'ACARS' :
+      registry.definitions[page].access === 'FMC' ? 'FMC' : page === 'MENU' ? null : page;
+    if (targetSystem && targetSystem !== state.subsystem.current) {
+      const previous = subsystem.select(state.subsystem, targetSystem, outgoing);
+      if (isAcars(page)) {
+        if (page === 'ACARS' && previous && isAcars(previous.page) && previous.page !== 'SATCOM STATUS' && !options.returning) {
+          page = previous.page;
+          options.catalog = previous.catalog;
+        }
+        state.fmcPad ??= state.pad;
+        state.acarsPad ??= pad.create(messageManager.create(), cduId);
+        state.pad = state.acarsPad;
+        state.sub = targetSystem;
+      } else if (state.fmcPad) state.pad = state.fmcPad;
+    }
+    if (isAcars(current) && isAcars(page) && current !== page && !options.returning) {
+      state.subsystem.acarsHistory.push({ page: current, catalog: state.catalog });
+    }
+    if (page === 'MENU' && state.fmcPad) state.pad = state.fmcPad;
     stopBite();
     state.confirmSupplementalDelete = false;
     if (page !== 'TEMP NAV DATA' && !page.endsWith(' REFERENCE')) state.navEditLayer = null;
@@ -739,14 +835,22 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       state.nearestReturn = state.page === 'ALTN DETAIL' ? 'ALTN DETAIL' : 'ALTERNATE DESTINATION';
       state.previousAlternateReview = state.alternateReview;
     }
-    Object.assign(state, { page, catalog: 0, result: '' });
+    Object.assign(state, { page, catalog: options.catalog ?? 0, result: '' });
     if (page === 'RTE 1') state.route = 0;
     if (page === 'LATERAL OFFSET' && !db.offsetActive && !db.offsetDraft && typeof db.settings.offset === 'string') {
       const saved = offsetEngine.parse(db.settings.offset);
       if (saved) db.offsetDraft = { ...saved, startWaypointId: null, endWaypointId: null };
     }
     if (page === 'LEGS') state.leg = 0;
-    if (['CDS', 'ACARS', 'DFDAU'].includes(page)) state.sub = page;
+    if (['CDS', 'DFDAU'].includes(page)) state.sub = page;
+    if (page === 'MENU') {
+      const currentSystem = state.subsystem.current;
+      if (currentSystem === 'FMC' && current !== 'MENU') state.fmcReturn = outgoing;
+      if (currentSystem && currentSystem !== 'FMC') {
+        state.subsystem.held[currentSystem] = outgoing;
+        state.subsystem.current = null;
+      }
+    }
     draw();
   }
 
@@ -756,8 +860,10 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       draw();
       return;
     }
+    const held = cdu().subsystem.held.FMC;
+    const resume = held?.page === 'MENU' ? cdu().fmcReturn : held;
     cdu().sub = 'FMC';
-    go('IDENT');
+    go(resume?.page || 'IDENT', { returning: true, catalog: resume?.catalog });
     if (!physical().components[secondary()].validity) notify('SINGLE FMC OPERATION', 'ADVISORY');
     draw();
   }
@@ -765,6 +871,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function valid(field, input) {
     const n = Number(input);
     const numeric = /^\d+(\.\d+)?$/.test(input);
+    if (field.obj === 'acars') return aoc.validate(field.key, input);
     if (field.obj === 'arrivalReference') return validArrivalEntry(field.key, input);
     if (field.obj === 'navReview') return validNavigationEntry(field.key, input);
     if (field.obj === 'route' && field.key === 'flt') return /^[A-Z0-9]{1,8}$/.test(input);
@@ -856,6 +963,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function write(field, input, deleting) {
+    if (field.obj === 'acars') return aoc.write(acarsContext(), field.key, input, deleting);
     const { obj, key } = field;
     if (obj === 'arrivalReference') return writeArrivalEntry(key, input, deleting);
     if (obj === 'vertical') return writeVertical(field, input, deleting);
@@ -927,41 +1035,91 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     return true;
   }
 
+  function sendFmc(kind, system) {
+    const channel = uplinkValue(kind);
+    const delay = acarsState().training.autoFmc;
+    const isRoute = kind === 'flightPlan';
+    const route = db.active || db.initial;
+    const payload = isRoute ? { route } : {
+      winds: [...new Set(system.resolved.waypoints.filter(item => item.point).map(item => item.name))]
+        .slice(0, 200).map(waypoint => ({
+          waypoint, altitudeFt: system.performance.cruiseAltitudeFt, directionDeg: 250, speedKt: 30,
+          forecastUtc: system.fmcClock.utc, validFromUtc: system.fmcClock.utc,
+          validUntilUtc: system.fmcClock.utc + 3600000
+        }))
+    };
+    return datalink.send(acarsState(), isRoute ? 'FMC FLT PLAN' : 'FMC WINDS', payload, Date.now(), {
+      utc: system.fmcClock.utc, powered: acarsPower(), category: 'FMC', correlation: channel.id, expectReply: delay
+    });
+  }
+
+  function interruptUplink() {
+    const route = db.pending.routeLoad;
+    const wind = db.pending.windLoad;
+    if (route || wind) {
+      const selected = uplinkLoading?.kind === 'winds' && wind ? 'winds' : route ? 'flightPlan' : 'winds';
+      if (selected === 'flightPlan') {
+        db.draft = null;
+        delete db.pending.routeLoad;
+      } else delete db.pending.windLoad;
+      uplinkLoading = null;
+    } else if (!acars.interruptReview(db.perfAcars, 'supplemental', Date.now())) return false;
+    notify('UPLINK INTERRUPTED (SIM)', 'ACARS');
+    return true;
+  }
+
   function communicationAction(action, kind) {
     const state = db.perfAcars;
     const system = readSystem();
     const now = system.fmcClock.utc;
+    const target = cdu().page === 'DES FORECASTS' ? 'DES' : 'CRZ';
     let error = '';
     if (action === 'comm-request') {
-      const enabled = kind === 'supplemental' ? db.customer.acars : configuredComm();
+      const enabled = kind === 'supplemental' ? db.customer.acars : acarsRouteAllowed();
       const route = db.active || db.initial;
-      error = acars.request(state, kind, enabled, {
-        createdAtUtc: now, requestRevision: db.routeRevision,
-        request: { origin: route.origin, destination: route.dest, flightNumber: route.flt, companyRoute: route.companyRoute }
-      });
+      error = !enabled ? 'ACARS NOT AVAILABLE' : datalinkBlocked() ||
+        (kind === 'winds' && !windAvailable(system, target) ? 'REQUIRED DATA MISSING' :
+          acars.request(state, kind, enabled, {
+            createdAtUtc: now, requestRevision: db.routeRevision, target,
+            request: { origin: route.origin, destination: route.dest, flightNumber: route.flt, companyRoute: route.companyRoute }
+          }));
+      if (!error && kind !== 'supplemental') {
+        error = sendFmc(kind, system);
+        if (error) acars.fail(state, kind);
+      }
     } else if (action === 'comm-reject') {
       error = acars.finish(state, kind, false);
-      if (!error && kind === 'flightPlan' && db.pending.routeLoad) plan.erase(db);
+      if (!error && kind === 'flightPlan' && db.pending.routeLoad) {
+        db.draft = null;
+        delete db.pending.routeLoad;
+      }
+      if (!error && kind === 'winds') delete db.pending.windLoad;
     } else if (action === 'comm-load-route') {
       if (!configuredComm() || state.flightPlan.status !== 'REVIEW_PENDING') error = 'NO UPLINK DATA';
       else if (db.draft) error = 'ERASE ROUTE MOD FIRST (SIM)';
+      else if (state.flightPlan.revision !== db.routeRevision) error = 'UPLINK STALE (SIM)';
       else {
-        const payload = state.flightPlan.payload;
-        const resolved = database.resolveRoute(payload, system.snapshot.position);
-        if (!resolved.origin || !resolved.destination || resolved.waypoints.some(item => !item.point)) error = 'UPLINK STALE (SIM)';
+        const payload = acars.routeUplink(state.flightPlan.payload, database, system.snapshot.position, db.companyRoutes);
+        if (!payload) error = 'UPLINK STALE (SIM)';
         else {
           db.draft = copy(payload);
-          plan.stage(db, 'routeLoad', state.flightPlan.id);
+          plan.stage(db, 'routeLoad', { id: state.flightPlan.id, activated: false });
+          if (state.flightPlan.auto) uplinkLoading = { until: Date.now() + 1700, kind: 'flightPlan' };
         }
       }
+    } else if (action === 'comm-activate-route') {
+      if (db.pending.routeLoad && db.draft) db.pending.routeLoad.activated = true;
     } else if (action === 'comm-winds-accept') {
-      if (state.winds.status !== 'REVIEW_PENDING') error = 'NO UPLINK DATA';
-      else if (state.winds.revision !== db.routeRevision ||
+      if (!configuredComm() || state.winds.status !== 'REVIEW_PENDING') error = 'NO UPLINK DATA';
+      else if (!windAvailable(system, target) || state.winds.revision !== db.routeRevision ||
         !state.winds.payload.some(item => item.validFromUtc <= now && now <= item.validUntilUtc)) error = 'UPLINK STALE (SIM)';
+      else if (db.pending.windLoad) error = 'ERASE WINDS FIRST (SIM)';
       else {
-        db.verticalPlan.enrouteWind = { revision: db.routeRevision, entries: copy(state.winds.payload), source: state.winds.source };
-        acars.finish(state, 'winds', true);
+        plan.stage(db, 'windLoad', { id: state.winds.id, target });
+        if (state.winds.auto) uplinkLoading = { until: Date.now() + 1700, kind: 'winds' };
       }
+    } else if (action === 'comm-erase-winds') {
+      delete db.pending.windLoad;
     } else if (action === 'comm-load-supp') {
       if (state.supplemental.status !== 'REVIEW_PENDING') error = 'NO UPLINK DATA';
       else {
@@ -969,8 +1127,10 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         if (!error) acars.finish(state, 'supplemental', true);
       }
     } else if (action === 'comm-send-supp') {
-      state.supplementalDownlink = { id: 'SUPP/' + now, direction: 'DOWNLINK', status: 'RECORDED LOCALLY', simulated: true,
-        createdAtUtc: now, source: 'USER ENTRY', payload: copy(db.navLayers.supplemental) };
+      const payload = copy(db.navLayers.supplemental);
+      error = fmcDownlink('SUPPLEMENTAL NAV DATA', payload, now);
+      if (!error) state.supplementalDownlink = { id: 'SUPP/' + now, direction: 'DOWNLINK', status: 'RECORDED LOCALLY',
+        simulated: true, createdAtUtc: now, source: 'USER ENTRY', payload };
     } else if (action === 'comm-flight-report') {
       handleNavigationAction('nav-flight-report');
       return;
@@ -984,11 +1144,13 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function trainingUplink(kind, raw, source, failRequest) {
     if (!db.customer.acars || kind !== 'supplemental' && !configuredComm()) return 'ACARS NOT AVAILABLE';
     if (failRequest) return acars.fail(db.perfAcars, kind);
+    if (!acarsPower() || db.perfAcars.link.training.invalid) return 'INVALID OR STALE UPLINK (SIM)';
     const system = readSystem();
     let payload;
     const channel = db.perfAcars[kind];
     const revision = db.routeRevision;
-    if (kind === 'flightPlan') payload = acars.routeUplink(raw, database, system.snapshot.position, db.companyRoutes);
+    if (kind === 'flightPlan' && channel.requestRevision === revision) payload =
+      acars.routeUplink(raw, database, system.snapshot.position, db.companyRoutes);
     if (kind === 'winds' && channel.requestRevision === revision) payload = acars.windsUplink(raw, system.resolved);
     if (kind === 'supplemental') {
       const draft = copy(db.navLayers);
@@ -997,10 +1159,131 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       payload = { ...raw, source };
     }
     if (!payload) return 'INVALID OR STALE UPLINK (SIM)';
-    const error = acars.receive(db.perfAcars, kind, payload, revision, { source, receivedAtUtc: system.fmcClock.utc });
+    const error = acars.receive(db.perfAcars, kind, payload, revision, { source, receivedAtUtc: system.fmcClock.utc, auto: db.perfAcars.link.training.autoFmc && source === 'TRAINING' });
     if (error) return error;
     acars.review(db.perfAcars, kind);
     return '';
+  }
+
+  function syncAcarsControls() {
+    const unit = acarsState();
+    for (const id of ['mu','vhf','sat','voice','full','invalid','printer-fail','silence','auto']) {
+      const key = id === 'printer-fail' ? 'printerFail' : id === 'auto' ? 'autoFmc' : id;
+      $('acars-' + id).checked = unit.training[key];
+    }
+    $('acars-delay').value = unit.training.delay;
+    $('acars-vhf-state').value = unit.training.vhfState;
+    $('acars-sat-state').value = unit.training.satState;
+    $('acars-equipped').checked = unit.config.satcom;
+  }
+
+  function refreshAcarsMonitor() {
+    if (!$('acars-training')?.open) return;
+    const unit = acarsState();
+    const report = unit.printer.slice(-10).map(job => [job.title + ' / ' + job.status, ...job.lines].join('\n')).join('\n\n');
+    const monitor = $('acars-printer');
+    if (monitor.textContent !== report) monitor.textContent = report;
+    $('acars-link-readout').textContent = datalink.link(unit, acarsPower()).status + ' / ' +
+      unit.tx.filter(item => datalink.liveStatuses.includes(item.status)).length + ' QUEUED / ' + unit.rx.length + ' RECEIVED';
+  }
+
+  function injectAcars(kind, system = readSystem()) {
+    const { linkState: unit, flight, now, utc } = acarsContext(system);
+    if (!acarsPower()) return 'FAIL';
+    if (unit.training.invalid) return 'INVALID UPLINK (SIM)';
+    switch (kind) {
+      case 'FMC FLT PLAN': {
+        if (!db.perfAcars.flightPlan?.id || !['REQUESTED','REVIEW_PENDING'].includes(db.perfAcars.flightPlan.status)) {
+          communicationAction('comm-request', 'flightPlan');
+        }
+        const fixture = flight.route?.dest === 'RJOO' ? ['RJTT','RJFF'] : ['RJTT','RJOO'];
+        return trainingUplink('flightPlan', { origin: fixture[0], dest: fixture[1], flt: '9801', legs: [] }, 'TRAINING', false);
+      }
+      case 'FMC WINDS': {
+        if (db.perfAcars.winds.status !== 'REQUESTED') communicationAction('comm-request', 'winds');
+        const altitude = system.performance.cruiseAltitudeFt;
+        if (!Number.isFinite(altitude) || !system.resolved) return 'REQUIRED DATA MISSING';
+        const distinct = [...new Set(system.resolved.waypoints.filter(leg => leg.point).map(leg => leg.name))];
+        return trainingUplink('winds', distinct.map(waypoint => ({
+          waypoint, altitudeFt: altitude, directionDeg: 220, speedKt: 40, forecastUtc: utc,
+          validFromUtc: utc - 1000, validUntilUtc: utc + 3600000
+        })), 'TRAINING', false);
+      }
+      default: {
+        const inputs = {
+          'FLT PLAN': { route: flight.route?.dest ? flight.route : { origin: 'RJTT', dest: 'RJOO', flt: '9801', legs: [] } },
+          WEATHER: { stations: [flight.to || 'RJTT'], types: ['METAR', 'TAF'] },
+          ATIS: { station: flight.to || 'RJTT', service: 'ARRIVAL ATIS' },
+          'WT & BLNC': { zfw: flight.zfw, fuel: flight.fuel },
+          'FREE TEXT': { replyAck: true, lines: ['CREW ACK EXERCISE'] }, 'SPOT NUMBER': {}
+        };
+        return datalink.inject(unit, kind, inputs[kind], now, utc) ? '' : 'REQUIRED DATA MISSING';
+      }
+    }
+  }
+
+  function mountAcarsControls() {
+    syncAcarsControls();
+    const panel = $('acars-training');
+    for (const [id, states, setting] of [['acars-vhf-state', datalink.vhfStates.filter(item => item !== 'VOICE'), 'vhfState'],
+      ['acars-sat-state', datalink.satStates, 'satState']]) {
+      for (const name of states) $(id).append(new Option(name));
+      $(id).value = acarsState().training[setting];
+    }
+    panel.addEventListener('toggle', refreshAcarsMonitor);
+    panel.addEventListener('change', event => {
+      const { id, checked, value, valueAsNumber } = event.target;
+      const unit = acarsState();
+      const keys = { 'printer-fail': 'printerFail', auto: 'autoFmc' };
+      const key = id.slice('acars-'.length);
+      if (key === 'equipped') unit.config.satcom = checked;
+      else if (key === 'vhf-state' && datalink.vhfStates.includes(value)) unit.training.vhfState = value;
+      else if (key === 'sat-state' && datalink.satStates.includes(value)) unit.training.satState = value;
+      else if (key === 'delay' && Number.isFinite(valueAsNumber)) unit.training.delay = Math.max(300, Math.min(30000, valueAsNumber));
+      else if (typeof unit.training[keys[key] || key] === 'boolean') unit.training[keys[key] || key] = checked;
+      draw();
+    });
+    const displayResult = value => { $('acars-training-result').textContent = value; draw(); };
+    $('acars-inject').onclick = () => displayResult(injectAcars($('acars-inject-kind').value) || 'TRAINING UPLINK RECEIVED');
+    $('acars-event').onclick = () => displayResult(aoc.reportEvent(acarsContext(), $('acars-event-kind').value) ?
+      'OOOI EVENT RECORDED' : 'EVENT OUT OF SEQUENCE');
+    $('acars-scenario').onclick = () => {
+      const choice = $('acars-scenario-kind').value;
+      const context = acarsContext();
+      const unit = acarsState();
+      let error = '';
+      if (choice === 'preflight') {
+        const values = cdu().acars.fields;
+        values.initFlight ||= '9801';
+        values.initFrom ||= context.flight.from || 'RJTT';
+        values.initTo ||= context.flight.to || 'RJOO';
+        error = aoc.action(context, 'send', ['INITIALIZE', {}]);
+        if (!error) injectAcars('FLT PLAN');
+        go('INITIALIZE');
+      } else if (choice === 'flight-plan' || choice === 'interrupt') {
+        error = injectAcars('FMC FLT PLAN');
+        if (!error) go('RTE 1');
+      } else if (choice === 'weather') {
+        cdu().acars.fields.wxSta1 ||= context.flight.to || 'RJTT';
+        if (!cdu().acars.wxTypes.length) cdu().acars.wxTypes.push('METAR');
+        go('WEATHER');
+      } else if (choice === 'failure') {
+        unit.training.vhf = false;
+        unit.training.sat = false;
+        go('LINK STATUS');
+      } else if (choice === 'arrival') {
+        injectAcars('SPOT NUMBER');
+        go('ACARS ARRIVAL');
+      } else {
+        injectAcars('FREE TEXT');
+        injectAcars('ATIS');
+        datalink.advisory(unit, 'SELECT REJECT REASON', Date.now(), cduId);
+        datalink.advisory(unit, 'UTC UPDATED', Date.now(), cduId);
+        go('ACARS');
+      }
+      syncAcarsControls();
+      displayResult(error || 'TRAINING SCENARIO READY');
+    };
   }
 
   function mountCommunicationControls() {
@@ -1369,17 +1652,21 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       if (result === true) acars.acceptRta(db.perfAcars);
       else error = result.text;
     } else if (action === 'nav-flight-report') {
-      error = acars.flightReport(db.perfAcars, db.customer.acars, {
+      const report = {
         flightNumber: db.active?.flt || db.initial.flt || '', origin: db.active?.origin || db.initial.origin,
         destination: db.active?.dest || db.initial.dest, fuelWeightKg: system.performance.actualFuelWeightKg
-      }, system.fmcClock.utc);
+      };
+      error = fmcDownlink('FLIGHT REPORT', report, system.fmcClock.utc) ||
+        acars.flightReport(db.perfAcars, db.customer.acars, report, system.fmcClock.utc);
     } else if (action === 'nav-weather') {
       const targets = state.page === 'NEAREST AIRPORTS' ? nearestAlternates(system.snapshot.fmc) : db.navReview.alternates.filter(Boolean);
       const destination = findAirport(db.active?.dest || db.initial.dest, system.snapshot.position);
       const airports = targets.filter(target => target.type === 'AIRPORT')
         .map(target => findAirport(target.id, system.snapshot.position)).filter(Boolean).map(airport => airport.icao || airport.name);
-      error = acars.weatherRequest(db.perfAcars, db.customer.acars,
-        destination ? [destination.icao || destination.name, ...airports] : airports, system.fmcClock.utc);
+      const stations = destination ? [destination.icao || destination.name, ...airports] : airports;
+      error = !db.customer.acars ? 'ACARS NOT AVAILABLE' : datalinkBlocked() ||
+        acars.weatherRequest(db.perfAcars, true, stations, system.fmcClock.utc);
+      if (!error) fmcDownlink('WEATHER REQUEST', { stations }, system.fmcClock.utc);
     }
     if (error) notify(error, 'ADVISORY', 'CONDITION');
     else if (action === 'nav-flight-report' || action === 'nav-weather') {
@@ -1429,7 +1716,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function execute() {
-    if (!plan.pending(db) || !available()) return;
+    if (!plan.pending(db) || !available() || db.pending.routeLoad && !db.pending.routeLoad.activated) return;
     const { snapshot } = readSystem();
     const routeChanged = !!db.draft;
     const previousRoute = db.active;
@@ -1442,8 +1729,16 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       position: snapshot.fmc || snapshot.position,
       validate: pending => {
         if (pending.routeLoad && (!routeChanged || db.perfAcars.flightPlan.status !== 'REVIEW_PENDING' ||
-            db.perfAcars.flightPlan.id !== pending.routeLoad || !revisedRoute?.origin || !revisedRoute.destination ||
+            db.perfAcars.flightPlan.id !== pending.routeLoad.id || db.perfAcars.flightPlan.revision !== db.routeRevision ||
+            !acars.routeUplink(db.draft, database, snapshot.position, db.companyRoutes) || !revisedRoute?.origin || !revisedRoute.destination ||
             revisedRoute.waypoints.some(item => !item.point))) return 'UPLINK STALE (SIM)';
+        if (pending.windLoad) {
+          const pendingWind = db.perfAcars.winds;
+          const now = readSystem().fmcClock.utc;
+          if (routeChanged || pendingWind.status !== 'REVIEW_PENDING' || pendingWind.id !== pending.windLoad.id ||
+              pendingWind.revision !== db.routeRevision || !pendingWind.payload.some(item =>
+                item.validFromUtc <= now && now <= item.validUntilUtc)) return 'UPLINK STALE (SIM)';
+        }
         if (pending.hold) {
           const error = routeChanged ? 'EXEC ROUTE BEFORE HOLD (SIM)' :
             holding.validate(pending.hold, revisedRoute, db.routeRevision, sequence);
@@ -1478,6 +1773,19 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         if (pending.routeLoad) {
           acars.finish(db.perfAcars, 'flightPlan', true);
           notify('FLT PLAN LOADED (SIM)', 'ACARS');
+        }
+        if (pending.windLoad) {
+          const uplink = db.perfAcars.winds;
+          db.verticalPlan.enrouteWind = { revision: db.routeRevision, entries: copy(uplink.payload), source: uplink.source };
+          if (pending.windLoad.target === 'DES') {
+            const destination = revisedRoute.destination;
+            const layers = uplink.payload.filter(item => item.waypoint === destination.name || item.waypoint === destination.icao);
+            const unique = [...new Map(layers.sort((a,b) => b.altitudeFt - a.altitudeFt)
+              .map(item => [item.altitudeFt, item])).values()].slice(0, 4);
+            if (unique.length) db.verticalPlan.forecast.windLayers = Object.fromEntries(unique.map((item, i) =>
+              ['wind-' + (i + 1), { altitudeFt: item.altitudeFt, direction: item.directionDeg, speed: item.speedKt, valid: true }]));
+          }
+          acars.finish(db.perfAcars, 'winds', true);
         }
         if (Object.hasOwn(pending, 'rta')) db.verticalPlan.rta = pending.rta;
         if (Object.hasOwn(pending, 'offset')) {
@@ -1529,6 +1837,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const snapshot = () => readAircraft();
     if (/^(app|ref|hold|fix)-/.test(cell.action)) {
       arrivalAction(cell.action, cell.arg);
+      draw();
+      return;
+    }
+    if (cell.action === 'aoc') {
+      const error = aoc.action(acarsContext(), ...cell.arg);
+      if (error) datalink.advisory(acarsState(), error, Date.now(), cduId);
       draw();
       return;
     }
@@ -1629,10 +1943,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function lsk(row, side) {
-    if (!live()) return;
+    if (!live() || !isAcars(cdu().page) && transferInProgress()) return;
+    if (!isAcars(cdu().page)) acars.deferReview(db.perfAcars, 'supplemental', Date.now());
     const state = cdu();
     const key = row + 1 + (side === 0 ? 'L' : 'R');
     const slot = view(readSystem()).slots[key];
+    if (state.acars.entryError && isAcars(state.page)) return;
     lskEngine.operate(slot, state.pad.entry, {
       dismissMessage: () => pad.notice(state.pad)?.category === 'ENTRY_ERROR',
       open: page => {
@@ -1644,7 +1960,10 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       },
       action, value, valid, write,
       copy: text => pad.data(state.pad, text),
-      error: (text, category) => notify(text, 'ERROR', category)
+      error: (text, category) => {
+        if (isAcars(state.page)) state.acars.entryError = text;
+        else notify(text, 'ERROR', category);
+      }
     });
     if (slot.enabled) draw();
   }
@@ -1678,6 +1997,13 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function key(name) {
     if (!live()) return;
     const state = cdu();
+    if (isAcars(state.page)) {
+      if (name === 'CLR' && state.acars.entryError) { state.acars.entryError = null; draw(); return; }
+      if (name === 'EXEC') return;
+    } else {
+      if (transferInProgress()) return;
+      acars.deferReview(db.perfAcars, 'supplemental', Date.now());
+    }
     if (name === 'MENU') { go('MENU'); return; }
     if (registry.keys[name]) {
       if (!available()) { connect(); return; }
@@ -1732,6 +2058,21 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   for (const name of [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'SP', 'DEL', '/', 'CLR']) {
     const element = button('a', name, () => key(name));
     if (name.length > 1) element.className = 'special';
+    if (name === 'DEL') {
+      let timer, held = false;
+      const cancel = () => clearTimeout(timer);
+      element.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        held = false;
+        timer = setTimeout(() => {
+          if (isAcars(cdu().page) || !live()) return;
+          held = interruptUplink();
+          if (held) draw();
+        }, 1000);
+      });
+      for (const type of ['pointerup','pointercancel','pointerleave']) element.addEventListener(type, cancel);
+      element.onclick = () => { if (!held) key('DEL'); held = false; };
+    }
   }
 
   function verifyNavDate() {
@@ -1741,6 +2082,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function on(cold = false) {
+    uplinkLoading = null;
     clearTimeout(bootTimer);
     stopBite();
     if (!cold) {
@@ -1774,6 +2116,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function off() {
+    uplinkLoading = null;
     radioRuntime = navRadio.runtime();
     accountFuel();
     clearTimeout(bootTimer);
@@ -1842,6 +2185,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   };
   $('ground').onchange = () => {
     if (boot) { draw(); return; }
+    if (acarsPower()) aoc.reportEvent(acarsContext(), ground() ? 'ON' : 'OFF');
     stopBite();
     cdu().result = '';
     perfState.environmentEvent(db.perf, 'AIR_GROUND', ground());
@@ -1893,6 +2237,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     refreshBank();
     cduId = 'cdu';
     mountCommunicationControls();
+    syncAcarsControls();
     for (const control of faultControls) control.checked = false;
     $('drift-L').value = 0;
     $('drift-R').value = 0;
@@ -1941,13 +2286,22 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
   });
 
+  function fmcDownlink(kind, data, utc = simTime()) {
+    return !db.customer.acars ? 'ACARS NOT AVAILABLE' :
+      datalink.send(acarsState(), kind, data, Date.now(), { expectReply: false, powered: acarsPower(), utc, category: 'FMC' });
+  }
+
   function handlePerfAcars(command) {
     const [action, kind] = command.split('-');
     let error;
-    if (action === 'request') error = acars.request(db.perfAcars, kind, db.customer.acars);
-    else if (action === 'reject') error = acars.finish(db.perfAcars, kind, false);
+    if (action === 'request') {
+      error = !db.customer.acars ? 'ACARS NOT AVAILABLE' : datalinkBlocked() || acars.request(db.perfAcars, kind, true);
+      if (!error) fmcDownlink(kind === 'init' ? 'PERF INIT REQUEST' : 'TAKEOFF DATA REQUEST', {});
+    } else if (action === 'reject') error = acars.finish(db.perfAcars, kind, false);
     else if (action === 'report') {
-      error = acars.report(db.perfAcars, db.customer.acars, { ...db.perf.phaseLimits, tolerance: db.perf.rtaTolerance }, simTime());
+      const limits = { ...db.perf.phaseLimits, tolerance: db.perf.rtaTolerance };
+      error = fmcDownlink('PERFORMANCE LIMIT REPORT', limits) ||
+        acars.report(db.perfAcars, db.customer.acars, limits, simTime());
     } else {
       if (db.perfAcars[kind].status !== 'REVIEW_PENDING') error = 'NO UPLINK DATA';
       else {
@@ -1968,7 +2322,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   function receiveTraining(kind, payload) {
     if (!db.customer.acars) return 'ACARS NOT AVAILABLE';
-    if (!perfEngine.validateUplink(kind, payload)) return 'INVALID UPLINK';
+    if (!acarsPower() || acarsState().training.invalid || !perfEngine.validateUplink(kind, payload)) return 'INVALID UPLINK';
     readSystem();
     const error = acars.receive(db.perfAcars, kind, payload, kind === 'takeoff' ? db.perf.takeoffRevision : null);
     if (error) return error;
@@ -2060,12 +2414,22 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   });
   mountNavigationControls();
   mountCommunicationControls();
+  mountAcarsControls();
   mountNd();
   on(true);
   function tickSimulation() {
     if (accountFuel()) save();
     const system = readSystem();
     publishNd(system, true);
+    const acarsNow = Date.now();
+    const update = datalink.tick(acarsState(), acarsNow, system.fmcClock.utc, acarsPower());
+    for (const item of update.finished) {
+      if (db.perfAcars[item.kind]?.id !== item.correlation || db.perfAcars[item.kind]?.status !== 'REQUESTED') continue;
+      if (item.failed || trainingUplink(item.kind, item.payload, 'TRAINING', false)) acars.fail(db.perfAcars, item.kind);
+    }
+    if (uplinkLoading && acarsNow >= uplinkLoading.until) uplinkLoading = null;
+    if (acars.resumeReview(db.perfAcars, 'supplemental', acarsNow)) save();
+    if (update.changed) save();
     const requested = db.verticalPlan.requestedCruiseAltitudeFt;
     const arrivalAtCruise = !db.clock.paused && verticalRuntime.intervention && system.guidance.vertical.active &&
       Number.isFinite(requested) && Math.abs(system.snapshot.position.alt - requested) <= 150;
@@ -2102,7 +2466,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         { clearableByPageChange: true });
       draw();
     }
-    else if (live() && ['CLB','CRZ','DES','DES FORECASTS','VERT MODES','HOLD','APPROACH REF','POS INIT', 'POS REF', 'POS SHIFT', 'FIX INFO', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS', 'FMC COMM', 'LATERAL OFFSET', 'ALTERNATE DESTINATION', 'NEAREST AIRPORTS', 'ALTN DETAIL'].includes(cdu().page)) {
+    else if (live() && (isAcars(cdu().page) || ['RTE DATA','RTE 1','CLB','CRZ','DES','DES FORECASTS','VERT MODES','HOLD','APPROACH REF','POS INIT', 'POS REF', 'POS SHIFT', 'FIX INFO', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS', 'FMC COMM', 'LATERAL OFFSET', 'ALTERNATE DESTINATION', 'NEAREST AIRPORTS', 'ALTN DETAIL'].includes(cdu().page))) {
       draw(false, system);
     } else if (screenNavigator.active() === 'mcdu') {
       panel.refresh(system.snapshot);

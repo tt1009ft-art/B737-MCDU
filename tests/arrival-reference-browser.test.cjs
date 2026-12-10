@@ -244,6 +244,10 @@ test('No.6 international ACARS uses local review and EXEC, with CDU-scoped entry
   await lsk(page, '6L');
   assert.equal((await state(page)).draft, null);
   await lsk(page, '6R');
+  await text(page, 'ACTIVATE>');
+  await tap(page, 'EXEC');
+  assert.equal((await state(page)).active.dest, 'KJFK');
+  await lsk(page, '6R');
   await tap(page, 'EXEC');
   assert.equal((await state(page)).perfAcars.flightPlan.status, 'ACCEPTED');
   assert.equal((await state(page)).active.dest, 'KLAX');
@@ -258,6 +262,8 @@ test('No.6 international ACARS uses local review and EXEC, with CDU-scoped entry
     directionDeg: 225, speedKt: 45, forecastUtc, validFromUtc: forecastUtc - 3600000, validUntilUtc: forecastUtc + 3600000 }]));
   await page.locator('#comm-receive').click();
   await lsk(page, '3R');
+  assert.equal((await state(page)).perfAcars.winds.status, 'REVIEW_PENDING');
+  await tap(page, 'EXEC');
   assert.equal((await state(page)).perfAcars.winds.status, 'ACCEPTED');
   assert.equal((await state(page)).verticalPlan.enrouteWind.entries[0].speedKt, 45);
   await tap(page, 'RTE');

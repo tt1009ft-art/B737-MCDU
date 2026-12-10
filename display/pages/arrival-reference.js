@@ -189,13 +189,14 @@
 
       case 'FMC COMM': {
         const { flightPlan, winds } = db.perfAcars;
-        const request = (title, kind, data) => ctx.configuredComm
-          ? { ...A(title, 'comm-request', kind), label: data.status.replaceAll('_', ' ') } : null;
+        const request = (title, kind, data) => ctx.configuredComm ? ctx.comm.blocked ?
+          T('DATALINK', ctx.comm.blocked) : { ...A(title, 'comm-request', kind), label: data.status.replaceAll('_', ' ') } : null;
         const operator = db.customer.operatorPrompts || {};
         return { rows: P([request('<FLT PLAN REQUEST', 'flightPlan', flightPlan)],
           [request('<WINDS REQUEST', 'winds', winds)],
           [operator.flightReport ? A('<FLT REPORT (SIM)', 'comm-flight-report') : null,
-            winds.status === 'REVIEW_PENDING' ? A('ACCEPT WINDS>', 'comm-winds-accept') : null],
+            db.pending.windLoad ? A('ERASE>', 'comm-erase-winds') :
+              winds.status === 'REVIEW_PENDING' ? A('LOAD WINDS>', 'comm-winds-accept') : null],
           [operator.perfReport ? A('<PERF REPORT (SIM)', 'comm-perf-report') : null,
             winds.status === 'REVIEW_PENDING' ? A('REJECT WINDS>', 'comm-reject', 'winds') : null],
           [], [index]) };

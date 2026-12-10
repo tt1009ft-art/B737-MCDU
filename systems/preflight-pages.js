@@ -21,11 +21,12 @@
     switch (page) {
       case 'MENU': {
         const primary = hardware.components[hardware.source];
-        const status = item => T('', state.sub === item ? '<ACT>' : '');
+        const status = (item, request) => T('', ctx.subsystemStatus?.(item, request) || (state.sub === item ? '<ACT>' : ''));
         const fmcStatus = primary.programInvalid || !primary.validity ? '<REQ>' : state.sub === 'FMC' ? '<ACT>' : '';
         return { rows: P([primary.validity ? A('<FMC', 'connect') : null, T('', fmcStatus)],
-          [configuredAcars ? L('<ACARS', 'ACARS') : null, status('ACARS')],
-          [L('<DFDAU', 'DFDAU'), status('DFDAU')], [L('<CDS', 'CDS'), status('CDS')]) };
+          [configuredAcars ? L('<ACARS', 'ACARS') : null, status('ACARS', ctx.acarsRequest && state.sub !== 'ACARS')],
+          [L('<DFDAU', 'DFDAU'), status('DFDAU')], [L('<CDS', 'CDS'), status('CDS')],
+          [configuredAcars && ctx.satcom ? L('<SATCOM', 'SATCOM STATUS') : null, status('SATCOM')]) };
       }
 
       case 'IDENT':

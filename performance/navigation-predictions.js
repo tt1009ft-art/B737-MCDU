@@ -19,8 +19,14 @@
   }
 
   function flightProgress({ route, progress, metrics, sequence, speed, now, performance,
-    vertical, wind, passage }) {
+    vertical, wind, passage, forecastWind }) {
     const legs = route?.waypoints || [];
+    if (forecastWind && speed > 0 && finite(progress?.course)) {
+      const forecastHeadwind = (value, heading) => value && finite(value.speed) && finite(value.direction) ?
+        value.speed * Math.cos((value.direction - heading) * Math.PI / 180) : 0;
+      const actual = vertical.actual?.wind;
+      speed = Math.max(1, speed + forecastHeadwind(actual, progress.course) - forecastHeadwind(forecastWind, progress.course));
+    }
     const next = legs[sequence];
     const subsequent = legs[sequence + 1];
     const activeTrack = progress?.course ?? null;

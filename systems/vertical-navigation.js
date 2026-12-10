@@ -22,11 +22,12 @@
   }
 
   function prepare({ plan, runtime, mcp, aircraft, route, runway, departureElevationFt,
-    sequence, position, activeCruiseFt }) {
+    sequence, position, activeCruiseFt, uploaded }) {
     const metrics = profile.routeMetrics(withRunway(route, runway), sequence, position);
     const endFt = finite(runway?.alt) ? runway.alt : plan.endAltitudeFt;
     const bearing = metrics?.active?.course.bearing;
-    const wind = windProfile.atAltitude(plan.forecast.windLayers, aircraft.altitudeFt);
+    const uplinkWind = windProfile.atAltitude(uploaded ?? [], activeCruiseFt ?? aircraft.altitudeFt);
+    const wind = windProfile.atAltitude(plan.forecast.windLayers, aircraft.altitudeFt) || uplinkWind;
     const angle = performance.descentAngle(wind, bearing, plan.forecast);
     const tod = profile.topOfDescent(metrics, activeCruiseFt, endFt, angle);
     const requested = plan.requestedCruiseAltitudeFt;
@@ -40,7 +41,7 @@
       requestedCruiseAltitudeFt: requested, approach: mcp.glideslope, goAround: mcp.goAround
     });
     return { metrics, endFt, endSource: finite(runway?.alt) ? 'NAV RUNWAY ELEVATION' : 'CREW TRAINING INPUT',
-      distanceToTodNm: tod === null ? null : tod - metrics.positionNm, bearing, flightPhase, wind, angle,
+      distanceToTodNm: tod === null ? null : tod - metrics.positionNm, bearing, flightPhase, wind, uplinkWind, angle,
       phasePage: phases.page(flightPhase), intervention };
   }
 
@@ -84,7 +85,7 @@
       ? Math.max(0, activeAltitude - Math.min(cruiseFt, aircraft.altitudeFt + climbRateFpm * activeDistance / aircraft.groundSpeedKt * 60)) : null;
     const changedCruise = finite(plan.requestedCruiseAltitudeFt);
     const performancePlanValid = performance.usable(activePerf, perfDatabaseValid);
-    const model = { flightPhase, phasePage, schedules, speed, climbRateFpm, cruise, rta, rtaTarget: plan.rta, strategy: plan.descentStrategy,
+    const model = { forecastWind: preparation.uplinkWind, flightPhase, phasePage, schedules, speed, climbRateFpm, cruise, rta, rtaTarget: plan.rta, strategy: plan.descentStrategy,
       effectiveCruiseFt: intervention ? plan.requestedCruiseAltitudeFt : cruiseFt,
       requestAltitudeFt: plan.requestedCruiseAltitudeFt, performancePlanValid, distanceToTodNm: preparation.distanceToTodNm,
       profile: activeProfile, modifiedProfile, routeRevision, performanceRevision, pathCapture: flightRuntime.capture,

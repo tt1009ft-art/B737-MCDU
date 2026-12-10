@@ -112,7 +112,10 @@
         [wind(2),field('TAI OFF ALT', 'taiOffAltitudeFt', altitude(forecast.taiOffAltitudeFt))],
         [wind(3),field('ISA DEV', 'isaDeviationC', forecast.isaDeviationC == null ? '' : String(forecast.isaDeviationC))],
         [wind(4),field('QNH HPA', 'qnhHpa', forecast.qnhHpa == null ? '' : String(forecast.qnhHpa))],
-        [L('<DES','DES'), T('', 'FORECAST (SIM)')]
+        [stored.pending.windLoad ? A('<ERASE', 'comm-erase-winds') : L('<DES','DES'),
+          !ctx.comm?.configured ? T('', 'FORECAST (SIM)') : stored.pending.windLoad ? null :
+            stored.perfAcars.winds.status === 'REVIEW_PENDING' ? A('LOAD>', 'comm-winds-accept') :
+              ctx.comm.blocked ? T('DATALINK', ctx.comm.blocked) : A('REQUEST>', 'comm-request', 'winds')]
       ) };
     }
 
