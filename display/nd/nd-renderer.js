@@ -435,8 +435,8 @@
         const project = point => geometry.project(point, state.center, center, state.orientationTrue, state.rangeNm);
         const inside = point => point && point.distance <= state.rangeNm && (!expanded ||
           Math.abs(Math.atan2(point.x - center.x, center.y - point.y)) <= 55 * Math.PI / 180);
-        compass(scene, state, center, expanded);
-        if (!state.mapHidden && state.center) {
+        if (state.directionValid !== false || state.mode === 'PLAN') compass(scene, state, center, expanded);
+        if (!state.mapHidden && state.center && (state.directionValid !== false || state.mode === 'PLAN')) {
           const clip = svg('clipPath', { id: 'nd-map-clip' });
           if (expanded) clip.append(svg('path', { d: 'M' + center.x + ' ' + center.y +
             arc(center, center.radius, -55, 55).replace(/^M/, 'L') + 'Z' }));

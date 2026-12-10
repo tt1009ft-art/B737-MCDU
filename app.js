@@ -27,6 +27,16 @@
   const clock = window.McduClock;
   const hardware = window.McduHardware;
   const maintenance = window.McduMaintenance;
+  const printer = window.McduPrinter;
+  const adirs = window.McduAdirs;
+  const atisProvider = window.McduAtisProvider;
+  let atisRefreshPending = false;
+  const recorder = window.McduAcms;
+  const acmsPages = window.McduAcmsPages;
+  const maintBite = window.McduMaintenanceBite;
+  const maintPages = window.McduMaintPages;
+  const isAcms = page => Object.hasOwn(acmsPages.maps, page);
+  let printerPanel, adirsPanel;
   const faultInjection = window.McduFaultInjection;
   const plan = window.McduFlightPlan;
   const registry = window.McduPageRegistry;
@@ -62,7 +72,7 @@
   let efisControls;
   let fuelSample = null;
   let messages = messageManager.create();
-  const freshCdu = (id = cduId) => ({ page: 'MENU', pad: pad.create(messages, id), sub: '', subsystem: subsystem.initial(), acars: aoc.initial(), result: '', leg: 0, route: 0, catalog: 0 });
+  const freshCdu = (id = cduId) => ({ page: 'MENU', pad: pad.create(messages, id), sub: '', subsystem: subsystem.initial(), acars: aoc.initial(), acmsUI: acmsPages.initial(), result: '', leg: 0, route: 0, catalog: 0 });
   let cduId = 'cdu';
   let cdus = { cdu: freshCdu('cdu'), cdu2: freshCdu('cdu2') };
   const cdu = () => cdus[cduId];
@@ -91,7 +101,7 @@
       mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC', approach: approachModel.initial(),
       navLayers: referenceData.initial(), holding: holding.initial(), fixInfo: [fixReference.initial(), fixReference.initial()],
       nextFixId: 1, efis: ndBus.initial(), ndLight: { brightness: 100 },
-      navRadio: window.McduNavRadio.initial()
+      navRadio: window.McduNavRadio.initial(), printer: printer.initial(), adirs: adirs.initial(), acms: recorder.initial(), maint: maintBite.initial(), maintTraining: { hydraulic: false, apEngaged: false, enginesStopped: true }, atisProvider: atisProvider.initial()
     };
   }
 
@@ -111,6 +121,11 @@
   } catch {}
   if (Number.isFinite(storedNdLight)) db.ndLight.brightness = Math.max(15, Math.min(100, storedNdLight));
   db.navRadio = navRadio.preferences(db.navRadio);
+  db.printer = { ...printer.initial(), ...db.printer };
+  db.adirs = adirs.restore(db.adirs);
+  db.atisProvider = {...atisProvider.initial(),...db.atisProvider};
+  db.acms = recorder.restore(db.acms);
+  db.maint = { ...maintBite.initial(), ...db.maint };
   db.efis = ndBus.preferences(hadStoredEfis ? db.efis : { rangeNm: db.settings.ndDefaultRange });
   db.perf = perfState.migrate(db.perf);
   db.perfAcars = { ...acars.initial(), ...db.perfAcars, link: datalink.restore(db.perfAcars?.link) };
@@ -146,7 +161,12 @@
   function accountFuel(now = simTime()) {
     const elapsed = fuelSample === null ? 0 : now - fuelSample;
     fuelSample = now;
-    return power && fqis.consume(db.aircraftInputs, elapsed);
+    const before = db.aircraftInputs.fuelKg;
+    const changed = power && fqis.consume(db.aircraftInputs, elapsed);
+    if(changed && before>0 && db.aircraftInputs.tanks && Object.values(db.aircraftInputs.tanks).every(Number.isFinite)) {
+      for (const key of Object.keys(db.aircraftInputs.tanks)) db.aircraftInputs.tanks[key] *= db.aircraftInputs.fuelKg/before;
+    }
+    return changed;
   }
   function log(message) {
     db.logs.unshift(new Date(simTime()).toISOString() + ' ' + message);
@@ -209,6 +229,21 @@
 
   function readAircraft(now = simTime(), state = physical()) {
     const aircraft = flight.readFlight(db.sim, now, { powered: power, fmcAvailable: true });
+    const irUnits = adirs.read(db.adirs, { position: aircraft.position, now, hardware: state, faults: db.faults,
+      legacyPosition: aircraft.irs, legacyMode: aircraft.irsStatus, power });
+    for(const side of adirs.sides){const unit=irUnits[side], pos=aircraft.position;
+      unit.irOutputs={ pitch:null,roll:null,yaw:null,latitude:unit.position?.lat??null,longitude:unit.position?.lon??null,
+        trueHeading:unit.irValid?pos.heading:null,magneticHeading:unit.selectedMode==='ATT'&&unit.headingValid?unit.manualHeadingDeg:null,
+        trackAngle:unit.trackValid?pos.track:null,groundSpeed:unit.irValid?pos.speed:null,inertialAltitude:unit.irValid?pos.alt:null,
+        verticalSpeed:unit.irValid?pos.verticalSpeed:null,angularRate:null,linearAcceleration:null,driftAngle:null,flightPathAngle:null };
+      const pressure = db.verticalAircraft.actualPressureHpa;
+      unit.adrOutputs={altitude:unit.adrValid?pos.alt:null,altitudeRate:unit.adrValid?pos.verticalSpeed:null,
+        cas:unit.adrValid?db.navReview.air.casKt??null:null,mach:unit.adrValid?db.verticalAircraft.mach??null:null,
+        tas:unit.adrValid?db.navReview.air.tasKt??null:null,sat:unit.adrValid?db.navReview.air.satC??null:null,
+        baroCorrectedAltitude:unit.adrValid&&Number.isFinite(pressure)?efisModel.displayState(db.efis,{actualAltitudeFt:pos.alt,actualPressureHpa:pressure}).correctedAltitudeFt??null:null,
+        baroSettingHpa:unit.adrValid?efisModel.displayState(db.efis,{}).effectivePressureHpa:null,maximumAllowableAirspeed:null,tat:unit.adrValid?db.aircraftInputs.actualOatC:null,impactPressure:null,staticPressure:null,totalPressure:null};
+    }
+    aircraft.adirs = irUnits;
     const snapshot = window.McduNavSystem.estimate({
       aircraft, hardware: state, catalog: radio, options: db.options, drift: db.drift,
       hours: db.sim.irs ? Math.max(0, now - (db.sim.irs.driftAt ?? db.sim.irs.ready)) / 3600000 : 0,
@@ -220,7 +255,7 @@
           airportRef: database.find(db.active.dest, aircraft.position, true)?.airportRef, runway: db.active.arrRwy
         } : null }
     });
-    return { ...snapshot, gpsEnabled: db.sim.gps, autoTrack: db.sim.track === null,
+    return { ...snapshot, adirs: irUnits, gpsEnabled: db.sim.gps, autoTrack: db.sim.track === null,
       simTime: now, rate: db.clock.rate, paused: db.clock.paused };
   }
 
@@ -242,7 +277,7 @@
     const runway = path.origin && database.catalog.runways[path.origin.airportRef]
       ?.find(row => row[0] === perfRoute.rwy);
     const perfEnv = {
-      config: db.perfConfig, fqis: fqis.read(db.aircraftInputs), onGround: ground(),
+      config: db.perfConfig, fqis: fqis.read({...db.aircraftInputs,fuelValid:db.aircraftInputs.fuelValid&&!failed('fqis')}), onGround: ground(),
       altitudeFt: snapshot.position.alt, route: perfRoute, engineOut: db.aircraftInputs.engineOut,
       runway: perfRoute.rwy ? { id: perfRoute.rwy, airport: path.origin?.airportRef, heading: runway?.[3] } : null,
       routeDistance: distance?.distance, routeBearing: distance?.bearing,
@@ -451,8 +486,7 @@
     ndRenderer = window.McduNdRenderer.mount($('nd-svg'));
     screenNavigator = window.McduScreenNavigator.mount({ onChange: screen => {
       ndRenderer.visible(screen === 'nd');
-      if (screen === 'mcdu') draw(false);
-      else publishNd(readSystem());
+      draw(false);
     } });
     const change = next => {
       if (next.mode && db.efis.mode !== next.mode) ndReview = ndBus.review();
@@ -623,6 +657,10 @@
   function pageRows(system) {
     const { page, catalog, leg, route } = cdu();
     if (isAcars(page)) return acarsPages.render(page, acarsContext(system), cells);
+    if (isAcms(page)) return acmsPages.render(page, { db: db.acms, ui: cdu().acmsUI, state: cdu(), system,
+      params: recorder.parameters(db.acms, acmsContext(system)), faults: db.faults,
+      printerOK: db.printer.power && !db.printer.failed && !acarsState().training.printerFail, acarsOK: acarsPower() }, cells);
+    if (Object.hasOwn(maintPages.maps, page)) return maintPages.render(page, { system, db, state: cdu(), fault: failed }, cells);
     const comm = { configured: configuredComm(), blocked: datalinkBlocked() };
     const active = activeBank();
     const modelVisible = ident.modelVisible(failed);
@@ -768,11 +806,16 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   function draw(persist = true, system = readSystem()) {
     syncPinMessage();
+    for (const [code, text] of [['03','IRS MOTION'],['08','ENTER IRS POSITION'],['09','ENTER IRS HEADING']]) {
+      const condition = 'adirs-' + code;
+      if (power && Object.values(system.snapshot.adirs || {}).some(unit => unit.maintenanceCodes.includes(code))) messageManager.add(messages, {text,category:'ADVISORY',conditionId:condition,createdAtUtc:system.now});
+      else messageManager.resolve(messages,condition);
+    }
     const state = cdu();
     syncFmcAlerts(system.hardware);
     const alerts = messageManager.displayState(messages, cduId);
     const components = system.hardware.components;
-    const cduVisible = screenNavigator?.active() !== 'nd';
+    const cduVisible = !screenNavigator || screenNavigator.active() === 'mcdu';
     if (cduVisible && components[cduId].validity) {
       if (['RCVD MESSAGE','ATS ATIS REVIEW'].includes(state.page)) {
         const record = acarsMessage();
@@ -804,6 +847,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       'ACARS MESSAGE' : '';
     $('acars-call').textContent = power && !boot && (acarsState().active.length || cdu().subsystem.held.ACARS) ? 'CALL' : '';
     refreshAcarsMonitor();
+    if ($('atis-status')) $('atis-status').textContent = atisProvider.freshness(db.atisProvider,Date.now()) + ' / records ' + db.atisProvider.records.length + (db.atisProvider.requestStatus ? ' / ' + db.atisProvider.requestStatus : '');
     $('comm-open').hidden = !configuredComm();
     $('power').textContent = power ? 'POWER OFF' : 'POWER ON';
     const performanceDisplay = system.interfaces.cds.performance;
@@ -832,6 +876,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       refreshNavigationControls(system);
     }
     publishNd(system);
+    if (screenNavigator?.active() === 'adirs') adirsPanel?.update();
+    if (screenNavigator?.active() === 'printer') printerPanel?.update();
     if (persist) save();
   }
 
@@ -844,7 +890,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       draw();
       return;
     }
-    if (page === 'MAINT INDEX' && preflight.nextIndex(ground(), db.sim.speed) !== 'MAINT INDEX' ||
+    if (Object.hasOwn(maintPages.maps, page) && page !== 'MAINT INDEX' && !ground() || page === 'MAINT INDEX' && preflight.nextIndex(ground(), db.sim.speed) !== 'MAINT INDEX' ||
         page === 'SELECTABLE CONFIGURATION' && !ground() || isAcars(page) && (!db.customer.acars || page === 'SATCOM STATUS' && !acarsState().config.satcom) ||
         page === 'FMC COMM' && !configuredComm()) {
       notify('PAGE NOT AVAILABLE', 'ERROR', 'CONDITION');
@@ -853,8 +899,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
     const current = state.page;
     const outgoing = { page: current, catalog: state.catalog, pad: state.pad };
-    const targetSystem = page === 'SATCOM STATUS' ? 'SATCOM' : isAcars(page) ? 'ACARS' :
-      registry.definitions[page].access === 'FMC' ? 'FMC' : page === 'MENU' ? null : page;
+    const targetSystem = page === 'SATCOM STATUS' ? 'SATCOM' : isAcars(page) ? 'ACARS' : isAcms(page) ? 'ACMS' :
+      ['FMC','MAINT'].includes(registry.definitions[page].access) && page !== 'CDS' ? 'FMC' : page === 'MENU' ? null : page;
     if (targetSystem && targetSystem !== state.subsystem.current) {
       const previous = subsystem.select(state.subsystem, targetSystem, outgoing);
       if (isAcars(page)) {
@@ -866,6 +912,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         state.acarsPad ??= pad.create(messageManager.create(), cduId);
         state.pad = state.acarsPad;
         state.sub = targetSystem;
+      } else if (isAcms(page)) {
+        state.fmcPad ??= state.pad;
+        state.acmsPad ??= pad.create(messageManager.create(), cduId);
+        state.pad = state.acmsPad;
+        state.sub = 'ACMS';
+        if (page === 'ACMS MAIN MENU' && previous && isAcms(previous.page) && !options.returning) { page = previous.page; options.catalog = previous.catalog; }
       } else if (state.fmcPad) state.pad = state.fmcPad;
     }
     if (isAcars(current) && isAcars(page) && current !== page && !options.returning) {
@@ -889,6 +941,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
     if (page === 'LEGS') state.leg = 0;
     if (['CDS', 'DFDAU'].includes(page)) state.sub = page;
+    if (isAcms(page)) state.sub = 'ACMS';
     if (page === 'MENU') {
       const currentSystem = state.subsystem.current;
       if (currentSystem === 'FMC' && current !== 'MENU') state.fmcReturn = outgoing;
@@ -951,7 +1004,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       case 'constraint': return /^(\d{2,3})?\/(FL\d{2,3}|\d{3,5})[AB]?$/.test(input);
       case 'wind': return /^\d{3}\/\d{1,3}$/.test(input);
       case 'temp': return /^-?\d{1,2}$/.test(input);
-      case 'irs': return !!navigation.readCoordinate(input);
+      case 'irs': return !!navigation.readCoordinate(input) || /^\d{3}$/.test(input) && Number(input) < 360 && adirs.sides.some(side => db.adirs[side].selectedMode === 'ATT');
       default: return input.length <= 24;
     }
   }
@@ -1052,6 +1105,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         delete db.pos.gate;
       }
     }
+    if (obj === 'pos' && key === 'irs' && !deleting && /^\d{3}$/.test(input)) return adirs.heading(db.adirs, Number(input));
     const alignmentSender = obj === 'pos' && key === 'irs' && !deleting ? physical() : null;
     if (alignmentSender && !alignmentSender.components[alignmentSender.navigationPrimary].validity) {
       return { text: 'FMC ALIGN INHIBITED (SIM)', category: 'CONDITION' };
@@ -1074,6 +1128,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       else db[obj][key] = input;
       if (obj === 'pos' && key === 'irs') {
         flight.align(db.sim, deleting ? null : navigation.readCoordinate(input), simTime());
+        adirs.enter(db.adirs, deleting ? null : navigation.readCoordinate(input), simTime());
         db.corrections = {};
         if (db.sim.irs) db.sim.irs.sourceFmc = alignmentSender?.navigationPrimary ?? null;
       }
@@ -1858,6 +1913,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function stopBite() {
     clearTimeout(biteTimer);
     biteTimer = 0;
+    if ($('nd-bite-pattern')) $('nd-bite-pattern').hidden = true;
   }
 
   function bite(action, color) {
@@ -1866,6 +1922,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if (action === 'optical') {
       state.result = color.toUpperCase();
       $('du').textContent = '';
+      $('nd-bite-pattern').hidden = false;
+      $('nd-bite-pattern').style.background = color === 'stripe' ? 'repeating-linear-gradient(90deg,white 0 10px,black 10px 20px)' : color;
       $('du').style.background = color === 'stripe' ? 'repeating-linear-gradient(90deg,white 0 10px,black 10px 20px)' : color;
     } else if (!biteTimer) {
       state.result = 'IN PROGRESS';
@@ -1887,6 +1945,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       draw();
       return;
     }
+    if (cell.action === 'acms') { acmsAction(...cell.arg); draw(); return; }
+    if (cell.action === 'maint') { maintAction(...cell.arg); draw(); return; }
     if (cell.action === 'aoc') {
       const error = aoc.action(acarsContext(), ...cell.arg);
       if (error) datalink.advisory(acarsState(), error, Date.now(), cduId);
@@ -2134,6 +2194,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     stopBite();
     if (!cold) {
       flight.align(db.sim, null, simTime());
+      for (const side of adirs.sides) if (db.adirs[side].explicit) { db.adirs[side].actualIrMode = 'OFF'; db.adirs[side].anchor = null; db.adirs[side].enteredPosition = null; }
       delete db.pos.irs;
       db.corrections = {};
     }
@@ -2171,6 +2232,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if (power && lastCalculated[primary()]) db.pos.last = lastCalculated[primary()];
     power = false;
     boot = false;
+    recorder.tick(db.acms, acmsContext());
     draw();
   }
 
@@ -2184,6 +2246,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function faultsChanged() {
     stopBite();
     cdu().result = '';
+    maintBite.update(db.maint, failed, db.acms.legId, simTime());
     refreshBank();
     if (!boot) {
       releaseUnavailableFmc();
@@ -2241,6 +2304,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       verticalRuntime.descentSelected = false;
       verticalRuntime.intervention = false;
     }
+    if (!ground()) maintBite.abort(db.maint);
     if (!ground() && cdu().page.includes('TEST')) {
       cdu().page = 'CDS';
       notify('TEST INHIBITED', 'ERROR', 'CONDITION');
@@ -2309,7 +2373,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     locate: (code, runway) => database.initialPosition(code, runway, readAircraft().position),
     apply: (values, reposition) => {
       const previousIrs = db.sim.irs;
+      const previous = flight.readFlight(db.sim, simTime(), { powered: power }).position;
       if (!flight.setAircraft(db.sim, values, reposition, simTime())) return false;
+      adirs.reanchor(db.adirs, previous, simTime(), reposition);
       if (db.sim.irs && previousIrs) db.sim.irs.driftAt = previousIrs.driftAt ?? previousIrs.ready;
       if (reposition) {
         delete db.pos.irs;
@@ -2325,6 +2391,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     reset: () => {
       const now = simTime();
       db.sim = flight.initialFlight(now);
+      db.adirs = adirs.initial();
       db.clock = clock.configure(db.clock, Date.now(), { paused: false, rate: 1 });
       db.corrections = {};
       delete db.pos.irs;
@@ -2399,6 +2466,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     read: () => ({ config: db.perfConfig, aircraft: db.aircraftInputs, perf: db.perf, acars: db.perfAcars }),
     configure: (kind, key, value) => {
       if (kind === 'aircraft' && (key === 'fuelKg' || key === 'fuelFlowKgPerHour')) accountFuel();
+      if(kind === 'aircraft' && key === 'fuelKg') delete db.aircraftInputs.tanks;
       if (kind === 'config') db.perfConfig[key] = value;
       else if (kind === 'aircraft') db.aircraftInputs[key] = value;
       else db.perf[key] = value;
@@ -2462,21 +2530,158 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   mountNavigationControls();
   mountCommunicationControls();
   mountAcarsControls();
+  function acmsContext(system = readSystem()) { return { system, db, now: system.now, powered: power && !boot && !failed('fdau') }; }
+  function maintContext(system = readSystem()) {
+    return { ground: system.onGround, fmcValid: available(), apEngaged: db.maintTraining.apEngaged,
+      enginesStopped: db.maintTraining.enginesStopped && ['L','R'].every(side => db.acms.inputs['N2-'+side] == null || db.acms.inputs['N2-'+side] <= 50), hydraulic: db.maintTraining.hydraulic };
+  }
+  function outputReport(report, destination, selection = null) {
+    if (!report) { notify('NO REPORT GENERATED'); return; }
+    if (destination === 'LOADER') {
+      if (!db.acms.loader.includes(report.id)) db.acms.loader.push(report.id);
+      report.markedForLoader = true; notify('MARK COMPLETE (SIM)', 'ADVISORY'); return;
+    }
+    let output = report;
+    if (selection) {
+      const ids = selection.map(key => key === 'ISFC' || key === 'GSPD' ? key : key + '-' + report.engineSide);
+      const subset = values => Object.fromEntries(ids.map(id => [id, values[id] ?? 'NCD']));
+      output = { ...report, snapshot: subset(report.snapshot), samples: report.samples.map(s => ({...s,values:subset(s.values)})) };
+    }
+    const lines = recorder.format(output, db.acms);
+    if (destination === 'ACARS') {
+      const error = datalink.send(acarsState(), 'ACMS REPORT', { reportId: report.id, lines }, Date.now(), { utc: simTime(), powered: acarsPower(), expectReply: false });
+      if (error) notify(error); else report.downlinked = true;
+    } else {
+      const job = enqueuePrint('ACMS', report.id, report.reportType, lines);
+      if (job.status === 'FAILED') notify('PRINTER FAIL (SIM)');
+    }
+  }
+  function downloadText(name, content) {
+    const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([content], {type:'application/json'})); link.download = name; link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+  function acmsAction(command, arg) {
+    const state=cdu(), ui=state.acmsUI, model=db.acms, entry=state.pad.entry.text;
+    const context=acmsContext();
+    if (command==='list') { [ui.reportType,ui.side,ui.returnPage]=arg; go('ACMS REPORT LIST'); }
+    else if(command==='select'){ui.selected=arg;go('ACMS REPORT OUTPUT');}
+    else if(command==='filter')ui.filter=arg;
+    else if(command==='maint-print'){
+      const report=recorder.store(model,recorder.header(model,context,'MAINTENANCE REPORT',{maintenance:{qar:copy(model.qar),events:copy(model.reports.filter(r=>r.peak!=null).slice(0,15)),blocks:copy(model.blocks)}}));outputReport(report,'PRINTER');
+    }else if(command==='output')outputReport(model.reports.find(r=>r.id===ui.selected),arg);
+    else if(command==='rmr-output'){
+      const report=model.reports.find(r=>r.replayBlockId===ui.block&&r.engineSide===ui.rmrSide&&r.reportType==='ENGINE EXCEEDANCE RMR');
+      outputReport(report,arg,recorder.parameterSets[model.options.parameterProfile]?.[ui.rmrSet-1]);
+    }else if(command==='qar-toggle')model.qar.manualUntil=model.qar.manualUntil==null?context.now+model.options.qarMinutes*60000:null;
+    else if(command==='page-print'){
+      const lines=[state.page,...Array.from($('display').querySelectorAll('.cdu-label,.cdu-data'),row=>row.textContent)];enqueuePrint('ACMS',null,state.page+' HARDCOPY (SIM)',lines);
+    }else if(command==='data-report'){
+      const params=recorder.parameters(model,context), report=recorder.store(model,recorder.header(model,context,recorder.reportTypes[arg],{snapshot:arg===20?recorder.compact(params):{},reason:arg===20?'PARAMETER REGISTRY':'NO VERIFIED ADDRESS MAPPING'}));outputReport(report,'PRINTER');
+    }else if(command==='fault-page'){ui.faultView='CURRENT';go('ACMS FDAU FAULTS');}
+    else if(command==='fault-view'){ui.faultView=arg;state.catalog=0;}
+    else if(command==='dump')downloadText('acms-training-export.json',JSON.stringify(model.reports.filter(r=>model.loader.includes(r.id)),null,2));
+    else {
+      if(!entry){notify('ENTER DATA');return;}
+      let accepted=true;
+      if(command==='option'){
+        if(arg==='qarMinutes'&&/^\d{1,3}$/.test(entry)&&Number(entry)>=1)model.options[arg]=Number(entry);
+        else if(arg==='remotePrint'&&['DEF','ENG','FLY','PER'].includes(entry))model.options[arg]=entry;
+        else if(['serialL','serialR','fdauSerial'].includes(arg)&&/^[A-Z0-9]{1,12}$/.test(entry)&&(arg!=='fdauSerial'||/^\d{4}$/.test(entry))){model.options[arg]=entry;log('ACMS TRAINING SERIAL CHANGE '+arg);}
+        else accepted=false;
+      }else if(command==='mnemonic'){const params=recorder.parameters(model,context);if(Object.hasOwn(params,entry))ui.mnemonic=entry;else accepted=false;}
+      else if(command==='rmr-side'&&['1','2'].includes(entry))ui.rmrSide=entry==='1'?'L':'R';
+      else if(command==='rmr-set'&&/^\d$/.test(entry)&&Number(entry)>=1&&Number(entry)<=recorder.parameterSets[model.options.parameterProfile].length)ui.rmrSet=Number(entry);
+      else if(command==='rmr-block'&&/^\d+$/.test(entry))ui.block=Number(entry);
+      else if(command==='rmr-reason'){ui.reason=entry;if(entry==='LO OIQ')ui.rmrSet=3;}
+      else if(command==='dits'&&/^[A-Z0-9]{1,6}$/.test(entry))ui.dits[arg]=entry;
+      else if(command==='qar-address'&&/^\d+$/.test(entry)&&Number(entry)>0&&Number(entry)<=(arg==='subframe'?4:512))ui.qar[arg]=Number(entry);
+      else accepted=false;
+      if(accepted)pad.data(state.pad);else notify('INVALID ENTRY');
+    }
+  }
+  function maintAction(command, arg) {
+    const state=cdu(), system=state.maintSystem||'FMCS';
+    if(!ground()){notify('TEST INHIBITED','ERROR','CONDITION');return;}
+    if(command==='select'){state.maintSystem=arg;state.maintTest='GROUND';go('MAINT SYSTEM');}
+    else if(command==='start')maintBite.request(db.maint,system,state.maintTest||'GROUND',maintContext(),simTime());
+    else if(command==='abort')maintBite.abort(db.maint);
+    else if(command==='category'){const types=['GROUND','AUTO','INTERACTIVE','SURFACE'];state.maintTest=types[(types.indexOf(state.maintTest||'GROUND')+1)%types.length];}
+    else if(command==='erase'){if(state.confirmMaintErase){maintBite.erase(db.maint,system);state.confirmMaintErase=false;}else {state.confirmMaintErase=true;notify('SELECT ERASE AGAIN','ADVISORY');}}
+    else if(command==='print')enqueuePrint('BITE',null,system+' BITE (SIM)',[system+' / '+(db.maint.session?.status||'STATUS'),...maintBite.catalog[system].map(id=>id+' '+(failed(id)?'FAULT':'NORMAL (SIM)'))]);
+  }
+  function mountAcmsTraining(){
+    const parent=$('acms-training');
+    const field=(label,element)=>{const wrapper=document.createElement('label');wrapper.append(label+' ',element);parent.append(wrapper);return element;};
+    const btn=(label,run)=>{const el=document.createElement('button');el.type='button';el.textContent=label;el.onclick=()=>{run();draw();};parent.append(el);};
+    for(const key of ['N2-L','N2-R','EGT-L','EGT-R','FF-L','FF-R','OILQ-L','OILQ-R','OILP-L','OILP-R','OILT-L','OILT-R','G','RA','APU-EGT','APU-RPM']){
+      const input=document.createElement('input');input.type='number';input.step='any';input.value=db.acms.inputs[key]??'';input.id='acms-param-'+key;input.onchange=()=>{db.acms.inputs[key]=input.value===''?null:Number(input.value);draw();};field(key,input);
+    }
+    for(const side of ['L','R'])btn('ENGINE '+side+' START EVENT',()=>recorder.event(db.acms,acmsContext(),'ENGINE START',side));
+    const param=field('Training trigger parameter',document.createElement('select'));
+    for(const key of Object.keys(recorder.parameters(db.acms,acmsContext())))param.add(new Option(key,key));
+    const direction=field('Direction',document.createElement('select'));direction.add(new Option('HIGH','HIGH'));direction.add(new Option('LOW','LOW'));
+    const limit=field('Training threshold (not aircraft limit)',document.createElement('input'));limit.type='number';limit.step='any';
+    const min=field('Minimum seconds',document.createElement('input'));min.type='number';min.min='0';min.value='2';
+    const reportType=field('Training category',document.createElement('select'));for(const name of ['ENGINE EXCEEDANCE REPORT','MAX SPEED REPORT','TURBULENCE INSPECTION REPORT','OVERWEIGHT LANDING REPORT'])reportType.add(new Option(name,name));
+    btn('SET TRAINING RULE',()=>{if(limit.value===''||!Number.isFinite(Number(limit.value))||!Number.isFinite(Number(min.value))||Number(min.value)<0)return;const id='RULE-'+param.value;db.acms.rules=db.acms.rules.filter(r=>r.id!==id);delete db.acms.violations[id];db.acms.rules.push({id,parameterId:param.value,direction:direction.value,threshold:Number(limit.value),minimumDurationSeconds:Number(min.value),eligibleFlightModes:[],reportType:reportType.value,reason:param.value,replayRequired:true,configurationId:'TRAINING',verification:'SIMULATED'});});
+    btn('CLEAR TRAINING RULES',()=>{db.acms.rules=[];db.acms.violations={};});
+    const profile=field('Parameter set profile',document.createElement('select'));for(const name of ['ACMS_6','SG_5'])profile.add(new Option(name,name));profile.value=db.acms.options.parameterProfile;profile.onchange=()=>{db.acms.options.parameterProfile=profile.value;draw();};
+    for(const key of ['hydraulic','apEngaged','enginesStopped']){const input=document.createElement('input');input.type='checkbox';input.checked=db.maintTraining[key];input.onchange=()=>{db.maintTraining[key]=input.checked;draw();};field('BITE '+key,input);}
+    for(const key of ['L','C','R']){const input=document.createElement('input');input.type='number';input.min='0';input.value=db.aircraftInputs.tanks?.[key]??'';input.onchange=()=>{const value=input.value===''?null:Number(input.value);if(value!==null&&(!Number.isFinite(value)||value<0))return;db.aircraftInputs.tanks??={L:null,C:null,R:null};db.aircraftInputs.tanks[key]=value;if(Object.values(db.aircraftInputs.tanks).every(Number.isFinite))db.aircraftInputs.fuelKg=Object.values(db.aircraftInputs.tanks).reduce((a,b)=>a+b,0);draw();};field('FQIS '+key+' tank kg',input);}
+    for(const key of ['installed','writeFail']){const input=document.createElement('input');input.type='checkbox';input.checked=db.acms.qar[key];input.onchange=()=>{db.acms.qar[key]=input.checked;draw();};field('QAR '+key,input);}
+  }
+
+  function enqueuePrint(source, reportId, title, lines, metadata = null) {
+    return printer.enqueue(acarsState().printer, { source, reportId, title, lines, metadata, utc: simTime(), id: 'PR' + ++acarsState().sequence },
+      { ...db.printer, failed: db.printer.failed || acarsState().training.printerFail });
+  }
+  printerPanel = window.McduPrinterPanel.mount({ read: () => ({ jobs: acarsState().printer, controls: db.printer }),
+    change: (key, value) => {
+      if (key === 'cut') db.printer.cutAt = simTime();
+      else if (key === 'test') enqueuePrint('BITE', null, 'PRINTER TEST (SIM)', ['TRAINING TEST PATTERN', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '0123456789']);
+      else if (key === 'reprint') printer.reprint(acarsState().printer, acarsState().printer.find(job => job.id === value), 'PR' + ++acarsState().sequence, simTime(), db.printer);
+      else if (key === 'reset') { db.printer.jam = false; }
+      else db.printer[key] = value;
+      draw();
+    }, remote: command => { if (command === 'event') recorder.event(db.acms, acmsContext(), 'EVENT'); else { const report = recorder.manual(db.acms, acmsContext()); outputReport(report, 'PRINTER'); } draw(); } });
+  adirsPanel = window.McduAdirsPanel.mount({ read: () => { const snapshot = readAircraft(); return { units: snapshot.adirs,
+    gps: !snapshot.channels.gps.L.valid && !snapshot.channels.gps.R.valid, profile: db.adirs.profile }; },
+    select: (side, step, pulled) => { if (adirs.rotate(db.adirs[side], step, pulled, simTime())) draw(); },
+    profile: value => { db.adirs.profile = value; draw(); } });
+  function atisAirports(){const route=db.active||db.initial;return atisProvider.targets({origin:findAirport(route.origin,db.sim)?.icao,dest:findAirport(route.dest,db.sim)?.icao},db.settings.alternate,cdu().acars.fields.atisAirport);}
+  async function refreshAtis(){if(atisRefreshPending||!db.atisProvider.enabled)return;atisRefreshPending=true;try{await atisProvider.refresh(db.atisProvider,atisAirports());draw();}finally{atisRefreshPending=false;}}
+  $('atis-endpoint').value=db.atisProvider.endpoint;
+  $('atis-enabled').checked=db.atisProvider.enabled;
+  $('atis-endpoint').onchange=()=>{const url=atisProvider.endpoint($('atis-endpoint').value);db.atisProvider.endpoint=url?.href||'';db.atisProvider.enabled=false;$('atis-enabled').checked=false;draw();};
+  $('atis-enabled').onchange=()=>{db.atisProvider.enabled=$('atis-enabled').checked&&!!atisProvider.endpoint(db.atisProvider.endpoint);$('atis-enabled').checked=db.atisProvider.enabled;if(db.atisProvider.enabled)refreshAtis();draw();};
+  $('atis-refresh').onclick=refreshAtis;
+  window.addEventListener('online',refreshAtis);
+  mountAcmsTraining();
   mountNd();
   on(true);
   function tickSimulation() {
     if (accountFuel()) save();
     const system = readSystem();
+    recorder.tick(db.acms, acmsContext(system));
+    maintBite.update(db.maint, failed, db.acms.legId, system.now);
+    const biteChanged = maintBite.tick(db.maint, maintContext(system), system.now, failed);
+    if (screenNavigator.active() === 'mcdu' && (isAcms(cdu().page) || biteChanged || Object.hasOwn(maintPages.maps, cdu().page))) draw(false, system);
+    save();
     publishNd(system, true);
     const acarsNow = Date.now();
-    const update = datalink.tick(acarsState(), acarsNow, system.fmcClock.utc, acarsPower());
+    const atisAdapter = { response: (payload,utc)=>atisProvider.response(db.atisProvider,payload,utc), identity:atisProvider.identity,
+      checkUpdate: db.atisProvider.enabled ? payload=>{const record=atisProvider.lookup(db.atisProvider,payload.station,payload.service);return record&&atisProvider.identity(record);} : null };
+    const update = datalink.tick(acarsState(), acarsNow, system.fmcClock.utc, acarsPower(), db.printer, atisAdapter);
+    if(db.atisProvider.enabled && acarsNow-(db.atisProvider.lastAttempt||0)>60000) refreshAtis();
     for (const item of update.finished) {
       if (db.perfAcars[item.kind]?.id !== item.correlation || db.perfAcars[item.kind]?.status !== 'REQUESTED') continue;
       if (item.failed || trainingUplink(item.kind, item.payload, 'TRAINING', false)) acars.fail(db.perfAcars, item.kind);
     }
     if (uplinkLoading && acarsNow >= uplinkLoading.until) uplinkLoading = null;
     if (acars.resumeReview(db.perfAcars, 'supplemental', acarsNow)) save();
-    if (update.changed) save();
+    if (update.changed) { for (const job of acarsState().printer) if (job.source === 'ACMS' && job.status === 'COMPLETED') { const report = db.acms.reports.find(r=>r.id===job.reportId); if(report)report.printed=true; } save(); }
+    if (screenNavigator.active() === 'adirs') adirsPanel.update();
+    if (screenNavigator.active() === 'printer') printerPanel.update();
     const requested = db.verticalPlan.requestedCruiseAltitudeFt;
     const arrivalAtCruise = !db.clock.paused && verticalRuntime.intervention && system.guidance.vertical.active &&
       Number.isFinite(requested) && Math.abs(system.snapshot.position.alt - requested) <= 150;
@@ -2523,7 +2728,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
   setInterval(tickSimulation, 1000);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') tickSimulation();
+    if (document.visibilityState === 'visible') { tickSimulation(); refreshAtis(); }
   });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

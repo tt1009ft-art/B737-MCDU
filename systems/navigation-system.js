@@ -104,13 +104,18 @@
     const gps = {};
     for (const side of ['L', 'R']) {
       const inertial = components['adiru' + side];
-      const driftNm = (drift[side] || 0) * hours;
-      const drifted = aircraft.irsStatus === 'NAV' && aircraft.irs && inertial.validity ? {
-        ...nav.advance(aircraft.irs, side === 'L' ? 85 : 265, driftNm),
+      const unit = aircraft.adirs?.[side];
+      const mode = unit?.explicit ? unit.actualIrMode : aircraft.irsStatus;
+      const inertialPosition = unit ? unit.position : aircraft.irs;
+      const driftNm = (drift[side] || 0) * (unit?.explicit && unit.navigationSince != null ? Math.max(0, now - unit.navigationSince) / 3600000 : hours);
+      const drifted = mode === 'NAV' && inertialPosition && (unit ? unit.irValid : inertial.validity) ? {
+        ...nav.advance(inertialPosition, side === 'L' ? 85 : 265, driftNm),
         alt: position.alt + (side === 'L' ? 1 : -1) * (25 + driftNm * 12)
       } : null;
-      adiru[side] = channel(inertial, 'ADIRU', 'ADIRU ' + side, drifted,
-        aircraft.irsStatus, false, now, 0.42 + driftNm);
+      const energized = unit && (unit.acPowerAvailable || unit.dcVoltage >= 18);
+      const irHardware = unit ? { ...inertial, power: energized, failure: unit.faultActive, validity: energized && !unit.faultActive, dataStatus: unit.faultActive ? 'FAIL' : energized ? mode : 'OFF' } : inertial;
+      adiru[side] = channel(irHardware, 'ADIRU', 'ADIRU ' + side, drifted,
+        mode, false, now, 0.42 + driftNm);
       gps[side] = gpsChannel(components['gps' + side], aircraft, side, !!options.gps, now);
     }
     const primary = hardware.navigationPrimary ?? hardware.source;

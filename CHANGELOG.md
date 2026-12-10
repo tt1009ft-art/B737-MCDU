@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.4.0.3 — No.10 Integrated Avionics (development)
+
+- 4 Screen（DU / MCDU / ADIRS / Printer）、共通Simulation ClockとPrinter Spoolerを統合。
+- 左右独立のMSU・IR/ADR状態、Alignment、FMC/ND/FDAU連動を追加。
+- ACMS独立Subsystem、Report Memory、Training triggers、QAR、Maintenance BITE、ATIS Provider Adapterを追加。実機未照合・部分実装はMaster Verification Matrixを参照。
+- PWA Cache 4.11.0。
+
 ## Ver.4.0.2 — Emergency System Logic Correction
 
 - HOTFIX-002：FMC Source Selectの両CDU共通ルーティング、独立Interface Source、Primary/Peer故障とSINGLE FMC OPERATIONを修正。

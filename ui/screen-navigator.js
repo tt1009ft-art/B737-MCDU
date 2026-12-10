@@ -1,14 +1,17 @@
 (function (root) {
   'use strict';
 
-  const swipe = (dx, dy, elapsedMs) => elapsedMs <= 650 && Math.abs(dx) >= 60 && Math.abs(dx) >= 1.5 * Math.abs(dy)
-    ? dx < 0 ? 'nd' : 'mcdu' : null;
+  const order = ['nd', 'mcdu', 'adirs', 'printer'];
+  function swipe(dx, dy, elapsedMs, current = dx < 0 ? 'mcdu' : 'nd') {
+    if (elapsedMs > 650 || Math.abs(dx) < 60 || Math.abs(dx) < 1.5 * Math.abs(dy)) return null;
+    return order[order.indexOf(current) + (dx < 0 ? -1 : 1)] ?? null;
+  }
 
   function mount({ onChange }) {
     const shell = document.getElementById('sim-screens');
-    const panels = Object.fromEntries(['mcdu', 'nd'].map(id => [id, document.getElementById('sim-' + id)]));
-    const buttons = Object.fromEntries(['mcdu', 'nd'].map(id => [id, document.getElementById('show-' + id)]));
-    const offsets = { mcdu: 0, nd: 0 };
+    const panels = Object.fromEntries(order.map(id => [id, document.getElementById('sim-' + id)]));
+    const buttons = Object.fromEntries(order.map(id => [id, document.getElementById('show-' + id)]));
+    const offsets = Object.fromEntries(order.map(id => [id, 0]));
     let current = 'mcdu';
     let gesture = null;
 
@@ -18,7 +21,8 @@
       if (panels[current].contains(document.activeElement)) document.activeElement.blur();
       current = id;
       shell.dataset.screen = id;
-      for (const key of ['mcdu', 'nd']) {
+      for (const key of order) {
+        panels[key].style.setProperty('--screen-offset', order.indexOf(key) < order.indexOf(id) ? '102%' : '-102%');
         const active = key === id;
         panels[key].inert = !active;
         panels[key].setAttribute('aria-hidden', String(!active));
@@ -55,7 +59,7 @@
       gesture = null;
       const touch = Array.from(event.changedTouches).find(candidate => candidate.identifier === start?.id);
       if (!touch) return;
-      const id = swipe(touch.clientX - start.x, touch.clientY - start.y, event.timeStamp - start.started);
+      const id = swipe(touch.clientX - start.x, touch.clientY - start.y, event.timeStamp - start.started, current);
       if (!id || id === current) return;
       if (event.cancelable) event.preventDefault();
       show(id);
@@ -64,7 +68,7 @@
     return { active: () => current };
   }
 
-  const api = { mount, swipe };
+  const api = { mount, swipe, order };
   if (typeof module === 'object') module.exports = api;
   else root.McduScreenNavigator = api;
 })(globalThis);

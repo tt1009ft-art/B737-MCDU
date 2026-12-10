@@ -1,6 +1,7 @@
 (function (root) {
   'use strict';
 
+  const printer = typeof module === 'object' ? require('../printer/spooler') : root.McduPrinter;
   const station = typeof module === 'object' ? require('./virtual-ground-station') : root.McduGroundStation;
   const activeOrder = ['CONFIG', 'SELCAL', 'ATIS', 'F-PLAN ACK RQRD', 'RE-CLRNC ACK RQRD', 'W/B ACK RQRD',
     'CLEAR MSG', 'SPOT NR RECEIVED', 'INIT INCOMPLETE', 'FLT NR DISCREPANCY', 'ACK RQRD/FREE TEXT', 'MESSAGE RECEIVED'];
@@ -96,9 +97,9 @@
 
   function print(state, message, at) {
     if (!message) return;
-    state.printer.push({ id: 'PR' + next(state), messageId: message.id, title: message.title,
+    return printer.enqueue(state.printer, { source: 'ACARS', reportId: message.id, title: message.title,
       lines: message.lines ?? ['TRAINING DATA', ...JSON.stringify(message.payload).match(/.{1,24}/g) ?? []],
-      at, status: state.training.printerFail ? 'FAILED' : 'QUEUED' });
+      utc: at, id: 'PR' + next(state), metadata: message.payload?.atisRecord ?? null }, { failed: state.training.printerFail });
   }
 
   function receive(state, reply, now, utc = now, category = 'AOC') {
@@ -135,7 +136,7 @@
     return reply ? receive(state, reply, now, utc, kind === 'ATIS' ? 'ATS' : 'AOC') : null;
   }
 
-  function tick(state, now, utc, powered = true) {
+  function tick(state, now, utc, powered = true, printerControls = {}, atisProvider = null) {
     const finished = [];
     const comm = link(state, powered);
     const stale = state.inactive.filter(item => item.expires <= now);
@@ -155,7 +156,7 @@
         }
       } else if (elapsed >= delay) {
         item.transmittedAtUtc ??= utc;
-        const result = item.expectReply ? station.response(item.kind, item.payload, utc) : null;
+        const result = item.expectReply ? item.kind === 'ATIS' && atisProvider ? atisProvider.response(item.payload, utc) : station.response(item.kind, item.payload, utc) : null;
         item.receivedAtUtc = utc;
         item.settled = true;
         if (item.expectReply && (!result || state.training.invalid)) {
@@ -169,7 +170,7 @@
             state.wx = { status: 'IN_PROG', payload: item.payload, nextAt: now + 120000 };
           } else if (item.kind === 'WEATHER' && item.payload.update === 'CANCEL') state.wx = { status: 'OFF' };
           if (item.kind === 'ATIS' && item.payload.mode === 'START AUTO-UPDATES') {
-            state.atis = { payload: item.payload, nextAt: now + 120000 };
+            state.atis = { payload: item.payload, nextAt: now + 120000, lastIdentity: result.payload?.atisRecord ? atisProvider?.identity(result.payload.atisRecord) : null };
           } else if (item.kind === 'ATIS' && item.payload.mode === 'STOP AUTO-UPDATES') state.atis = null;
           if (result.fmc) finished.push({ kind: result.fmc, payload: result.payload, correlation: item.correlation });
           else receive(state, result, now, utc, item.category);
@@ -190,16 +191,14 @@
     for (const [kind, update] of [['WEATHER', state.wx.status === 'IN_PROG' && state.wx], ['ATIS', state.atis]]) {
       if (!update || now < update.nextAt || !comm.media) continue;
       update.nextAt = now + 120000;
+      if (kind === 'ATIS' && atisProvider?.checkUpdate) { const identity = atisProvider.checkUpdate(update.payload); if (!identity || identity === update.lastIdentity) continue; update.lastIdentity = identity; }
       send(state, kind, { ...update.payload, update: null, mode: 'SINGLE REPORT' }, now,
         { category: kind === 'ATIS' ? 'ATS' : 'AOC', automatic: true, utc });
       changed = true;
     }
-    const job = state.printer.find(item => item.status === 'PRINTING') || state.printer.find(item => item.status === 'QUEUED');
+    const job = printer.tick(state.printer, now, { ...printerControls, failed: printerControls.failed || state.training.printerFail });
     if (job) {
-      if (state.training.printerFail) job.status = 'FAILED';
-      else if (job.status === 'QUEUED') { job.status = 'PRINTING'; job.started = now; }
-      else if (now >= job.started + 1000) {
-        job.status = 'COMPLETED';
+      if (job.status === 'COMPLETED' && (!job.source || job.source === 'ACARS')) {
         const message = [...state.rx, ...state.tx].find(item => item.id === job.messageId);
         if (message) message.printed = true;
       }

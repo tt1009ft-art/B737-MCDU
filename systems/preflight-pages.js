@@ -25,7 +25,7 @@
         const fmcStatus = primary.programInvalid || !primary.validity ? '<REQ>' : state.sub === 'FMC' ? '<ACT>' : '';
         return { rows: P([primary.validity ? A('<FMC', 'connect') : null, T('', fmcStatus)],
           [configuredAcars ? L('<ACARS', 'ACARS') : null, status('ACARS', ctx.acarsRequest && state.sub !== 'ACARS')],
-          [L('<DFDAU', 'DFDAU'), status('DFDAU')], [L('<CDS', 'CDS'), status('CDS')],
+          [L('<ACMS', 'ACMS MAIN MENU'), status('ACMS')], [L('<CDS', 'CDS'), status('CDS')],
           [configuredAcars && ctx.satcom ? L('<SATCOM', 'SATCOM STATUS') : null, status('SATCOM')]) };
       }
 
@@ -65,7 +65,7 @@
             gate ? { ...A(coordinate(gate), 'gate'), label: 'GATE POSITION' } : T('GATE POSITION', '')],
           [snapshot.gps ? { ...A(gpsLat, 'gps'), label: 'GPS POS' } : T('GPS POS', gpsLat), T('', gpsLon)],
           [{ ...F('TIME / ' + fmcClock.source, 'position', 'time', '', 'time'), v: utcTime(fmcClock.utc),
-            copy: false, deletable: false }, F('SET IRS POS', 'pos', 'irs', '□□□□□□□□', 'irs')],
+            copy: false, deletable: false }, F(snapshot.adirs && Object.values(snapshot.adirs).some(unit => unit.selectedMode === 'ATT') ? 'SET IRS HDG' : 'SET IRS POS', 'pos', 'irs', '□□□□□□□□', 'irs')],
           [goto('<INDEX', 'INIT/REF INDEX'), goto('ROUTE>', 'RTE 1')]) };
       }
 

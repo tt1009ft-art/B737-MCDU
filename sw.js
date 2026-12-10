@@ -1,7 +1,9 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const cacheName = cachePrefix + '4.10.0';
+const cacheName = cachePrefix + '4.11.0';
 const files = [
+  './systems/atis/provider.js',
+  './systems/printer/spooler.js', './systems/adirs/msu.js', './ui/adirs-mode-select-unit.js', './ui/virtual-printer.js', './ui/training-panels.css', './systems/acms/recorder.js', './systems/maintenance-bite.js', './display/pages/acms.js', './display/pages/maintenance.js',
   './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
   './navigation.js', './flight.js', './navigation-pages.js', './terminal-pages.js', './aircraft-panel.js',
   './data/nav-data.js', './data/enroute-data.js', './data/approach-data.js', './data/radio-details.js', './data/terminal-data.js', './data/world-land.js',

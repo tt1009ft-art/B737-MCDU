@@ -1,0 +1,3 @@
+# ATIS Provider requirements
+
+Operator must verify written access, redistribution, offline caching, attribution, rate limits and data handling before enabling any provider. Japan SWIM S2005 / P2001: https://top.swim.mlit.go.jp/swim (P2001 https://top.swim.mlit.go.jp/swim/servicedetails/P2001). Source authorization and credentials are not supplied. No live provider access or hosting contract established. Authorized backend adapter accepts a provider with getLatest(ICAO,serviceType) and airport allowlist. Secret handling belongs on approved backend only. API returns normalized records, never aircraft/ATC commands. No subscription is enabled by default.

@@ -45,8 +45,8 @@
   transform: translateX(0);
   transition: transform 300ms cubic-bezier(.22, .61, .36, 1), visibility 0s;
 }
-#sim-mcdu[aria-hidden="true"] { transform: translateX(-102%); }
-#sim-nd[aria-hidden="true"] { transform: translateX(102%); }
+.sim-screen[aria-hidden="true"] { transform: translateX(var(--screen-offset, -102%)); }
+#sim-nd[aria-hidden="true"] { --screen-offset: 102%; }
 [data-swipe-surface] { touch-action: pan-y; }
 @media (prefers-reduced-motion: reduce) {
   .sim-screen, .sim-screen[aria-hidden="false"] { transition: none; }

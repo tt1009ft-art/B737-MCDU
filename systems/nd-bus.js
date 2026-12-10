@@ -77,6 +77,9 @@
     const variation = !planMode && Number.isFinite(route.variationDeg) ? route.variationDeg : null;
     const convert = course => Number.isFinite(course) ? nav.normalizeHeading(course - (variation ?? 0)) : null;
     const { heading, track, speed } = system.snapshot.position;
+    const ir = system.snapshot.adirs?.[config.side === 'FO' ? 'R' : 'L'];
+    const directionValid = !ir?.explicit || (['APP','VOR'].includes(config.mode) ? ir.headingValid : ir.trackValid);
+    if (!directionValid) alerts.push(['APP','VOR'].includes(config.mode) ? 'HDG' : 'TRK');
     const index = selection(route.review, route.reviewRoute, route.reviewKey, route.reviewActiveIndex);
     const reviewFix = planMode && index !== null ? route.reviewRoute.waypoints[index] : null;
     const overlayModes = config.mode === 'MAP' || planMode;
@@ -89,7 +92,7 @@
       verticalDeviationValid: vertical.draw, alerts, weatherAllowed: efis.weatherAllowed(config),
       lateralAnpNm: lateralAnp, lateralRnpNm: performance.lateralRnpNm,
       northReference: variation === null ? 'TRUE' : 'MAG', variationDeg: variation,
-      orientationTrue: planMode ? 0 : track, orientationDisplay: planMode ? 0 : convert(track),
+      directionValid, orientationTrue: planMode || !directionValid ? 0 : track, orientationDisplay: planMode ? 0 : directionValid ? convert(track) : null,
       position, center: planMode ? reviewFix?.point ?? route.review.anchor : position, reviewLegIndex: index,
       centeredWaypointId: reviewFix ? legId(route.reviewKey.split('|').slice(0, 2).join('/'), index) : null, centeredWaypoint: reviewFix?.name ?? null,
       headingTrue: heading, headingMagnetic: variation === null ? null : convert(heading), headingDisplay: convert(heading),
