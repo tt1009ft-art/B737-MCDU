@@ -27,3 +27,15 @@
 | 回帰 | 既存 BITE、Fault Injection、航法・EXEC、POS 画面、タッチ画面とキャッシュ更新、保存形式移行 | 全テスト |
 
 F18-11～15 原本とのレイアウト照合、RTA 閉ループ制御、実機の性能値と警報条件、iPad 実機 Safari は未検証。
+
+## 追加仕様 No.4（SIMULATED）
+
+| 範囲 | 回帰項目 |
+| --- | --- |
+| CLB／CRZ／DES | ECON、MAX ANGLE／RATE、LRC、IAS／Mach、速度の強調、CRZ ALT増減、共通RTA、ENG OUT、PATH／SPD、10,000 ftの境界 |
+| FORECASTS | DES 6L、全入力種別、複数風レイヤー、方向の折返し、保存とオフライン |
+| Profile | T/C、T/D、E/D、経路投影、風補間、ゼロ速度、制約点、不連続、MOD／ACT、Revision |
+| VNAV | FCC故障と個別抑止理由、SPD／PATH、早期降下・捕捉、MCP高度とALT INTV、離陸・進入・復行出力、確定ルートのみによる指令 |
+| UI／PWA | iPad相当キー操作、HOTFIX-001の全ページ座標、UI-002、Ver.3データ移行、PWAキャッシュ更新 |
+
+`tests/vertical-navigation.test.cjs` と `tests/vertical-browser.test.cjs` がNo.4の計算・画面のケースを含む。

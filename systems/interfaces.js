@@ -3,23 +3,37 @@
 
   function read(hardware, guidance, performance) {
     const fmc = hardware.components[hardware.source];
+    const vertical = guidance.vertical;
+    const speedTarget = vertical?.commandValid ? vertical.targetIasKt : null;
+    const machTarget = vertical?.commandValid ? vertical.targetMach : null;
+    const n1 = performance.n1Target === null ? null : Math.min(performance.n1Target, performance.n1Limit ?? Infinity);
+    const thrustTarget = n1 ?? performance.n1Limit;
     const link = (validity, data) => ({
       power: fmc.power, failure: fmc.failure, validity: fmc.validity && validity,
       dataStatus: !fmc.power ? 'OFF' : fmc.failure ? 'FAIL' : fmc.validity && validity ? 'READY' : 'NO VALID DATA',
       ...data
     });
     return {
-      dfcs: link(guidance.lateralEligible, {
+      dfcs: link(guidance.lateralEligible || !!vertical?.commandValid, {
         lnav: guidance.lnav, vnav: guidance.vnav,
         desiredTrack: guidance.desiredTrack, targetAltitude: guidance.targetAltitude,
+        verticalMode: vertical?.guidanceMode ?? 'NONE',
+        verticalValid: fmc.validity && !!vertical?.commandValid,
+        airspeedTarget: fmc.validity ? speedTarget : null, machTarget: fmc.validity ? machTarget : null,
+        verticalSpeedTarget: fmc.validity ? vertical?.targetVerticalSpeedFpm ?? null : null,
         accelerationHeightReferenceFt: performance.accelerationHeightReferenceFt
       }),
-      autothrottle: link(performance.speedTarget !== null || performance.n1Target !== null || performance.n1Limit !== null, {
-        speedTarget: performance.speedTarget,
-        n1Target: performance.n1Target === null ? null : Math.min(performance.n1Target, performance.n1Limit ?? Infinity),
-        n1Reference: performance.n1Limit, thrustMode: performance.activeThrustMode
+      autothrottle: link(speedTarget !== null || machTarget !== null || thrustTarget !== null, {
+        speedTarget: fmc.validity ? speedTarget : null, machTarget: fmc.validity ? machTarget : null,
+        n1Target: fmc.validity ? thrustTarget : null,
+        n1Reference: performance.n1Limit, thrustMode: performance.activeThrustMode,
+        modeCommand: !fmc.validity ? 'NONE' : speedTarget !== null || machTarget !== null ? 'SPEED' :
+          thrustTarget !== null ? 'N1' : 'NONE'
       }),
-      cds: { ...hardware.components.cds, performance: fmc.validity ? {
+      cds: { ...hardware.components.cds, navigation: fmc.validity ? {
+        position: guidance.position ?? null, flightPlanPath: guidance.flightPlanPath ?? [],
+        profilePoints: guidance.profilePoints ?? []
+      } : null, performance: fmc.validity ? {
         n1Bug: performance.n1Limit, v1: performance.v1, vr: performance.vr, v2: performance.v2
       } : null }
     };

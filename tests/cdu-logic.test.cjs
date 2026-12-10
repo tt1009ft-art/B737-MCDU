@@ -16,13 +16,18 @@ test('the reference index represents all 32 supplied topics and every runtime pa
   assert.equal(Object.keys(spec.references).length, 32);
   assert.equal(spec.references['D18-02'].type, 'PREFLIGHT_STATE_MANAGER');
   assert.equal(spec.references['D18-32'].status, 'ORIGINAL_REQUIRED');
-  assert.equal(Object.keys(spec.pages).length, Object.keys(registry.definitions).length + 3);
-  for (const name of Object.keys(registry.definitions)) {
-    if (name === 'IDENT') assert.ok(spec.pages['IDENT#1'] && spec.pages['IDENT#2']);
-    else if (name === 'TAKEOFF REF') assert.ok(spec.pages['TAKEOFF REF#1'] && spec.pages['TAKEOFF REF#2']);
-    else if (name === 'N1 LIMIT') assert.ok(spec.pages['N1 LIMIT#GROUND'] && spec.pages['N1 LIMIT#AIR']);
-    else assert.ok(spec.pages[name], name);
-  }
+  const variants = {
+    IDENT: ['1','2'], 'N1 LIMIT': ['GROUND','AIR'], 'TAKEOFF REF': ['1','2'],
+    CLB: ['ECON','MAX ANGLE','MAX RATE','MANUAL SPD','RTA','ENG OUT','CRZ'],
+    CRZ: ['ECON','LRC','MANUAL SPD','RTA','ENG OUT'],
+    DES: ['PATH','SPD','MANUAL SPD','RTA','CRZ'], 'VERT MODES': ['CLB','CRZ','DES']
+  };
+  const expectedPages = Object.keys(registry.definitions).flatMap(name =>
+    variants[name] ? variants[name].map(variant => name + '#' + variant) : [name]);
+  assert.deepEqual(Object.keys(spec.pages).sort(), expectedPages.sort());
+  assert.equal(spec.pages['DES#PATH'].lsk['6L'].nextPage, 'DES FORECASTS');
+  assert.equal(spec.pages['CLB#CRZ'].lsk['3R'].verification, 'DOCUMENTED');
+  assert.equal(spec.pages['CRZ#LRC'].lsk['2L'].verification, 'UNVERIFIED');
   for (const page of Object.values(spec.pages)) {
     assert.deepEqual(Object.keys(page.lsk), lsk.keys);
     for (const key of lsk.keys) {

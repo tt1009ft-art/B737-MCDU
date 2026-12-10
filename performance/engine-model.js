@@ -33,7 +33,7 @@
     ));
     const climb = perf.manualClimbMode || fallbackClimb;
     const activeMode = context.onGround ? takeoffMode :
-      perf.airThrustMode !== 'AUTO' ? perf.airThrustMode : context.phase === 'CLB' ? climb || 'CLB' : context.phase === 'DES' ? 'CON' : 'CRZ';
+      perf.airThrustMode !== 'AUTO' ? perf.airThrustMode : context.phase === 'GA' ? 'GA' : context.phase === 'CLB' ? climb || 'CLB' : context.phase === 'DES' ? 'CON' : 'CRZ';
     return { takeoffMode, climb, activeMode, conditions,
       selectionMode: context.onGround || perf.airThrustMode !== 'AUTO' ? 'MANUAL' : 'AUTO',
       takeoffLimit: result(takeoffMode),

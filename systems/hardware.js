@@ -11,7 +11,7 @@
     ofpCrossCompare: 'OFP cross compare',
     busL: 'Electrical L', busR: 'Electrical R', fmc1: 'FMC 1', fmc2: 'FMC 2',
     cdu: 'CDU 1', cdu2: 'CDU 2', gpsL: 'GPS L', gpsR: 'GPS R',
-    adiruL: 'ADIRU L', adiruR: 'ADIRU R', radio: 'Radio navigation'
+    adiruL: 'ADIRU L', adiruR: 'ADIRU R', radio: 'Radio navigation', fcc: 'Flight control computer (SIM)'
   };
 
   function status(power, failure = false, validity = true, dataStatus = 'READY') {
@@ -50,6 +50,7 @@
     components.electricalR = right;
     components.sourceSelect = status(left.validity || right.validity);
     components.radio = status(left.validity || right.validity, isFailed('radio'), !boot, boot ? 'TEST' : 'READY');
+    components.fcc = status(left.validity || right.validity, isFailed('fcc'), !boot);
     components.cds = status(left.validity || right.validity, isFailed('deu') || isFailed('du'), !boot);
     components.bite = status(left.validity || right.validity, false, ground && !boot, boot ? 'TEST' : ground ? 'READY' : 'INHIBITED');
     return { components, source: source(cdu, selector), cdu, boot };

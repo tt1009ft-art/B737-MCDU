@@ -1,23 +1,25 @@
 (function (root) {
   'use strict';
 
+  const vertical = typeof module === 'object' ? require('../guidance/vnav') : root.McduVnav;
+
   function transition(previous, requested, eligible, canActivate) {
     if (!requested) return 'OFF';
     if (!eligible) return previous === 'ACTIVE' || previous === 'SUSPENDED' ? 'SUSPENDED' : 'ARMED';
     return canActivate ? 'ACTIVE' : 'ARMED';
   }
 
-  function evaluate(previous, requested, { progress, fmcPosition, performance, speed, offset }) {
+  function evaluate(previous, requested, { progress, fmcPosition, speed, offset, fccAvailable = true, verticalInput }) {
     const lateralEligible = !!fmcPosition && !!progress?.next?.point &&
       Number.isFinite(progress.direct?.distance) && Number.isFinite(progress.crossTrack);
-    const verticalEligible = lateralEligible && performance.verticalConstraint !== null && performance.speedTarget !== null;
-    const lnav = transition(previous.lnav, requested.lnav, lateralEligible, speed > 0);
-    const vnav = transition(previous.vnav, requested.vnav, verticalEligible, lnav === 'ACTIVE');
+    const lnavEligible = lateralEligible && fccAvailable;
+    const lnav = transition(previous.lnav, requested.lnav, lnavEligible, speed > 0);
+    const output = verticalInput ? vertical.evaluate(previous, requested.vnav, verticalInput, lnav, lnavEligible) : null;
     return {
-      lnav, vnav, lateralEligible, verticalEligible,
+      lnav, vnav: output?.state ?? 'OFF', vertical: output, lateralEligible: lnavEligible, verticalEligible: output?.eligible ?? false,
       desiredTrack: lateralEligible ? progress.direct.bearing : null,
       crossTrack: lateralEligible ? progress.crossTrack - offset : null,
-      targetAltitude: verticalEligible ? performance.verticalConstraint : null
+      targetAltitude: output?.targetAltitudeFt ?? null
     };
   }
 

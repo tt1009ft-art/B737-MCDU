@@ -55,3 +55,7 @@ D18-01～05 と F18-01/03/04 の共有許可済み原本または関連抜粋、
 ## 追加仕様 No.3
 
 D18-11～15 の入力、画面遷移とローカル ACARS は [Performance Logic](PERFORMANCE_LOGIC.md) を参照。重量と燃料、N1、TAKEOFF REF の詳細は [Weight and Fuel](WEIGHT_AND_FUEL.md)、[Thrust Limit](THRUST_LIMIT_LOGIC.md)、[Takeoff Reference](TAKEOFF_REFERENCE.md)。
+
+## No.4 — CLB／CRZ／DES
+
+CLB／CRZ／DESは同じ性能計画を使用し、ページの表示だけではFlight PhaseやVNAV要求を変更しない。CLBのRTA 2R・CRZ CLB 3R／4R、DESのFORECASTS 6Lを提供仕様に基づき登録した。他のLSK、モード選択ページ、FORECASTS内の配置はSIMULATED／UNVERIFIED。12アドレスと各モードの条件は[検証マトリックス](CDU_VERIFICATION_MATRIX.md)。

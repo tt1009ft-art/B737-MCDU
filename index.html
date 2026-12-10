@@ -217,6 +217,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .flight-fields input{display:block;width:100%;padding:8px;color:#eee;background:#121715;border:1px solid #626a64;font-size:16px}
 .flight-actions select{width:auto;margin:0}
 .perf-candidate{font-size:0.74em}
+.perf-target{background:#bde5cd;color:#091b11;text-shadow:none}
+#mcp-lnav[aria-pressed="true"],#mcp-vnav[aria-pressed="true"]{border-color:#a6e4a4;color:#bde5cd}
 #perf-payload{width:100%;color:inherit;background:#121715;border:1px solid #626a64;font:14px monospace}
 .map-frame{margin:10px 0;border:1px solid #626a64;background:#13242d}
 #world-map{display:block;width:100%;height:auto;cursor:crosshair}
@@ -281,7 +283,31 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <p id="perf-acars-state"></p>
 <p id="perf-training-status" role="status"></p>
 </details>
-<details><summary>Internal Logic Monitor</summary><pre id="state"></pre></details><p id="offline"></p></div><section class="controls" aria-labelledby="aircraft-heading">
+<details><summary>Internal Logic Monitor</summary><pre id="state"></pre></details><p id="offline"></p></div><section class="controls">
+<details>
+<summary>VNAV Training Controls</summary>
+<div class="flight-actions">
+<button type="button" id="mcp-lnav" aria-pressed="false">MCP LNAV</button>
+<button type="button" id="mcp-vnav" aria-pressed="false">MCP VNAV</button>
+<button type="button" id="mcp-alt-intv">ALT INTV</button>
+</div>
+<div class="flight-fields">
+<label>MCP selected altitude (ft)<input id="mcp-alt" type="number" min="0" max="45000" step="100"></label>
+<label>CDU configuration<select id="cdu-style"><option>DOMESTIC</option><option>INTERNATIONAL</option></select></label>
+<label>Actual IAS (kt)<input id="actual-ias" type="number" min="0" max="500"></label>
+<label>Actual Mach<input id="actual-mach" type="number" min="0" max="1" step="0.001"></label>
+<label>Actual wind (true °/kt)<input id="actual-wind" placeholder="DDD/SS"></label>
+</div>
+<div class="flight-actions">
+<label><input id="mcp-operative" type="checkbox" checked> VNAV operative</label>
+<label><input id="mcp-gs" type="checkbox"> Glideslope active</label>
+<label><input id="mcp-ga" type="checkbox"> Go-around active</label>
+<button type="button" id="cdu-vnav-page" hidden>CDU VNAV PAGE</button>
+</div>
+<p id="vnav-status"></p><p id="vnav-feedback" role="status"></p>
+</details>
+</section>
+<section class="controls" aria-labelledby="aircraft-heading">
 <h2 id="aircraft-heading">Virtual Aircraft</h2>
 <p>Tap the map or enter coordinates. Press APPLY to update the simulated aircraft.</p>
 <div class="map-frame"><canvas id="world-map" width="960" height="480" aria-label="World map. Use the latitude and longitude fields for keyboard position entry."></canvas></div>
@@ -330,6 +356,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="systems/fqis.js"></script>
 <script src="systems/acars.js"></script>
 <script src="systems/performance.js"></script>
+<script src="navigation/wind-profile.js"></script>
+<script src="guidance/flight-phase.js"></script>
+<script src="guidance/vertical-profile.js"></script>
+<script src="guidance/vnav.js"></script>
+<script src="performance/vertical.js"></script>
+<script src="systems/vertical-navigation.js"></script>
 <script src="systems/guidance.js"></script>
 <script src="systems/interfaces.js"></script>
 <script src="systems/page-registry.js"></script>
@@ -346,4 +378,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="display/pages/n1-limit.js"></script>
 <script src="display/pages/takeoff-ref.js"></script>
 <script src="systems/performance-controls.js"></script>
+<script src="display/pages/vertical.js"></script>
+<script src="systems/vertical-controls.js"></script>
 <script src="app.js"></script></body></html>

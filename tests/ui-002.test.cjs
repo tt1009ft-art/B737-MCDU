@@ -203,7 +203,7 @@ test('UI-002 touch keys retain every function, scratchpad operation and LSK addr
   await tap(page, 'PREV PAGE');
   assert.equal(await indicator(page), '1/2');
   for (const [key, screen] of [
-    ['INIT REF', 'INIT/REF INDEX'], ['RTE', 'RTE 1'], ['CLB', 'CLB'], ['CRZ', 'CRZ'], ['DES', 'DES'],
+    ['INIT REF', 'INIT/REF INDEX'], ['RTE', 'RTE 1'], ['CLB', 'ECON CLB'], ['CRZ', 'ECON CRZ'], ['DES', 'ECON PATH DES'],
     ['LEGS', 'LEGS'], ['DEP ARR', 'DEP/ARR INDEX'], ['HOLD', 'HOLD'], ['PROG', 'PROGRESS'],
     ['N1 LIMIT', 'N1 LIMIT'], ['FIX', 'FIX INFO']
   ]) {

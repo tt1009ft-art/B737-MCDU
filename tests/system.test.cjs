@@ -125,10 +125,13 @@ test('sequencing stops at a route discontinuity, and LNAV suspends on loss of el
     fmcPosition: { lat: 0, lon: 0 }, performance: perf, speed: 225, offset: 2 };
   const modes = guidance.evaluate({}, { lnav: true, vnav: true }, input);
   assert.equal(modes.lnav, 'ACTIVE');
-  assert.equal(modes.vnav, 'ACTIVE');
+  assert.equal(modes.vnav, 'OFF'); // No vertical inputs supplied to this lateral-guidance fixture.
   assert.equal(modes.crossTrack, 3);
   const failed = guidance.evaluate(modes, { lnav: true, vnav: true }, { ...input, fmcPosition: null });
   assert.equal(failed.lnav, 'SUSPENDED');
+  const failedFcc = guidance.evaluate(modes, { lnav: true, vnav: true }, { ...input, fccAvailable: false });
+  assert.equal(failedFcc.lnav, 'SUSPENDED');
+  assert.equal(failedFcc.crossTrack, modes.crossTrack);
 });
 
 test('typed database, registry and maintenance access', () => {

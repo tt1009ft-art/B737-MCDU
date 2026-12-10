@@ -24,3 +24,7 @@
 
 重量は kg、気温は °C、入力単位の変換は境界で一回。CDS/A/T の N1 は参照値であり実際の仮想 N1 とは独立。
 DFCS には速度・高度目標と、エンジンアウト入力で選ばれた加速高度参照を渡す。CDS の V-Speed は現行リビジョンの確定値を使用する。
+
+## No.4 — Vertical performance and guidance (SIMULATED)
+
+`systems/vertical-navigation.js` assembles performance, active/MOD route metrics and Virtual Aircraft telemetry. `guidance/flight-phase.js`, `guidance/vertical-profile.js` and `guidance/vnav.js` own phase transitions, profile geometry and engagement. `performance/vertical.js` holds speed modes, RTA and forecast entry validation. `navigation/wind-profile.js` interpolates wind vectors. `systems/interfaces.js` maps the resulting valid commands to DFCS, A/T and CDS without driving aircraft motion. The MCP/FCC path and CDU page access use independent controls. [VNAV](VNAV_LOGIC.md) and [Flight Phase Manager](FLIGHT_PHASE_MANAGER.md).

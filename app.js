@@ -30,6 +30,8 @@
   const fqis = window.McduFqis;
   const acars = window.McduAcars;
   const takeoff = window.McduTakeoff;
+  const verticalPerf = window.McduVerticalPerformance;
+  const verticalNav = window.McduVerticalNavigation;
   const storageKey = 'mcdu-v3';
   const freshCdu = () => ({ page: 'MENU', pad: pad.create(), sub: '', result: '', leg: 0, route: 0, catalog: 0 });
   let cduId = 'cdu';
@@ -43,6 +45,8 @@
   let lastCalculated = {};
   let startupTests = {};
   let guidanceState = { lnav: 'OFF', vnav: 'OFF' };
+  let verticalRuntime = verticalNav.runtime();
+  let verticalControls;
 
   function initialState(wall = Date.now()) {
     return {
@@ -52,17 +56,22 @@
       perfConfig: { ...perfState.config }, pos: {}, hold: {}, fix: {}, history: [], logs: [],
       faults: {}, drift: { L: 0, R: 0 }, options: {}, corrections: {}, settings: {},
       navBanks: ident.bankState(), fmcClocks: {}, customer: { acars: true },
-      reference: {}, companyRoutes: {}, requests: { lnav: false, vnav: false }, perfMode: 'CRZ'
+      reference: {}, companyRoutes: {}, requests: { lnav: false, vnav: false },
+      routeRevision: 0, verticalPlan: verticalPerf.initial(), verticalAircraft: verticalNav.aircraftInputs(),
+      mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC'
     };
   }
 
   let db = initialState();
+  let hadVerticalPlan = false;
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
+    hadVerticalPlan = !!stored?.verticalPlan;
     if (stored) db = { ...db, ...stored, sim: { ...db.sim, ...stored.sim },
       drift: { ...db.drift, ...stored.drift }, draft: null, pending: {} };
   } catch {}
   db.perf = perfState.migrate(db.perf);
+  if (!hadVerticalPlan) db.verticalPlan = verticalPerf.initial(db.perf.speedTargets);
   function refreshBank() {
     const wanted = failed('navDatabase') ? 'missing' : db.navBanks.active;
     ({ database, radio } = fmcData.load(wanted));
@@ -137,19 +146,63 @@
       positionComplete: !!snapshot.fmc && !!db.pos.irs,
       page: cdu().page
     };
-    const performance = perfEngine.read(db.perf, db.perfMode, progress?.next, perfEnv);
+    const aircraft = {
+      ...db.verticalAircraft, ...snapshot.position, groundSpeedKt: snapshot.position.speed,
+      altitudeFt: snapshot.position.alt, verticalSpeedFpm: snapshot.position.verticalSpeed, onGround: ground(),
+      grossWeightKg: null, fuelWeightKg: perfEnv.fqis.weightKg, oatC: perfEnv.fqis.oatC,
+      engineOut: db.aircraftInputs.engineOut,
+      engineN1: { L: db.aircraftInputs.actualEngine1N1, R: db.aircraftInputs.actualEngine2N1 }
+    };
+    const arrival = (route, resolvedRoute) => route?.arrRwy
+      ? database.initialPosition(route.dest, route.arrRwy, resolvedRoute?.destination || snapshot.position) : null;
+    const arrivalRunway = arrival(db.active, resolved);
+    const departureElevationFt = perfRoute.rwy
+      ? database.initialPosition(perfRoute.origin, perfRoute.rwy, path.origin)?.alt : null;
+    const prepareVertical = (route, runway, sequence) => verticalNav.prepare({
+      plan: db.verticalPlan, runtime: verticalRuntime, mcp: db.mcp, aircraft, position: snapshot.fmc,
+      route, runway, sequence, departureElevationFt, activeCruiseFt: db.perf.cruiseAltitudeFt
+    });
+    const prepared = prepareVertical(resolved, arrivalRunway, db.sim.sequence);
+    const thrustPhase = prepared.flightPhase === 'GO_AROUND' ? 'GA' : prepared.phasePage;
+    const performance = perfEngine.read(db.perf, thrustPhase, progress?.next, perfEnv);
+    aircraft.grossWeightKg = performance.grossWeightKg;
+    let modification = null;
+    if (db.draft) {
+      const modified = database.resolveRoute(db.draft, snapshot.position);
+      const pending = prepareVertical(modified, arrival(db.draft, modified), db.sim.sequence);
+      modification = { metrics: pending.metrics, endFt: pending.endFt, source: pending.endSource, angle: pending.angle };
+    }
+    const { model: vertical, guidanceInputs } = verticalNav.read({
+      preparation: prepared, flightRuntime: verticalRuntime, plan: db.verticalPlan, activePerf: performance,
+      storedPerf: db.perf, aircraft, mcp: db.mcp, now, routeRevision: db.routeRevision,
+      constraint: perfEngine.constraint, adiru: { mode: snapshot.irsStatus,
+        valid: Object.values(snapshot.channels.adiru).some(channel => channel.validity) },
+      fmcValid: state.components[state.source].validity && state.components.fcc.validity, perfDatabaseValid: ident.modelVisible(failed),
+      armed: db.requests.vnav, modified: modification
+    });
+    vertical.actual = aircraft;
+    vertical.lastInputEvent = verticalRuntime.lastInputEvent ?? null;
+    verticalRuntime.phase = vertical.flightPhase;
     const off = db.settings.offset;
     const offset = off ? Number(off.slice(1)) * (off[0] === 'R' ? 1 : -1) : 0;
     const guidance = window.McduGuidance.evaluate(guidanceState, db.requests, {
-      progress, fmcPosition: snapshot.fmc, performance, speed: snapshot.position.speed, offset
+      progress, fmcPosition: snapshot.fmc, speed: snapshot.position.speed, offset,
+      fccAvailable: state.components.fcc.validity, verticalInput: guidanceInputs
     });
     guidanceState = guidance;
+    verticalRuntime.capture = guidance.vertical.capture;
+    guidance.position = snapshot.fmc;
+    guidance.flightPlanPath = resolved?.waypoints.map(item => item.point) ?? [];
+    guidance.profilePoints = [vertical.profile.topOfClimb, vertical.profile.topOfDescent, vertical.profile.endOfDescent,
+      vertical.profile.stepPoint, ...vertical.profile.constraints].filter(Boolean);
+    guidance.lastFccRequest = verticalRuntime.lastFccRequest ?? null;
     const completion = preflight.completion(db, {
       position: snapshot.fmc, navigationReady: !!activeBank(), performanceReady: ident.modelVisible(failed),
       performanceComplete: performance.perfInitComplete
     });
     return { now, hardware: state, snapshot, resolved, progress, guidance, performance, fmcClock,
-      anp: snapshot.uncertainty, rnp: Number(db.settings.rnp) || null, completion, perfEnv,
+      anp: snapshot.uncertainty, rnp: Number(db.settings.rnp) || null, completion, perfEnv, vertical,
+      arrivalRunwayValid: Number.isFinite(arrivalRunway?.alt), earlyDescent: verticalRuntime.earlyDescent,
       interfaces: window.McduInterfaces.read(state, guidance, performance) };
   }
 
@@ -169,6 +222,8 @@
       'N1 LIMIT': window.McduN1LimitPage, 'TAKEOFF REF': window.McduTakeoffPage
     }[page];
     if (perfPage) return perfPage.render({ ...system, stored: db, catalog, onGround: ground() }, cells);
+    const verticalPage = window.McduVerticalPages.render(page, { ...system, stored: db, state: cdu() }, cells);
+    if (verticalPage) return verticalPage;
     const terminal = window.McduTerminalPages.render(page, {
       route: R(), database, position: system.snapshot.position, pageIndex: catalog
     }, cells);
@@ -200,16 +255,6 @@
     switch(page){
 case'APPROACH REF':return P([T('GROSS WT',window.McduWeight.display(system.performance.grossWeightKg,db.perfConfig.weightUnit)||'-----'),T('FLAP/SPD','NOT CALC')],[],[],[],[],[L('<INDEX','INIT/REF INDEX')]);
 case'DEP/ARR INDEX':return P([L('<'+(r.origin||'DEP'),'DEPARTURES'),L((r.dest||'ARR')+'>','ARRIVALS')],[],[],[],[],[L('<ROUTE','RTE 1')]);
-case'CLB':case'CRZ':case'DES': {
-  const field = window.McduPerfInitPage.field;
-  const perf = system.performance;
-  return P([field(F,'CRZ ALT','crzAlt',perf.cruiseAltitudeFt)],
-    [field(F,'TGT SPD (SIM)','phase-'+page+'-target',perf.speedTarget),
-      field(F,'SPD LIMIT','phase-'+page+'-max',db.perf.phaseLimits[page].max)],
-    [T('MODE',db.perfMode),T('N1 TGT (SIM)',String(system.interfaces.autothrottle.n1Target??'-----'))],
-    [],[],[L('<PERF INIT','PERF INIT')]);
-}
-
 case'HOLD':return P([F('HOLD AT','hold','name','-----','wp')],[F('INBD CRS','hold','course','---','course')],[A('<TURN '+(db.hold.turn||'R'),'turn')]);
 case'ACARS':return P([T('TRANSPORT','LOCAL TRAINING ONLY')], [T('PERF INIT',db.perfAcars.init.status)],
   [T('TAKEOFF DATA',db.perfAcars.takeoff.status)], [T('PERF LIMITS REPORT',db.perfAcars.report?.status||'NONE')],
@@ -227,7 +272,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function value(field) {
     if (!field) return '';
     const { obj, key } = field;
-    if (obj === 'performance') return field.v || field.blank;
+    if (obj === 'performance' || obj === 'vertical') return field.v === '' || field.v == null ? field.blank : String(field.v);
     if (!obj || obj === 'ident' || obj === 'position') return field.v || '';
     let stored;
     if (obj === 'route') stored = R()[key];
@@ -247,7 +292,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     for (const [index, value] of [left, right].entries()) {
       const side = document.createElement('span');
       side.textContent = value || '';
-      if (styles[index]) side.className = 'perf-candidate';
+      if (styles[index]) side.className = styles[index];
       element.append(side);
     }
     return element;
@@ -264,13 +309,14 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   function renderDisplay(title, indicator = '', slots = {}, scratchText = '') {
     const rows = [displayLine('cdu-title', title, indicator)];
+    const style = slot => slot?.cell?.emphasis ? 'perf-target' : slot?.cell?.smallValue ? 'perf-candidate' : '';
     for (let i = 1; i <= 6; i++) {
       const left = slots[i + 'L'];
       const right = slots[i + 'R'];
       rows.push(
         displayLine('cdu-label', left?.visible ? left.cell.label : '', right?.visible ? right.cell.label : ''),
         displayLine('cdu-data', left?.visible ? value(left.cell) : '', right?.visible ? value(right.cell) : '',
-          [left?.cell?.smallValue, right?.cell?.smallValue])
+          [style(left), style(right)])
       );
     }
     const scratch = document.createElement('div');
@@ -288,7 +334,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       const screen = view(system);
       const prefix = ['RTE 1', 'RTE 2', 'LEGS'].includes(state.page)
         ? db.draft ? 'MOD ' : db.active ? 'ACT ' : '' : '';
-      renderDisplay(prefix + registry.definitions[state.page].title, pageNumber(state, screen),
+      renderDisplay(prefix + (screen.title || registry.definitions[state.page].title), pageNumber(state, screen),
         screen.slots, pad.display(state.pad));
     } else {
       renderDisplay(boot && components[cduId].power && !components[cduId].failure ? 'SELF TEST' : '');
@@ -311,7 +357,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if ($('state').parentElement.open) {
       $('state').textContent = JSON.stringify({
         ...db, hardware: system.hardware, navigation: system.snapshot.channels,
-        guidance: system.guidance, interfaces: system.interfaces, startupTests,
+        guidance: system.guidance, verticalNavigation: system.vertical, interfaces: system.interfaces, startupTests,
         performance: { ...system.performance, aircraftInputs: db.aircraftInputs },
         pendingTransactions: plan.transactionList(db), fmcClock: system.fmcClock, anp: system.anp, rnp: system.rnp,
         scratchpad: state.pad, messageCategory: state.pad.categories[pad.notice(state.pad)] || null,
@@ -319,6 +365,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       }, null, 2);
     }
     panel?.refresh(system.snapshot);
+    verticalControls?.refresh(system);
     if (persist) save();
   }
 
@@ -360,6 +407,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function valid(field, input) {
     const n = Number(input);
     const numeric = /^\d+(\.\d+)?$/.test(input);
+    if (field.obj === 'vertical') {
+      const accepted = verticalPerf.parse(field.key, input) !== null;
+      verticalRuntime.lastInputEvent = accepted ? null : field.key.startsWith('spd-') ? 'INVALID_SPEED_ENTRY' :
+        field.key.endsWith('Altitude') || field.key.endsWith('AltitudeFt') ? 'INVALID_ALTITUDE_ENTRY' : 'INVALID_VERTICAL_ENTRY';
+      return accepted;
+    }
     if (field.obj === 'performance') return perfEngine.parse(field.key, input, db.perfConfig.weightUnit) !== null;
     switch (field.type) {
       case 'time': return !!ident.timeEntry(input, simTime());
@@ -390,8 +443,58 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
   }
 
+  function writeVertical(field, input, deleting) {
+    const { key } = field;
+    const value = deleting ? null : verticalPerf.parse(key, input);
+    if (!deleting && value === null) return false;
+    if (key === 'cruiseAltitude') {
+      const active = db.perf.cruiseAltitudeFt;
+      const page = verticalPerf.cruiseChange(active, value);
+      if (deleting && db.verticalPlan.requestedCruiseAltitudeFt !== null) {
+        db.verticalPlan.requestedCruiseAltitudeFt = null;
+        verticalRuntime.intervention = false;
+        go('CRZ');
+        return true;
+      }
+      if (!ground() && page !== 'CRZ') {
+        db.verticalPlan.requestedCruiseAltitudeFt = value;
+        verticalRuntime.intervention = false;
+        log('CRUISE ALTITUDE REQUESTED');
+        go(page);
+        return true;
+      }
+      const system = readSystem();
+      const error = perfEngine.entry(db.perf, 'crzAlt', input, deleting, system.performance, system.perfEnv);
+      if (error) return { text: error, category: 'CONDITION' };
+      db.verticalPlan.requestedCruiseAltitudeFt = null;
+      verticalRuntime.intervention = false;
+      return true;
+    }
+    const error = verticalPerf.update(db.verticalPlan, key, value, simTime());
+    if (error) return { text: error, category: 'CONDITION' };
+    log('VERTICAL ' + key.toUpperCase());
+    return true;
+  }
+
+  function selectEarlyDescent() {
+    if (verticalRuntime.earlyDescent) {
+      verticalRuntime.earlyDescent = false;
+      verticalRuntime.capture = 'INACTIVE';
+      return;
+    }
+    const system = readSystem();
+    if (ground() || db.verticalPlan.descentStrategy !== 'PATH' || !system.vertical.profile.valid ||
+        !Number.isFinite(db.mcp.altitudeFt) || db.mcp.altitudeFt >= system.snapshot.position.alt) {
+      notify('DES NOW INHIBITED', 'ADVISORY', 'CONDITION');
+      return;
+    }
+    verticalRuntime.earlyDescent = true;
+    log('EARLY DESCENT REQUESTED');
+  }
+
   function write(field, input, deleting) {
     const { obj, key } = field;
+    if (obj === 'vertical') return writeVertical(field, input, deleting);
     if (obj === 'performance') {
       const system = readSystem();
       const error = perfEngine.entry(db.perf, key, input, deleting, system.performance, system.perfEnv);
@@ -456,6 +559,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function execute() {
     if (!plan.pending(db) || !available()) return;
     const { snapshot } = readSystem();
+    const routeChanged = !!db.draft;
     let shift;
     const error = plan.commit(db, {
       position: snapshot.fmc || snapshot.position,
@@ -478,7 +582,10 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       }
     });
     notify(error);
-    if (!error) log('EXEC');
+    if (!error) {
+      if (routeChanged) db.routeRevision++;
+      log('EXEC');
+    }
   }
 
   function stopBite() {
@@ -549,6 +656,34 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       case 'guidance':
         db.requests[cell.arg] = !db.requests[cell.arg];
         break;
+      case 'vertical-modes':
+        state.verticalPage = cell.arg;
+        go('VERT MODES');
+        return;
+      case 'vertical-mode':
+        verticalPerf.setMode(db.verticalPlan, ...cell.arg);
+        go(cell.arg[0]);
+        return;
+      case 'vertical-strategy':
+        db.verticalPlan.descentStrategy = cell.arg;
+        verticalRuntime.descentSelected = !ground();
+        if (cell.arg === 'SPD') {
+          verticalRuntime.earlyDescent = false;
+          verticalRuntime.capture = 'INACTIVE';
+        }
+        go('DES');
+        return;
+      case 'vertical-early':
+        selectEarlyDescent();
+        break;
+      case 'vertical-cancel-alt':
+        db.verticalPlan.requestedCruiseAltitudeFt = null;
+        verticalRuntime.intervention = false;
+        go('CRZ');
+        return;
+      case 'vertical-engine':
+        db.verticalPlan.advisoryEngine = db.verticalPlan.advisoryEngine === 'L' ? 'R' : 'L';
+        break;
       case 'company-save':
         db.companyRoutes[db.reference.company] = copy(db.active);
         log('COMPANY ROUTE SAVED');
@@ -602,7 +737,6 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if (registry.keys[name]) {
       if (!available()) { connect(); return; }
       if (state.sub !== 'FMC') { connect(); return; }
-      if (['CLB', 'CRZ', 'DES'].includes(name)) db.perfMode = name;
       if (name === 'INIT REF' && ['INIT/REF INDEX','TAKEOFF REF'].includes(state.page) &&
           ground() && readAircraft().irs) go('PERF INIT');
       else go(registry.keys[name]);
@@ -668,6 +802,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       db.corrections = {};
     }
     cdus = { cdu: freshCdu(), cdu2: freshCdu() };
+    guidanceState = { lnav: 'OFF', vnav: 'OFF' };
+    verticalRuntime = verticalNav.runtime();
     lastCalculated = {};
     startupTests = {};
     power = true;
@@ -757,6 +893,11 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     stopBite();
     cdu().result = '';
     perfState.environmentEvent(db.perf, 'AIR_GROUND', ground());
+    if (ground()) {
+      verticalRuntime.earlyDescent = false;
+      verticalRuntime.descentSelected = false;
+      verticalRuntime.intervention = false;
+    }
     if (!ground() && cdu().page.includes('TEST')) {
       cdu().page = 'CDS';
       notify('TEST INHIBITED', 'ERROR', 'CONDITION');
@@ -855,7 +996,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         const system = readSystem();
         const message = db.perfAcars[kind];
         error = kind === 'takeoff' && message.revision !== db.perf.takeoffRevision ? 'UPLINK STALE' :
-          perfEngine.loadUplink(kind, db.perf, message.payload, db.perfMode, system.progress?.next, system.perfEnv);
+          perfEngine.loadUplink(kind, db.perf, message.payload, system.vertical.phasePage, system.progress?.next, system.perfEnv);
         if (!error) acars.finish(db.perfAcars, kind, true);
       }
     }
@@ -912,18 +1053,70 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       return error;
     }
   });
+  function requestGuidance(mode) {
+    if (!power || boot) return;
+    const requested = !db.requests[mode];
+    const transmitted = physical().components.fcc.validity;
+    verticalRuntime.lastFccRequest = { mode, requested, transmitted, utc: simTime() };
+    if (transmitted) db.requests[mode] = requested;
+    if (!db.requests.vnav) verticalRuntime.capture = 'INACTIVE';
+    log('MCP ' + mode.toUpperCase() + (!transmitted ? ' FCC INOP' : requested ? ' REQUEST' : ' CANCEL'));
+    draw();
+  }
+
+  function altitudeIntervention() {
+    const active = db.perf.cruiseAltitudeFt;
+    const requested = db.verticalPlan.requestedCruiseAltitudeFt ?? db.mcp.altitudeFt;
+    if (ground() || !power || boot || !db.requests.vnav || !Number.isFinite(active) ||
+        !Number.isFinite(db.mcp.altitudeFt) || !Number.isFinite(requested) || requested === active ||
+        (requested > active ? db.mcp.altitudeFt <= active : db.mcp.altitudeFt >= active)) return 'ALT INTV INHIBITED (SIM)';
+    db.verticalPlan.requestedCruiseAltitudeFt = requested;
+    verticalRuntime.intervention = true;
+    log('MCP ALTITUDE INTERVENTION');
+    draw();
+    return 'ALT INTV REQUESTED (SIM)';
+  }
+
+  verticalControls = window.McduVerticalControls.mount({
+    read: () => ({ mcp: db.mcp, aircraft: db.verticalAircraft, style: db.cduStyle, requests: db.requests }),
+    request: requestGuidance,
+    setMcp: (key, value) => { db.mcp[key] = value; draw(); },
+    setAircraft: (key, value) => { db.verticalAircraft[key] = value; draw(); },
+    setConfig: value => { db.cduStyle = value; draw(); },
+    intervene: altitudeIntervention,
+    openVnavPage: () => {
+      if (!live() || db.cduStyle !== 'INTERNATIONAL') return;
+      if (cdu().sub !== 'FMC') connect();
+      if (available()) go(readSystem().vertical.phasePage);
+    }
+  });
   on(true);
   setInterval(() => {
     const system = readSystem();
+    const requested = db.verticalPlan.requestedCruiseAltitudeFt;
+    const arrivalAtCruise = !db.clock.paused && verticalRuntime.intervention && system.guidance.vertical.active &&
+      Number.isFinite(requested) && Math.abs(system.snapshot.position.alt - requested) <= 150;
+    if (arrivalAtCruise) {
+      db.perf.cruiseAltitudeFt = requested;
+      db.perf.sources.cruiseAltitudeFt = 'SIM ALT INTV';
+      db.verticalPlan.requestedCruiseAltitudeFt = null;
+      verticalRuntime.intervention = false;
+      log('CRUISE ALTITUDE CAPTURED');
+      draw();
+      return;
+    }
     const canSequence = !db.clock.paused && system.guidance.lnav === 'ACTIVE' &&
       system.progress?.direct?.distance <= 0.5;
     if (canSequence) {
       plan.sequence(db, system.resolved, true);
       log('AUTO SEQUENCE');
       draw();
-    } else if (live() && ['POS INIT', 'POS REF', 'POS SHIFT', 'FIX INFO', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS', 'FMC COMM', 'LATERAL OFFSET'].includes(cdu().page)) {
+    } else if (live() && ['CLB','CRZ','DES','DES FORECASTS','VERT MODES','POS INIT', 'POS REF', 'POS SHIFT', 'FIX INFO', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS', 'FMC COMM', 'LATERAL OFFSET'].includes(cdu().page)) {
       draw(false, system);
-    } else panel.refresh(system.snapshot);
+    } else {
+      panel.refresh(system.snapshot);
+      verticalControls.refresh(system);
+    }
   }, 1000);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

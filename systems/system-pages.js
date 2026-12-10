@@ -16,7 +16,7 @@
           [T('FMC', hardware.source.toUpperCase()), T('ANP (SIM)', snapshot.uncertainty == null ? '-----' : snapshot.uncertainty.toFixed(2) + ' NM')],
           [T('GPS L', status.gps.L.dataStatus), T('GPS R', status.gps.R.dataStatus)],
           [T('ADIRU L', status.adiru.L.dataStatus), T('ADIRU R', status.adiru.R.dataStatus)],
-          [A('LNAV ' + ctx.guidance.lnav, 'guidance', 'lnav'), A('VNAV ' + ctx.guidance.vnav, 'guidance', 'vnav')],
+          [A('LNAV ' + ctx.guidance.lnav, 'guidance', 'lnav'), T('MCP VNAV', ctx.guidance.vnav)],
           [L('<INDEX', 'INIT/REF INDEX'), L('OPTIONS>', 'NAV OPTIONS')]) };
 
       case 'NAV OPTIONS':

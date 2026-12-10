@@ -46,3 +46,7 @@ Numeric results have availability, input-incomplete, calculated, candidate/revie
 ## Provenance
 
 The B737 model, CFM56-7B family and workflow come from the supplied specification. Navigation and published runway headings use the existing public databases described in [Navigation](../NAVIGATION.md). Current performance numbers come from manual entries, explicit local training payloads, or the documented synthetic prediction model. No approved engine, performance, V-Speed or stabilizer trim data was supplied or bundled.
+
+## No.4 — Enroute performance
+
+Methods and limitations are tracked in [CLB](CLIMB_LOGIC.md), [CRZ](CRUISE_LOGIC.md), [DES](DESCENT_LOGIC.md), and [Vertical Profile](VERTICAL_PROFILE.md). Shared RTA tolerance is stored in PERF LIMITS. Economy and LRC schedules, climb rate, predicted fuel and OPT/MAX altitudes are SIMULATED. Turbulence N1 is isolated from the A/T command and FQIS actual fuel remains independent of predictions. The original aircraft coefficients are UNVERIFIED.

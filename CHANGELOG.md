@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.4.0.1 — 追加仕様 No.4
+
+- CLB／CRZ／DESの性能モード、DES FORECASTS、共通RTAと仮想機体との連動を追加。
+- 確定ルートとMODルートに独立した幾何プロファイルを生成。T/C、T/D、E/D、STEP、垂直偏差・必要V/S・目的地燃料を訓練用として表示。
+- MCP／模擬FCC、Flight Phase、VNAV SPD／PATHを独立管理し、DFCS／A/TとCDSに条件付きで出力。
+- オフラインキャッシュを `4.4.0` に更新。HOTFIX-001、UI-002、No.3を回帰確認。
+
 ## Ver.4.0 — Performance Initialization / N1 LIMIT / TAKEOFF REF
 
 - PERF INIT と PERF LIMITS の LSK を更新。kg 正規化の重量、PLAN／FQIS、CI、共通 CRZ ALT、温度・風・速度制限を実装。

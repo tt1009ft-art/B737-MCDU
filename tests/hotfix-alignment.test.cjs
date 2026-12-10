@@ -3,6 +3,10 @@ const fs = require('node:fs');
 const test = require('node:test');
 const { chromium, devices, webkit } = require('playwright');
 const registry = require('../systems/page-registry.js');
+const pageSpec = require('../config/cdu-page-spec.json');
+const defaultVerticalViews = new Set(['CLB#ECON','CRZ#ECON','DES#PATH','VERT MODES#CRZ']);
+const verticalVariants = Object.keys(pageSpec.pages).filter(name =>
+  /^(CLB|CRZ|DES|VERT MODES)#/.test(name) && !defaultVerticalViews.has(name));
 
 const url = process.env.MCDU_TEST_URL || 'http://localhost:3000/';
 const { defaultBrowserType, ...ipad } = devices['iPad Mini'];
@@ -83,6 +87,28 @@ async function registerGeometrySuite(browser, t) {
       draw(false);
       return pageNumber(cdu(), view(readSystem()));
     },
+    showVerticalVariant(variant) {
+      const [page, mode] = variant.split('#');
+      db.perf.cruiseAltitudeFt = 35000;
+      db.verticalPlan = verticalPerf.initial();
+      if (page === 'VERT MODES') {
+        cdu().verticalPage = mode;
+      } else if (mode === 'CRZ') {
+        db.verticalPlan.requestedCruiseAltitudeFt = page === 'CLB' ? 37000 : 33000;
+      } else if (mode === 'PATH' || mode === 'SPD') {
+        db.verticalPlan.descentStrategy = mode;
+      } else {
+        db.verticalPlan.manual[page] = { ias: 255, mach: null };
+        verticalPerf.setMode(db.verticalPlan, page, mode);
+      }
+      this.open(page);
+      return view(readSystem()).variant;
+    },
+    resetVerticalFixture() {
+      cdu().verticalPage = 'CRZ';
+      db.verticalPlan = verticalPerf.initial();
+      db.perf.cruiseAltitudeFt = null;
+    },
     overflow() {
       cdu().page = 'MENU';
       renderDisplay('LONG TITLE '.repeat(8), '15/15', {
@@ -131,6 +157,12 @@ ${entry}`)
         index += 1;
       } while (index <= length);
     }
+    for (const variant of verticalVariants) {
+      assert.equal(await page.evaluate(name => window.geometryFixture.showVerticalVariant(name), variant), variant);
+      verifyGeometry(await measure(page), reference, `${name} ${variant}`);
+      views += 1;
+    }
+    await page.evaluate(() => window.geometryFixture.resetVerticalFixture());
     await page.evaluate(() => window.geometryFixture.overflow());
     verifyGeometry(await measure(page), reference, name + ' long text');
     assert.ok(await scratch(page).evaluate(node => {
@@ -161,7 +193,7 @@ test('HOTFIX-001 Chromium geometry across all pages, pagination and viewport cha
 });
 
 test('HOTFIX-001 WebKit geometry across all pages, pagination and viewport changes',
-  { skip: !process.env.MCDU_TEST_WEBKIT && 'MCDU_TEST_WEBKIT is unset', timeout: 90000 }, async t => {
+  { skip: !process.env.MCDU_TEST_WEBKIT && 'MCDU_TEST_WEBKIT is unset', timeout: 120000 }, async t => {
     const browser = await webkit.launch();
     t.after(() => browser.close());
     await registerGeometrySuite(browser, t);

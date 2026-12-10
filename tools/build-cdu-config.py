@@ -19,11 +19,30 @@ browser_slots = {
     "N1 LIMIT#AIR": {"1L", "2L", "3L", "4L", "5L"},
     "TAKEOFF REF#1": {"1L", "1R", "2R", "3L", "4L", "4R", "5R", "6R"},
     "TAKEOFF REF#2": {"2L", "2R", "4L", "4R"},
+    "CLB#ECON": {"1R", "2L", "4L"},
+    "CLB#MAX ANGLE": {"4L"},
+    "CLB#MAX RATE": {"2L"},
+    "CLB#CRZ": {"4R", "6R"},
+    "CLB#RTA": {"2R"},
+    "CRZ#ECON": {"1L", "2L", "4L"},
+    "CRZ#LRC": {"2L"},
+    "CRZ#MANUAL SPD": {"1L", "3L", "3R"},
+    "CRZ#RTA": {"2R"},
+    "CRZ#ENG OUT": {"4L", "4R"},
+    "DES#PATH": {"4L"},
+    "DES#SPD": {"2L"},
+    "DES#MANUAL SPD": {"6L"},
+    "DES#RTA": {"1R"},
+    "DES#CRZ": {"3R", "5L"},
+    "DES FORECASTS": {"1L", "1R", "2L", "2R", "3L", "3R", "4R", "5R", "6L"},
+    "VERT MODES#CLB": {"1R", "2L", "3L"},
+    "VERT MODES#CRZ": {"1L", "1R", "2L", "3R"},
+    "VERT MODES#DES": {"1R", "2R", "3L"},
 }
 lines = [
     "# CDU VERIFICATION MATRIX",
     "",
-    "SG4 原本との照合は未実施。DOCUMENTED は依頼文と追加仕様 No.3 に明記された作動の範囲。原本未照合の既存作動と補助操作は SIMULATED または UNVERIFIED。VERSION や実機構成差は別途確認する。",
+    "SG4 原本との照合は未実施。DOCUMENTED は依頼文と追加仕様 No.3・No.4 に明記された作動の範囲。原本未照合の既存作動と補助操作は SIMULATED または UNVERIFIED。VERSION や実機構成差は別途確認する。",
     "",
     "REGISTRY はアドレス・定義の自動検証。PWA はブラウザーで該当フィールドの表示条件または操作を検証。ゲートの有効入力はテスト用フィクスチャで検証し、実アプリに架空ゲートを収録しない。",
     "",
@@ -32,6 +51,8 @@ lines = [
     "| Reference Page | System / Page | 資料状態 |",
     "|---|---|---|",
 ]
+for ref, topic in data.get("functionalReferences", {}).items():
+    lines.append(f"| {ref} | {topic} | SUPPLIED_EXTRACT_ONLY |")
 for ref, entry in data["references"].items():
     lines.append(f"| {ref} | {entry['topic']} | {entry['status']} |")
 lines += [
