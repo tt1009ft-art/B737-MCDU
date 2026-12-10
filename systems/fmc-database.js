@@ -6,7 +6,7 @@
     return match ? Date.UTC(2000 + Number(match[5]), Number(match[3]) - 1, Number(match[4]), Number(match[1]), Number(match[2])) : null;
   }
 
-  function build({ world, terminal, enroute, approach, buildDatabase, buildRadio, lookup }) {
+  function build({ world, terminal, enroute, approach, buildDatabase, buildRadio, lookup, radioDetails }) {
     const empty = { points: [] };
     const noAirportData = { airports: {} };
     const noEnrouteData = { fixes: [], airways: {} };
@@ -25,7 +25,7 @@
         const missing = bank === banks.missing;
         bank.database = buildDatabase(bank.points(), missing ? noAirportData : terminal,
           missing ? noEnrouteData : enroute, missing ? noAirportData : approach, missing ? undefined : lookup);
-        bank.radio = buildRadio(bank.database.catalog.navaids, terminal.airports, bank.database.catalog.airports);
+        bank.radio = buildRadio(bank.database.catalog.navaids, terminal.airports, bank.database.catalog.airports, radioDetails);
       }
       return bank;
     }

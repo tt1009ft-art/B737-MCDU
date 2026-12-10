@@ -47,22 +47,23 @@ async function range(page, value) {
   await ndAttribute(page, 'receivedRange', value);
 }
 
-async function start(t, { inactive = false, paused = true, offline = false, engine = chromium } = {}) {
+async function start(t, { inactive = false, paused = true, offline = false, engine = chromium, device = ipad, legacyBrightness = null } = {}) {
   const browser = await engine.launch(engine === chromium
     ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] } : {});
   t.after(() => browser.close());
-  const context = await browser.newContext({ ...ipad, serviceWorkers: offline ? 'allow' : 'block' });
+  const context = await browser.newContext({ ...device, serviceWorkers: offline ? 'allow' : 'block' });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   t.after(() => assert.deepEqual(errors, []));
-  await page.addInitScript(({ inactive, paused }) => {
+  await page.addInitScript(({ inactive, paused, legacyBrightness }) => {
     if (localStorage.getItem('mcdu-v3')) return;
     const now = Date.UTC(2026, 11, 10, 8);
     const route = { origin: 'KSFO', dest: 'KSJC', arrRwy: '30L', legs: [
       { name: 'KSQL', constraint: '210/5000A' }, { name: 'KHWD' }, { name: 'KOAK' }
     ] };
     localStorage.setItem('mcdu-v3', JSON.stringify({
+      efis: legacyBrightness !== null ? { brightness: legacyBrightness } : {},
       [inactive ? 'initial' : 'active']: route, sim: {
         lat: 37.6196, lon: -122.382, alt: 5000, heading: 105, speed: 230, track: 90, at: now,
         irs: { lat: 37.6196, lon: -122.382, at: now, ready: now }
@@ -74,7 +75,7 @@ async function start(t, { inactive = false, paused = true, offline = false, engi
         trainingWeather: {}, air: { tasKt: 216 } },
       mcp: { altitudeFt: 5000, operative: true, selectedHeadingTrue: 85 }
     }));
-  }, { inactive, paused });
+  }, { inactive, paused, legacyBrightness });
   await page.goto(url);
   await activeScreen(page, 'mcdu');
   await text(page, 'MENU');
@@ -82,12 +83,12 @@ async function start(t, { inactive = false, paused = true, offline = false, engi
   return { page, context };
 }
 
-async function swipe(page, cdp, selector, dx, dy = 0) {
+async function swipe(page, cdp, selector, dx, dy = 0, startOffsetY = 0) {
   const surface = page.locator(selector);
   await surface.scrollIntoViewIfNeeded();
   const bounds = await surface.boundingBox();
   const x = bounds.x + bounds.width / 2;
-  const y = bounds.y + Math.min(bounds.height / 2, 130);
+  const y = bounds.y + Math.min(bounds.height / 2, 130) + startOffsetY * bounds.height;
   const event = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
   await event('touchStart', [{ x, y }]);
   for (let step = 1; step <= 4; step++) {
@@ -115,9 +116,10 @@ test('ND-001 touch screens preserve CDU, scratchpad, EXEC and one advancing cloc
   assert.equal(await layer(page, 'modified-route').locator('path').first().getAttribute('stroke'), '#e8eff1');
 
   const rangeBefore = await instrument(page).getAttribute('data-range');
-  await swipe(page, cdp, '#efis-rangeNm', 76);
+  await swipe(page, cdp, '#efis-rangeNm', 76, 0, -0.42);
   await activeScreen(page, 'nd');
-  assert.notEqual(await instrument(page).getAttribute('data-range'), rangeBefore);
+  await page.waitForFunction(previous => document.querySelector('#nd-svg').dataset.range !== previous, rangeBefore,
+    { timeout: 6000 });
   await swipe(page, cdp, '#nd-svg', 122, 7);
   await activeScreen(page, 'mcdu');
   await text(page, 'MOD LEGS');
@@ -185,7 +187,7 @@ test('ND-001 synchronizes inactive, MOD, EXEC, ERASE, STEP, profile, radio optio
   assert.equal(await instrument(page).locator('[data-kind="active"] path').first().getAttribute('stroke'), '#e8eff1');
   await page.locator('#efis-WXR').click();
   await page.waitForFunction(() => document.querySelector('#nd-svg').textContent.includes('WXR NO DATA'));
-  await page.locator('#efis-bearing-R').selectOption('ADF');
+  await page.locator('#efis-bearing-R').press('End');
   await page.waitForFunction(() => document.querySelector('#nd-svg').textContent.includes('ADF 2'));
 
   await page.locator('#efis-mode').press('End');
@@ -221,7 +223,9 @@ test('ND-001 uses shared FMC data and isolates MAP, VTK, range and RNP faults, i
   await ndAttribute(page, 'receivedRange', 40);
   await alert(page, 'UNABLE REQD NAV PERF - RNP').waitFor();
   assert.equal(await layer(page, 'map').count(), 1);
-  assert.equal(await layer(page, 'vertical-deviation').count(), 1);
+  await ndAttribute(page, 'verticalStatus', 'INHIBITED');
+  assert.equal(await alert(page, 'VTK').count(), 0);
+  assert.equal(await layer(page, 'vertical-deviation').count(), 0);
   const prior = await instrument(page).getAttribute('data-position');
 
   await otherScreen(page, 'mcdu');
@@ -370,4 +374,173 @@ test('ND-001 mirrors FIX, HOLD, lateral offset and corrected FMC positions', { t
   await otherScreen(page, 'nd');
   assert.notEqual(await instrument(page).getAttribute('data-position'), shifted);
   assert.equal(await instrument(page).locator('[data-layer="map"]').count(), 1);
+});
+
+test('ND-002 and EFIS-001 render seven formats, independent panels, track geometry and EFIS hardware controls', { timeout: 75000 }, async t => {
+  const { page } = await start(t, { device: devices['iPhone 13'], legacyBrightness: 75 });
+  await otherScreen(page, 'nd');
+  await ndAttribute(page, 'displayFormat', 'EXPANDED MAP');
+  await ndAttribute(page, 'receivedRange', 40);
+  const stacked = await page.locator('.nd-instrument, #efis-hardware, #nav-hardware, #nd-brightness-panel').evaluateAll(items =>
+    items.map(item => [item.getBoundingClientRect().top, item.getBoundingClientRect().bottom]));
+  assert.equal(stacked.length, 4);
+  for (let i = 1; i < stacked.length; i++) assert.ok(stacked[i][0] > stacked[i - 1][1]);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  const snapshot = await persisted(page);
+  const dial = selector => page.locator('#efis-' + selector);
+  assert.equal(await layer(page, 'range').locator('path,circle').count(), 0);
+  assert.deepEqual(await layer(page, 'range').locator('line').evaluateAll(items => items.map(item => Number(item.dataset.nm))), [10, 20, 30]);
+  const ticks = await layer(page, 'compass').locator('[data-heading-tick]').evaluateAll(items =>
+    items.map(item => Number(item.dataset.headingTick)));
+  assert.ok(ticks.length >= 18);
+  assert.ok(ticks.every((tick, index) => tick % 5 === 0 && (!index || tick - ticks[index - 1] === 5)));
+  assert.equal(await instrument(page).locator('[data-track-readout] rect').count(), 1);
+  assert.equal(await instrument(page).locator('[data-pointer="heading"]').count(), 1);
+  assert.equal(await instrument(page).locator('[data-pointer="selected-heading"]').count(), 1);
+  assert.equal(await instrument(page).locator('[data-fmc-label]').textContent(), 'FMC L');
+  assert.doesNotMatch(await instrument(page).textContent(), /GPS ONLY|MAP EXP/);
+  assert.match(await instrument(page).locator('[data-kind="active-waypoint"]').textContent(), /5000A/);
+  assert.equal(await page.locator('#nd-brightness').getAttribute('aria-valuenow'), '75');
+  const beforeBounds = await instrument(page).boundingBox();
+  await page.locator('#nd-brightness').press('ArrowLeft');
+  const afterBounds = await instrument(page).boundingBox();
+  assert.equal(afterBounds.width, beforeBounds.width);
+  assert.equal(afterBounds.height, beforeBounds.height);
+
+  await dial('POS').tap();
+  await layer(page, 'position').locator('[data-sensor="GPS-L"]').waitFor();
+  assert.equal(await layer(page, 'position').locator('[data-sensor="GPS-R"]').count(), 0);
+  await otherScreen(page, 'mcdu');
+  await page.getByText('Independent Fault Injection', { exact: true }).click();
+  await page.locator('#fault-gpsBiasR').check();
+  await otherScreen(page, 'nd');
+  await layer(page, 'position').locator('[data-sensor="GPS-R"]').waitFor();
+  assert.notEqual(await layer(page, 'position').locator('[data-sensor="GPS-R"]').getAttribute('transform'),
+    await layer(page, 'position').locator('[data-sensor="GPS-L"]').getAttribute('transform'));
+
+  await dial('mode').press('Home');
+  await ndAttribute(page, 'displayFormat', 'EXPANDED APP');
+  assert.equal(await layer(page, 'radio-guidance').count(), 1);
+  assert.equal(await layer(page, 'radio-guidance').locator('circle').count(), 10);
+  assert.equal(await layer(page, 'active-route').count(), 0);
+  await dial('ctr').tap();
+  await ndAttribute(page, 'displayFormat', 'CENTERED APP');
+  await dial('mode').press('ArrowRight');
+  await ndAttribute(page, 'displayFormat', 'CENTERED VOR');
+  assert.equal(await layer(page, 'radio-guidance').locator('circle').count(), 5);
+  await dial('ctr').tap();
+  await ndAttribute(page, 'displayFormat', 'EXPANDED VOR');
+  await dial('mode').press('ArrowRight');
+  await dial('ctr').tap();
+  await ndAttribute(page, 'displayFormat', 'CENTERED MAP');
+  await dial('mode').press('End');
+  await ndAttribute(page, 'displayFormat', 'PLAN');
+  assert.equal(await dial('ctr').isDisabled(), true);
+  assert.equal(await layer(page, 'bearing-pointers').count(), 0);
+  assert.equal(await instrument(page).locator('[data-wind-arrow]').count(), 0);
+
+  for (const value of [5, 10, 20, 40, 80, 160, 320, 640]) await range(page, value);
+  await dial('WXR').tap();
+  await page.waitForFunction(() => document.querySelector('#nd-svg').textContent.includes('WXR INHIBIT'));
+  for (const name of ['STA', 'WPT', 'ARPT', 'DATA', 'TERR', 'TFC', 'MTRS', 'FPV']) {
+    await dial(name).tap();
+    assert.equal(await dial(name).getAttribute('aria-pressed'), 'true');
+  }
+
+  await dial('mins-value').press('ArrowRight');
+  assert.equal(await dial('mins-readout').textContent(), '10 FT');
+  await dial('mins-ref').press('End');
+  await dial('mins-value').press('ArrowRight');
+  await dial('RST').tap();
+  assert.equal((await persisted(page)).efis.baroBugVisible, false);
+  assert.equal((await persisted(page)).efis.radioMinimumsFt, 10);
+  await dial('baro-unit').press('End');
+  await dial('baro-value').press('ArrowLeft');
+  await dial('STD').tap();
+  assert.equal(await dial('baro-readout').textContent(), '1013 STD');
+  await dial('baro-unit').press('Home');
+  assert.equal(await dial('baro-readout').textContent(), '29.92 STD');
+  await dial('bearing-L').press('Home');
+  await dial('bearing-R').press('End');
+  assert.equal(await dial('bearing-L').getAttribute('data-position'), 'VOR');
+  assert.equal(await dial('bearing-R').getAttribute('data-position'), 'ADF');
+  await page.getByText('ND Training Configuration', { exact: true }).click();
+  await page.locator('#nav-side').selectOption('R');
+  await page.locator('#nav-adf').fill('379');
+  await page.locator('#nav-adf').press('Tab');
+  await dial('mode').press('ArrowLeft');
+  await ndAttribute(page, 'displayFormat', 'CENTERED MAP');
+  await layer(page, 'bearing-pointers').locator('[data-bearing-pointer="R"]').waitFor();
+  assert.match(await layer(page, 'bearing-pointers').textContent(), /ADF 2SF379 kHz/);
+  const after = await persisted(page);
+  assert.deepEqual(after.active, snapshot.active);
+  assert.equal(after.sim.lat, snapshot.sim.lat);
+  assert.equal(after.sim.lon, snapshot.sim.lon);
+});
+
+test('NAV-001 frequency controls, shared NAV STATUS, panel BITE, power and isolated dual NAV settings work offline', { timeout: 75000 }, async t => {
+  const { page, context } = await start(t, { offline: true });
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  await otherScreen(page, 'nd');
+  const active = () => page.locator('#nav-active').textContent();
+  const standby = () => page.locator('#nav-standby').textContent();
+  assert.equal(await active(), '113.00');
+  assert.equal(await standby(), '110.30');
+  await page.locator('#nav-outer').press('ArrowRight');
+  await page.locator('#nav-inner').press('ArrowRight');
+  assert.equal(await active(), '113.00');
+  assert.equal(await standby(), '111.35');
+  await page.locator('#nav-tfr').tap();
+  assert.equal(await active(), '111.35');
+  assert.equal(await standby(), '113.00');
+  await page.locator('#efis-mode').press('Home');
+  await ndAttribute(page, 'mode', 'APP');
+  await page.locator('#nav-test').tap();
+  await instrument(page).locator('[data-radio-test="ILS"][data-signal="FAIL"]').waitFor();
+  assert.match(await layer(page, 'radio-guidance').textContent(), /LOC FAILG\/S FAIL/);
+  await page.getByText('ND Training Configuration', { exact: true }).click();
+  await page.locator('#nav-dim-test').tap();
+  assert.equal(await active(), '188.88');
+  assert.equal((await persisted(page)).navRadio.L.activeKHz, 111350);
+  await page.locator('#nav-dim-test').tap();
+  await page.locator('#nav-side').selectOption('R');
+  assert.equal(await active(), '114.00');
+  await page.locator('#nav-tfr').tap();
+  assert.equal(await active(), '115.80');
+  await page.locator('#nav-side').selectOption('L');
+  assert.equal(await active(), '111.35');
+  await otherScreen(page, 'mcdu');
+  await tap(page, 'PROG');
+  await lsk(page, '6R');
+  await text(page, 'NAV STATUS');
+  assert.match(await display(page), /M\s*111\.35/);
+  assert.match(await display(page), /M\s*115\.80/);
+  await page.getByText('Independent Fault Injection', { exact: true }).click();
+  await page.locator('#fault-navPanelL').check();
+  await otherScreen(page, 'nd');
+  assert.equal(await active(), 'FAIL');
+  assert.equal(await standby(), 'FAIL');
+  await otherScreen(page, 'mcdu');
+  await page.locator('#fault-navPanelDcL').check();
+  await otherScreen(page, 'nd');
+  assert.equal(await active(), '');
+  assert.equal(await standby(), '');
+  await otherScreen(page, 'mcdu');
+  await page.locator('#fault-navPanelL').uncheck();
+  await page.locator('#fault-navPanelDcL').uncheck();
+  await otherScreen(page, 'nd');
+  assert.equal(await active(), '111.35');
+  await context.setOffline(true);
+  await page.reload();
+  await activeScreen(page, 'mcdu');
+  await otherScreen(page, 'nd');
+  await ndAttribute(page, 'mode', 'APP');
+  assert.equal(await active(), '111.35');
+  assert.equal(await standby(), '113.00');
+  await page.locator('#nav-tfr').tap();
+  assert.equal(await active(), '113.00');
+  await page.locator('#efis-mode').press('ArrowRight');
+  await ndAttribute(page, 'mode', 'VOR');
+  await page.locator('#nav-test').tap();
+  await instrument(page).locator('[data-radio-test="VOR"][data-signal="FAIL"]').waitFor();
 });

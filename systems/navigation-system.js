@@ -34,9 +34,9 @@
         (first.distance + second.distance) * 0.00045, signals.pair);
     }
     const vorDme = bounded(radio.limits.vor);
-    if (signals.vor && vorDme) add('DME/VOR', 0.34 + signals.vor.distance * 0.004, [vorDme, signals.vor]);
+    if (signals.vor && signals.vor.distance <= radio.limits.vor && vorDme) add('DME/VOR', 0.34 + signals.vor.distance * 0.004, [vorDme, signals.vor]);
     const locDme = bounded(radio.limits.loc);
-    if (signals.loc && locDme) add('DME/LOC', 0.23 + signals.loc.distance * 0.004, [locDme, signals.loc]);
+    if (signals.loc && signals.loc.distance <= radio.limits.loc && locDme) add('DME/LOC', 0.23 + signals.loc.distance * 0.004, [locDme, signals.loc]);
     return candidates.find(item => item.mode === preferredMode) || candidates.reduce((best, item) => item.uncertainty < best.uncertainty ? item : best);
   }
 
@@ -62,13 +62,15 @@
           alt: position.alt + (side === 'L' ? 1 : -1) * (25 + driftNm * 12) } : null;
       adiru[side] = channel(inertial, 'ADIRU', 'ADIRU ' + side, inertial.validity ? drifted : null,
         aircraft.irsStatus, false, now, 0.42 + (drift[side] || 0) * hours);
-      const fix = satellite.validity && aircraft.gps ? { ...nav.advance(position, side === 'L' ? 35 : 215, 0.025),
+      const fix = satellite.validity && aircraft.gps ? { ...nav.advance(position, side === 'L' ? 35 : 215, tuning?.gpsBias?.[side] ? 2 : 0.025),
         alt: position.alt + (side === 'L' ? 8 : -8) } : null;
       gps[side] = channel(satellite, 'GPS', 'GPS ' + side, fix, 'OFFLINE', !!options.gps, now, 0.01);
     }
     const primary = hardware.navigationPrimary ?? hardware.source;
     const signals = radio.observe(position, catalog, components.radio, options, {
-      ...tuning, primary, enabled: components[primary].validity
+      ...tuning, receivers: { L: components.navReceiverL, R: components.navReceiverR },
+      dmes: { L: components.dmeReceiverL, R: components.dmeReceiverR },
+      adfs: { L: components.adfReceiverL, R: components.adfReceiverR }, primary, enabled: components[primary].validity
     }, now);
     const fmc = {};
     const choose = (channels, side, other) => [channels[side], channels[other]].find(item => item.valid && !item.inhibited);

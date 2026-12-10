@@ -2,85 +2,84 @@
   'use strict';
 
   const bus = root.McduNdBus;
+  const model = root.McduEfisState;
+  const rotary = root.McduRotary;
+  const get = id => document.getElementById(id);
 
-  function mount({ read, change }) {
-    const get = id => document.getElementById(id);
+  function mount({ read, change, now }) {
+    const switches = {
+      FPV: 'fpvSelected', MTRS: 'metersSelected', WXR: 'WXR', STA: 'STA', WPT: 'WPT',
+      ARPT: 'ARPT', DATA: 'DATA', POS: 'POS', TERR: 'TERR', TFC: 'TFC'
+    };
     const knobs = [
-      ['mode', bus.modes, value => value],
-      ['rangeNm', bus.ranges, value => value + ' NM']
+      ['mode', bus.modes, ['APP', 'VOR', 'MAP', 'PLN'], -130, 130],
+      ['rangeNm', bus.ranges, bus.ranges, -145, 145]
     ];
-    for (const [key, choices, label] of knobs) {
+    for (const [key, choices, labels, minimum, maximum] of knobs) {
       const control = get('efis-' + key);
-      const select = delta => {
-        const index = choices.indexOf(read()[key]);
-        const next = Math.max(0, Math.min(choices.length - 1, index + delta));
-        if (next !== index) change(key, choices[next]);
-      };
-      let start = null;
-      let turned = false;
-      control.addEventListener('pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0) return;
-        turned = false;
-        start = { id: event.pointerId, x: event.clientX, y: event.clientY };
-        control.setPointerCapture(event.pointerId);
+      rotary.engrave(get('efis-' + key + '-marks'), labels, minimum, maximum);
+      rotary.bind(control, {
+        turn: (step, tap) => {
+          const current = choices.indexOf(read()[key]);
+          const index = tap && current === choices.length - 1 ? 0 :
+            Math.max(0, Math.min(choices.length - 1, current + step));
+          change({ [key]: choices[index] });
+        },
+        end: last => change({ [key]: last ? choices.at(-1) : choices[0] })
       });
-      control.addEventListener('pointermove', event => {
-        if (start?.id !== event.pointerId) return;
-        const delta = event.clientX - start.x - (event.clientY - start.y);
-        if (Math.abs(delta) < 28) return;
-        turned = true;
-        select(Math.sign(delta));
-        start.x = event.clientX;
-        start.y = event.clientY;
-      });
-      const release = () => { start = null; };
-      control.addEventListener('pointerup', release);
-      control.addEventListener('pointercancel', () => { turned = false; release(); });
-      control.onclick = () => {
-        if (!turned) {
-          if (read()[key] === choices.at(-1)) change(key, choices[0]);
-          else select(1);
-        }
-        turned = false;
-      };
-      control.onkeydown = event => {
-        if (['ArrowRight', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'Home', 'End'].includes(event.key)) {
-          event.preventDefault();
-          if (event.key === 'Home' || event.key === 'End') change(key, event.key === 'Home' ? choices[0] : choices.at(-1));
-          else select(['ArrowRight', 'ArrowUp'].includes(event.key) ? 1 : -1);
-        }
-      };
-      control.addEventListener('wheel', event => {
-        if (document.activeElement !== control) return;
-        event.preventDefault();
-        select(Math.sign(event.deltaY));
-      }, { passive: false });
-      control.label = label;
     }
-    const flags = ['STA', 'WPT', 'ARPT', 'DATA', 'WXR', 'TERR', 'TFC'];
-    for (const key of flags) get('efis-' + key).onclick = () => change(key, !read()[key]);
-    for (const side of ['L', 'R']) get('efis-bearing-' + side).onchange = event => change('bearing' + side, event.target.value);
-    get('efis-ctr').onclick = () => change('mapFormat', read().mapFormat === 'CENTERED' ? 'EXPANDED' : 'CENTERED');
-    get('nd-brightness').oninput = event => change('brightness', event.target.valueAsNumber);
+    for (const [id, key] of Object.entries(switches)) get('efis-' + id).onclick = () => change({ [key]: !read()[key] });
+    for (const side of ['L', 'R']) {
+      const toggle = get('efis-bearing-' + side);
+      const choices = ['VOR', 'OFF', 'ADF'];
+      rotary.bind(toggle, {
+        turn: (step, tapped) => {
+          const index = choices.indexOf(read()['bearing' + side]);
+          const next = tapped && index === 2 ? 0 : Math.min(2, Math.max(0, index + step));
+          change({ ['bearing' + side]: choices[next] });
+        },
+        end: last => change({ ['bearing' + side]: choices[last ? 2 : 0] })
+      });
+    }
+    for (const [id, key, first, last] of [['mins-ref', 'minimumsReference', 'RADIO', 'BARO'], ['baro-unit', 'baroUnit', 'IN', 'HPA']]) {
+      rotary.bind(get('efis-' + id), { turn: () => change({ [key]: read()[key] === first ? last : first }),
+        end: end => change({ [key]: end ? last : first }) });
+    }
+    rotary.bind(get('efis-mins-value'), { turn: steps => change(model.adjustMinimum(read(), steps)) });
+    rotary.bind(get('efis-baro-value'), { turn: steps => change(model.adjustPressure(read(), steps)) });
+    get('efis-RST').onclick = () => change(model.resetMinimum(read(), now()));
+    get('efis-STD').onclick = () => change({ standardSelected: !read().standardSelected });
+    get('efis-ctr').onclick = () => {
+      if (read().mode !== 'PLAN') change({ mapFormat: read().mapFormat === 'CENTERED' ? 'EXPANDED' : 'CENTERED' });
+    };
 
     function sync() {
       const state = read();
-      for (const [key, choices] of knobs) {
+      for (const [key, choices, labels, minimum, maximum] of knobs) {
         const element = get('efis-' + key);
         const index = choices.indexOf(state[key]);
-        const description = element.label(state[key]);
-        element.textContent = description;
         element.setAttribute('aria-valuenow', String(index + 1));
         element.setAttribute('aria-valuemax', String(choices.length));
-        element.setAttribute('aria-valuetext', description);
-        element.style.setProperty('--knob-angle', (-115 + 230 * index / (choices.length - 1)) + 'deg');
+        rotary.position(element, labels[index], minimum + (maximum - minimum) * index / (choices.length - 1));
       }
-      for (const key of flags) get('efis-' + key).setAttribute('aria-pressed', String(state[key]));
-      for (const side of ['L', 'R']) get('efis-bearing-' + side).value = state['bearing' + side];
-      get('efis-ctr').disabled = state.mode !== 'MAP';
-      get('efis-ctr').setAttribute('aria-pressed', String(state.mapFormat === 'CENTERED' && state.mode === 'MAP'));
-      get('nd-brightness').value = state.brightness;
-      get('nd-svg').style.opacity = state.brightness / 100;
+      for (const [id, key] of Object.entries(switches)) get('efis-' + id).setAttribute('aria-pressed', String(state[key]));
+      for (const side of ['L', 'R']) {
+        const toggle = get('efis-bearing-' + side);
+        toggle.dataset.position = state['bearing' + side];
+        toggle.setAttribute('aria-valuenow', ['VOR', 'OFF', 'ADF'].indexOf(state['bearing' + side]) + 1);
+        toggle.setAttribute('aria-valuetext', state['bearing' + side]);
+      }
+      get('efis-ctr').disabled = state.mode === 'PLAN';
+      get('efis-ctr').setAttribute('aria-pressed', String(state.mapFormat === 'CENTERED' && state.mode !== 'PLAN'));
+      get('efis-STD').setAttribute('aria-pressed', String(state.standardSelected));
+      const minimum = state[model.minimumsKey(state)];
+      get('efis-mins-readout').textContent = minimum === null ? '– – –' : minimum + ' FT';
+      get('efis-baro-readout').textContent = model.readout(state) + (state.standardSelected ? ' STD' : ' ' + state.baroUnit);
+      rotary.position(get('efis-mins-ref'), state.minimumsReference, state.minimumsReference === 'RADIO' ? -52 : 52);
+      rotary.position(get('efis-baro-unit'), state.baroUnit, state.baroUnit === 'IN' ? -52 : 52);
+      rotary.position(get('efis-mins-value'), minimum ?? 'unset', (minimum ?? 0) * 1.3);
+      rotary.position(get('efis-baro-value'), model.readout(state), (state.baroCorrectionHpa - 1013.25) * 8);
+      get('efis-hardware').dataset.backlight = state.backlight;
     }
 
     return { sync };

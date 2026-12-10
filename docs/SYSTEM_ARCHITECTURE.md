@@ -46,3 +46,11 @@ systems/acars.jsは共通ローカルACARS、core/message-manager.jsは優先順
 既存の単一シミュレーションループとFMC SnapshotをCDUとNDで共用する。systems/nd-bus.jsがCDS向けソフトウェアバス、systems/efis-control.jsがEFIS、display/nd/projection.jsが測地投影と空間索引、display/nd/nd-renderer.jsがSVGレイヤーと描画を担当する。ui/screen-navigator.jsはページ再生成を伴わないスライド切替を担当する。
 
 PLANのレビューはルート改訂に関連付けた別インデックスで管理する。ACT、MOD、未アクティブ経路を別レイヤーへ渡す。ETA／DTG、HOLD、FIX、Offset、垂直プロファイルは共通エンジンの出力を描画し、既存CDUやガイダンスに双方向の副作用を持ち込まない。[ND統合仕様](ND_INTEGRATION_SPEC.md)
+
+## No.8 — ND-002／EFIS-001／NAV-001（SIMULATED）
+
+`ui/controls/rotary-selector.js` がダイヤルのポインターとキーボードを処理する。EFIS操作は `systems/efis-control.js` から `systems/efis-state.js` と共通CDS設定に渡す。輝度は個別の `ui/panels/brightness-control.js` と保存設定で管理する。
+
+`ui/panels/nav-control-panel.js` から `systems/nav-radio.js` の左右別kHz記録へ入力する。TFR後の選局は `systems/radio.js` が公開DBと照合し、`systems/navigation-system.js` の受信機とFMC Snapshotに渡る。左右の28V供給、パネル、受信機、DMEは `systems/hardware.js` の独立した状態を使う。BITEとMaster Dim/Testは共通時計の経過で表示状態を変更する。NAV STATUSとNDは共通Snapshotを使い、EFIS表示選択とNAV受信設定は独立する。
+
+`systems/nd-bus.js` は地図データと無線偏差を分ける。`display/nd/symbology.js` が表示境界とPOS記号の重なりを判定し、既存のNDレンダラーと空間索引が描画する。元データと単一時計はMCDUと共有する。 [ND-002](ND-002.md) · [EFIS-001](EFIS-001.md) · [NAV-001](NAV-001.md)

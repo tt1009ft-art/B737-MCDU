@@ -1,10 +1,10 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const cacheName = cachePrefix + '4.7.0';
+const cacheName = cachePrefix + '4.8.0';
 const files = [
   './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
   './navigation.js', './flight.js', './navigation-pages.js', './terminal-pages.js', './aircraft-panel.js',
-  './data/nav-data.js', './data/enroute-data.js', './data/approach-data.js', './data/terminal-data.js', './data/world-land.js',
+  './data/nav-data.js', './data/enroute-data.js', './data/approach-data.js', './data/radio-details.js', './data/terminal-data.js', './data/world-land.js',
   './systems/clock.js', './systems/hardware.js', './systems/fault-injection.js', './systems/maintenance.js', './systems/radio.js',
   './systems/navigation-system.js', './systems/nav-database.js', './systems/flight-plan.js',
   './systems/performance.js', './systems/guidance.js', './systems/interfaces.js',
@@ -23,8 +23,9 @@ const files = [
   './display/pages/navigation-monitor.js', './systems/navigation-controls.js',
   './performance/approach.js', './navigation/reference-data.js', './navigation/fix-reference.js',
   './guidance/holding-guidance.js', './core/message-manager.js', './core/flight-completion.js',
-  './display/pages/arrival-reference.js', './systems/nd-bus.js', './systems/efis-control.js',
-  './display/nd/projection.js', './display/nd/nd-renderer.js', './display/nd/nd.css', './ui/screen-navigator.js'
+  './display/pages/arrival-reference.js', './systems/nd-bus.js', './systems/efis-control.js', './systems/efis-state.js', './systems/nav-radio.js',
+  './display/nd/projection.js', './display/nd/nd-renderer.js', './display/nd/nd.css', './display/nd/symbology.js', './ui/screen-navigator.js', './ui/controls/rotary-selector.js',
+  './ui/panels/nav-control-panel.js', './ui/panels/brightness-control.js'
 ];
 const urls = files.map(path => new URL(path, scope).href);
 const homeUrl = new URL(scope);

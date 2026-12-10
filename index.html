@@ -398,42 +398,107 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="nd-bezel" data-swipe-surface>
       <svg id="nd-svg" viewBox="0 0 600 600" role="img" aria-label="Navigation Display"></svg>
     </div>
-    <section class="efis-panel" aria-labelledby="efis-title" data-no-swipe>
-      <h2 id="efis-title">EFIS</h2>
-      <div class="efis-selectors">
-        <div class="efis-field"><label for="efis-bearing-L">VOR/ADF 1</label>
-          <select id="efis-bearing-L"><option>OFF</option><option>VOR</option><option>ADF</option></select>
-        </div>
-        <div class="efis-field"><label for="efis-mode">MODE</label>
-          <button type="button" class="efis-knob" role="slider" aria-label="EFIS mode" aria-valuemin="1" id="efis-mode">MAP</button>
-        </div>
-        <div class="efis-field"><label for="efis-rangeNm">RANGE</label>
-          <button type="button" class="efis-knob" role="slider" aria-label="EFIS range" aria-valuemin="1" id="efis-rangeNm">40 NM</button>
-        </div>
-        <div class="efis-field"><label for="efis-bearing-R">VOR/ADF 2</label>
-          <select id="efis-bearing-R"><option>OFF</option><option>VOR</option><option>ADF</option></select>
-        </div>
-      </div>
-      <div class="efis-options">
-        <button type="button" id="efis-ctr">CTR</button>
-        <button type="button" id="efis-STA">STA</button>
-        <button type="button" id="efis-WPT">WPT</button>
-        <button type="button" id="efis-ARPT">ARPT</button>
-        <button type="button" id="efis-DATA">DATA</button>
-        <button type="button" id="efis-WXR">WXR</button>
-        <button type="button" id="efis-TERR">TERR</button>
-        <button type="button" id="efis-TFC">TFC</button>
-      </div>
-      <label class="efis-brightness">ND BRT <input type="range" id="nd-brightness" min="15" max="100" value="100"></label>
-    </section>
   </div>
+  <section class="hardware-panel efis-hardware" id="efis-hardware" aria-labelledby="efis-title" data-no-swipe>
+    <header class="panel-heading"><h2 id="efis-title">EFIS</h2></header>
+    <div class="efis-top">
+      <div class="dial-unit">
+        <div class="plate-name">MINS</div>
+        <div class="ring-layout">
+          <div class="edge-text" aria-hidden="true"><span>RADIO</span><span>BARO</span></div>
+          <button type="button" class="av-knob outer-ring" id="efis-mins-ref" aria-label="Minimums reference"></button>
+          <button type="button" class="av-knob mid-ring" id="efis-mins-value" aria-label="Minimum altitude"></button>
+          <button type="button" class="av-key dial-core" id="efis-RST">RST</button>
+        </div>
+        <output class="knob-readout" id="efis-mins-readout" aria-label="Minimums"></output>
+      </div>
+      <button type="button" class="av-key efis-momentary" id="efis-FPV">FPV</button>
+      <button type="button" class="av-key efis-momentary" id="efis-MTRS">MTRS</button>
+      <div class="dial-unit">
+        <div class="plate-name">BARO</div>
+        <div class="ring-layout">
+          <div class="edge-text" aria-hidden="true"><span>IN</span><span>HPA</span></div>
+          <button type="button" class="av-knob outer-ring" id="efis-baro-unit" aria-label="Barometric unit"></button>
+          <button type="button" class="av-knob mid-ring" id="efis-baro-value" aria-label="Barometric correction"></button>
+          <button type="button" class="av-key dial-core" id="efis-STD">STD</button>
+        </div>
+        <output class="knob-readout" id="efis-baro-readout" aria-label="Barometric reading"></output>
+      </div>
+    </div>
+    <div class="efis-middle">
+      <div class="bearing-control">
+        <span aria-hidden="true">VOR 1</span>
+        <div><button type="button" class="av-toggle" id="efis-bearing-L" role="slider" aria-label="VOR or ADF 1" aria-valuemin="1" aria-valuemax="3"></button><span aria-hidden="true">OFF</span></div>
+        <span aria-hidden="true">ADF 1</span>
+      </div>
+      <div class="dial-unit">
+        <div class="plate-name">MODE</div>
+        <div class="ring-layout selector">
+          <div class="dial-marks" id="efis-mode-marks" aria-hidden="true"></div>
+          <button type="button" class="av-knob outer-ring" role="slider" aria-label="EFIS mode" aria-valuemin="1" id="efis-mode"></button>
+          <button type="button" class="av-key dial-core" id="efis-ctr">CTR</button>
+        </div>
+      </div>
+      <div class="dial-unit">
+        <div class="plate-name">RANGE</div>
+        <div class="ring-layout selector">
+          <div class="dial-marks" id="efis-rangeNm-marks" aria-hidden="true"></div>
+          <button type="button" class="av-knob outer-ring" role="slider" aria-label="EFIS range" aria-valuemin="1" id="efis-rangeNm"></button>
+          <button type="button" class="av-key dial-core" id="efis-TFC">TFC</button>
+        </div>
+      </div>
+      <div class="bearing-control">
+        <span aria-hidden="true">VOR 2</span>
+        <div><button type="button" class="av-toggle" id="efis-bearing-R" role="slider" aria-label="VOR or ADF 2" aria-valuemin="1" aria-valuemax="3"></button><span aria-hidden="true">OFF</span></div>
+        <span aria-hidden="true">ADF 2</span>
+      </div>
+    </div>
+    <div class="efis-map-keys">
+      <button type="button" class="av-key" id="efis-WXR">WXR</button>
+      <button type="button" class="av-key" id="efis-STA">STA</button>
+      <button type="button" class="av-key" id="efis-WPT">WPT</button>
+      <button type="button" class="av-key" id="efis-ARPT">ARPT</button>
+      <button type="button" class="av-key" id="efis-DATA">DATA</button>
+      <button type="button" class="av-key" id="efis-POS">POS</button>
+      <button type="button" class="av-key" id="efis-TERR">TERR</button>
+    </div>
+  </section>
+  <section class="hardware-panel nav-hardware" id="nav-hardware" aria-labelledby="nav-radio-title" data-no-swipe>
+    <header class="panel-heading"><h2 id="nav-radio-title">NAV 1</h2></header>
+    <div class="nav-frequencies">
+      <label>ACTIVE <output id="nav-active" aria-label="Active NAV frequency"></output></label>
+      <button class="av-key" type="button" id="nav-tfr" aria-label="Transfer NAV frequencies">TFR</button>
+      <label>STANDBY <output id="nav-standby" aria-label="Standby NAV frequency"></output></label>
+    </div>
+    <div class="nav-tuning">
+      <button class="av-key" type="button" id="nav-test">TEST</button>
+      <div class="nav-tune-mark" aria-hidden="true">◀ &nbsp; NAV &nbsp; ▶</div>
+      <div class="ring-layout">
+        <button type="button" class="av-knob outer-ring" id="nav-outer" aria-label="Standby NAV megahertz"></button>
+        <button type="button" class="av-knob mid-ring" id="nav-inner" aria-label="Standby NAV decimal channel"></button>
+      </div>
+    </div>
+  </section>
+  <section class="hardware-panel brightness-hardware" id="nd-brightness-panel" aria-labelledby="nd-dim-title" data-no-swipe>
+    <header class="panel-heading"><h2 id="nd-dim-title">DISPLAY BRIGHTNESS</h2></header>
+    <div class="dimmer"><span>DIM</span><button type="button" class="av-knob" id="nd-brightness" role="slider"
+      aria-label="ND brightness" aria-valuemin="15" aria-valuemax="100"></button><span>BRT</span></div>
+  </section>
   <details class="controls nd-config" data-no-swipe>
     <summary>ND Training Configuration</summary>
     <div class="flight-fields">
       <label>Default range (NM)<select id="efis-default-range"></select></label>
       <label>Training magnetic variation (°E)<input type="number" id="nd-variation" min="-180" max="180" step="any"></label>
       <label>Training turn rate (°/s)<input type="number" id="nd-turn" min="-6" max="6" step="any"></label>
+      <label>Displayed NAV panel<select id="nav-side"><option value="L">NAV 1</option><option value="R">NAV 2</option></select></label>
+      <label>ADF training frequency (kHz)<input id="nav-adf" type="number" min="190" max="1750" step="0.1"></label>
+      <label>NAV selected course (°T)<input id="nav-course" type="number" min="0" max="360"></label>
+      <label>Actual atmospheric pressure (hPa)<input id="nd-atmosphere" type="number" min="800" max="1100" step="any"></label>
+      <label><input id="efis-backlight" type="checkbox" checked> EFIS panel backlight</label>
     </div>
+    <button type="button" id="nav-auto">Restore FMC tuning for selected NAV</button>
+    <button type="button" id="nav-dim-test" aria-pressed="false">Master Dim and Test</button>
+    <p id="nd-debug"></p>
   </details>
   <div class="foot">737 NG · TRAINING ONLY · NOT FOR FLIGHT OPERATIONS, NAVIGATION OR MAINTENANCE</div>
 </section>
@@ -444,6 +509,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="systems/fault-injection.js"></script>
 <script src="systems/maintenance.js"></script>
 <script src="systems/hardware.js"></script>
+<script src="data/radio-details.js"></script>
+<script src="systems/nav-radio.js"></script>
 <script src="systems/radio.js"></script>
 <script src="systems/navigation-system.js"></script>
 <script src="systems/nav-database.js"></script>
@@ -495,9 +562,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="guidance/holding-guidance.js"></script>
 <script src="core/flight-completion.js"></script>
 <script src="display/pages/arrival-reference.js"></script>
+<script src="ui/controls/rotary-selector.js"></script>
+<script src="systems/efis-state.js"></script>
+<script src="display/nd/symbology.js"></script>
 <script src="systems/nd-bus.js"></script>
 <script src="systems/efis-control.js"></script>
 <script src="display/nd/projection.js"></script>
+<script src="ui/panels/nav-control-panel.js"></script>
+<script src="ui/panels/brightness-control.js"></script>
 <script src="display/nd/nd-renderer.js"></script>
 <script src="ui/screen-navigator.js"></script>
 <script src="app.js"></script></body></html>

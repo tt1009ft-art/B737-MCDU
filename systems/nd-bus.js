@@ -2,21 +2,21 @@
   'use strict';
 
   const nav = typeof module === 'object' ? require('../navigation') : root.McduNavigation;
+  const efis = typeof module === 'object' ? require('./efis-state') : root.McduEfisState;
+  const symbols = typeof module === 'object' ? require('../display/nd/symbology') : root.McduNdSymbols;
   const ranges = Object.freeze([5, 10, 20, 40, 80, 160, 320, 640]);
   const modes = Object.freeze(['APP', 'VOR', 'MAP', 'PLAN']);
-  const initial = (defaultRange = 40) => ({ mode: 'MAP', mapFormat: 'EXPANDED',
-    rangeNm: ranges.includes(defaultRange) ? defaultRange : 40, brightness: 100,
+  const initial = (defaultRange = 40, side = 'CAPT') => ({ ...efis.initial(side), mode: 'MAP', mapFormat: 'EXPANDED',
+    rangeNm: ranges.includes(defaultRange) ? defaultRange : 40,
     bearingL: 'OFF', bearingR: 'OFF', STA: false, WPT: false, ARPT: false, DATA: false, WXR: false, TERR: false, TFC: false });
 
   function preferences(saved) {
-    const state = initial(saved?.rangeNm);
+    const state = initial(saved?.rangeNm, saved?.side === 'FO' ? 'FO' : 'CAPT');
     if (!saved) return state;
-    for (const key of Object.keys(state)) {
-      if (typeof state[key] === 'boolean') state[key] = saved[key] === true;
-    }
+    for (const key of ['STA','WPT','ARPT','DATA','WXR','TERR','TFC','POS']) state[key] = saved[key] === true;
+    efis.restore(state, saved);
     if (modes.includes(saved.mode)) state.mode = saved.mode;
     if (saved.mapFormat === 'CENTERED') state.mapFormat = saved.mapFormat;
-    if (Number.isFinite(saved.brightness)) state.brightness = Math.min(100, Math.max(15, saved.brightness));
     for (const key of ['bearingL', 'bearingR']) {
       if (['OFF', 'VOR', 'ADF'].includes(saved[key])) state[key] = saved[key];
     }
@@ -63,16 +63,14 @@
     }
     const rangeDataValid = transport.received === config.rangeNm;
     const mapHidden = mapDataStatus !== 'VALID' || !rangeDataValid;
-    const verticalDeviationFt = system.vertical.profile.verticalDeviationFt;
-    const verticalDeviationStatus = faults.vertical ? 'INVALID' :
-      mapDataStatus === 'VALID' && system.vertical.profile.valid && Number.isFinite(verticalDeviationFt) ? 'VALID' : 'NCD';
+    const vertical = symbols.vertical(system.vertical, system.onGround, faults.vertical, mapDataStatus === 'VALID');
     const performance = system.monitoring.performance;
     const alerts = [];
     if (Number.isFinite(performance.lateralAnpNm) && Number.isFinite(performance.lateralRnpNm) &&
         performance.lateralAnpNm > performance.lateralRnpNm) alerts.push('UNABLE REQD NAV PERF - RNP');
     if (transport.rangePending && !rangeDataValid) alerts.push('MAP RANGE DISAGREE');
     if (mapDataStatus !== 'VALID') alerts.push('MAP');
-    if (verticalDeviationStatus !== 'VALID') alerts.push('VTK');
+    if (vertical.flag) alerts.push('VTK');
 
     const planMode = config.mode === 'PLAN';
     const variation = !planMode && Number.isFinite(route.variationDeg) ? route.variationDeg : null;
@@ -84,8 +82,10 @@
     return {
       ...config, sourceFmc: source, navigationMode: channel?.mode, power: hasPower,
       mapDataStatus, rangeDataValid, requestedRangeNm: config.rangeNm, receivedMapRangeNm: transport.received,
-      mapDataValid: mapDataStatus === 'VALID', mapHidden, overlayModes, verticalDeviationStatus, verticalDeviationFt,
-      verticalDeviationValid: verticalDeviationStatus === 'VALID', alerts,
+      mapDataValid: mapDataStatus === 'VALID', mapHidden, overlayModes,
+      displayFormat: planMode ? 'PLAN' : config.mapFormat + ' ' + config.mode,
+      verticalDeviationStatus: vertical.status, verticalDeviationFt: vertical.ft,
+      verticalDeviationValid: vertical.draw, alerts, weatherAllowed: efis.weatherAllowed(config),
       lateralAnpNm: performance.lateralAnpNm, lateralRnpNm: performance.lateralRnpNm,
       northReference: variation === null ? 'TRUE' : 'MAG', variationDeg: variation,
       orientationTrue: planMode ? 0 : track, orientationDisplay: planMode ? 0 : convert(track),
@@ -93,11 +93,12 @@
       centeredWaypointId: reviewFix ? legId(route.reviewKey.split('|').slice(0, 2).join('/'), index) : null, centeredWaypoint: reviewFix?.name ?? null,
       headingTrue: heading, headingMagnetic: variation === null ? null : convert(heading), headingDisplay: convert(heading),
       trackTrue: track, trackMagnetic: variation === null ? null : convert(track),
-      groundSpeedKt: speed, tasKt: system.monitoring.air.tasKt, wind: planMode ? null : system.monitoring.air.wind,
+      groundSpeedKt: speed, tasKt: system.monitoring.air.tasKt, wind: system.monitoring.air.wind,
       activePrediction: system.monitoring.summary.to, selectedHeadingTrue: route.selectedHeadingTrue,
       turnRateDegPerSec: route.turnRateDegPerSec, utc: system.now, ...route.layers,
       positionValid: !!position, activeIndex: route.activeIndex, routeRevision: route.revision,
-      receipts: system.snapshot.signals.receivers
+      receipts: system.snapshot.signals.receivers, adf: system.snapshot.signals.adf, channels: system.snapshot.channels,
+      radioInstrument: route.radioInstrument, radioTest: route.radioTest
     };
   }
 

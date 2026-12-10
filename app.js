@@ -14,7 +14,7 @@
   const messageManager = window.McduMessages;
   const fmcData = window.McduFmcDatabase.build({
     world: navigationData, terminal: terminalData, enroute: window.MCDU_ENROUTE_DATA,
-    approach: window.MCDU_APPROACH_DATA, buildDatabase: window.McduDatabase.build, buildRadio: window.McduRadio.catalog,
+    approach: window.MCDU_APPROACH_DATA, buildDatabase: window.McduDatabase.build, buildRadio: window.McduRadio.catalog, radioDetails: window.MCDU_RADIO_DETAILS,
     lookup: (name, airportOnly) => referenceData.point(db.navLayers, name, airportOnly)
   });
   let { database, radio } = fmcData.load('world');
@@ -44,6 +44,11 @@
   const rtaEngine = window.McduRta;
   const storageKey = 'mcdu-v3';
   const ndBus = window.McduNdBus;
+  const navRadio = window.McduNavRadio;
+  const efisModel = window.McduEfisState;
+  let radioRuntime = navRadio.runtime();
+  let navPanel;
+  let brightnessPanel;
   let ndReview = ndBus.review();
   let ndTransport = ndBus.transport();
   let screenNavigator;
@@ -79,7 +84,8 @@
       offsetDraft: null, offsetActive: null, verticalPlan: verticalPerf.initial(), verticalAircraft: verticalNav.aircraftInputs(),
       mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC', approach: approachModel.initial(),
       navLayers: referenceData.initial(), holding: holding.initial(), fixInfo: [fixReference.initial(), fixReference.initial()],
-      nextFixId: 1, efis: ndBus.initial()
+      nextFixId: 1, efis: ndBus.initial(), ndLight: { brightness: 100 },
+      navRadio: window.McduNavRadio.initial()
     };
   }
 
@@ -87,14 +93,18 @@
   let hadVerticalPlan = false;
   let hadFixInfo = false;
   let hadStoredEfis = false;
+  let storedNdLight;
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
     hadVerticalPlan = !!stored?.verticalPlan;
     hadFixInfo = !!stored?.fixInfo;
     hadStoredEfis = !!stored?.efis;
+    storedNdLight = stored?.ndLight?.brightness ?? stored?.efis?.brightness;
     if (stored) db = { ...db, ...stored, sim: { ...db.sim, ...stored.sim },
       drift: { ...db.drift, ...stored.drift }, draft: null, pending: {} };
   } catch {}
+  if (Number.isFinite(storedNdLight)) db.ndLight.brightness = Math.max(15, Math.min(100, storedNdLight));
+  db.navRadio = navRadio.preferences(db.navRadio);
   db.efis = ndBus.preferences(hadStoredEfis ? db.efis : { rangeNm: db.settings.ndDefaultRange });
   db.perf = perfState.migrate(db.perf);
   db.perfAcars = { ...acars.initial(), ...db.perfAcars };
@@ -170,6 +180,9 @@
       aircraft, hardware: state, catalog: radio, options: db.options, drift: db.drift,
       hours: db.sim.irs ? Math.max(0, now - (db.sim.irs.driftAt ?? db.sim.irs.ready)) / 3600000 : 0,
       corrections: db.corrections, now, tuning: { manual: db.navReview.manualRadio,
+        frequencies: Object.fromEntries(navRadio.sides.map(side => [side, db.navRadio[side].manual ? db.navRadio[side].activeKHz : null])),
+        adfKHz: db.settings.adfKHz,
+        gpsBias: { L: failed('gpsBiasL'), R: failed('gpsBiasR') },
         ils: db.active?.arrRwy && /\bILS\b/.test(db.active?.app || '') ? {
           airportRef: database.find(db.active.dest, aircraft.position, true)?.airportRef, runway: db.active.arrRwy
         } : null }
@@ -297,7 +310,7 @@
         flowKgHour: 2200 }),
       bestSpeedKt: ident.modelVisible(failed) ? holding.bestSpeed(performance.grossWeightKg, snapshot.position.alt,
         db.navReview.air.satC ?? perfEnv.fqis.oatC, db.aircraftInputs.actualFlaps) : null };
-    return { now, hardware: state, snapshot, resolved, modifiedRoute: db.draft ? modifiedRoute : null,
+    return { now, onGround: aircraft.onGround, hardware: state, snapshot, resolved, modifiedRoute: db.draft ? modifiedRoute : null,
       inactiveRoute: !db.active && !db.draft ? path : null, progress, guidance, performance, fmcClock, approach, fixContext, holdingData,
       holdingStatus: holding.status(db.holding, db.pending.hold, Object.hasOwn(db.pending, 'holdExit')),
       anp: snapshot.uncertainty, rnp: monitoring.performance.lateralRnpNm, completion, perfEnv, vertical, monitoring, offsetStatus,
@@ -338,6 +351,7 @@
       ? [...db.navLayers.temporary, ...db.navLayers.supplemental] : db.navLayers.temporary;
     return {
       activeRoute: system.resolved, modRoute: system.modifiedRoute, inactiveRoute: system.inactiveRoute, catalog: database.catalog,
+      radioDetails: window.MCDU_RADIO_DETAILS,
       extraPoints: extras.map(point => ({ ...point, kind: { AIRPORT: 'ARPT', NAVAID: 'STA', WAYPOINT: 'WPT' }[point.type] })),
       profile: guidance.profilePoints, legTimes: monitoring.summary.legTimes, fixes: guidance.fixOverlays,
       holdPath: guidance.holdGeometry, holdStatus: system.holdingStatus,
@@ -352,13 +366,24 @@
     if (!ndRenderer) return;
     const review = planReview(system);
     const visible = screenNavigator.active() === 'nd';
+    const onside = db.efis.side === 'FO' ? 'R' : 'L';
+    const receiver = system.snapshot.signals.receivers[onside];
+    const mode = db.efis.mode === 'APP' ? 'ILS' : 'VOR';
+    const type = mode === 'ILS' ? 'LOC' : mode;
+    const radioInstrument = receiver?.type === type ?
+      navRadio.instruments(receiver, system.snapshot.position, db.navRadio[onside].courseDeg) : { state: 'NCD' };
+    const activeTest = navRadio.testAt(radioRuntime.tests[onside], system.now);
+    const radioTest = system.hardware.components['navPanel' + onside].validity && activeTest?.type === mode ? activeTest : null;
     const frame = ndBus.read(ndTransport, db.efis, system, {
       active: system.resolved, reviewRoute: review.route, reviewKey: review.key, reviewActiveIndex: review.activeIndex,
       review: ndReview, revision: db.routeRevision, activeIndex: db.sim.sequence, databaseValid: !!activeBank(),
-      variationDeg: db.settings.ndVariation, selectedHeadingTrue: db.mcp.selectedHeadingTrue,
+      variationDeg: db.settings.ndVariation, radioInstrument, radioTest, selectedHeadingTrue: db.mcp.selectedHeadingTrue,
       turnRateDegPerSec: db.verticalAircraft.turnRateDegPerSec ?? 0, layers: visible ? ndFrame(system, review) : {}
     }, { mapInvalid: failed('ndMap'), mapNcd: failed('ndMapNcd'), range: failed('ndRange'), vertical: failed('ndVertical') }, acknowledge);
-    if (visible) ndRenderer.publish(frame);
+    if (visible) {
+      ndRenderer.publish(frame);
+      updateNavPanel(system, frame);
+    }
   }
 
   function mountNd() {
@@ -368,14 +393,60 @@
       if (screen === 'mcdu') draw(false);
       else publishNd(readSystem());
     } });
-    const change = (key, value) => {
-      if (key === 'mode' && db.efis.mode !== value) ndReview = ndBus.review();
-      db.efis[key] = value;
+    const change = next => {
+      if (next.mode && db.efis.mode !== next.mode) ndReview = ndBus.review();
+      Object.assign(db.efis, next);
       efisControls.sync();
       save();
       publishNd(readSystem());
     };
-    efisControls = window.McduEfis.mount({ read: () => db.efis, change });
+    efisControls = window.McduEfis.mount({ read: () => db.efis, change, now: simTime });
+    brightnessPanel = window.McduBrightnessPanel.mount({
+      read: () => db.ndLight.brightness,
+      change: value => {
+        db.ndLight.brightness = value;
+        brightnessPanel.sync();
+        save();
+      }
+    });
+    navPanel = window.McduNavPanel.mount({
+      turn: (ring, steps) => operateNav((record, panel) => navRadio.tuneStandby(record, ring, steps, panel)),
+      transfer: () => operateNav((record, panel, side) => {
+        if (!navRadio.transfer(record, panel)) return false;
+        radioRuntime.tests[side] = null;
+        return true;
+      }),
+      test: () => operateNav((record, panel, side) => {
+        const receiver = readAircraft().signals.receivers[side];
+        return navRadio.startTest(radioRuntime, side, record, panel, simTime(), receiver);
+      })
+    });
+    $('nav-side').onchange = event => {
+      db.settings.navPanelSide = event.target.value;
+      syncNdInputs();
+      draw();
+    };
+    $('nav-course').onchange = ({ target }) => {
+      if (!target.checkValidity()) { target.reportValidity(); return; }
+      db.navRadio[navSide()].courseDeg = target.value ? navigation.normalizeHeading(target.valueAsNumber) : null;
+      draw();
+    };
+    $('nav-adf').onchange = ({ target }) => {
+      if (!target.checkValidity()) { target.reportValidity(); return; }
+      db.settings.adfKHz = { ...db.settings.adfKHz, [navSide()]: target.value ? target.valueAsNumber : null };
+      draw();
+    };
+    $('nav-auto').onclick = () => operateNav((record, panel, side) => {
+      record.manual = false;
+      db.navReview.manualRadio[side] = '';
+      return true;
+    });
+    $('nav-dim-test').onclick = () => {
+      radioRuntime.dimAt = radioRuntime.dimAt === null ? simTime() : null;
+      draw(false);
+    };
+    $('efis-backlight').onchange = event => change({ backlight: event.target.checked });
+
     for (const range of ndBus.ranges) {
       const option = document.createElement('option');
       option.value = range;
@@ -385,10 +456,11 @@
     $('efis-default-range').onchange = event => {
       const range = Number(event.target.value);
       db.settings.ndDefaultRange = range;
-      change('rangeNm', range);
+      change({ rangeNm: range });
     };
     for (const [id, store, key] of [['nd-variation', () => db.settings, 'ndVariation'],
-      ['nd-turn', () => db.verticalAircraft, 'turnRateDegPerSec']]) {
+      ['nd-turn', () => db.verticalAircraft, 'turnRateDegPerSec'],
+      ['nd-atmosphere', () => db.verticalAircraft, 'pressureHpa']]) {
       $(id).onchange = ({ target }) => {
         if (!target.checkValidity()) {
           target.reportValidity();
@@ -406,7 +478,40 @@
     $('efis-default-range').value = db.settings.ndDefaultRange ?? 40;
     $('nd-variation').value = db.settings.ndVariation ?? '';
     $('nd-turn').value = db.verticalAircraft.turnRateDegPerSec ?? '';
+    $('nd-atmosphere').value = db.verticalAircraft.pressureHpa ?? '';
+    $('nav-side').value = navSide();
+    $('nav-course').value = db.navRadio[navSide()].courseDeg ?? '';
+    $('nav-adf').value = db.settings.adfKHz?.[navSide()] ?? '';
+    $('efis-backlight').checked = db.efis.backlight;
     efisControls?.sync();
+    brightnessPanel?.sync();
+  }
+
+  function navSide() {
+    return db.settings.navPanelSide === 'R' ? 'R' : 'L';
+  }
+
+  function operateNav(action) {
+    const side = navSide();
+    const panel = physical().components['navPanel' + side];
+    if (action(db.navRadio[side], panel, side)) draw();
+  }
+
+  function updateNavPanel(system, frame) {
+    const side = navSide();
+    const panel = system.hardware.components['navPanel' + side];
+    if (!panel.power || panel.failure) radioRuntime.tests[side] = null;
+    const test = navRadio.testAt(radioRuntime.tests[side], system.now);
+    navPanel?.render({ side, record: db.navRadio[side], panel, now: system.now, test, dimAt: radioRuntime.dimAt });
+    $('nav-dim-test').setAttribute('aria-pressed', String(radioRuntime.dimAt !== null));
+    const pfd = efisModel.displayState(db.efis, { actualAltitudeFt: system.snapshot.position.alt,
+      selectedAltitudeFt: db.mcp.altitudeFt, actualPressureHpa: db.verticalAircraft.pressureHpa });
+    $('nd-debug').textContent = [frame.displayFormat, frame.navigationMode, test ?
+      test.type + ' TEST ' + test.state + (test.dme ? ' · DME ' + test.dme : '') : null,
+      pfd.fpv ? 'FPV / HEADING SCALE REQUESTED' : null,
+      pfd.altitudeMeters !== null ? pfd.altitudeMeters + ' m · MCP ' + (pfd.selectedAltitudeMeters ?? '—') : null,
+      pfd.correctedAltitudeFt === null ? null : 'CORRECTED ALT (SIM) ' + Math.round(pfd.correctedAltitudeFt) + ' FT'
+    ].filter(Boolean).join(' · ');
   }
 
   function pageRows(system) {
@@ -1297,6 +1402,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         const stations = parsed?.type ? radio[parsed.type] : [...radio.vor, ...radio.loc];
         if (value && (!parsed || !stations.some(station => station.id === parsed.identifier))) return 'NAVAID NOT IN DATABASE (SIM)';
         db.navReview.manualRadio[side] = value;
+        db.navRadio[side].manual = false;
         draw();
         return value ? side + ' RADIO MANUAL (SIM)' : side + ' RADIO AUTO (SIM)';
       },
@@ -1668,6 +1774,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function off() {
+    radioRuntime = navRadio.runtime();
     accountFuel();
     clearTimeout(bootTimer);
     stopBite();
@@ -1778,6 +1885,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   $('reset').onclick = () => {
     db = initialState();
+    radioRuntime = navRadio.runtime();
     ndReview = ndBus.review();
     ndTransport = ndBus.transport();
     syncNdInputs();

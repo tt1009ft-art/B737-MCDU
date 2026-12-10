@@ -74,13 +74,18 @@
   const latCell = lat => Math.min(35, Math.max(0, Math.floor((lat + 90) / cellDeg)));
   const lonCell = lon => Math.floor(nav.normalizeHeading(lon + 180) / cellDeg);
 
-  function makeIndex(catalog) {
+  const stationKey = (name, lat, lon, type) => [name, lat, lon, type].join('/');
+
+  function makeIndex(catalog, details) {
+    const usage = new Map((details?.stations ?? []).map(([name, lat, lon, type, value]) =>
+      [stationKey(name, lat, lon, type), value]));
     const groups = { ARPT: catalog.airports, STA: catalog.navaids, WPT: catalog.waypoints };
     return Object.fromEntries(Object.entries(groups).map(([kind, rows]) => {
       const cells = new Map();
-      for (const [name, lat, lon, , icao] of rows) {
+      for (const [name, lat, lon, type, icao] of rows) {
         const point = { name: kind === 'ARPT' && icao || name, lat, lon, kind };
         if (!pointValid(point)) continue;
+        if (kind === 'STA') Object.assign(point, { type, usage: usage.get(stationKey(name, lat, lon, type)) });
         const key = latCell(lat) * 72 + lonCell(lon);
         if (!cells.has(key)) cells.set(key, []);
         cells.get(key).push(point);
@@ -89,7 +94,7 @@
     }));
   }
 
-  function query(index, kind, origin, range, excluded = new Set(), extra = []) {
+  function query(index, kind, origin, range, excluded = new Set(), extra = [], filter = () => true) {
     if (!pointValid(origin) || !(range > 0)) return [];
     const cells = index[kind];
     const span = range / 59;
@@ -101,7 +106,7 @@
     const column = lonCell(origin.lon);
     const best = [];
     const insert = point => {
-      if (!pointValid(point) || excluded.has(pointKey(point))) return;
+      if (!pointValid(point) || excluded.has(pointKey(point)) || !filter(point)) return;
       const { distance } = nav.course(origin, point);
       if (distance > range || best.length >= pointsPerOption && distance >= best.at(-1).distance) return;
       let place = best.findIndex(other => other.distance > distance);

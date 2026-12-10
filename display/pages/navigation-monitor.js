@@ -108,6 +108,8 @@
         if (!data || !data.tuned) return T('VOR / ILS ' + side, '');
         return data.valid ? showParts('VOR / ILS ' + side, [
           { text: (data.identifier || '') + ' ' }, { text: data.tunedBy, small: true }, { text: frequency(data.frequencyMHz) }
+        ]) : data.tunedBy === 'M' && !data.station ? showParts('VOR / ILS ' + side, [
+          { text: data.ssm + ' ' }, { text: 'M', small: true }, { text: frequency(data.frequencyMHz) }
         ]) : T('VOR / ILS ' + side, 'FAIL');
       };
       const dme = (number, sensor) => {

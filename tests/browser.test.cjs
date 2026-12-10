@@ -432,7 +432,12 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   const root = path.resolve(__dirname, '..');
   const worker = await fs.readFile(path.join(root, 'sw.js'), 'utf8');
   let release = 'before';
+  let disconnected = false;
   const server = http.createServer(async (req, res) => {
+    if (disconnected) {
+      res.destroy();
+      return;
+    }
     const pathname = new URL(req.url, 'http://localhost').pathname;
     try {
       if (pathname === '/probe') {
@@ -450,7 +455,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       if (file === 'sw.js') {
-        res.end(release === 'before' ? worker.replace('4.7.0', '4.6.0') : worker);
+        res.end(release === 'before' ? worker.replace('4.8.0', '4.7.0') : worker);
       } else {
         const contents = await fs.readFile(filename);
         if (file === 'index.html') {
@@ -495,16 +500,28 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   // the simulator tab closes. The same browser context retains the cache and user data.
   const observer = await context.newPage();
   await observer.goto(origin + '/probe');
+  await observer.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration(new URL('/simulator/', location.href));
+    window.fixturePreviousWorker = registration.active;
+  });
   await page.close();
   await observer.waitForFunction(async () => {
     const registration = await navigator.serviceWorker.getRegistration(new URL('/simulator/', location.href));
-    if (registration?.active?.state !== 'activated' || registration.waiting) return false;
+    if (registration?.active?.state !== 'activated' || registration.waiting ||
+        window.fixturePreviousWorker.state !== 'redundant' || registration.active === window.fixturePreviousWorker) return false;
     const names = await caches.keys();
-    return names.some(name => name.endsWith(':4.6.0')) && !names.some(name => name.endsWith(':4.5.0'));
+    const current = names.find(name => name.endsWith(':4.8.0'));
+    if (!current || names.some(name => name.endsWith(':4.7.0'))) return false;
+    const cache = await caches.open(current);
+    const html = await cache.match(new URL('index.html', registration.scope));
+    const script = await cache.match(new URL('app.js', registration.scope));
+    return (await html?.text())?.includes('data-release="after"') &&
+      (await script?.text())?.startsWith('window.fixtureAppRelease = "after"');
   });
+  disconnected = true;
   const updated = await context.newPage();
-  await context.setOffline(true);
-  await updated.goto(origin + '/simulator/');
+  // A fresh launch URL also exercises the worker's scope-to-index mapping without reusing the prior document.
+  await updated.goto(origin + '/simulator/?launch=after');
   await textOnScreen(updated, 'MENU');
   await updated.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await expectRelease(updated, 'after');

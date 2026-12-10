@@ -71,7 +71,7 @@ function fixture() {
     snapshot: { position: { ...position, heading: 42, track: 45, speed: 240 },
       channels: { fmc: { fmc1: { validity: true, position, mode: 'GPS ONLY (SIM)' },
         fmc2: { validity: true, position: at(0, 0.2), mode: 'GPS ONLY (SIM)' } } }, signals: { receivers: {} } },
-    vertical: { profile: { valid: true, verticalDeviationFt: -100 } },
+    vertical: { flightPhase: 'DESCENT', distanceToTodNm: 0, profile: { valid: true, verticalDeviationFt: -100 } },
     monitoring: { performance: { lateralAnpNm: 0.1, lateralRnpNm: 0.05 },
       summary: { to: { id: 'DUPE', etaUtc: 17280000, distanceNm: 6 } },
       air: { tasKt: 233, wind: { direction: 12, speed: 10 }} }, now: 0 };
@@ -126,7 +126,7 @@ test('PLAN keeps an indexed and revision-bound review center separate from activ
   let result = frame();
   assert.equal(result.orientationTrue, 0);
   assert.equal(result.northReference, 'TRUE');
-  assert.equal(result.wind, null);
+  assert.equal(result.wind, input.monitoring.air.wind);
   assert.equal(result.centeredWaypointId, '7/ACT/0');
   const activePrediction = result.activePrediction;
   route.review = bus.step(route.review, duplicateRoute, route.reviewKey, route.activeIndex);
@@ -150,7 +150,7 @@ test('screen gesture and training fuel use independent thresholds and elapsed si
   assert.equal(navigator.swipe(130, 0, 700), null);
   assert.equal(bus.preferences({ mode: 'PLAN', rangeNm: 640, TERR: true }).rangeNm, 640);
   assert.equal(bus.preferences({ mode: 'INVALID', rangeNm: 3, brightness: 0 }).mode, 'MAP');
-  assert.equal(bus.preferences({ mode: 'INVALID', rangeNm: 3, brightness: 0 }).brightness, 15);
+  assert.equal(Object.hasOwn(bus.preferences({ brightness: 0 }), 'brightness'), false);
   const inputs = fqis.defaultInputs();
   assert.equal(fqis.consume(inputs, 60000), false);
   inputs.fuelFlowKgPerHour = 900;
