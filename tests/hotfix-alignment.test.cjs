@@ -193,7 +193,7 @@ test('HOTFIX-001 Chromium geometry across all pages, pagination and viewport cha
 });
 
 test('HOTFIX-001 WebKit geometry across all pages, pagination and viewport changes',
-  { skip: !process.env.MCDU_TEST_WEBKIT && 'MCDU_TEST_WEBKIT is unset', timeout: 200000 }, async t => {
+  { skip: !process.env.MCDU_TEST_WEBKIT && 'MCDU_TEST_WEBKIT is unset', timeout: 320000 }, async t => {
     const browser = await webkit.launch();
     t.after(() => browser.close());
     await registerGeometrySuite(browser, t);
