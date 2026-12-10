@@ -3,7 +3,7 @@
 
   const { airports } = window.MCDU_TERMINAL_DATA;
   const departurePages = ['DEPARTURES', 'DEP RUNWAYS', 'SID LIST', 'SID INFO'];
-  const arrivalPages = ['ARRIVALS', 'ARR RUNWAYS', 'STAR LIST', 'STAR INFO', 'ILS FREQ'];
+  const arrivalPages = ['ARRIVALS', 'ARR RUNWAYS', 'STAR LIST', 'STAR INFO', 'ILS FREQ', 'APPROACH LIST'];
   const empty = [];
 
   function render(page, { route, database, position, pageIndex }, { F, T, L, A, P }) {
@@ -16,6 +16,7 @@
     const section = departure ? 'DEPARTURES' : 'ARRIVALS';
     const kind = departure ? 'SID' : 'STAR';
     const procedures = departure ? sids : stars;
+    const approaches = departure ? empty : database.catalog.approaches[airport?.icao] || empty;
     const procedureField = departure ? 'sid' : 'star';
     const runwayField = departure ? 'rwy' : 'arrRwy';
     const selectedProcedure = procedures.find(([name]) => name === route[procedureField]);
@@ -47,7 +48,8 @@
           [catalogLink(runwayPage, runways.length), catalogLink(kind + ' LIST', procedures.length)],
           departure ? [] : [runway, catalogLink('ILS FREQ', localizers.length)],
           [T('AIRPORT', airportCode || '-----'), selectedProcedure ? L(kind + ' INFO>', kind + ' INFO') : null],
-          [], [L('<INDEX', 'DEP/ARR INDEX')])
+          departure ? [] : [null, catalogLink('APPROACH LIST', approaches.length)],
+          [L('<INDEX', 'DEP/ARR INDEX')])
       };
     }
 
@@ -64,6 +66,9 @@
           T(selected('arrRwy', runway) ? 'SEL • LOC IDENT' : 'RWY / LOC IDENT', runway + ' ' + ident),
           T(type + (course ? ' ' + course + '°M' : ''), frequency + ' MHZ')
         ]), missing);
+
+      case 'APPROACH LIST':
+        return pageOf(approaches.map(name => [choice(name, 'app', selected('app', name) || 'CHART TITLE')]), missing);
 
       case 'SID LIST':
       case 'STAR LIST':

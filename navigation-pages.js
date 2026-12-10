@@ -16,7 +16,7 @@
 
   function render(page, context, cells) {
     const { F, T, L, A, P } = cells;
-    const { route, database, flight, stored, snapshot, now, navDate, legPage, routePage } = context;
+    const { route, database, flight, stored, snapshot, now, navDate, legPage, routePage, guidance } = context;
     const coordinates = (label, point, copyAction) => {
       const [lat, lon] = nav.coordinateParts(point);
       return [copyAction && point ? { ...A(lat, copyAction), label } : T(label, lat), T('', lon)];
@@ -47,7 +47,7 @@
         return P(coordinates('FMC POS / ' + snapshot.source, snapshot.fmc),
           coordinates('GPS POS', snapshot.gps, 'gps'), coordinates('IRS POS', snapshot.irs),
           [T('IRS STATUS', snapshot.irsStatus), T('GPS', snapshot.gps ? 'AVAILABLE' : 'OFFLINE')],
-          [T('ALT / FT', String(flight.alt)), T('HDG / GS', bearing(flight.heading) + '/' + flight.speed)],
+          [T('ALT / FT', String(Math.round(snapshot.position.alt))), T('HDG / GS', bearing(flight.heading) + '/' + flight.speed)],
           [L('<POS INIT', 'POS INIT'), L('INDEX>', 'INIT/REF INDEX')]);
 
       case 'RTE 1': {
@@ -72,9 +72,12 @@
           const i = start + row;
           const waypoint = waypoints[i];
           const editable = route.legs[i];
+          const discontinuity = waypoint?.kind === 'discontinuity';
+          if (discontinuity) return [F('ROUTE DISCONTINUITY', 'leg', i, '-----', 'wp')];
           if (!isLegs) {
-            return [T(waypoint?.destination ? 'DEST' : row === 0 ? 'VIA' : '',
-              waypoint?.destination ? waypoint.name : editable?.via || ''), F(row === 0 ? 'TO' : '', 'leg', i, '-----', 'wp')];
+            const via = editable ? F(row === 0 ? 'VIA' : '', 'via', i, 'DIRECT', 'airway') :
+              T(waypoint?.destination ? 'DEST' : row === 0 ? 'VIA' : '', waypoint?.destination ? waypoint.name : '');
+            return [via, F(row === 0 ? 'TO' : '', 'leg', i, '-----', 'wp')];
           }
           const segment = nav.course(i === 0 ? origin : waypoints[i - 1]?.point, waypoint?.point);
           const active = waypoint && route === stored.active && flight.sequence === i ? 'ACT ' : '';
@@ -90,9 +93,9 @@
         const resolved = stored.active ? database.resolveRoute(stored.active, snapshot.position) : { waypoints: [] };
         const progress = window.McduFlight.routeProgress(resolved, flight.sequence, snapshot.fmc, flight.speed, now);
         return P([T('ORIGIN', stored.active?.origin || '----'), T('DEST', stored.active?.dest || '----')],
-          [T('NEXT WPT', progress.next?.name || '-----'), T('FMC SOURCE', snapshot.source)],
+          [T('NEXT WPT', progress.next?.kind === 'discontinuity' ? 'DISCONTINUITY' : progress.next?.name || '-----'), T('FMC SOURCE', snapshot.source)],
           [T('DIST TO NEXT', distance(progress.direct?.distance)), T('TRUE BRG', bearing(progress.direct?.bearing))],
-          [T('NEXT ETA UTC', progress.nextEta || '-----'), T('XTK', offset(progress.crossTrack))],
+          [T('NEXT ETA UTC', progress.nextEta || '-----'), T('XTK', offset(guidance.crossTrack))],
           [T('DEST DIST', distance(progress.remaining)), T('DEST ETA UTC', progress.destinationEta || '-----')],
           [L('<LEGS', 'LEGS'), progress.next && snapshot.fmc ? A('NEXT LEG>', 'sequence') : null]);
       }

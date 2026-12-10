@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  function mount({ read, apply, setGps, data, land }) {
+  function mount({ read, apply, setGps, locate, pause, rate, reset, data, land }) {
     const el = id => document.getElementById(id);
     const map = el('world-map');
     const context = map.getContext('2d');
@@ -56,9 +56,11 @@
     let coordinateEdited = false;
 
     function refresh(snapshot = read()) {
-      const { lat, lon, alt, heading, speed } = snapshot.position;
+      const { lat, lon, alt, heading, speed, track, verticalSpeed } = snapshot.position;
       gps.checked = snapshot.gpsEnabled;
-      status.textContent = `${lat.toFixed(4)}°, ${lon.toFixed(4)}° · ${alt} ft · ${heading.toFixed(1)}°T · ${speed} kt · IRS ${snapshot.irsStatus} · FMC ${snapshot.source}`;
+      status.textContent = `${lat.toFixed(4)}°, ${lon.toFixed(4)}° · ${Math.round(alt)} ft · ${heading.toFixed(1)}°T · ${speed} kt · IRS ${snapshot.irsStatus} · FMC ${snapshot.source} · TRK ${track.toFixed(1)}°T · VS ${verticalSpeed} ft/min · ${new Date(snapshot.simTime).toISOString().slice(11, 19)}Z`;
+      el('sim-pause').textContent = snapshot.paused ? 'RESUME' : 'PAUSE';
+      el('sim-rate').value = String(snapshot.rate);
       context.drawImage(layer, 0, 0);
       const [x, y] = project(lat, lon);
       context.fillStyle = '#ffdc67';
@@ -77,25 +79,45 @@
 
     function sync() {
       const snapshot = read();
-      for (const [name, input] of Object.entries(fields)) input.value = snapshot.position[name];
+      for (const [name, input] of Object.entries(fields)) {
+        input.value = name === 'track' && snapshot.autoTrack ? '' : snapshot.position[name];
+      }
       coordinateEdited = false;
       refresh(snapshot);
     }
 
-    function stage(lat, lon) {
+    function stage(lat, lon, message) {
       fields.lat.value = lat.toFixed(5);
       fields.lon.value = lon.toFixed(5);
       coordinateEdited = true;
       refresh();
-      feedback.textContent = 'Map position selected. Press APPLY to set it.';
+      feedback.textContent = message;
     }
 
     map.addEventListener('click', event => {
       const rect = map.getBoundingClientRect();
       const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
       const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-      stage(90 - y * 180, x * 360 - 180);
+      stage(90 - y * 180, x * 360 - 180, 'Map position selected. Press APPLY to set it.');
     });
+    el('sim-locate').addEventListener('click', () => {
+      const code = el('sim-airport').value.trim().toUpperCase();
+      const runway = el('sim-runway').value.trim().toUpperCase();
+      const location = locate(code, runway);
+      if (!location) {
+        feedback.textContent = 'Airport or runway threshold unavailable.';
+        return;
+      }
+      if (Number.isFinite(location.alt)) fields.alt.value = location.alt;
+      if (Number.isFinite(location.track)) {
+        fields.track.value = location.track;
+        fields.heading.value = location.track;
+      }
+      stage(location.lat, location.lon, 'Database position selected. Press APPLY to set it.');
+    });
+    el('sim-pause').addEventListener('click', pause);
+    el('sim-rate').addEventListener('change', event => rate(Number(event.target.value)));
+    el('sim-reset-time').addEventListener('click', () => { reset(); sync(); });
     for (const input of [fields.lat, fields.lon]) {
       input.addEventListener('input', () => {
         coordinateEdited = true;
@@ -104,7 +126,7 @@
     }
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const values = Object.fromEntries(Object.entries(fields).map(([name, input]) => [name, input.valueAsNumber]));
+      const values = Object.fromEntries(Object.entries(fields).map(([name, input]) => [name, input.value === '' && name === 'track' ? null : input.valueAsNumber]));
       if (!apply(values, coordinateEdited)) {
         feedback.textContent = 'Check the aircraft settings.';
         return;
@@ -121,7 +143,7 @@
 
     const terminal = window.MCDU_TERMINAL_DATA;
     el('terminal-source').textContent =
-      `Runways: OurAirports ${terminal.runwaysUpdated} UTC · US ILS/SID/STAR: FAA NASR ${terminal.faaEffective}`;
+      `Runways: OurAirports ${terminal.runwaysUpdated} UTC · US ILS/SID/STAR/FIX/AWY: FAA NASR ${terminal.faaEffective}`;
 
     sync();
     return { refresh, sync };

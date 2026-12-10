@@ -3,32 +3,61 @@
 
 .flight-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:4px 10px}
 .flight-fields input{display:block;width:100%;padding:8px;color:#eee;background:#121715;border:1px solid #626a64;font-size:16px}
+.flight-actions select{width:auto;margin:0}
 .map-frame{margin:10px 0;border:1px solid #626a64;background:#13242d}
 #world-map{display:block;width:100%;height:auto;cursor:crosshair}
 .flight-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
 .flight-actions label{margin:0}
 #sim-feedback{min-height:1.2em}
 .line span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-</style></head><body><div class="unit" id="unit"><span class="screw" style="top:7px;left:7px">−</span><span class="screw" style="top:7px;right:7px">−</span><div class="upper"><div class="lsks" id="l"></div><div class="bezel"><div class="screen" id="display"></div></div><div class="lsks" id="r"></div></div><div class="ann"><span id="fail">FAIL</span><span id="msg">MSG</span><span id="ofst">OFST</span></div><div class="func" id="f"></div><div class="keyboard"><div class="nums" id="n"></div><div class="letters" id="a"></div></div><div style="text-align:right;margin-top:18px">BRT <input id="brt" type="range" min="15" max="100" value="100" style="width:75px"></div><span class="screw" style="bottom:7px;left:7px">−</span><span class="screw" style="bottom:7px;right:7px">−</span></div><div class="controls"><b>TRAINING CONTROL · V4.0 PWA</b> <button id="reset">RESET</button><pre id="status"></pre><button id="power">POWER OFF</button> <button id="cycle">POWER CYCLE</button><label><input type="checkbox" id="night"> Key Backlight</label><label>FMC Source Select Switch</label><select id="source"><option>NORMAL</option><option>BOTH ON L</option><option>BOTH ON R</option></select><label>Fault Injection</label><select id="fault"><option value="normal">NORMAL — NO FAULT</option><option value="fmc1">FMC 1 FAIL</option><option value="fmc2">FMC 2 FAIL</option><option value="cdu">MCDU FAIL</option><option value="deu">DEU 1 FAULT</option><option value="du">CAPT OUTBD DU FAULT</option></select><label>Air / Ground</label><select id="ground"><option value="ground">GROUND</option><option value="air">AIR</option></select><div id="warning"></div><p>SIMULATED DISPLAY UNIT</p><div class="du" id="du">DU STANDBY</div><details><summary>Internal Logic Monitor</summary><pre id="state"></pre></details><p id="offline"></p></div><section class="controls" aria-labelledby="aircraft-heading">
+</style></head><body><div class="unit" id="unit"><span class="screw" style="top:7px;left:7px">−</span><span class="screw" style="top:7px;right:7px">−</span><div class="upper"><div class="lsks" id="l"></div><div class="bezel"><div class="screen" id="display"></div></div><div class="lsks" id="r"></div></div><div class="ann"><span id="fail">FAIL</span><span id="msg">MSG</span><span id="ofst">OFST</span></div><div class="func" id="f"></div><div class="keyboard"><div class="nums" id="n"></div><div class="letters" id="a"></div></div><div style="text-align:right;margin-top:18px">BRT <input id="brt" type="range" min="15" max="100" value="100" style="width:75px"></div><span class="screw" style="bottom:7px;left:7px">−</span><span class="screw" style="bottom:7px;right:7px">−</span></div><div class="controls"><b>TRAINING CONTROL · V4.0 PWA</b> <button id="reset">RESET</button><pre id="status"></pre><button id="power">POWER OFF</button> <button id="cycle">POWER CYCLE</button><label><input type="checkbox" id="night"> Key Backlight</label><label>FMC Source Select Switch</label><select id="source"><option>NORMAL</option><option>BOTH ON L</option><option>BOTH ON R</option></select><label for="cdu-source">CDU Select</label><select id="cdu-source"><option value="cdu">CDU 1</option><option value="cdu2">CDU 2</option></select><label>Fault Injection</label><select id="fault"><option value="normal">NORMAL — NO FAULT</option><option value="fmc1">FMC 1 FAIL</option><option value="fmc2">FMC 2 FAIL</option><option value="cdu">MCDU FAIL</option><option value="deu">DEU 1 FAULT</option><option value="du">CAPT OUTBD DU FAULT</option></select><details><summary>Independent Fault Injection</summary>
+<div id="system-faults"></div>
+<label>ADIRU L drift (NM/h)<input type="number" id="drift-L" min="0" max="20" step="any"></label>
+<label>ADIRU R drift (NM/h)<input type="number" id="drift-R" min="0" max="20" step="any"></label>
+</details><label>Air / Ground</label><select id="ground"><option value="ground">GROUND</option><option value="air">AIR</option></select><div id="warning"></div><p>SIMULATED DISPLAY UNIT</p><div class="du" id="du">DU STANDBY</div><details><summary>Internal Logic Monitor</summary><pre id="state"></pre></details><p id="offline"></p></div><section class="controls" aria-labelledby="aircraft-heading">
 <h2 id="aircraft-heading">Virtual Aircraft</h2>
 <p>Tap the map or enter coordinates. Press APPLY to update the simulated aircraft.</p>
 <div class="map-frame"><canvas id="world-map" width="960" height="480" aria-label="World map. Use the latitude and longitude fields for keyboard position entry."></canvas></div>
+<div class="flight-fields">
+<label>Airport (ICAO/IATA)<input id="sim-airport" type="text" maxlength="4" autocapitalize="characters"></label>
+<label>Runway end (optional)<input id="sim-runway" type="text" maxlength="3" placeholder="04L" autocapitalize="characters"></label>
+</div>
+<div class="flight-actions"><button type="button" id="sim-locate">USE AIRPORT / RUNWAY</button></div>
 <form id="sim-form">
 <div class="flight-fields">
 <label>Latitude (°)<input name="lat" id="sim-lat" type="number" step="any" required></label>
 <label>Longitude (°)<input name="lon" id="sim-lon" type="number" step="any" required></label>
 <label>Altitude (ft)<input name="alt" id="sim-alt" type="number" step="any" required></label>
 <label>True Heading (°)<input name="heading" id="sim-heading-value" type="number" step="any" required></label>
+<label>True Track (°)<input name="track" id="sim-track" type="number" step="any" placeholder="Auto: heading"></label>
+<label>Vertical Speed (ft/min)<input name="verticalSpeed" id="sim-vs" type="number" step="any" required></label>
 <label>Ground Speed (kt)<input name="speed" id="sim-speed" type="number" step="any" required></label>
 </div>
 <div class="flight-actions"><button type="submit">APPLY</button> <button type="button" id="sim-copy">COPY CURRENT</button>
 <label><input type="checkbox" id="sim-gps"> GPS available</label></div>
 </form>
+<div class="flight-actions">
+<button type="button" id="sim-pause">PAUSE</button><button type="button" id="sim-reset-time">RESET SIM</button>
+<label for="sim-rate">Time Rate</label><select id="sim-rate"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select>
+</div>
 <p id="sim-feedback" role="status"></p>
 <output id="sim-position" aria-live="off"></output>
 <p id="nav-source"></p>
 <p id="terminal-source"></p>
-</section><div class="foot">737 NG · TRAINING ONLY · NOT FOR FLIGHT OPERATIONS OR MAINTENANCE</div>
-<script src="data/nav-data.js"></script><script src="data/terminal-data.js"></script><script src="data/world-land.js"></script>
+</section><div class="foot">737 NG · TRAINING ONLY · NOT FOR FLIGHT OPERATIONS, PLANNING OR MAINTENANCE</div>
+<script src="data/nav-data.js"></script><script src="data/terminal-data.js"></script><script src="data/world-land.js"></script><script src="data/enroute-data.js"></script><script src="data/approach-data.js"></script>
 <script src="navigation.js"></script><script src="flight.js"></script><script src="navigation-pages.js"></script><script src="terminal-pages.js"></script>
-<script src="aircraft-panel.js"></script><script src="app.js"></script></body></html>
+<script src="aircraft-panel.js"></script><script src="systems/clock.js"></script>
+<script src="systems/fault-injection.js"></script>
+<script src="systems/maintenance.js"></script>
+<script src="systems/hardware.js"></script>
+<script src="systems/radio.js"></script>
+<script src="systems/navigation-system.js"></script>
+<script src="systems/nav-database.js"></script>
+<script src="systems/flight-plan.js"></script>
+<script src="systems/performance.js"></script>
+<script src="systems/guidance.js"></script>
+<script src="systems/interfaces.js"></script>
+<script src="systems/page-registry.js"></script>
+<script src="systems/system-pages.js"></script>
+<script src="app.js"></script></body></html>

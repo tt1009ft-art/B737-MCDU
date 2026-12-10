@@ -1,10 +1,14 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const cacheName = cachePrefix + '4.0.2';
+const cacheName = cachePrefix + '4.1.0';
 const files = [
   './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
   './navigation.js', './flight.js', './navigation-pages.js', './terminal-pages.js', './aircraft-panel.js',
-  './data/nav-data.js', './data/terminal-data.js', './data/world-land.js'
+  './data/nav-data.js', './data/enroute-data.js', './data/approach-data.js', './data/terminal-data.js', './data/world-land.js',
+  './systems/clock.js', './systems/hardware.js', './systems/fault-injection.js', './systems/maintenance.js', './systems/radio.js',
+  './systems/navigation-system.js', './systems/nav-database.js', './systems/flight-plan.js',
+  './systems/performance.js', './systems/guidance.js', './systems/interfaces.js',
+  './systems/page-registry.js', './systems/system-pages.js'
 ];
 const urls = files.map(path => new URL(path, scope).href);
 const homeUrl = new URL(scope);

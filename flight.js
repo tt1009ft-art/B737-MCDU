@@ -5,22 +5,26 @@
   const { course, advance, normalizeHeading, crossTrack, eta } = navigation;
   const alignmentTime = 5000;
   const limits = Object.freeze({
-    lat: [-90, 90], lon: [-180, 180], alt: [-2000, 60000], heading: [0, 360], speed: [0, 1000]
+    lat: [-90, 90], lon: [-180, 180], alt: [-2000, 60000], heading: [0, 360], speed: [0, 1000],
+    track: [0, 360], verticalSpeed: [-10000, 10000]
   });
 
   function initialFlight(now) {
     return { lat: 35.55, lon: 139.766667, alt: 0, heading: 0, speed: 0,
-      at: now, gps: true, irs: null, sequence: 0 };
+      at: now, gps: true, irs: null, sequence: 0, track: null, verticalSpeed: 0 };
   }
 
   function motion(flight, anchor, now) {
     if (!anchor) return null;
     const hours = Math.max(0, now - anchor.at) / 3600000;
-    return advance(anchor, flight.heading, flight.speed * hours);
+    return advance(anchor, flight.track ?? flight.heading, flight.speed * hours);
   }
 
   function readFlight(flight, now, { powered, fmcAvailable }) {
-    const position = { ...motion(flight, flight, now), alt: flight.alt, heading: flight.heading, speed: flight.speed };
+    const verticalSpeed = flight.verticalSpeed ?? 0;
+    const altitude = flight.alt + Math.max(0, now - flight.at) / 60000 * verticalSpeed;
+    const position = { ...motion(flight, flight, now), alt: Math.max(limits.alt[0], Math.min(limits.alt[1], altitude)),
+      heading: flight.heading, speed: flight.speed, track: flight.track ?? flight.heading, verticalSpeed };
     const gps = powered && flight.gps ? position : null;
     const irsStatus = !powered ? 'OFF' : !flight.irs ? 'NOT SET' : now < flight.irs.ready ? 'ALIGNING' : 'NAV';
     const irs = irsStatus === 'NAV' ? motion(flight, flight.irs, now) : null;
@@ -30,12 +34,16 @@
 
   function setAircraft(flight, values, reposition, now) {
     const position = reposition ? values : motion(flight, flight, now);
-    const settings = { ...values, lat: position.lat, lon: position.lon };
+    const settings = { ...values, lat: position.lat, lon: position.lon,
+      track: values.track ?? values.heading, verticalSpeed: values.verticalSpeed ?? 0 };
     if (Object.keys(limits).some(key => !Number.isFinite(settings[key]) ||
       settings[key] < limits[key][0] || settings[key] > limits[key][1])) return false;
     const irs = reposition || !flight.irs ? null :
       { ...flight.irs, ...motion(flight, flight.irs, now), at: now };
-    Object.assign(flight, settings, { heading: normalizeHeading(settings.heading), at: now, irs });
+    Object.assign(flight, settings, {
+      heading: normalizeHeading(settings.heading), track: values.track == null ? null : normalizeHeading(settings.track),
+      at: now, irs
+    });
     return true;
   }
 
@@ -81,7 +89,7 @@
           destination = find(route.dest, near, true);
           endsAtDestination = leg.name === route.dest || !!destination && identifiers(destination).has(leg.name);
         }
-        const point = endsAtDestination ? destination : find(leg.name, near);
+        const point = leg.kind === 'discontinuity' ? null : endsAtDestination ? destination : find(leg.name, near);
         if (point) near = point;
         return { ...leg, point };
       });

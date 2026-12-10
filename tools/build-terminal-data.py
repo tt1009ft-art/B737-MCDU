@@ -87,7 +87,11 @@ def runways(path, airports):
                 continue
             heading = number(row[end + "_heading_degT"])
             heading = heading if heading is not None and 0 <= heading <= 360 else None
-            record = [name, int(length) if length and length > 0 else None, surface, heading]
+            lat = number(row[end + "_latitude_deg"])
+            lon = number(row[end + "_longitude_deg"])
+            elevation = number(row[end + "_elevation_ft"])
+            threshold = [lat, lon, elevation] if lat is not None and lon is not None and -90 <= lat <= 90 and -180 <= lon <= 180 else None
+            record = [name, int(length) if length and length > 0 else None, surface, heading, threshold]
             # Keep the documented dimension when duplicate runway-end rows exist.
             previous = records[ref].get(name)
             if not previous or (record[1] or 0) > (previous[1] or 0):

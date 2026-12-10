@@ -58,11 +58,14 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await lsk(page, 3, 'R');
     await textOnScreen(page, 'ALIGNING');
     await textOnScreen(page, 'FMC POS / GPS');
+    await page.getByText('Independent Fault Injection', { exact: true }).click();
+    await page.locator('#fault-radio').check();
     await page.locator('#sim-gps').uncheck();
     await textOnScreen(page, 'FMC POS / NONE');
     await textOnScreen(page, 'FMC POS / IRS');
     await page.locator('#sim-gps').check();
     await textOnScreen(page, 'FMC POS / GPS');
+    await page.locator('#fault-radio').uncheck();
 
     await key(page, 'RTE');
     await enter(page, 'RJTT', 1, 'L');
@@ -186,11 +189,61 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await textOnScreen(page, '110.90 MHZ');
     await key(page, 'NEXT PAGE');
     await textOnScreen(page, '31R RTH');
+    await lsk(page, 6, 'L');
+    await lsk(page, 5, 'R');
+    await textOnScreen(page, 'ILS OR LOC RWY 04L');
+    await lsk(page, 2, 'L');
     await key(page, 'EXEC');
     await page.waitForFunction(() => {
       const { active } = JSON.parse(localStorage.getItem('mcdu-v3'));
-      return active?.sid === 'CIITY3' && active.star === 'CAMRN5' && active.arrRwy === '04L';
+      return active?.sid === 'CIITY3' && active.star === 'CAMRN5' && active.arrRwy === '04L' &&
+        active.app === 'ILS OR LOC RWY 04L';
     });
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('dual CDU views and transactional POS SHIFT on the simulator controls', { timeout: 60000 }, async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH,
+    args: ['--no-sandbox']
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: 810, height: 1080 }, hasTouch: true });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(url);
+    await lsk(page, 1, 'L');
+    await key(page, 'INIT REF');
+    await lsk(page, 1, 'R');
+    await textOnScreen(page, 'GPS ONLY (SIM)');
+    await textOnScreen(page, 'FMC1');
+    await lsk(page, 6, 'R');
+    await lsk(page, 4, 'L');
+    await enter(page, 'N3534.0E13947.0', 2, 'L');
+    await textOnScreen(page, 'EXEC TO APPLY');
+    assert.equal(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mcdu-v3')).corrections).length), 0);
+    await key(page, 'EXEC');
+    await textOnScreen(page, 'APPLIED');
+    await textOnScreen(page, 'N3534.0');
+
+    await page.locator('#cdu-source').selectOption('cdu2');
+    await textOnScreen(page, 'MENU');
+    await lsk(page, 1, 'L');
+    await key(page, 'INIT REF');
+    await lsk(page, 1, 'R');
+    await textOnScreen(page, 'FMC2');
+    await page.locator('#source').selectOption({ label: 'BOTH ON L' });
+    await lsk(page, 1, 'L');
+    await key(page, 'INIT REF');
+    await lsk(page, 1, 'R');
+    await textOnScreen(page, 'FMC1');
+
+    await page.locator('#cdu-source').selectOption('cdu');
+    await textOnScreen(page, 'POS SHIFT');
+    await textOnScreen(page, 'APPLIED');
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

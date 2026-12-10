@@ -1,0 +1,48 @@
+(function (root) {
+  'use strict';
+
+  const faultInjection = typeof module === 'object' ? require('./fault-injection.js') : root.McduFaultInjection;
+
+  const faultLabels = {
+    busL: 'Electrical L', busR: 'Electrical R', fmc1: 'FMC 1', fmc2: 'FMC 2',
+    cdu: 'CDU 1', cdu2: 'CDU 2', gpsL: 'GPS L', gpsR: 'GPS R',
+    adiruL: 'ADIRU L', adiruR: 'ADIRU R', radio: 'Radio navigation'
+  };
+
+  function status(power, failure = false, validity = true, dataStatus = 'READY') {
+    return { power, failure, validity: power && !failure && validity,
+      dataStatus: failure ? 'FAIL' : !power ? 'OFF' : dataStatus };
+  }
+
+  function source(cdu, selector) {
+    if (selector === 'BOTH ON L') return 'fmc1';
+    if (selector === 'BOTH ON R') return 'fmc2';
+    return cdu === 'cdu2' ? 'fmc2' : 'fmc1';
+  }
+
+  function failed(faults, id, legacy) {
+    return faultInjection.enabled(faults, id, legacy);
+  }
+
+  function read({ power, boot, faults, selector, cdu, legacy, ground }) {
+    const isFailed = id => failed(faults, id, legacy);
+    const left = status(power, isFailed('busL'));
+    const right = status(power, isFailed('busR'));
+    const bus = id => (id.endsWith('2') || id.endsWith('R') ? right : left).validity;
+    const component = id => status(bus(id), isFailed(id), !boot, boot ? 'TEST' : 'READY');
+    const components = Object.fromEntries(
+      ['fmc1', 'fmc2', 'cdu', 'cdu2', 'gpsL', 'gpsR', 'adiruL', 'adiruR'].map(id => [id, component(id)])
+    );
+    components.electricalL = left;
+    components.electricalR = right;
+    components.sourceSelect = status(left.validity || right.validity);
+    components.radio = status(left.validity || right.validity, isFailed('radio'), !boot, boot ? 'TEST' : 'READY');
+    components.cds = status(left.validity || right.validity, isFailed('deu') || isFailed('du'), !boot);
+    components.bite = status(left.validity || right.validity, false, ground && !boot, boot ? 'TEST' : ground ? 'READY' : 'INHIBITED');
+    return { components, source: source(cdu, selector), cdu, boot };
+  }
+
+  const api = { faultLabels, status, source, failed, read };
+  if (typeof module === 'object') module.exports = api;
+  else root.McduHardware = api;
+})(globalThis);
