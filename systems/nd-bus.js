@@ -1,0 +1,107 @@
+(function (root) {
+  'use strict';
+
+  const nav = typeof module === 'object' ? require('../navigation') : root.McduNavigation;
+  const ranges = Object.freeze([5, 10, 20, 40, 80, 160, 320, 640]);
+  const modes = Object.freeze(['APP', 'VOR', 'MAP', 'PLAN']);
+  const initial = (defaultRange = 40) => ({ mode: 'MAP', mapFormat: 'EXPANDED',
+    rangeNm: ranges.includes(defaultRange) ? defaultRange : 40, brightness: 100,
+    bearingL: 'OFF', bearingR: 'OFF', STA: false, WPT: false, ARPT: false, DATA: false, WXR: false, TERR: false, TFC: false });
+
+  function preferences(saved) {
+    const state = initial(saved?.rangeNm);
+    if (!saved) return state;
+    for (const key of Object.keys(state)) {
+      if (typeof state[key] === 'boolean') state[key] = saved[key] === true;
+    }
+    if (modes.includes(saved.mode)) state.mode = saved.mode;
+    if (saved.mapFormat === 'CENTERED') state.mapFormat = saved.mapFormat;
+    if (Number.isFinite(saved.brightness)) state.brightness = Math.min(100, Math.max(15, saved.brightness));
+    for (const key of ['bearingL', 'bearingR']) {
+      if (['OFF', 'VOR', 'ADF'].includes(saved[key])) state[key] = saved[key];
+    }
+    return state;
+  }
+
+  const review = () => ({ revision: null, index: null });
+  const transport = () => ({ source: null, received: null, requested: null, rangePending: false });
+  const nextSet = route => (route?.waypoints ?? []).flatMap((leg, index) => leg.point ? [index] : []);
+  const reviewMode = (config, route) => config.mode === 'PLAN' && nextSet(route).length > 0;
+
+  function selection(state, route, revision, activeIndex) {
+    const indices = nextSet(route);
+    const chosen = state.revision === revision && indices.includes(state.index) ? state.index :
+      indices.find(index => index >= activeIndex) ?? indices.at(-1) ?? null;
+    return chosen;
+  }
+
+  function step(state, route, revision, activeIndex) {
+    const indices = nextSet(route);
+    const current = selection(state, route, revision, activeIndex);
+    return { revision, index: indices[indices.indexOf(current) + 1] ?? indices[0] ?? null };
+  }
+
+  const legId = (revision, index) => index == null ? null : revision + '/' + index;
+
+  function read(transport, config, system, route, faults, acknowledgement) {
+    const navDisplay = system.hardware.components.cds;
+    const source = system.hardware.source;
+    const channel = system.snapshot.channels.fmc[source];
+    const hasPower = navDisplay.power;
+    const position = channel?.position ?? null;
+    const mapDataStatus = faults.mapInvalid || navDisplay.failure || channel?.failure || channel?.programInvalid ? 'INVALID' :
+      !navDisplay.validity || !channel?.validity || !position || !route.databaseValid || faults.mapNcd ? 'NCD' : 'VALID';
+    if (transport.source !== source) {
+      transport.source = source;
+      transport.received = null;
+    }
+    if (transport.requested !== null && transport.requested !== config.rangeNm) transport.rangePending = true;
+    transport.requested = config.rangeNm;
+    if (acknowledgement && mapDataStatus === 'VALID' && !faults.range) {
+      transport.received = config.rangeNm;
+      transport.rangePending = false;
+    }
+    const rangeDataValid = transport.received === config.rangeNm;
+    const mapHidden = mapDataStatus !== 'VALID' || !rangeDataValid;
+    const verticalDeviationFt = system.vertical.profile.verticalDeviationFt;
+    const verticalDeviationStatus = faults.vertical ? 'INVALID' :
+      mapDataStatus === 'VALID' && system.vertical.profile.valid && Number.isFinite(verticalDeviationFt) ? 'VALID' : 'NCD';
+    const performance = system.monitoring.performance;
+    const alerts = [];
+    if (Number.isFinite(performance.lateralAnpNm) && Number.isFinite(performance.lateralRnpNm) &&
+        performance.lateralAnpNm > performance.lateralRnpNm) alerts.push('UNABLE REQD NAV PERF - RNP');
+    if (transport.rangePending && !rangeDataValid) alerts.push('MAP RANGE DISAGREE');
+    if (mapDataStatus !== 'VALID') alerts.push('MAP');
+    if (verticalDeviationStatus !== 'VALID') alerts.push('VTK');
+
+    const planMode = config.mode === 'PLAN';
+    const variation = !planMode && Number.isFinite(route.variationDeg) ? route.variationDeg : null;
+    const convert = course => Number.isFinite(course) ? nav.normalizeHeading(course - (variation ?? 0)) : null;
+    const { heading, track, speed } = system.snapshot.position;
+    const index = selection(route.review, route.reviewRoute, route.reviewKey, route.reviewActiveIndex);
+    const reviewFix = planMode && index !== null ? route.reviewRoute.waypoints[index] : null;
+    const overlayModes = config.mode === 'MAP' || planMode;
+    return {
+      ...config, sourceFmc: source, navigationMode: channel?.mode, power: hasPower,
+      mapDataStatus, rangeDataValid, requestedRangeNm: config.rangeNm, receivedMapRangeNm: transport.received,
+      mapDataValid: mapDataStatus === 'VALID', mapHidden, overlayModes, verticalDeviationStatus, verticalDeviationFt,
+      verticalDeviationValid: verticalDeviationStatus === 'VALID', alerts,
+      lateralAnpNm: performance.lateralAnpNm, lateralRnpNm: performance.lateralRnpNm,
+      northReference: variation === null ? 'TRUE' : 'MAG', variationDeg: variation,
+      orientationTrue: planMode ? 0 : track, orientationDisplay: planMode ? 0 : convert(track),
+      position, center: planMode ? reviewFix?.point ?? route.review.anchor : position, reviewLegIndex: index,
+      centeredWaypointId: reviewFix ? legId(route.reviewKey.split('|').slice(0, 2).join('/'), index) : null, centeredWaypoint: reviewFix?.name ?? null,
+      headingTrue: heading, headingMagnetic: variation === null ? null : convert(heading), headingDisplay: convert(heading),
+      trackTrue: track, trackMagnetic: variation === null ? null : convert(track),
+      groundSpeedKt: speed, tasKt: system.monitoring.air.tasKt, wind: planMode ? null : system.monitoring.air.wind,
+      activePrediction: system.monitoring.summary.to, selectedHeadingTrue: route.selectedHeadingTrue,
+      turnRateDegPerSec: route.turnRateDegPerSec, utc: system.now, ...route.layers,
+      positionValid: !!position, activeIndex: route.activeIndex, routeRevision: route.revision,
+      receipts: system.snapshot.signals.receivers
+    };
+  }
+
+  const api = { initial, ranges, modes, preferences, transport, review, reviewMode, selection, step, legId, read };
+  if (typeof module === 'object') module.exports = api;
+  else root.McduNdBus = api;
+})(globalThis);

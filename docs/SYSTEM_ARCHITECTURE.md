@@ -40,3 +40,9 @@ DFCS には速度・高度目標と、エンジンアウト入力で選ばれた
 共通FMC SnapshotからAPPROACH／HOLD／FIXを評価し、display/pages/arrival-reference.jsが条件付きLSKを描画する。補足／一時データはnavigation/reference-data.js、VREFはperformance/approach.js、HOLD形状と状態はguidance/holding-guidance.js、FIX幾何はnavigation/fix-reference.js。RTE／LEGSは派生FIXの座標をレグに保存。EXECはsystems/flight-plan.jsを共用し、HOLD、HOLD EXIT、Flight Plan Uplinkを検証・確定する。
 
 systems/acars.jsは共通ローカルACARS、core/message-manager.jsは優先順位・CDUごとの承認・原因、core/flight-completion.jsはFlight Complete時の一時航法データ・通過履歴を管理する。CDUセッションの入力・ページとFMC状態を分離。Local Storageは既存キーに追加フィールドを補完。キャッシュ4.6.0は画面とデータと依存コードをひとまとまりとして読み込む。
+
+## ND-001（SIMULATED）
+
+既存の単一シミュレーションループとFMC SnapshotをCDUとNDで共用する。systems/nd-bus.jsがCDS向けソフトウェアバス、systems/efis-control.jsがEFIS、display/nd/projection.jsが測地投影と空間索引、display/nd/nd-renderer.jsがSVGレイヤーと描画を担当する。ui/screen-navigator.jsはページ再生成を伴わないスライド切替を担当する。
+
+PLANのレビューはルート改訂に関連付けた別インデックスで管理する。ACT、MOD、未アクティブ経路を別レイヤーへ渡す。ETA／DTG、HOLD、FIX、Offset、垂直プロファイルは共通エンジンの出力を描画し、既存CDUやガイダンスに双方向の副作用を持ち込まない。[ND統合仕様](ND_INTEGRATION_SPEC.md)

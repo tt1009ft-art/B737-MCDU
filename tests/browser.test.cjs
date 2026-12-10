@@ -446,11 +446,11 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
         res.writeHead(404).end();
         return;
       }
-      const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png' };
+      const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png' };
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       if (file === 'sw.js') {
-        res.end(release === 'before' ? worker.replace('4.6.0', '4.5.0') : worker);
+        res.end(release === 'before' ? worker.replace('4.7.0', '4.6.0') : worker);
       } else {
         const contents = await fs.readFile(filename);
         if (file === 'index.html') {

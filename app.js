@@ -43,6 +43,13 @@
   const offsetEngine = window.McduOffset;
   const rtaEngine = window.McduRta;
   const storageKey = 'mcdu-v3';
+  const ndBus = window.McduNdBus;
+  let ndReview = ndBus.review();
+  let ndTransport = ndBus.transport();
+  let screenNavigator;
+  let ndRenderer;
+  let efisControls;
+  let fuelSample = null;
   let messages = messageManager.create();
   const freshCdu = (id = cduId) => ({ page: 'MENU', pad: pad.create(messages, id), sub: '', result: '', leg: 0, route: 0, catalog: 0 });
   let cduId = 'cdu';
@@ -72,20 +79,23 @@
       offsetDraft: null, offsetActive: null, verticalPlan: verticalPerf.initial(), verticalAircraft: verticalNav.aircraftInputs(),
       mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC', approach: approachModel.initial(),
       navLayers: referenceData.initial(), holding: holding.initial(), fixInfo: [fixReference.initial(), fixReference.initial()],
-      nextFixId: 1
+      nextFixId: 1, efis: ndBus.initial()
     };
   }
 
   let db = initialState();
   let hadVerticalPlan = false;
   let hadFixInfo = false;
+  let hadStoredEfis = false;
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
     hadVerticalPlan = !!stored?.verticalPlan;
     hadFixInfo = !!stored?.fixInfo;
+    hadStoredEfis = !!stored?.efis;
     if (stored) db = { ...db, ...stored, sim: { ...db.sim, ...stored.sim },
       drift: { ...db.drift, ...stored.drift }, draft: null, pending: {} };
   } catch {}
+  db.efis = ndBus.preferences(hadStoredEfis ? db.efis : { rangeNm: db.settings.ndDefaultRange });
   db.perf = perfState.migrate(db.perf);
   db.perfAcars = { ...acars.initial(), ...db.perfAcars };
   db.holding.flying = null;
@@ -106,6 +116,11 @@
   }
 
   const simTime = () => clock.now(db.clock, Date.now());
+  function accountFuel(now = simTime()) {
+    const elapsed = fuelSample === null ? 0 : now - fuelSample;
+    fuelSample = now;
+    return power && fqis.consume(db.aircraftInputs, elapsed);
+  }
   function log(message) {
     db.logs.unshift(new Date(simTime()).toISOString() + ' ' + message);
     db.logs = db.logs.slice(0, 40);
@@ -282,11 +297,116 @@
         flowKgHour: 2200 }),
       bestSpeedKt: ident.modelVisible(failed) ? holding.bestSpeed(performance.grossWeightKg, snapshot.position.alt,
         db.navReview.air.satC ?? perfEnv.fqis.oatC, db.aircraftInputs.actualFlaps) : null };
-    return { now, hardware: state, snapshot, resolved, progress, guidance, performance, fmcClock, approach, fixContext, holdingData,
+    return { now, hardware: state, snapshot, resolved, modifiedRoute: db.draft ? modifiedRoute : null,
+      inactiveRoute: !db.active && !db.draft ? path : null, progress, guidance, performance, fmcClock, approach, fixContext, holdingData,
       holdingStatus: holding.status(db.holding, db.pending.hold, Object.hasOwn(db.pending, 'holdExit')),
       anp: snapshot.uncertainty, rnp: monitoring.performance.lateralRnpNm, completion, perfEnv, vertical, monitoring, offsetStatus,
       arrivalRunwayValid: Number.isFinite(arrivalRunway?.alt), earlyDescent: verticalRuntime.earlyDescent,
       interfaces: window.McduInterfaces.read(state, guidance, performance) };
+  }
+
+  function planReview(system) {
+    const route = system.modifiedRoute || system.resolved || system.inactiveRoute;
+    const variant = system.modifiedRoute ? 'MOD' : system.resolved ? 'ACT' : 'INACTIVE';
+    const activeIndex = variant === 'ACT' ? db.sim.sequence : 0;
+    const key = [db.routeRevision, variant, ...(route?.waypoints ?? []).map(leg =>
+      leg.point ? leg.name + ':' + leg.point.lat + ',' + leg.point.lon : '-')].join('|');
+    if (db.efis.mode === 'PLAN' && (ndReview.revision !== key || !ndReview.anchor && !route?.waypoints.some(leg => leg.point))) {
+      ndReview = { revision: key, index: ndBus.selection(ndReview, route, key, activeIndex), anchor: system.snapshot.fmc };
+    }
+    return { route, activeIndex, key,
+      index: ndBus.reviewMode(db.efis, route) ? ndBus.selection(ndReview, route, key, activeIndex) : null };
+  }
+
+  function offsetEnds(offset, route) {
+    if (!offset || !route) return [];
+    return [['startWaypointId', 'START'], ['endWaypointId', 'END']].flatMap(([key, role]) => {
+      const name = offset[key];
+      const item = [route.origin && { name: route.origin.name, point: route.origin }, ...route.waypoints].find(leg => leg?.point &&
+        [leg.name, leg.point.name, leg.point.icao, leg.point.iata].includes(name));
+      return item ? [{ role, name, point: item.point }] : [];
+    });
+  }
+
+  function ndFrame(system, review) {
+    const { offsetStatus, guidance, monitoring } = system;
+    const committed = db.holding.entries.filter(hold => hold.revision === db.routeRevision && !hold.completed &&
+      hold.id !== db.holding.flying?.hold.id && (hold.ppos || hold.routeIndex >= db.sim.sequence));
+    const pending = db.pending.hold;
+    const holds = pending ? [...committed.filter(hold => hold.id !== pending.id), pending] : committed;
+    const extras = window.McduReferenceData.supplementalValid(db.navLayers)
+      ? [...db.navLayers.temporary, ...db.navLayers.supplemental] : db.navLayers.temporary;
+    return {
+      activeRoute: system.resolved, modRoute: system.modifiedRoute, inactiveRoute: system.inactiveRoute, catalog: database.catalog,
+      extraPoints: extras.map(point => ({ ...point, kind: { AIRPORT: 'ARPT', NAVAID: 'STA', WAYPOINT: 'WPT' }[point.type] })),
+      profile: guidance.profilePoints, legTimes: monitoring.summary.legTimes, fixes: guidance.fixOverlays,
+      holdPath: guidance.holdGeometry, holdStatus: system.holdingStatus,
+      reviewHolds: holds.map(hold => ({ path: holding.geometry(hold, hold.targetSpeedKt ?? Math.max(100, system.snapshot.position.speed)) })),
+      activeOffset: guidance.offsetGeometry, pendingOffset: guidance.pendingOffsetGeometry,
+      activeOffsetEnds: offsetEnds(offsetStatus.active, system.resolved),
+      pendingOffsetEnds: offsetEnds(offsetStatus.pending, system.modifiedRoute || review.route)
+    };
+  }
+
+  function publishNd(system, acknowledge = false) {
+    if (!ndRenderer) return;
+    const review = planReview(system);
+    const visible = screenNavigator.active() === 'nd';
+    const frame = ndBus.read(ndTransport, db.efis, system, {
+      active: system.resolved, reviewRoute: review.route, reviewKey: review.key, reviewActiveIndex: review.activeIndex,
+      review: ndReview, revision: db.routeRevision, activeIndex: db.sim.sequence, databaseValid: !!activeBank(),
+      variationDeg: db.settings.ndVariation, selectedHeadingTrue: db.mcp.selectedHeadingTrue,
+      turnRateDegPerSec: db.verticalAircraft.turnRateDegPerSec ?? 0, layers: visible ? ndFrame(system, review) : {}
+    }, { mapInvalid: failed('ndMap'), mapNcd: failed('ndMapNcd'), range: failed('ndRange'), vertical: failed('ndVertical') }, acknowledge);
+    if (visible) ndRenderer.publish(frame);
+  }
+
+  function mountNd() {
+    ndRenderer = window.McduNdRenderer.mount($('nd-svg'));
+    screenNavigator = window.McduScreenNavigator.mount({ onChange: screen => {
+      ndRenderer.visible(screen === 'nd');
+      if (screen === 'mcdu') draw(false);
+      else publishNd(readSystem());
+    } });
+    const change = (key, value) => {
+      if (key === 'mode' && db.efis.mode !== value) ndReview = ndBus.review();
+      db.efis[key] = value;
+      efisControls.sync();
+      save();
+      publishNd(readSystem());
+    };
+    efisControls = window.McduEfis.mount({ read: () => db.efis, change });
+    for (const range of ndBus.ranges) {
+      const option = document.createElement('option');
+      option.value = range;
+      option.textContent = range;
+      $('efis-default-range').append(option);
+    }
+    $('efis-default-range').onchange = event => {
+      const range = Number(event.target.value);
+      db.settings.ndDefaultRange = range;
+      change('rangeNm', range);
+    };
+    for (const [id, store, key] of [['nd-variation', () => db.settings, 'ndVariation'],
+      ['nd-turn', () => db.verticalAircraft, 'turnRateDegPerSec']]) {
+      $(id).onchange = ({ target }) => {
+        if (!target.checkValidity()) {
+          target.reportValidity();
+          return;
+        }
+        store()[key] = target.value ? target.valueAsNumber : null;
+        save();
+        publishNd(readSystem());
+      };
+    }
+    syncNdInputs();
+  }
+
+  function syncNdInputs() {
+    $('efis-default-range').value = db.settings.ndDefaultRange ?? 40;
+    $('nd-variation').value = db.settings.ndVariation ?? '';
+    $('nd-turn').value = db.verticalAircraft.turnRateDegPerSec ?? '';
+    efisControls?.sync();
   }
 
   function pageRows(system) {
@@ -327,9 +447,11 @@
       ...system, options: db.options, stored: db, db: database, messagePage: catalog
     }, cells);
     if (expanded) return expanded;
+    const review = page === 'LEGS' ? planReview(system) : null;
     const nav = navPages.render(page, {
       route: R(), database, flight: db.sim, stored: db, snapshot: system.snapshot,
-      legPage: leg, routePage: route, performance: system.performance
+      legPage: leg, routePage: route, performance: system.performance,
+      ndReview: review?.index != null ? review : null
     }, cells);
     return { rows: nav || legacyRows(page, system) };
   }
@@ -438,13 +560,14 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     const state = cdu();
     const alerts = messageManager.displayState(messages, cduId);
     const components = system.hardware.components;
-    if (components[cduId].validity) {
+    const cduVisible = screenNavigator?.active() !== 'nd';
+    if (cduVisible && components[cduId].validity) {
       const screen = view(system);
       const prefix = ['RTE 1', 'RTE 2', 'LEGS'].includes(state.page)
         ? db.draft ? 'MOD ' : db.active ? 'ACT ' : '' : '';
       renderDisplay(prefix + (screen.title || registry.definitions[state.page].title), pageNumber(state, screen),
         screen.slots, pad.display(state.pad), screen.centers);
-    } else {
+    } else if (cduVisible) {
       renderDisplay(boot && components[cduId].power && !components[cduId].failure ? 'SELF TEST' : '');
     }
     $('msg').className = power && (boot || components[cduId].validity && alerts.msg) ? 'on' : '';
@@ -479,9 +602,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         preflight: system.completion
       }, null, 2);
     }
-    panel?.refresh(system.snapshot);
-    verticalControls?.refresh(system);
-    refreshNavigationControls(system);
+    if (cduVisible) {
+      panel?.refresh(system.snapshot);
+      verticalControls?.refresh(system);
+      refreshNavigationControls(system);
+    }
+    publishNd(system);
     if (persist) save();
   }
 
@@ -1306,6 +1432,15 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       return;
     }
     switch (cell.action) {
+      case 'nd-review-step': {
+        const system = readSystem();
+        const review = planReview(system);
+        if (review.index !== null) {
+          ndReview = { ...ndReview, ...ndBus.step(ndReview, review.route, review.key, review.activeIndex) };
+          state.leg = Math.floor(ndReview.index / 5);
+        }
+        break;
+      }
       case 'connect': connect(); return;
       case 'gps': pad.data(state.pad, encoded(snapshot().gps)); break;
       case 'ref': pad.data(state.pad, encoded(findAirport(db.pos.ref, snapshot().position))); break;
@@ -1514,6 +1649,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     lastCalculated = {};
     startupTests = {};
     power = true;
+    fuelSample = simTime();
     boot = true;
     plan.erase(db);
     log('Power up / BITE');
@@ -1532,6 +1668,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function off() {
+    accountFuel();
     clearTimeout(bootTimer);
     stopBite();
     if (power && lastCalculated[primary()]) db.pos.last = lastCalculated[primary()];
@@ -1641,6 +1778,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
 
   $('reset').onclick = () => {
     db = initialState();
+    ndReview = ndBus.review();
+    ndTransport = ndBus.transport();
+    syncNdInputs();
     perfControls.sync();
     refreshBank();
     cduId = 'cdu';
@@ -1659,6 +1799,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   };
 
   function configureClock(options) {
+    accountFuel();
     db.clock = clock.configure(db.clock, Date.now(), options);
     draw();
   }
@@ -1748,6 +1889,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   const perfControls = window.McduPerformanceControls.mount({
     read: () => ({ config: db.perfConfig, aircraft: db.aircraftInputs, perf: db.perf, acars: db.perfAcars }),
     configure: (kind, key, value) => {
+      if (kind === 'aircraft' && (key === 'fuelKg' || key === 'fuelFlowKgPerHour')) accountFuel();
       if (kind === 'config') db.perfConfig[key] = value;
       else if (kind === 'aircraft') db.aircraftInputs[key] = value;
       else db.perf[key] = value;
@@ -1810,9 +1952,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   });
   mountNavigationControls();
   mountCommunicationControls();
+  mountNd();
   on(true);
-  setInterval(() => {
+  function tickSimulation() {
+    if (accountFuel()) save();
     const system = readSystem();
+    publishNd(system, true);
     const requested = db.verticalPlan.requestedCruiseAltitudeFt;
     const arrivalAtCruise = !db.clock.paused && verticalRuntime.intervention && system.guidance.vertical.active &&
       Number.isFinite(requested) && Math.abs(system.snapshot.position.alt - requested) <= 150;
@@ -1851,12 +1996,16 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
     else if (live() && ['CLB','CRZ','DES','DES FORECASTS','VERT MODES','HOLD','APPROACH REF','POS INIT', 'POS REF', 'POS SHIFT', 'FIX INFO', 'PROGRESS', 'NAV STATUS', 'NAV OPTIONS', 'FMC COMM', 'LATERAL OFFSET', 'ALTERNATE DESTINATION', 'NEAREST AIRPORTS', 'ALTN DETAIL'].includes(cdu().page)) {
       draw(false, system);
-    } else {
+    } else if (screenNavigator.active() === 'mcdu') {
       panel.refresh(system.snapshot);
       verticalControls.refresh(system);
       refreshNavigationControls(system);
     }
-  }, 1000);
+  }
+  setInterval(tickSimulation, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') tickSimulation();
+  });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
       .then(() => navigator.serviceWorker.ready)

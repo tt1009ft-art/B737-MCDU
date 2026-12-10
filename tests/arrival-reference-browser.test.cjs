@@ -293,7 +293,7 @@ test('No.6 WebKit iPad-sized PWA caches both FIX pages and restores reference da
       if (denyNetwork) { response.destroy(); return; }
       const pathname = new URL(request.url, 'http://localhost').pathname;
       const file = path.resolve(root, pathname === '/' ? 'index.html' : pathname.slice(1));
-      const mime = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png' };
+      const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png' };
       try {
         if (!file.startsWith(root + path.sep)) throw new Error('Outside app root');
         response.writeHead(200, { 'Content-Type': mime[path.extname(file)], 'Cache-Control': 'no-store' });
@@ -328,4 +328,8 @@ test('No.6 WebKit iPad-sized PWA caches both FIX pages and restores reference da
     await text(page, 'HND');
     await tap(page, 'NEXT PAGE');
     await text(page, 'KJFK');
+    await page.locator('#show-nd').click();
+    await page.waitForFunction(() => document.querySelector('#nd-svg').dataset.receivedRange === '40');
+    assert.equal(await page.locator('#nd-svg [data-layer="compass"]').count(), 1);
+    assert.equal(await page.locator('.nd-bezel').evaluate(element => getComputedStyle(element).aspectRatio), '1 / 1');
   });

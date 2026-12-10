@@ -8,7 +8,7 @@
 
   function render(page, context, cells) {
     const { F, T, L, A, P } = cells;
-    const { route, database, flight, stored, snapshot, legPage, routePage, performance } = context;
+    const { route, database, flight, stored, snapshot, legPage, routePage, performance, ndReview } = context;
     const coordinates = (label, point, copyAction) => {
       const [lat, lon] = nav.coordinateParts(point);
       return [copyAction && point ? { ...A(lat, copyAction), label } : T(label, lat), T('', lon)];
@@ -60,15 +60,20 @@
             return [via, F(row === 0 ? 'TO' : '', 'leg', i, '-----', 'wp')];
           }
           const segment = nav.course(i === 0 ? origin : waypoints[i - 1]?.point, waypoint?.point);
+          const center = ndReview?.index === i ? 'CTR ' : '';
           const active = waypoint && route === stored.active && flight.sequence === i ? 'ACT ' : '';
           const measurement = segment ? bearing(segment.bearing) + ' ' + distance(segment.distance) :
             waypoint && !waypoint.point ? 'NOT IN DB' : '';
           const secondary = editable ? F('SPD/ALT', 'constraint', i, '---/-----', 'constraint') :
             waypoint?.destination ? T('DEST', waypoint.name) : i === waypoints.length && performance.cruiseAltitudeFt !== null
               ? T('CRZ ALT', String(performance.cruiseAltitudeFt)) : null;
-          return [F(active + measurement, 'leg', i, '-----', 'wp'), secondary];
+          const first = waypoint?.destination && !editable ? T(center + active + measurement, waypoint.name) :
+            F(center + active + measurement, 'leg', i, '-----', 'wp');
+          return [first, secondary];
         });
-        return P(...legs, routeFooter('RTE 1'));
+        const footer = routeFooter('RTE 1');
+        if (isLegs && ndReview) footer[1] = A('MAP CTR STEP>', 'nd-review-step');
+        return P(...legs, footer);
       }
 
       default:

@@ -63,3 +63,5 @@ PROGは4ページ。NAV STATUS／NAV OPTIONSで更新モードと選局・抑止
 世界のVOR／DME周波数は既存のOurAirports元CSVスナップショットと同じ2026-12-10 UTCの公開データです。ILSは既存のFAA NASR公開データです。進入索引の手順固有RNP、滑空角、ミスドアプローチレグは未収録です。
 
 追加仕様 No.6 の操作と検証範囲は [Master CDU Specification](docs/MASTER_CDU_SPECIFICATION.md) を参照してください。
+
+**ND-001** — CDUの表示面を左へ、ND表示面を右へスワイプするか、外枠の切替ボタンを使用します。EFISでMAP／PLANとレンジを選択できます。[操作と検証の詳細](docs/ND_INTEGRATION_SPEC.md)

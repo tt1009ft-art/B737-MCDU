@@ -3,7 +3,7 @@
 
   function mount({ read, request, setMcp, setAircraft, setConfig, intervene, openVnavPage }) {
     const get = id => document.getElementById(id);
-    const fields = ['mcp-alt', 'mcp-operative', 'mcp-gs', 'mcp-ga', 'cdu-style',
+    const fields = ['mcp-alt', 'mcp-heading', 'mcp-operative', 'mcp-gs', 'mcp-ga', 'cdu-style',
       'actual-ias', 'actual-mach', 'actual-wind'];
     const buttons = ['mcp-lnav', 'mcp-vnav'];
     const inputs = Object.fromEntries(fields.map(id => [id, get(id)]));
@@ -16,14 +16,14 @@
     for (const [id, key] of [['mcp-operative','operative'], ['mcp-gs','glideslope'], ['mcp-ga','goAround']]) {
       inputs[id].onchange = event => setMcp(key, event.target.checked);
     }
-    for (const [id, key] of [['mcp-alt','altitudeFt'], ['actual-ias','ias'], ['actual-mach','mach']]) {
+    for (const [id, key] of [['mcp-alt','altitudeFt'], ['mcp-heading','selectedHeadingTrue'], ['actual-ias','ias'], ['actual-mach','mach']]) {
       inputs[id].onchange = ({ target }) => {
         if (!target.checkValidity()) {
           target.reportValidity();
           return;
         }
         const value = target.value === '' ? null : target.valueAsNumber;
-        if (key === 'altitudeFt') setMcp(key, value);
+        if (id.startsWith('mcp-')) setMcp(key, value);
         else setAircraft(key, value);
       };
     }
@@ -43,7 +43,7 @@
       inputs['mcp-operative'].checked = mcp.operative;
       inputs['mcp-gs'].checked = mcp.glideslope;
       inputs['mcp-ga'].checked = mcp.goAround;
-      const values = { 'mcp-alt': mcp.altitudeFt, 'actual-ias': aircraft.ias, 'actual-mach': aircraft.mach,
+      const values = { 'mcp-alt': mcp.altitudeFt, 'mcp-heading': mcp.selectedHeadingTrue, 'actual-ias': aircraft.ias, 'actual-mach': aircraft.mach,
         'actual-wind': root.McduPerfInputs.displayWind(aircraft.wind) };
       for (const [id, value] of Object.entries(values)) {
         if (document.activeElement !== inputs[id]) inputs[id].value = value ?? '';

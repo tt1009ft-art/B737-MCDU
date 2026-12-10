@@ -7,7 +7,7 @@
   const windProfile = typeof module === 'object' ? require('../navigation/wind-profile') : root.McduWindProfile;
   const finite = Number.isFinite;
 
-  const initialMcp = () => ({ altitudeFt: null, operative: true, glideslope: false, goAround: false });
+  const initialMcp = () => ({ altitudeFt: null, selectedHeadingTrue: null, operative: true, glideslope: false, goAround: false });
   const runtime = () => ({ phase: 'PREFLIGHT', signature: '', performanceRevision: 0, earlyDescent: false,
     capture: 'INACTIVE', intervention: false, descentSelected: false });
   const aircraftInputs = () => ({ ias: null, mach: null, wind: null });

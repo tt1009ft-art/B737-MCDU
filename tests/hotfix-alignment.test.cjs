@@ -216,6 +216,11 @@ test('HOTFIX-001 scratchpad and key positions survive real touch entries and sys
     for (const letter of value) await key(page, letter);
   }
 
+  const heldKey = await page.getByRole('button', { name: 'LSK 6R', exact: true }).boundingBox();
+  await page.mouse.move(heldKey.x + heldKey.width / 2, heldKey.y + heldKey.height / 2);
+  await page.mouse.down();
+  await check('LSK held down');
+  await page.mouse.up();
   await key(page, 'LSK 1L');
   await title(page, 'IDENT');
   await key(page, 'DEL');

@@ -106,12 +106,14 @@
     if (!page.fix) return [];
     const { fix } = page;
     const abeam = page.abeam && context ? predict(fix, { abeam: true }, context) : null;
-    return [{ points: [fix], name: fix.name }, ...(abeam ? [{ points: [fix, abeam] }] : []),
+    return [{ points: [fix], name: fix.name }, ...(abeam ? [{ points: [fix, abeam], mark: 'ABM' }] : []),
       ...page.entries.filter(Boolean).flatMap(entry => {
       const paths = [];
       if (entry.radialDeg !== null) paths.push({ points: [fix, nav.advance(fix, entry.radialDeg, entry.distanceNm ?? 250)] });
       if (entry.distanceNm !== null) paths.push({ points: Array.from({ length: 73 },
         (_, i) => nav.advance(fix, i * 5, entry.distanceNm)) });
+      const intersection = context ? predict(fix, entry, context) : null;
+      if (intersection) paths.push({ points: [intersection], mark: 'INTERSECTION' });
       return paths;
     })];
   }

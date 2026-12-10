@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111315"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>B737 MCDU Simulator Ver.4.0.1</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111315"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>B737 MCDU Simulator Ver.4.0.1</title><link rel="stylesheet" href="display/nd/nd.css"><style>
 *{box-sizing:border-box}body{background:#111315;color:#ddd;font:14px Arial;margin:0;padding:16px 5px;touch-action:manipulation}button{color:#e7e7db;font-weight:600;cursor:pointer;touch-action:manipulation;user-select:none;background:linear-gradient(145deg,#454743,#282a27 40%,#1e201e);border:1px solid #101110;border-top-color:#73766e;border-left-color:#60625c;border-radius:5px;box-shadow:0 3px 0 #111,0 4px 4px #151515,inset 0 0 0 1px #333;min-height:36px;padding:3px;line-height:1.05;text-shadow:0 1px 2px #000}button:active{transform:translateY(3px);box-shadow:inset 0 2px 5px #000}
 :root{
   --cdu-enclosure:#718894;
@@ -77,6 +77,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   background:linear-gradient(150deg,#34484f,var(--cdu-lsk-surface) 65%,#0c181e);
   box-shadow:0 2px 0 #29404b,0 3px 3px #152933,inset 0 -1px 2px #0b161a;
 }
+.unit .lsks>button:active{transform:none}
 .lsks>button:active::before{box-shadow:inset 0 2px 4px #030b10}
 .lsks>button:nth-child(1){grid-row:3}
 .lsks>button:nth-child(2){grid-row:5}
@@ -230,8 +231,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .flight-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
 .flight-actions label{margin:0}
 #sim-feedback{min-height:1.2em}
-</style></head><body><div class="unit" id="unit"><span class="screw" style="top:7px;left:7px">−</span><span class="screw" style="top:7px;right:7px">−</span><div class="upper"><div class="lsks" id="l"></div><div class="bezel"><div class="screen cdu-display-grid" id="display"></div></div><div class="lsks" id="r"></div></div><div class="ann"><span id="fail">FAIL</span><span id="ofst">OFST</span><span id="msg">MSG</span></div>
-<div class="keypad">
+</style></head><body class="simulator-app">
+<nav class="sim-navigation" aria-label="Simulator screens">
+  <button type="button" id="show-mcdu" aria-pressed="true" aria-controls="sim-mcdu">MCDU</button>
+  <button type="button" id="show-nd" aria-pressed="false" aria-controls="sim-nd">ND / EFIS</button>
+</nav>
+<main class="sim-screens" id="sim-screens" data-screen="mcdu">
+<section class="sim-screen" id="sim-mcdu" aria-label="MCDU and training controls" aria-hidden="false"><div class="unit" id="unit" data-swipe-surface><span class="screw" style="top:7px;left:7px">−</span><span class="screw" style="top:7px;right:7px">−</span><div class="upper"><div class="lsks" id="l" data-no-swipe></div><div class="bezel"><div class="screen cdu-display-grid" id="display"></div></div><div class="lsks" id="r" data-no-swipe></div></div><div class="ann"><span id="fail">FAIL</span><span id="ofst">OFST</span><span id="msg">MSG</span></div>
+<div class="keypad" data-no-swipe>
   <div class="func" id="f"></div>
   <div class="keyboard">
     <div class="func-lower" id="f-lower"></div>
@@ -257,6 +264,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <label>CDU weight unit<select id="perf-unit"><option value="KG">kg</option><option value="LB">lb</option></select></label>
 <label>Default cruise CG (% MAC)<input id="perf-cruise-cg" type="number" min="1" max="99" step="any"></label>
 <label>Virtual fuel (kg)<input id="perf-fuel" type="number" min="0" max="300000" step="any"></label>
+<label>Training fuel flow (kg/h)<input id="perf-fuel-flow" type="number" min="0" max="20000" step="any"></label>
 <label>Virtual OAT (°C)<input id="perf-oat" type="number" min="-100" max="80" step="any"></label>
 <label>Actual engine 1 N1 (%)<input id="perf-n1l" type="number" min="0" max="110" step="any"></label>
 <label>Actual engine 2 N1 (%)<input id="perf-n1r" type="number" min="0" max="110" step="any"></label>
@@ -297,6 +305,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <button type="button" id="mcp-alt-intv">ALT INTV</button>
 </div>
 <div class="flight-fields">
+<label>MCP selected heading (°T)<input id="mcp-heading" type="number" min="0" max="360"></label>
 <label>MCP selected altitude (ft)<input id="mcp-alt" type="number" min="0" max="45000" step="100"></label>
 <label>CDU configuration<select id="cdu-style"><option>DOMESTIC</option><option>INTERNATIONAL</option></select></label>
 <label>Actual IAS (kt)<input id="actual-ias" type="number" min="0" max="500"></label>
@@ -381,6 +390,54 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <output id="comm-result" aria-live="polite"></output>
 </form>
 </details>
+</section>
+<section class="sim-screen" id="sim-nd" aria-label="Navigation Display and EFIS" aria-hidden="true" inert>
+  <div class="nd-instrument">
+    <span class="screw" style="top:3px;left:3px" aria-hidden="true">−</span>
+    <span class="screw" style="top:3px;right:3px" aria-hidden="true">−</span>
+    <div class="nd-bezel" data-swipe-surface>
+      <svg id="nd-svg" viewBox="0 0 600 600" role="img" aria-label="Navigation Display"></svg>
+    </div>
+    <section class="efis-panel" aria-labelledby="efis-title" data-no-swipe>
+      <h2 id="efis-title">EFIS</h2>
+      <div class="efis-selectors">
+        <div class="efis-field"><label for="efis-bearing-L">VOR/ADF 1</label>
+          <select id="efis-bearing-L"><option>OFF</option><option>VOR</option><option>ADF</option></select>
+        </div>
+        <div class="efis-field"><label for="efis-mode">MODE</label>
+          <button type="button" class="efis-knob" role="slider" aria-label="EFIS mode" aria-valuemin="1" id="efis-mode">MAP</button>
+        </div>
+        <div class="efis-field"><label for="efis-rangeNm">RANGE</label>
+          <button type="button" class="efis-knob" role="slider" aria-label="EFIS range" aria-valuemin="1" id="efis-rangeNm">40 NM</button>
+        </div>
+        <div class="efis-field"><label for="efis-bearing-R">VOR/ADF 2</label>
+          <select id="efis-bearing-R"><option>OFF</option><option>VOR</option><option>ADF</option></select>
+        </div>
+      </div>
+      <div class="efis-options">
+        <button type="button" id="efis-ctr">CTR</button>
+        <button type="button" id="efis-STA">STA</button>
+        <button type="button" id="efis-WPT">WPT</button>
+        <button type="button" id="efis-ARPT">ARPT</button>
+        <button type="button" id="efis-DATA">DATA</button>
+        <button type="button" id="efis-WXR">WXR</button>
+        <button type="button" id="efis-TERR">TERR</button>
+        <button type="button" id="efis-TFC">TFC</button>
+      </div>
+      <label class="efis-brightness">ND BRT <input type="range" id="nd-brightness" min="15" max="100" value="100"></label>
+    </section>
+  </div>
+  <details class="controls nd-config" data-no-swipe>
+    <summary>ND Training Configuration</summary>
+    <div class="flight-fields">
+      <label>Default range (NM)<select id="efis-default-range"></select></label>
+      <label>Training magnetic variation (°E)<input type="number" id="nd-variation" min="-180" max="180" step="any"></label>
+      <label>Training turn rate (°/s)<input type="number" id="nd-turn" min="-6" max="6" step="any"></label>
+    </div>
+  </details>
+  <div class="foot">737 NG · TRAINING ONLY · NOT FOR FLIGHT OPERATIONS, NAVIGATION OR MAINTENANCE</div>
+</section>
+</main>
 <script src="data/nav-data.js"></script><script src="data/terminal-data.js"></script><script src="data/world-land.js"></script><script src="data/enroute-data.js"></script><script src="data/approach-data.js"></script>
 <script src="navigation.js"></script><script src="flight.js"></script><script src="navigation-pages.js"></script><script src="terminal-pages.js"></script>
 <script src="aircraft-panel.js"></script><script src="systems/clock.js"></script>
@@ -438,4 +495,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="guidance/holding-guidance.js"></script>
 <script src="core/flight-completion.js"></script>
 <script src="display/pages/arrival-reference.js"></script>
+<script src="systems/nd-bus.js"></script>
+<script src="systems/efis-control.js"></script>
+<script src="display/nd/projection.js"></script>
+<script src="display/nd/nd-renderer.js"></script>
+<script src="ui/screen-navigator.js"></script>
 <script src="app.js"></script></body></html>

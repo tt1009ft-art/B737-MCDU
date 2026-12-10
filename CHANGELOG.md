@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.4.0.1 — ND-001
+
+- MCDUとND／EFISを同じFMCに統合。水平スワイプと外枠のボタンで画面を切り替える。
+- MAP Expanded／Centered、PLAN、レンジ／マップオプション、LEGSのMAP CTR STEPを追加。
+- EXEC／ERASE、FMC選択、FIX、HOLD、Offset、Profile、RNP・MAP・レンジ・VTKをNDに同期。
+- デフォルト停止の訓練燃料流量を共通Clockに対応させ、Service Workerを4.7.0へ更新。
+
 ## Ver.4.0.1 — 追加仕様 No.6
 
 - APPROACH REFの重量、物理滑走路長、ACT ILS、訓練VREF、風補正、G/S許可を実装。

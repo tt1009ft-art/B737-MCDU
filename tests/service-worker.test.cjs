@@ -52,7 +52,7 @@ test('a new cache precaches all script dependencies and retires only the same sc
   await fire('install');
   assert.equal(skip, false, 'open pages must retain their current worker');
   assert.ok(cached.has(oldName), 'the previous cache is retained during install');
-  assert.ok(cached.has(namespace + '4.6.0'));
+  assert.ok(cached.has(namespace + '4.7.0'));
   await fire('activate');
   assert.ok(claim);
   assert.equal(cached.has(oldName), false);
@@ -61,6 +61,9 @@ test('a new cache precaches all script dependencies and retires only the same sc
   assert.deepEqual([...legacy], ['https://example.test/other/index.html']);
   const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
   for (const match of html.matchAll(/<script src="([^"]+)"/g)) {
+    assert.ok(assets.has(scope + match[1]), match[1] + ' must work offline');
+  }
+  for (const match of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)) {
     assert.ok(assets.has(scope + match[1]), match[1] + ' must work offline');
   }
   assert.equal(await fire('fetch', { request: { url: scope, method: 'GET', mode: 'navigate' } }), 'index.html');

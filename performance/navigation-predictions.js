@@ -39,8 +39,10 @@
     const ordered = phases ? [p.topOfClimb, p.stepPoint, p.topOfDescent, p.endOfDescent] :
       ['DESCENT','CRUISE_DESCENT','APPROACH'].includes(vertical.flightPhase) ?
         [p.endOfDescent] : [p.stepPoint, p.topOfDescent, p.endOfDescent];
-    return { from: passage ?? null,
-      to: predict(next?.name, next?.point, activeDistance, activeTrack),
+    const to = predict(next?.name, next?.point, activeDistance, activeTrack);
+    const legTimes = metrics?.legs.map((leg, index) => index < sequence ? null : index === sequence ? to?.etaUtc ?? null :
+      profile.predictionTime(now, leg.startNm + leg.course.distance - metrics.positionNm, speed)) ?? [];
+    return { from: passage ?? null, to, legTimes,
       next: predict(subsequent?.name, subsequent?.point, finite(activeDistance) && connection ?
         activeDistance + connection.distance : null, connection?.bearing),
       destination: predict(route?.destination?.name, route?.destination, fullDistance, lastLegCourse?.bearing),

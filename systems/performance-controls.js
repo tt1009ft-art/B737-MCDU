@@ -5,7 +5,7 @@
     const element = id => document.getElementById('perf-' + id);
     const fields = {
       unit: ['config', 'weightUnit', 'select'], bump: ['config', 'allowBump', 'check'],
-      'cruise-cg': ['config', 'defaultCruiseCg', 'number'], fuel: ['aircraft', 'fuelKg', 'number'],
+      'cruise-cg': ['config', 'defaultCruiseCg', 'number'], fuel: ['aircraft', 'fuelKg', 'number'], 'fuel-flow': ['aircraft', 'fuelFlowKgPerHour', 'number'],
       'fuel-valid': ['aircraft', 'fuelValid', 'check'], oat: ['aircraft', 'actualOatC', 'number'],
       'tat-valid': ['aircraft', 'tatValid', 'check'], n1l: ['aircraft', 'actualEngine1N1', 'number'],
       n1r: ['aircraft', 'actualEngine2N1', 'number'], 'actual-flaps': ['aircraft', 'actualFlaps', 'number'],

@@ -9,6 +9,8 @@
     performanceDatabase: 'Performance database missing', pinPerformanceMismatch: 'Pin performance data mismatch',
     navDatabase: 'Navigation database missing', navCrossCompare: 'Navigation database cross compare',
     ofpCrossCompare: 'OFP cross compare',
+    ndMap: 'ND map data invalid (SIM)', ndMapNcd: 'ND map data NCD (SIM)',
+    ndRange: 'ND range response missing (SIM)', ndVertical: 'ND vertical data invalid (SIM)',
     busL: 'Electrical L', busR: 'Electrical R', fmc1: 'FMC 1', fmc2: 'FMC 2',
     cdu: 'CDU 1', cdu2: 'CDU 2', gpsL: 'GPS L', gpsR: 'GPS R',
     adiruL: 'ADIRU L', adiruR: 'ADIRU R', radio: 'Radio navigation', fcc: 'Flight control computer (SIM)'
