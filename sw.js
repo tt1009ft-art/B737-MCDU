@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const cacheName = cachePrefix + '4.2.0';
+const cacheName = cachePrefix + '4.2.1-hotfix-001';
 const files = [
   './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
   './navigation.js', './flight.js', './navigation-pages.js', './terminal-pages.js', './aircraft-panel.js',
@@ -21,7 +21,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     await cache.addAll(urls.map(url => new Request(url, { cache: 'reload' })));
-    await self.skipWaiting();
+    // Let the current worker finish serving open pages before activating this release.
   })());
 });
 

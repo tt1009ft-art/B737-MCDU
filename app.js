@@ -205,9 +205,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     return String(stored || field.blank);
   }
 
-  function line(left, right, small = false) {
+  function displayLine(className, left, right) {
     const element = document.createElement('div');
-    element.className = small ? 'line small' : 'line';
+    element.className = className;
     for (const value of [left, right]) {
       const side = document.createElement('span');
       side.textContent = value || '';
@@ -225,30 +225,35 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     return '1/1';
   }
 
+  function renderDisplay(title, indicator = '', slots = {}, scratchText = '') {
+    const rows = [displayLine('cdu-title', title, indicator)];
+    for (let i = 1; i <= 6; i++) {
+      const left = slots[i + 'L'];
+      const right = slots[i + 'R'];
+      rows.push(
+        displayLine('cdu-label', left?.visible ? left.cell.label : '', right?.visible ? right.cell.label : ''),
+        displayLine('cdu-data', left?.visible ? value(left.cell) : '', right?.visible ? value(right.cell) : '')
+      );
+    }
+    const scratch = document.createElement('div');
+    scratch.className = 'cdu-scratchpad';
+    scratch.textContent = scratchText;
+    const display = $('display');
+    display.classList.toggle('display-blank', !title);
+    display.replaceChildren(...rows, scratch);
+  }
+
   function draw(persist = true, system = readSystem()) {
     const state = cdu();
-    const display = $('display');
     const components = system.hardware.components;
-    display.replaceChildren();
-    if (boot && components[cduId].power && !components[cduId].failure) display.append(line('SELF TEST', ''));
     if (components[cduId].validity) {
       const screen = view(system);
       const prefix = ['RTE 1', 'RTE 2', 'LEGS'].includes(state.page)
         ? db.draft ? 'MOD ' : db.active ? 'ACT ' : '' : '';
-      display.append(line(prefix + registry.definitions[state.page].title, pageNumber(state, screen)));
-      for (let i = 1; i <= 6; i++) {
-        const left = screen.slots[i + 'L'];
-        const right = screen.slots[i + 'R'];
-        const row = document.createElement('div');
-        row.className = 'drow';
-        row.append(line(left.visible ? left.cell.label : '', right.visible ? right.cell.label : '', true),
-          line(left.visible ? value(left.cell) : '', right.visible ? value(right.cell) : ''));
-        display.append(row);
-      }
-      const scratch = document.createElement('div');
-      scratch.className = 'scratch';
-      scratch.textContent = pad.display(state.pad);
-      display.append(scratch);
+      renderDisplay(prefix + registry.definitions[state.page].title, pageNumber(state, screen),
+        screen.slots, pad.display(state.pad));
+    } else {
+      renderDisplay(boot && components[cduId].power && !components[cduId].failure ? 'SELF TEST' : '');
     }
     $('msg').className = power && (boot || pad.notice(state.pad)) ? 'on' : '';
     $('fail').className = power && boot ? 'on' : '';

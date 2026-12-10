@@ -6,7 +6,7 @@ const vm = require('node:vm');
 test('a new cache precaches all script dependencies and retires only the same scope', async () => {
   const scope = 'https://example.test/simulator/';
   const namespace = 'mcdu-pwa:' + scope + ':';
-  const oldName = namespace + '4.1.0';
+  const oldName = namespace + '4.2.0';
   const olderName = namespace + '4.0.2';
   const anotherApp = 'mcdu-pwa:https://example.test/other/:4.0.2';
   const legacyName = 'mcdu-v3-pwa-legacy';
@@ -50,7 +50,9 @@ test('a new cache precaches all script dependencies and retires only the same sc
     return pending;
   };
   await fire('install');
-  assert.ok(skip);
+  assert.equal(skip, false, 'open pages must retain their current worker');
+  assert.ok(cached.has(oldName), 'the previous cache is retained during install');
+  assert.ok(cached.has(namespace + '4.2.1-hotfix-001'));
   await fire('activate');
   assert.ok(claim);
   assert.equal(cached.has(oldName), false);

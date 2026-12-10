@@ -279,7 +279,7 @@ test('D18-01/03: cold BITE, display-only MENU status, program/data flags and IDE
 
     await key(page, 'X');
     await lsk(page, 1, 'R');
-    assert.equal(await page.locator('.scratch').textContent(), 'X');
+    assert.equal(await page.locator('.cdu-scratchpad').textContent(), 'X');
     await key(page, 'CLR');
     await key(page, 'RTE'); // A mode key with no active FMC opens IDENT.
     await textOnScreen(page, '737-800');
@@ -408,4 +408,91 @@ test('D18-04/05: INDEX conditions, REF/GATE errors, GPS time, internal fallback 
   } finally {
     await browser.close();
   }
+});
+
+test('PWA upgrade keeps each open page on one release and goes offline with the new cache', { timeout: 45000 }, async t => {
+  const fs = require('node:fs/promises');
+  const http = require('node:http');
+  const path = require('node:path');
+  const root = path.resolve(__dirname, '..');
+  const worker = await fs.readFile(path.join(root, 'sw.js'), 'utf8');
+  let release = 'before';
+  const server = http.createServer(async (req, res) => {
+    const pathname = new URL(req.url, 'http://localhost').pathname;
+    try {
+      if (pathname === '/probe') {
+        res.setHeader('Content-Type', 'text/html');
+        res.end('<title>PWA update observer</title>');
+        return;
+      }
+      const file = pathname === '/simulator/' ? 'index.html' : pathname.slice('/simulator/'.length);
+      const filename = path.resolve(root, file);
+      if (!pathname.startsWith('/simulator/') || !filename.startsWith(root + path.sep)) {
+        res.writeHead(404).end();
+        return;
+      }
+      const types = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png' };
+      res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+      res.setHeader('Cache-Control', 'no-store');
+      if (file === 'sw.js') {
+        res.end(release === 'before' ? worker.replace('4.2.1-hotfix-001', '4.2.0')
+          .replace('// Let the current worker finish serving open pages before activating this release.',
+            'await self.skipWaiting();') : worker);
+      } else {
+        const contents = await fs.readFile(filename);
+        if (file === 'index.html') {
+          res.end(contents.toString().replace('<html lang="ja">', `<html lang="ja" data-release="${release}">`));
+        } else if (file === 'app.js') {
+          res.end(`window.fixtureAppRelease = ${JSON.stringify(release)};\n${contents}`);
+        } else {
+          res.end(contents);
+        }
+      }
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  await new Promise((resolve, reject) => server.listen(0, '127.0.0.1', resolve).once('error', reject));
+  t.after(() => server.close());
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
+  t.after(() => browser.close());
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(origin + '/simulator/');
+  await textOnScreen(page, 'MENU');
+  await page.waitForFunction(() => navigator.serviceWorker.controller);
+  async function expectRelease(tab, expected) {
+    assert.deepEqual(await tab.evaluate(() => [document.documentElement.dataset.release, window.fixtureAppRelease]),
+      [expected, expected]);
+  }
+  await expectRelease(page, 'before');
+  await lsk(page, 1, 'L');
+  await key(page, 'RTE');
+  await enter(page, 'HND', 1, 'L');
+
+  release = 'after';
+  await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
+  await page.waitForFunction(async () => (await navigator.serviceWorker.ready).waiting?.state === 'installed');
+  await page.reload();
+  await textOnScreen(page, 'MENU');
+  await expectRelease(page, 'before');
+
+  // The observer is outside the worker scope, so the old worker has no clients when
+  // the simulator tab closes. The same browser context retains the cache and user data.
+  const observer = await context.newPage();
+  await observer.goto(origin + '/probe');
+  await page.close();
+  await observer.waitForFunction(async () => {
+    const names = await caches.keys();
+    return names.some(name => name.endsWith(':4.2.1-hotfix-001')) && !names.some(name => name.endsWith(':4.2.0'));
+  });
+  const updated = await context.newPage();
+  await context.setOffline(true);
+  await updated.goto(origin + '/simulator/');
+  await textOnScreen(updated, 'MENU');
+  await expectRelease(updated, 'after');
+  await lsk(updated, 1, 'L');
+  await key(updated, 'RTE');
+  await textOnScreen(updated, 'RJTT / HND');
 });
