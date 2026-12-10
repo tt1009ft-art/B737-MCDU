@@ -1,2 +1,37 @@
-# B737-MCDU
-Boeing 737-800 MCDU Training Simulator 
+# B737 MCDU Simulator Ver.4.0
+
+B737 NG の MCDU 操作を学ぶための訓練用シミュレーターです。実機の運航・整備には使用できません。
+
+## 起動と iPad での利用
+
+このディレクトリを構成ごと HTTPS の静的サイトに配置してください。ローカルで確認する場合は `python3 -m http.server 3000` を実行し、ブラウザーで `http://localhost:3000/` を開きます。
+
+iPad の Safari で公開 URL を開き、「共有」から「ホーム画面に追加」します。追加したアプリをオンラインで起動し、`Offline cache ready` を確認してから、機内モードでアプリを再起動します。地図、航法データ、MCDU、CDS BITE を端末内で利用できます。保存できる項目にはルート、性能設定、仮想機体設定、故障履歴が含まれます。Ver.3.0 と同じ URL で更新した場合は既存の保存データを読み込みます。画面が旧版のままの場合はオンラインで再読み込みしてください。`RESET` は端末内の訓練データを初期化します。
+
+## 航法訓練
+
+1. `Virtual Aircraft` の地図をタップするか、緯度・経度を十進度で入力します。高度 (ft)、真方位 (°)、対地速度 (kt) を設定して `APPLY` を押します。機体は指定した真方位を初期進路とする大圏上を一定の対地速度で移動します。高度は一定で、座標を入力し直した場合は IRS の再設定が必要です。
+2. `MENU → FMC → POS INIT` で GPS または参照空港の座標をスクラッチパッドへコピーし、`SET IRS POS` に入力します。手入力形式の例は `N3533.0E13946.0` です。IRS は約5秒で `NAV` になり、`POS REF` に各測位結果が表示されます。FMC は GPS を優先し、`GPS available` をオフにするとアライン済み IRS を使用します。両方が利用できない場合は位置依存の計算欄が空欄になります。電源サイクル後は IRS を再設定します。
+3. `RTE` に出発・到着空港と経由地点を入力し、`ACTIVATE → EXEC` で有効化します。`LEGS` では区間の距離と初期真方位、`PROGRESS` では次地点と到着地までの距離・ETA、区間中心線に対する左右の Cross Track Error を確認できます。`NEXT LEG` でアクティブな区間を進めます。ETA は現在の対地速度を使う UTC の概算です。同じ識別子が複数ある場合は、直前の既知地点に最も近い候補を選びます。未収録の識別子は入力できますが、その地点を必要とする計算欄は空欄になります。
+4. `FIX INFO` に空港または無線航法施設を入力すると、機体からの方位・距離と施設からの真方位を確認できます。`RADIAL/DIST` に `090/20` のように入力すると、その施設から真方位 090°、20 NM の座標を表示します。
+
+## 航法データと世界地図
+
+| 項目 | 内容 |
+|---|---|
+| 出典と再配布条件 | [OurAirports Open Data](https://ourairports.com/data/) の `airports.csv` と `navaids.csv`。Public Domain として公開 |
+| 更新日 | 2026-12-10 UTC。両 CSV の配信時 `Last-Modified` は 02:53:57 UTC |
+| 世界の空港 | 22,151 件。閉鎖施設を除外し、ICAO・GPS・施設識別子の優先順で4英字の識別子が得られる施設を収録 |
+| 世界の無線航法施設 | 10,795 件。VOR、DME、NDB などの識別子と位置を収録。識別子は英数字2～7文字 |
+| 世界地図 | [Natural Earth 1:110m Land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)。[Public Domain](https://www.naturalearthdata.com/about/terms-of-use/) |
+| 範囲 | 空港・無線航法施設の識別子と座標。AIRAC、航空路、RNAV 専用フィックス、SID、STAR、計器進入手順は収録範囲外。既存の手順入力はデモ用 |
+
+更新時は公式配布ページから CSV を取得し、配信の更新日時を確認して `python3 tools/build-nav-data.py <CSVのディレクトリ> <更新日YYYY-MM-DD> data/nav-data.js` を実行します。収録件数と更新日を README に反映し、`sw.js` のキャッシュ名の版を上げます。
+
+## 実装と回帰テスト
+
+Ver.3.0 の MCDU、性能入力、故障注入、CDS BITE を起点に、測地演算（`navigation.js`）、機体・測位・航法データ（`flight.js`）、航法画面（`navigation-pages.js`）を追加しています。
+
+- 航法演算とスナップショット。`node --test tests/navigation.test.cjs`
+- Chromium での画面・PWA。`python3 -m http.server 3000` を起動し、Playwright が利用できる環境で `node --test tests/browser.test.cjs` を実行します。`CHROMIUM_PATH` で Chromium の実行ファイルを指定できます。
+- iPad 実機では、Safari からのホーム画面追加、機内モードでの再起動、地図タップ、キー操作を確認します。自動テストは iPad 相当のビューポートとタッチ入力を使います。

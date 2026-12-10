@@ -1,0 +1,127 @@
+(function () {
+  'use strict';
+
+  function mount({ read, apply, setGps, data, land }) {
+    const el = id => document.getElementById(id);
+    const map = el('world-map');
+    const context = map.getContext('2d');
+    const width = map.width;
+    const height = map.height;
+    const layer = document.createElement('canvas');
+    layer.width = width;
+    layer.height = height;
+    const surface = layer.getContext('2d');
+    const project = (lat, lon) => [(lon + 180) / 360 * width, (90 - lat) / 180 * height];
+
+    surface.fillStyle = '#13242d';
+    surface.fillRect(0, 0, width, height);
+    surface.fillStyle = '#546959';
+    for (const polygon of land) {
+      surface.beginPath();
+      for (const ring of polygon) {
+        for (let i = 0; i < ring.length; i++) {
+          const [lon, lat] = ring[i];
+          const [x, y] = project(lat, lon);
+          if (i === 0) surface.moveTo(x, y);
+          else surface.lineTo(x, y);
+        }
+        surface.closePath();
+      }
+      surface.fill('evenodd');
+    }
+    surface.strokeStyle = '#9cb2b24d';
+    surface.beginPath();
+    for (let lon = -150; lon <= 150; lon += 30) {
+      const [x] = project(0, lon);
+      surface.moveTo(x, 0);
+      surface.lineTo(x, height);
+    }
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const [, y] = project(lat, 0);
+      surface.moveTo(0, y);
+      surface.lineTo(width, y);
+    }
+    surface.stroke();
+
+    const form = el('sim-form');
+    const fields = Object.fromEntries(Object.entries(window.McduFlight.limits).map(([name, [min, max]]) => {
+      const input = form.elements.namedItem(name);
+      input.min = min;
+      input.max = max;
+      return [name, input];
+    }));
+    const gps = el('sim-gps');
+    const feedback = el('sim-feedback');
+    const status = el('sim-position');
+    let coordinateEdited = false;
+
+    function refresh(snapshot = read()) {
+      const { lat, lon, alt, heading, speed } = snapshot.position;
+      gps.checked = snapshot.gpsEnabled;
+      status.textContent = `${lat.toFixed(4)}°, ${lon.toFixed(4)}° · ${alt} ft · ${heading.toFixed(1)}°T · ${speed} kt · IRS ${snapshot.irsStatus} · FMC ${snapshot.source}`;
+      context.drawImage(layer, 0, 0);
+      const [x, y] = project(lat, lon);
+      context.fillStyle = '#ffdc67';
+      for (const center of [x - width, x, x + width]) {
+        context.beginPath();
+        context.arc(center, y, 8, 0, Math.PI * 2);
+        context.fill();
+      }
+      if (coordinateEdited && fields.lat.validity.valid && fields.lon.validity.valid) {
+        const [sx, sy] = project(fields.lat.valueAsNumber, fields.lon.valueAsNumber);
+        context.strokeStyle = '#f3ffff';
+        context.lineWidth = 3;
+        context.strokeRect(sx - 7, sy - 7, 14, 14);
+      }
+    }
+
+    function sync() {
+      const snapshot = read();
+      for (const [name, input] of Object.entries(fields)) input.value = snapshot.position[name];
+      coordinateEdited = false;
+      refresh(snapshot);
+    }
+
+    function stage(lat, lon) {
+      fields.lat.value = lat.toFixed(5);
+      fields.lon.value = lon.toFixed(5);
+      coordinateEdited = true;
+      refresh();
+      feedback.textContent = 'Map position selected. Press APPLY to set it.';
+    }
+
+    map.addEventListener('click', event => {
+      const rect = map.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+      stage(90 - y * 180, x * 360 - 180);
+    });
+    for (const input of [fields.lat, fields.lon]) {
+      input.addEventListener('input', () => {
+        coordinateEdited = true;
+        refresh();
+      });
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const values = Object.fromEntries(Object.entries(fields).map(([name, input]) => [name, input.valueAsNumber]));
+      if (!apply(values, coordinateEdited)) {
+        feedback.textContent = 'Check the aircraft settings.';
+        return;
+      }
+      sync();
+      feedback.textContent = 'Aircraft settings applied.';
+    });
+    el('sim-copy').addEventListener('click', () => {
+      sync();
+      feedback.textContent = 'Current position copied into the fields.';
+    });
+    gps.addEventListener('change', () => setGps(gps.checked));
+    el('nav-source').textContent = `OurAirports · ${data.updated} UTC · ${data.airports.toLocaleString()} airports · ${data.navaids.toLocaleString()} navaids`;
+
+    sync();
+    return { refresh, sync };
+  }
+
+  window.McduAircraftPanel = { mount };
+})();

@@ -1,1 +1,48 @@
-const C='mcdu-v3-pwa-1',FILES=['./index.html','./app.js','./manifest.json','./icon-192.png','./icon-512.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mcdu-v3-pwa-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))) });
+const scope = self.registration.scope;
+const cachePrefix = 'mcdu-pwa:' + scope + ':';
+const cacheName = cachePrefix + '4.0.0';
+const files = [
+  './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
+  './navigation.js', './flight.js', './navigation-pages.js', './aircraft-panel.js',
+  './data/nav-data.js', './data/world-land.js'
+];
+const urls = files.map(path => new URL(path, scope).href);
+const homeUrl = new URL(scope);
+const indexUrl = new URL('index.html', scope);
+const legacyCaches = /^mcdu-v[34]-pwa-/;
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(urls.map(url => new Request(url, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.map(async name => {
+      if (name.startsWith(cachePrefix) && name !== cacheName) await caches.delete(name);
+      if (legacyCaches.test(name)) {
+        const cache = await caches.open(name);
+        await Promise.all(urls.map(url => cache.delete(url)));
+      }
+    }));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const homeNavigation = request.mode === 'navigate' && url.origin === homeUrl.origin &&
+    (url.pathname === homeUrl.pathname || url.pathname === indexUrl.pathname);
+  if (!homeNavigation && !urls.includes(url.href)) return;
+  const key = homeNavigation ? indexUrl.href : request;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    return await cache.match(key) || fetch(request);
+  })());
+});
