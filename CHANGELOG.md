@@ -152,3 +152,8 @@
 - No.11 launcher verification and user-supplied MSU original asset integration.
 - Separate physical selector / ATT latch, momentary annunciator push, shared simulation-clock lamp phase and pull reset.
 - Preserve original MSU SHA-256, existing storage and CDU geometry.
+
+## 5.1.0-rc4 — 2026-12-11
+- No.10-2 ISDU: IRS DISPLAY, independent 6+7 slots, 44px touch controls, two-line keypad engravings, display and legend BRT.
+- Per-field ENT, both ADIRU command delivery with independent receipt, alignment-epoch protection and command history, TEST discrete, status code catalog.
+- Shared source/validity records and localStorage migration; offline cache version updated.

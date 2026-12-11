@@ -46,3 +46,23 @@
 #msu-svg .msu-svg-lamp.msu-white.on:not(.flash-off)>text{fill:#202629}
 #msu-svg #msu-labels-L,#msu-svg #msu-labels-R{opacity:.8}
 .msu-panel.adirs-backlit #msu-svg #msu-labels-L,.msu-panel.adirs-backlit #msu-svg #msu-labels-R{opacity:1}
+
+/* No.10-2: 13 fixed character slots, equal character size; panel-local illumination. */
+#isdu-unit h2{margin-bottom:10px;letter-spacing:.11em}
+#isdu-displays{grid-template-columns:6fr 7fr}
+#isdu-displays output{display:grid;align-items:center;justify-content:stretch;padding:0 4px;box-sizing:border-box;height:42px;font-size:clamp(13px,3.8vw,24px);line-height:1}
+#isdu-left{grid-template-columns:repeat(6,minmax(0,1fr))}
+#isdu-right{grid-template-columns:repeat(7,minmax(0,1fr))}
+#isdu-displays [data-slot]{display:block;white-space:pre;text-align:center}
+.isdu-dspl-label{font-size:11px;font-weight:bold;display:block;margin-bottom:3px}
+.isdu-keys{grid-template-columns:repeat(3,minmax(44px,1fr));gap:4px}
+.isdu-keys button{min-width:44px;min-height:44px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.isdu-keys button span{filter:brightness(var(--isdu-backlight,1));display:block}
+.isdu-keys button span+span{margin-top:3px;font-size:1.12em}
+.isdu-keys button:disabled{opacity:.65}
+.isdu-mode>span,.isdu-dspl-label,.isdu-side-wrap>span,.isdu-side-wrap>div>span,.isdu-brt{filter:brightness(var(--isdu-backlight,1))}
+.isdu-selector-knob{top:48px;width:78px;height:78px;margin-left:-39px}
+.isdu-brt{top:65px;width:44px;height:44px;margin-left:-22px;font-size:11px}
+.isdu-controls{grid-template-columns:minmax(0,1fr) minmax(140px,1fr)}
+#isdu-command-history{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto}
+@media(max-width:380px){#isdu-unit{padding:12px 7px}.isdu-controls{gap:5px}.isdu-keys button{height:44px}.isdu-mode>[data-mode="HDG/STS"]{font-size:8px}}

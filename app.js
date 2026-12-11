@@ -125,7 +125,7 @@
   const migrationNow=clock.now(db.clock,Date.now());
   const legacyIrs=flight.readFlight(db.sim,migrationNow,{powered:true,fmcAvailable:true});
   db.adirs=adirs.restore(storedAdirs,{now:migrationNow,fix:legacyIrs.irs,entry:db.sim.irs});
-  db.adirs.isdu={...window.McduIsdu.initial(),...db.adirs.isdu};
+  db.adirs.isdu=window.McduIsdu.restore(db.adirs.isdu);
   db.sim.irs=null;
 
   db.acms = recorder.restore(db.acms);
@@ -271,10 +271,13 @@
         unit.position=channel.position;unit.calculatedLatitude=channel.position.lat;unit.calculatedLongitude=channel.position.lon;
         unit.irOutputs.latitude=channel.position.lat;unit.irOutputs.longitude=channel.position.lon;
       }
-      const signal=(key,value,source)=>({source:source+' '+side,value,unit:({latitude:'deg',longitude:'deg',trueHeading:'deg',magneticHeading:'deg',trackAngle:'deg',groundSpeed:'kt',altitude:'ft',baroCorrectedAltitude:'ft',verticalSpeed:'ft/min',cas:'kt',tas:'kt',sat:'C',tat:'C'})[key]||null,validity:value==null?'NCD':'VALID',timestamp:now});
+      const signal=(key,value,source)=>({source:source+' '+side,sourceSide:side,sourceKind:'SIMULATED_'+source,value,unit:({latitude:'deg',longitude:'deg',trueHeading:'deg',magneticHeading:'deg',trackAngle:'deg',groundSpeed:'kt',altitude:'ft',baroCorrectedAltitude:'ft',verticalSpeed:'ft/min',cas:'kt',tas:'kt',sat:'C',tat:'C',pitch:'deg',roll:'deg',yaw:'deg',windDirection:'deg',windSpeed:'kt',linearAcceleration:'g',driftAngle:'deg',flightPathAngle:'deg',inertialAltitude:'ft',pressureAltitude:'ft',altitudeRate:'ft/min',velocity:'kt',mach:'ratio',baroSettingHpa:'hPa',actualAtmosphericPressureHpa:'hPa'})[key]||null,validity:value==null?(unit.powerSource!=='NONE'&&(source==='IR'?unit.irFailure:!unit.adrValid)?'FAIL':'NCD'):'VALID',timestamp:now});
       unit.outputBus={IR:Object.fromEntries(Object.entries(unit.irOutputs).map(([key,value])=>[key,signal(key,value,'IR')])),ADR:Object.fromEntries(Object.entries(unit.adrOutputs).map(([key,value])=>[key,signal(key,value,'ADR')]))};
     }
     const adirsSystem=adirs.outputs(db.adirs,irUnits,{L:state.components.gpsL.failure,R:state.components.gpsR.failure});
+    const isdu=window.McduIsdu;
+    isdu.synchronize(db.adirs.isdu,adirsSystem.isduPowered,{test:v=>adirs.testDiscrete(db.adirs,v,now)});
+    if(db.adirs.isdu.mode==='TEST'&&db.adirs.isdu.testSent&&adirs.sides.some(side=>irUnits[side].powerSource!=='NONE'&&!irUnits[side].irFailure&&!db.adirs[side].isduTestRequested))adirs.testDiscrete(db.adirs,true,now);
     return { ...snapshot, adirs: irUnits, adirsSystem, gpsEnabled: db.sim.gps, autoTrack: db.sim.track === null,
       simTime: now, rate: db.clock.rate, paused: db.clock.paused };
   }
@@ -1131,7 +1134,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         delete db.pos.gate;
       }
     }
-    if (obj === 'pos' && key === 'irs' && !deleting && /^\d{3}$/.test(input)) return adirs.heading(db.adirs, Number(input));
+    if (obj === 'pos' && key === 'irs' && !deleting && /^\d{3}$/.test(input)) return adirs.heading(db.adirs, Number(input),'CDU_KEYBOARD',simTime());
     const alignmentSender = obj === 'pos' && key === 'irs' && !deleting ? physical() : null;
     if (alignmentSender && !alignmentSender.components[alignmentSender.navigationPrimary].validity) {
       return { text: 'FMC ALIGN INHIBITED (SIM)', category: 'CONDITION' };
@@ -2673,12 +2676,17 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       draw();
     }, remote: command => { if (command === 'event') recorder.event(db.acms, acmsContext(), 'EVENT'); else { const report = recorder.manual(db.acms, acmsContext()); outputReport(report, 'PRINTER'); } draw(); } });
   adirsPanel = window.McduAdirsPanel.mount({ now:()=>simTime(), read: () => { const snapshot=readAircraft(); return { units:snapshot.adirs,
-    outputs:snapshot.adirsSystem, profile:db.clock.rate>1?'ACCELERATED':'REAL', isdu:db.adirs.isdu, batteryVoltage:db.adirs.batteryVoltage, backlight:db.adirs.backlight, trainingAttitude:db.adirs.trainingAttitude, latitudeBias:Object.fromEntries(adirs.sides.map(s=>[s,db.adirs[s].trainingLatitudeBiasDeg||0])) }; },
+    outputs:snapshot.adirsSystem, commands:db.adirs.commandHistory, profile:db.clock.rate>1?'ACCELERATED':'REAL', isdu:db.adirs.isdu, batteryVoltage:db.adirs.batteryVoltage, backlight:db.adirs.backlight, trainingAttitude:db.adirs.trainingAttitude, latitudeBias:Object.fromEntries(adirs.sides.map(s=>[s,db.adirs[s].trainingLatitudeBiasDeg||0])) }; },
     select:(side,step,pulled)=>{const snapshot=readAircraft();if(adirs.rotate(db.adirs[side],step,pulled,simTime(),snapshot.position))draw();},
     profile:value=>configureClock({rate:value==='REAL'?1:120}),
-    isduChange:(key,value)=>{db.adirs.isdu[key]=value;draw();},
+    isduChange:(key,value)=>{const snapshot=readAircraft();window.McduIsdu.change(db.adirs.isdu,key,value,{test:v=>adirs.testDiscrete(db.adirs,v,simTime())},snapshot.adirsSystem.isduPowered);draw();},
     isduKey:key=>{const snapshot=readAircraft(),isdu=window.McduIsdu;
-      isdu.key(db.adirs.isdu,key,{position:p=>{const accepted=adirs.enter(db.adirs,p,simTime(),'ISDU_KEYBOARD');if(accepted)db.pos.irs=encoded(p);return accepted;},heading:v=>adirs.heading(db.adirs,v,'ISDU_KEYBOARD')},isdu.read(db.adirs.isdu,snapshot.adirs,snapshot.adirsSystem));draw();},
+      isdu.key(db.adirs.isdu,key,{field:(field,value)=>{
+        const event=adirs.commandPositionField(db.adirs,field,value,simTime(),'ISDU_KEYBOARD');
+        const accepted=adirs.sides.map(side=>event?.results[side]).find(result=>result?.accepted&&result.complete);
+        if(accepted){db.pos.irs=encoded(accepted.position);db.corrections={};}
+        return event;
+      },heading:v=>adirs.heading(db.adirs,v,'ISDU_KEYBOARD',simTime())},isdu.read(db.adirs.isdu,snapshot.adirs,snapshot.adirsSystem));draw();},
     training:(key,value)=>{if(key==='batteryVoltage')db.adirs.batteryVoltage=value;else if(key==='annunciatorPush'){if(db.adirs.annunciatorPush===value)return;db.adirs.annunciatorPush=value;}else if(key==='acknowledge')db.adirs.cautionAcknowledged=true;else if(key==='recall')db.adirs.cautionAcknowledged=false;else if(key==='backlight')db.adirs.backlight=value;else if(key==='latitudeBiasL'||key==='latitudeBiasR')db.adirs[key.at(-1)].trainingLatitudeBiasDeg=value;else if(Object.hasOwn(db.adirs.trainingAttitude,key))db.adirs.trainingAttitude[key]=value;draw();}
   });
   atisManager = window.McduAtisManager.mount({onChange:()=>{if(screenNavigator)draw(false);},readMock:()=>!!db.atisMockTraining,

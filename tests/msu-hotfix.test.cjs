@@ -6,7 +6,10 @@ test('H01/H02 preserved original hash and exact original shapes in semantic runt
  const bytes=fs.readFileSync('assets/adirs/ADIRS_MSU_reference.svg'),manifest=require('../assets/adirs/ASSET_MANIFEST.json');
  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),manifest.sourceAsset.sha256);
  const html=fs.readFileSync('index.html','utf8');
- assert.match(html,/viewBox="0 0 360 248"/);
+ const runtime=html.match(/<svg[^>]*id="msu-svg"[^>]*>[\s\S]*?<\/svg>/)[0];
+ const geometry=s=>(s.match(/<(?:rect|circle|path|text|stop|linearGradient)\b[^>]*>/g)||[]).map(v=>v.replace(/\s*\/>$/,'/>'));
+ assert.deepEqual(geometry(runtime),geometry(bytes.toString()));
+ assert.match(runtime,/viewBox="0 0 360 248"/);
  for(const side of msu.sides){
   const labels=['align','on-dc','fault','dc-fail'];let previous=0;
   for(const k of labels){const i=html.indexOf('id="msu-lamp-'+side+'-'+k+'"');assert.ok(i>previous);previous=i;}

@@ -41,3 +41,6 @@ FMC/CDUの電源表とソース選択、DMEの独立したPower/Failure/Validity
 
 ## No.10-1 (5.0.1 RC1)
 Independent ISDU and MSU UI consume `systems/adirs/msu.js` and `systems/adirs/isdu.js`. Dual AC/DC supply, IR and ADR state, clock-based alignment and source-tagged position entry feed the common snapshot. Software signal output bus, ND HDG/TRK, FMC update, FDAU/ACMS, BITE and caution use this snapshot. See [No.10-1](docs/SPECIFICATION_NO_10_1.md). Public ATIS license and collection metadata are independent from app revision; hashes and approval gate protect offline dataset installs.
+
+### RC4 — ISDU command bus
+`isdu.js` owns display selection and editing only. `msu.js` owns per-ADIRU command eligibility, alignment epochs, field receipt and history. App supplies the shared clock, separate source/validity records, and test discrete. No parallel navigation or communication engine. See [No.10-2](docs/SPECIFICATION_NO_10_2_ISDU.md).

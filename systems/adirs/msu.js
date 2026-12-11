@@ -6,16 +6,18 @@
   const attitudeMode=u=>!!u.attLatched||attitudeModes.includes(u.actualIrMode);
   const aligning = ['POWER_CHECK','ALIGNING','ALIGN_COMPLETE','WAITING_FOR_POSITION','POSITION_RECHECK','MOTION_INTERRUPTED'];
   const validPoint = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat)<=90 && Math.abs(p.lon)<=180;
-  const initialSide = side => ({ side, selectedMode:'NAV', actualIrMode:'OFF', explicit:true, attLatched:false, enteredPosition:null,
+  const initialSide = side => ({ side, selectedMode:'NAV', actualIrMode:'OFF', explicit:true, attLatched:false, enteredPosition:null, enteredFields:{latitude:null,longitude:null}, alignmentEpoch:0,
     lastPosition:null, positionSource:null, anchor:null, started:null, alignmentStartedAt:null,
     alignmentRemainingSeconds:null, manualHeadingDeg:null, maintenanceCodes:[], faultMemory:[], dcVoltage:28, dcSince:null, dcCutoff:false });
-  const initial = () => ({ schemaVersion:2, profile:'REAL', batteryVoltage:28, latitudeToleranceDeg:1, trainingAttitude:{pitchDeg:0,rollDeg:0,verticalAccelerationG:null}, backlight:true,
+  const initial = () => ({ schemaVersion:2, commandSequence:0, commandHistory:[], profile:'REAL', batteryVoltage:28, latitudeToleranceDeg:1, trainingAttitude:{pitchDeg:0,rollDeg:0,verticalAccelerationG:null}, backlight:true,
     horn:{dcSince:null,coolingSince:null,active:false}, L:initialSide('L'), R:initialSide('R') });
   function restore(saved, legacy={}) {
     const result=initial();
     if(saved?.schemaVersion===2){
       const restored={...result,...saved,L:{...result.L,...saved.L},R:{...result.R,...saved.R},annunciatorPush:false};
-      for(const side of sides){const u=restored[side];u.attLatched=u.selectedMode!=='OFF'&&(!!u.attLatched||u.selectedMode==='ATT'||attitudeModes.includes(u.actualIrMode));}
+      for(const side of sides){const u=restored[side];u.attLatched=u.selectedMode!=='OFF'&&(!!u.attLatched||u.selectedMode==='ATT'||attitudeModes.includes(u.actualIrMode));
+        if(!saved[side]?.enteredFields&&validPoint(u.enteredPosition))u.enteredFields=positionFields(u,u.enteredPosition,u.enteredAt??null,u.positionSource??'MIGRATED',null);
+      }
       return restored;
     }
     for(const side of sides){
@@ -30,6 +32,7 @@
         u.enteredPosition=previous?.enteredPosition??legacy.entry;
         u.positionSource='MIGRATED';
       }
+      if(validPoint(u.enteredPosition))u.enteredFields=positionFields(u,u.enteredPosition,null,u.positionSource,null);
     }
     return result;
   }
@@ -40,7 +43,10 @@
   }
   const evaluatePower = u => u.acAvailable?'AC':!u.dcAvailable||!Number.isFinite(u.dcVoltage)||u.dcVoltage<18||
     (u.side==='R'&&u.dcOperationSeconds>=300)?'NONE':'DC';
+  function clearPosition(u){u.alignmentEpoch=(u.alignmentEpoch||0)+1;u.enteredFields={latitude:null,longitude:null};u.enteredPosition=null;u.positionSource=null;}
+  function positionFields(u,point,now,source,sequence){return Object.fromEntries([['latitude',point.lat],['longitude',point.lon]].map(([field,value])=>[field,{value,unit:'deg',sourceSide:u.side,sourceKind:source,validity:'VALID',timestamp:now,epoch:u.alignmentEpoch,sequence}]));}
   function begin(u,now,fast=false) {
+    clearPosition(u);
     Object.assign(u,{actualIrMode:fast?'ALIGNING':'POWER_CHECK',started:now,alignmentStartedAt:fast?now:null,
       fastRealignment:fast,alignmentRemainingSeconds:null,alignmentElapsedSeconds:0,alignmentRequiredSeconds:null,
       anchor:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false,manualHeadingDeg:null});
@@ -57,9 +63,9 @@
       const wasNav=u.actualIrMode==='NAV';
       if(position&&wasNav)remember(u,position,now);
       u.explicit=true;u.selectedMode=next;i+=Math.sign(step);changed=true;
-      if(next==='OFF')Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:'SHUTDOWN',attLatched:false,started:now,anchor:null,enteredPosition:null,positionSource:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});
+      if(next==='OFF'){clearPosition(u);Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:'SHUTDOWN',attLatched:false,started:now,anchor:null,enteredPosition:null,positionSource:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});}
       else if(attitudeMode(u))continue;
-      else if(next==='ATT')Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:'ATT_DELAY',attLatched:true,started:now,enteredPosition:null,positionSource:null,anchor:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});
+      else if(next==='ATT'){clearPosition(u);Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:'ATT_DELAY',attLatched:true,started:now,enteredPosition:null,positionSource:null,anchor:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});}
       else if(old==='OFF'||old==='ATT'||wasNav&&next==='ALIGN'){
         u.enteredPosition=null;u.positionSource=null;
         begin(u,now,wasNav&&next==='ALIGN'&&position?.speed<=1);
@@ -68,31 +74,64 @@
     return changed;
   }
   const same=(a,b)=>validPoint(a)&&validPoint(b)&&Math.abs(a.lat-b.lat)<1e-7&&Math.abs(nav.normalizeLongitude(a.lon-b.lon))<1e-7;
-  function enter(state,point,now,source='CDU_KEYBOARD') {
-    if(point!==null&&!validPoint(point))return false;
-    let accepted=false;
-    for(const side of sides){
-      const u=state[side];
-      if(!['ALIGN','NAV'].includes(u.selectedMode)||u.actualIrMode==='NAV'||attitudeMode(u)||u.powerSource==='NONE'||u.irFailure)continue;
-      const previous=u.enteredPosition;
-      if(!point){u.enteredPosition=null;u.positionSource=null;accepted=true;continue;}
-      const duplicate=same(previous,point);
-      u.positionWarning=!!(validPoint(u.lastPosition)&&(Math.abs(point.lat-u.lastPosition.lat)>1||
-        Math.abs(nav.normalizeLongitude(point.lon-u.lastPosition.lon))>1)&&!duplicate);
-      if(u.latitudeWarning&&validPoint(previous)&&Math.abs(previous.lat-point.lat)<1e-7){u.latitudeFault=true;u.latitudeWarning=false;}
-      else if(Number.isFinite(u.computedLatitude)&&Math.abs(point.lat-u.computedLatitude)<=state.latitudeToleranceDeg){
-        u.latitudeWarning=false;
-        if(u.selectedMode==='ALIGN')u.latitudeFault=false;
-      }
-      u.enteredPosition={lat:point.lat,lon:point.lon};u.positionSource=source;u.enteredAt=now;accepted=true;
+  function positionEligible(u){return ['ALIGN','NAV'].includes(u.selectedMode)&&aligning.includes(u.actualIrMode)&&!attitudeMode(u)&&u.powerSource!=='NONE'&&!u.irFailure;}
+  function applyPosition(state,u,point,now,source,field='position'){
+    const previous=u.enteredPosition,duplicate=same(previous,point);
+    u.positionWarning=!!(validPoint(u.lastPosition)&&(Math.abs(point.lat-u.lastPosition.lat)>1||
+      Math.abs(nav.normalizeLongitude(point.lon-u.lastPosition.lon))>1)&&!duplicate);
+    if(field!=='longitude'&&u.latitudeWarning&&validPoint(previous)&&Math.abs(previous.lat-point.lat)<1e-7){u.latitudeFault=true;u.latitudeWarning=false;}
+    else if(Number.isFinite(u.computedLatitude)&&Math.abs(point.lat-u.computedLatitude)<=state.latitudeToleranceDeg){
+      u.latitudeWarning=false;if(u.selectedMode==='ALIGN')u.latitudeFault=false;
     }
-    return accepted;
+    u.enteredPosition={lat:point.lat,lon:point.lon};u.positionSource=source;u.enteredAt=now;
   }
-  function heading(state,value,source='CDU_KEYBOARD'){
+  function command(state,type,value,now,source,receive){
+    const event={sequence:++state.commandSequence,type,value,timestamp:now??null,sourceKind:source,sentTo:[...sides],results:{}};
+    for(const side of sides)event.results[side]=receive(state[side],event.sequence);
+    state.commandHistory=[...(state.commandHistory||[]),event].slice(-120);
+    return event;
+  }
+  function enter(state,point,now,source='CDU_KEYBOARD'){
+    if(point!==null&&!validPoint(point))return false;
+    const event=command(state,'POSITION',point,now,source,(u,sequence)=>{
+      if(!positionEligible(u))return {accepted:false,reason:'NOT_ALIGNMENT_ELIGIBLE'};
+      if(!point){clearPosition(u);return {accepted:true,complete:false};}
+      u.enteredFields=positionFields(u,point,now,source,sequence);
+      applyPosition(state,u,point,now,source);
+      return {accepted:true,complete:true,position:{...u.enteredPosition}};
+    });
+    return sides.some(side=>event.results[side].accepted);
+  }
+  function commandPositionField(state,field,value,now,source='ISDU_KEYBOARD'){
+    if(!['latitude','longitude'].includes(field)||!Number.isFinite(value)||Math.abs(value)>(field==='latitude'?90:180))return null;
+    return command(state,field.toUpperCase(),value,now,source,(u,sequence)=>{
+      if(!positionEligible(u))return {accepted:false,reason:'NOT_ALIGNMENT_ELIGIBLE'};
+      u.enteredFields??={latitude:null,longitude:null};
+      u.enteredFields[field]={value,unit:'deg',sourceSide:u.side,sourceKind:source,validity:'VALID',timestamp:now,epoch:u.alignmentEpoch,sequence};
+      const {latitude,longitude}=u.enteredFields;
+      const complete=latitude?.epoch===u.alignmentEpoch&&longitude?.epoch===u.alignmentEpoch&&Number.isFinite(latitude.value)&&Number.isFinite(longitude.value);
+      if(complete){
+        applyPosition(state,u,{lat:latitude.value,lon:longitude.value},now,source,field);
+        return {accepted:true,complete:true,position:{...u.enteredPosition}};
+      }
+      u.enteredPosition=null;u.positionSource=null;
+      return {accepted:true,complete:false};
+    });
+  }
+  function heading(state,value,source='CDU_KEYBOARD',now=null){
     if(!Number.isInteger(value)||value<0||value>359)return false;
-    let accepted=false;
-    for(const side of sides){const u=state[side];if(['ATT_ALIGN','ATT'].includes(u.actualIrMode)&&u.powerSource!=='NONE'&&!u.irFailure){u.manualHeadingDeg=value;u.headingSource=source;accepted=true;}}
-    return accepted;
+    const event=command(state,'HEADING',value,now,source,u=>{
+      if(!['ATT_ALIGN','ATT'].includes(u.actualIrMode)||u.powerSource==='NONE'||u.irFailure)return {accepted:false,reason:'NOT_ATT_ELIGIBLE'};
+      u.manualHeadingDeg=value;u.headingSource=source;return {accepted:true};
+    });
+    return sides.some(side=>event.results[side].accepted);
+  }
+  function testDiscrete(state,enabled,now){
+    state.isduTestDiscrete=!!enabled;
+    return command(state,'TEST_DISCRETE',!!enabled,now,'ISDU_SELECTOR',u=>{
+      if(u.powerSource==='NONE'||u.irFailure){u.isduTestRequested=false;return {accepted:false,reason:'NOT_AVAILABLE'};}
+      u.isduTestRequested=!!enabled;return {accepted:true};
+    });
   }
   function read(state,{position,now,hardware,faults={},power,onGround=true}){
     const result={};
@@ -111,7 +150,8 @@
       const energized=source!=='NONE',irFault=component.failure||!!faults['adiruIr'+side];
       const previousSource=u.powerSource;u.powerSource=source;u.irFailure=irFault;
       if(!energized){
-        if(previousSource&&previousSource!=='NONE'){u.enteredPosition=null;u.positionSource=null;}
+        if(previousSource&&previousSource!=='NONE')clearPosition(u);
+        u.isduTestRequested=false;
         if(!power)u.dcSince=null;
         if(u.actualIrMode==='NAV')remember(u,position,now);
         Object.assign(u,{actualIrMode:'OFF',started:null,alignmentStartedAt:null,anchor:null,alignmentRemainingSeconds:null});
@@ -119,7 +159,7 @@
         if(u.actualIrMode==='SHUTDOWN'&&now-u.started>=30000)u.actualIrMode='OFF';
       }else if(irFault){
         if(u.actualIrMode==='NAV')remember(u,position,now);
-        u.actualIrMode='FAILED';u.anchor=null;
+        if(u.actualIrMode!=='FAILED')clearPosition(u);u.isduTestRequested=false;u.actualIrMode='FAILED';u.anchor=null;
       }else if(attitudeMode(u)||u.selectedMode==='ATT'){
         u.attLatched=true;
         if(!['ATT_DELAY','ATT_ALIGN','ATT'].includes(u.actualIrMode)){u.started=now;u.actualIrMode='ATT_DELAY';}
@@ -172,6 +212,7 @@
       if(aligning.includes(u.actualIrMode)&&u.positionWarning)codes.push('04');
       if(u.actualIrMode==='WAITING_FOR_POSITION'&&!u.enteredPosition)codes.push('08');
       if((u.latitudeFault||irFault)&&energized)codes.push('02');
+      if(energized&&!adrValid)codes.push('20');
       if(u.actualIrMode==='ATT'&&!headingValid)codes.push('09');
       for(const code of codes)if(!u.faultMemory.some(r=>r.code===code&&r.active))u.faultMemory.push({code,at:now,active:true});
       for(const r of u.faultMemory)if(!codes.includes(r.code))r.active=false;
@@ -181,7 +222,7 @@
       if(navValid)u.lastKnownPosition={lat:fix.lat,lon:fix.lon};
       result[side]={...u,acAvailable:ac,dcAvailable:dc,acPowerAvailable:ac,dcPowerAvailable:dc,dcVoltage:volts,dcOperationSeconds:dcSeconds,
         irAvailable:energized&&!irFault,adrAvailable:adrValid,irValid:!!navValid,adrValid,positionValid:!!navValid,position:navValid?fix:null,
-        attitudeValid:!!attValid,headingValid:!!headingValid,trackValid:!!navValid,enteredLatitude:u.enteredPosition?.lat??null,enteredLongitude:u.enteredPosition?.lon??null,
+        attitudeValid:!!attValid,headingValid:!!headingValid,trackValid:!!navValid,enteredLatitude:u.enteredFields?.latitude?.value??u.enteredPosition?.lat??null,enteredLongitude:u.enteredFields?.longitude?.value??u.enteredPosition?.lon??null,
         calculatedLatitude:fix?.lat??null,calculatedLongitude:fix?.lon??null,lastLatitude:u.lastPosition?.lat??null,lastLongitude:u.lastPosition?.lon??null,
         manualMagneticHeading:u.manualHeadingDeg,faultActive:irFault||!!u.latitudeFault,
         annunciators:{align:flash?'FLASH':align?'STEADY':'OFF',onDc:energized&&(source==='DC'||u.actualIrMode==='POWER_CHECK'),fault:energized&&(irFault||u.latitudeFault),dcFail:!!(power&&energized&&volts<18)},
@@ -207,13 +248,13 @@
       gpsFailure,irsAnnunciator:caution,masterCaution:!!(caution&&!state.cautionAcknowledged),horn:{...state.horn}};
   }
   function reanchor(state,previous,now,reposition){
-    for(const side of sides){const u=state[side];if(!u.anchor)continue;
+    for(const side of sides){const u=state[side];if(!u.anchor){if(reposition&&aligning.includes(u.actualIrMode))begin(u,now);continue;}
       if(reposition){remember(u,previous,now);begin(u,now);u.enteredPosition=null;}
       else u.anchor={...anchorPosition(u,previous,now),at:now};
     }
   }
-  function powerCycle(state){state.annunciatorPush=false;for(const side of sides){const u=state[side];if(u.lastKnownPosition)u.lastPosition=u.lastKnownPosition;Object.assign(u,{actualIrMode:'OFF',anchor:null,enteredPosition:null,started:null,manualHeadingDeg:null,dcSince:null,dcCutoff:false});}}
+  function powerCycle(state){state.annunciatorPush=false;for(const side of sides){const u=state[side];if(u.lastKnownPosition)u.lastPosition=u.lastKnownPosition;clearPosition(u);u.isduTestRequested=false;Object.assign(u,{actualIrMode:'OFF',anchor:null,enteredPosition:null,started:null,manualHeadingDeg:null,dcSince:null,dcCutoff:false});}}
   const lampPhase=now=>Math.floor(now/500)%2===0;
-  const api={sides,detents,attitudeMode,lampPhase,initial,restore,duration,evaluatePower,validPoint,rotate,enter,heading,read,outputs,reanchor,powerCycle};
+  const api={sides,detents,attitudeMode,lampPhase,initial,restore,duration,evaluatePower,validPoint,rotate,enter,commandPositionField,heading,testDiscrete,read,outputs,reanchor,powerCycle};
   if(typeof module==='object')module.exports=api;else root.McduAdirs=api;
 })(globalThis);

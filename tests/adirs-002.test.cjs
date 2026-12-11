@@ -65,10 +65,10 @@ test('Polar limits, 59.9 minute and endpoint checks, no short alignment, migrati
 });
 test('ISDU input/ENT/CLR, TEST inhibit, independent display selection and 17 minute countdown',()=>{
   const state=isdu.initial(),out={isduPowered:true},units={L:{irOutputs:{},maintenanceCodes:[],alignmentRemainingSeconds:1020,alignmentRequiredSeconds:1020},R:{irOutputs:{},maintenanceCodes:['03','04']}};
-  let position=null,heading=null;const handlers={position:p=>{position=p;return true;},heading:h=>{heading=h;return true;}};
+  const fields=[];let heading=null;const handlers={field:(field,value)=>fields.push({field,value}),heading:h=>{heading=h;return true;}};
   const push=k=>isdu.key(state,k,handlers,isdu.read(state,units,out));
-  assert.equal(isdu.read(state,units,out).right,'15');state.mode='TEST';assert.equal(push('2'),false);assert.equal(isdu.read(state,units,out).left,'8888888');state.mode='PPOS';
-  for(const k of ['2',...'35000'])push(k);assert.equal(isdu.read(state,units,out).ent,true);push('ENT');for(const k of ['6',...'139000'])push(k);push('ENT');assert.deepEqual(position,{lat:35,lon:139});
+  assert.equal(isdu.read(state,units,out).right,'15');state.mode='TEST';assert.equal(push('2'),false);assert.equal(isdu.read(state,units,out).left,'888888');state.mode='PPOS';
+  for(const k of ['2',...'35000'])push(k);assert.equal(isdu.read(state,units,out).ent,true);push('ENT');for(const k of ['6',...'139000'])push(k);push('ENT');assert.deepEqual(fields,[{field:'latitude',value:35},{field:'longitude',value:139}]);
   for(const k of ['2',...'90600','ENT'])push(k);assert.equal(isdu.read(state,units,out).clr,true);push('CLR');
   for(const k of ['5',...'123','ENT'])push(k);assert.equal(heading,123);
   state.mode='HDG/STS';state.side='R';assert.equal(isdu.read(state,units,out).right,'03');push('CLR');assert.equal(isdu.read(state,units,out).right,'04');

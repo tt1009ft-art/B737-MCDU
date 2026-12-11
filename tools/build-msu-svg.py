@@ -1,8 +1,14 @@
 import xml.etree.ElementTree as E
+import hashlib
+import json
+import sys
 from pathlib import Path
 ns='http://www.w3.org/2000/svg'
 E.register_namespace('',ns)
-r=E.parse('assets/adirs/ADIRS_MSU_reference.svg').getroot()
+asset=Path('assets/adirs/ADIRS_MSU_reference.svg')
+manifest=json.loads(Path('assets/adirs/ASSET_MANIFEST.json').read_text())
+assert hashlib.sha256(asset.read_bytes()).hexdigest()==manifest['sourceAsset']['sha256'], 'Source SVG hash mismatch'
+r=E.parse(asset).getroot()
 nodes=list(r)
 for e in nodes:r.remove(e)
 r.attrib.update({'id':'msu-svg','aria-hidden':'true','focusable':'false'})
@@ -23,4 +29,7 @@ r.append(nodes[34])
 markup=E.tostring(r,encoding='unicode')
 p=Path('index.html');t=p.read_text();start=t.index('  <section id="adirs-unit" class="msu-panel">');end=t.index('\n',start)
 t=t[:start]+'''  <section id="adirs-unit" class="msu-panel"><h2 class="msu-title">MODE SELECT UNIT</h2><div class="msu-svg-frame">'''+markup+'''<button type="button" class="msu-svg-knob" id="msu-L" aria-label="IRS L mode selector" data-no-swipe data-pulled="false"></button><button type="button" class="msu-svg-knob" id="msu-R" aria-label="IRS R mode selector" data-no-swipe data-pulled="false"></button></div></section>'''+t[end:]
-p.write_text(t)
+if '--check' in sys.argv:
+ assert p.read_text()==t, 'Embedding is not generated from the original asset'
+else:
+ p.write_text(t)

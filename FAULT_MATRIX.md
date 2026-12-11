@@ -35,3 +35,6 @@ LRUごとの詳細な実機給電・電圧変換・切替順序はUNVERIFIED。
 
 ## 5.0.1 No.10-1
 Updated [ADIRS fault matrix](docs/ADIRS_FAULT_MATRIX.md): dual DC backup, right cutoff, Code 02/03/04/08/09, GPS dual fault, IR/ADR separate. Cooling and battery-bus faults are synthetic, independently configurable.
+
+### RC4 ADIRS
+See [ADIRS fault matrix](docs/ADIRS_FAULT_MATRIX.md) and [No.10-2](docs/SPECIFICATION_NO_10_2_ISDU.md). Code 02 represents injected IR failure or alignment fault; 20 represents injected ADR failure in the training model. Code display/CLR cannot erase fault history. Documented catalog labels are not evidence of all hardware detection logic.
