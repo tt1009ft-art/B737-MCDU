@@ -2,6 +2,7 @@
   'use strict';
 
   const printer = typeof module === 'object' ? require('../printer/spooler') : root.McduPrinter;
+  const summaryModel=typeof module==='object'?require('../atis/factual-summary'):root.McduAtisSummary;
   const station = typeof module === 'object' ? require('./virtual-ground-station') : root.McduGroundStation;
   const activeOrder = ['CONFIG', 'SELCAL', 'ATIS', 'F-PLAN ACK RQRD', 'RE-CLRNC ACK RQRD', 'W/B ACK RQRD',
     'CLEAR MSG', 'SPOT NR RECEIVED', 'INIT INCOMPLETE', 'FLT NR DISCREPANCY', 'ACK RQRD/FREE TEXT', 'MESSAGE RECEIVED'];
@@ -101,11 +102,29 @@
     return '';
   }
 
+  const isSummary=message=>message?.payload?.atisRecord?.dataType===summaryModel.type;
+  function latestAtis(state,summaryMode=false){return state.rx.findLast(item=>item.atis&&isSummary(item)===!!summaryMode);}
+  function printAllowed(message,now=Date.now()){
+    if(!message)return false;
+    const r=message.payload?.atisRecord;
+    if(r?.dataType===summaryModel.type)return summaryModel.usable(r,now)&&r.printExportAllowed===true;
+    return r?.dataType!=='RECORDED_REAL_ATIS'||r.printExportAllowed===true;
+  }
+  function purgeExpiredSummaries(state,now=Date.now()){
+    const expired=r=>r?.dataType===summaryModel.type&&!summaryModel.usable(r,now);
+    const oldRx=state.rx.length,oldPrint=state.printer.length;
+    const removed=new Set(state.rx.filter(m=>expired(m.payload?.atisRecord)).map(m=>m.id));
+    state.rx=state.rx.filter(m=>!removed.has(m.id));
+    state.printer=state.printer.filter(job=>!expired(job.metadata)&&!removed.has(job.reportId));
+    state.active=state.active.filter(item=>!removed.has(item.id));
+    return oldRx!==state.rx.length||oldPrint!==state.printer.length;
+  }
   function print(state, message, at) {
-    if (!message) return;
-    const record = message.payload?.atisRecord;
-    if(record?.dataType==='RECORDED_REAL_ATIS'&&record.printExportAllowed!==true)return null;
-    const recordedLines = record ? [record.dataType==='SYNTHETIC_TRAINING_ATIS'?'SYNTHETIC ATIS — TRAINING ONLY':'RECORDED ATIS — TRAINING ONLY','NOT FOR FLIGHT OPERATIONS',record.airportIcao+' '+record.serviceType+' INFO '+record.informationCode,'ISSUED '+record.issuedAtUtc,'PRINTED '+new Date(at).toISOString(),'DATASET '+record.datasetVersion,'SOURCE '+record.sourceName+' '+record.sourceUrl,'--- ORIGINAL TEXT ---',...record.rawText.split('\n')] : null;
+    if (!printAllowed(message,at)) return null;
+    const record=message.payload?.atisRecord;
+    const recordedLines = record?.dataType===summaryModel.type?
+      ['RECORDED DATA SUMMARY — TRAINING ONLY — NOT ORIGINAL ATIS','NOT FOR FLIGHT OPERATIONS',...summaryModel.lines(record),'SOURCE URL '+record.sourceUrl,'PRINTED '+new Date(at).toISOString(),'STORAGE UNTIL '+record.licenseExpiresAtUtc]:
+      record ? [record.dataType==='SYNTHETIC_TRAINING_ATIS'?'SYNTHETIC ATIS — TRAINING ONLY':'RECORDED ATIS — TRAINING ONLY','NOT FOR FLIGHT OPERATIONS',record.airportIcao+' '+record.serviceType+' INFO '+record.informationCode,'ISSUED '+record.issuedAtUtc,'PRINTED '+new Date(at).toISOString(),'DATASET '+record.datasetVersion,'SOURCE '+record.sourceName+' '+record.sourceUrl,'--- ORIGINAL TEXT ---',...record.rawText.split('\n')] : null;
     return printer.enqueue(state.printer, { source: 'ACARS', reportId: message.id, title: message.title,
       lines: recordedLines ?? message.lines ?? ['TRAINING DATA', ...JSON.stringify(message.payload).match(/.{1,24}/g) ?? []],
       utc: at, id: 'PR' + next(state), metadata: message.payload?.atisRecord ?? null }, { failed: state.training.printerFail });
@@ -150,7 +169,8 @@
     const comm = link(state, powered);
     const stale = state.inactive.filter(item => item.expires <= now);
     if (stale.length) state.inactive = state.inactive.filter(item => item.expires > now);
-    let changed = stale.length > 0;
+    const expiredSummaries=purgeExpiredSummaries(state,now);
+    let changed=stale.length>0||expiredSummaries;
     for (const item of state.tx.filter(item => liveStatuses.includes(item.status) || item.status === 'ACKNOWLEDGED' && !item.settled)) {
       const elapsed = now - item.createdAt;
       const delay = Math.max(300, state.training.delay);
@@ -268,7 +288,7 @@
     return true;
   }
 
-  const api = { initial, restore, defaults, link, inhibit, send, tick, print, receive, inject, acknowledge, chunks,
+  const api = { initial, restore, defaults, link, inhibit, send, tick, print, printAllowed, purgeExpiredSummaries, latestAtis, receive, inject, acknowledge, chunks,
     readPage, active, inactive, advisory, top, activeOrder, inactiveOrder, timeEntry, times, record, oooiKeys, types, liveStatuses, vhfStatus, satStatus, vhfStates, satStates };
   if (typeof module === 'object') module.exports = api;
   else root.McduDatalink = api;

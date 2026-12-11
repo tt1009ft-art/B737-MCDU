@@ -45,3 +45,9 @@ MCDU_TEST_URL=http://127.0.0.1:3000/ MCDU_TEST_WEBKIT=1 CHROMIUM_PATH=/usr/bin/c
 - The initial two navigation regression failures reflected the intentional unaligned/failed IR TRK condition; adjusted assertions verify FMC map data remains valid while independent TRK suppresses track-oriented drawing. Targeted reruns passed.
 - ACARS transient priority: entry advisory could expire before the higher-priority advisory was gone. Added a two-display-tick exposure allowance and verified QUEUE and display. Timer is SIMULATED.
 - Offline ATS/PRINT verified using local authored fixture records, not real provider data.
+
+## RC2 supplement
+
+[ATIS summary import and archive audit](ATIS_SUMMARY_IMPORT.md). Only the local authorized summary adapter is added; no provider facts or permission evidence are published. Actual full-text and physical-device release blockers remain unchanged.
+
+RC2 final targeted checks: 122 Node logic tests, 9 ATIS/ACARS browser tests and 1 PWA update test passed (132/132). The actual supplied archive is unapproved and remains uninstalled; no changes to data/atis. See ATIS_SUMMARY_IMPORT for counts and test limitations.

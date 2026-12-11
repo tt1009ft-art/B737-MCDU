@@ -106,7 +106,7 @@
     const sourceField = (key, name, value, empty = '-----') => field(key, name, get(key) || value, empty, !get(key));
     const atisService = get('service') || (unit.oooi.OFF && !unit.oooi.IN || airborne ? service[2] : service[0]);
     const atisStation = get('atisAirport') || (atisService === service[2] ? flight.to : flight.from);
-    const atisLatest = unit.rx.findLast(item => item.atis);
+    const atisLatest=link.latestAtis(unit,!!ctx.summaryRequest);
     const stats = link.times(unit);
     const cfg = unit.config;
     const options = (id, name, items, current) => prompt(name || current, 'cycle', [id, items, current]);
@@ -220,21 +220,28 @@
       case 'ATS ATIS REVIEW': {
         const isAtis = page === 'ATS ATIS REVIEW';
         const record = isAtis && !message?.atis ? atisLatest : message;
-        const pages = link.chunks(record);
-        return show([[T(isAtis ? record?.payload?.atisRecord ? 'ISSUED UTC' : 'RECEIVED' : 'MESSAGE TITLE', isAtis ? time(record?.payload?.atisRecord ? Date.parse(record.payload.atisRecord.issuedAtUtc) : record?.receivedAtUtc) : record?.title ?? ''),
+        const pages=link.chunks(record);
+        const summary=record?.payload?.atisRecord?.dataType==='RECORDED_FACTUAL_SUMMARY';
+        const result=show([[T(isAtis ? summary?'LABEL UTC':record?.payload?.atisRecord ? 'ISSUED UTC' : 'RECEIVED' : 'MESSAGE TITLE', isAtis ? time(summary?Date.parse(record.payload.atisRecord.sourceLabelTimeUtc):record?.payload?.atisRecord ? Date.parse(record.payload.atisRecord.issuedAtUtc) : record?.receivedAtUtc) : record?.title ?? ''),
           T(isAtis ? 'STATUS' : 'FROM / DTG', isAtis && record ? (record.pagesSeen.length >= pages.length ? 'VIEWED' : 'OPEN') :
             record ? (record.from || time(record.transmittedAtUtc) || 'LOCAL') : '')],
-        ...Array.from({ length: 4 }, (_, i) => [T(i === 0 ? 'MSG' : '', pages[n]?.[i]), i === 3 && record && (record.payload?.atisRecord?.dataType!=='RECORDED_REAL_ATIS'||record.payload.atisRecord.printExportAllowed===true) ?
+        ...Array.from({ length: 4 }, (_, i) => [T(i === 0 ? 'MSG' : '', pages[n]?.[i]), i === 3 && link.printAllowed(record,ctx.now) ?
           prompt('PRINT>', 'print', record.id) : null]), isAtis ? [rr[0], go('ATS ATIS RQ', true, 'REQ')] : rr], pages.length);
+        if(summary)result.title='ATIS DATA SUMMARY';
+        return result;
       }
       case 'ATS MENU': return show([[go('ATS ATIS RQ'), atisLatest ? go('ATS ATIS REVIEW', true) : null],
         [go('DEPART CLX RQ'), go('ATS LOG', true)], [], [], [], rr]);
       case 'AOC ATIS':
-      case 'ATS ATIS RQ': return show([[sourceField('atisAirport', 'AIRPORT', atisStation, '□□□□'),
-        options('service', atisService + '>', service, atisService)], [atisService === service[2] ?
-        options('atisMode', (get('atisMode') || atisModes[0]) + '>', atisModes, get('atisMode') || atisModes[0]) : null],
-      [], [], [atisStation ? request('<SEND', 'ATIS', { category: 'ATS' }) : null,
-        atisLatest ? go('ATS ATIS REVIEW', true, 'REVIEW') : null], rr]);
+      case 'ATS ATIS RQ': {
+        const result=show([[sourceField('atisAirport', 'AIRPORT', atisStation, '□□□□'),
+          options('service', atisService + '>', service, atisService)], [atisService === service[2] ?
+          options('atisMode', (get('atisMode') || atisModes[0]) + '>', atisModes, get('atisMode') || atisModes[0]) : null],
+        [], [], [atisStation ? request('<SEND', 'ATIS', { category: 'ATS' }) : null,
+          atisLatest ? go('ATS ATIS REVIEW', true, 'REVIEW') : null], rr]);
+        if(ctx.summaryRequest)result.title='SUMMARY ATIS RQ';
+        return result;
+      }
       case 'DEPART CLX RQ': {
         const rows = n ? Array.from({ length: 3 }, (_, i) => [field('clxRemark' + i, 'REMARKS ' + (i + 1), get('clxRemark' + i))]) :
           [[T('ATS FLT ID', flight.flight), T('A/C TYPE', cfg.aircraft)],

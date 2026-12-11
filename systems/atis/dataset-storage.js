@@ -6,6 +6,39 @@
   function open() {
     return new Promise((resolve,reject)=>{const req=indexedDB.open(dbName,1);req.onupgradeneeded=()=>req.result.createObjectStore(storeName);req.onerror=()=>reject(req.error);req.onsuccess=()=>resolve(req.result);});
   }
+  // Separate private summary slot: not part of public records, export or rollback.
+  async function privateSummary(now=Date.now()) {
+    const db=await open();
+    try{return await new Promise((resolve,reject)=>{
+      const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName),req=store.get('privateSummary');let result=null;
+      req.onsuccess=()=>{const candidate=req.result;if(candidate&&Number.isFinite(Date.parse(candidate.expiresAtUtc))&&Date.parse(candidate.expiresAtUtc)>now)result=candidate;else if(candidate)store.delete('privateSummary');};
+      tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+    });}finally{db.close();}
+  }
+  async function removePrivateSummary() {
+    const db=await open();
+    try{await new Promise((resolve,reject)=>{
+      const tx=db.transaction(storeName,'readwrite');tx.objectStore(storeName).delete('privateSummary');
+      tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+    });}finally{db.close();}
+  }
+  async function installPrivateSummary(next,now=Date.now()) {
+    if(!next||!Number.isFinite(Date.parse(next.expiresAtUtc))||Date.parse(next.expiresAtUtc)<=now)throw Error('PRIVATE STORAGE PERMISSION REQUIRED');
+    const db=await open();let error=null;
+    try{await new Promise((resolve,reject)=>{
+      const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName),req=store.get('privateSummary');
+      req.onsuccess=()=>{
+        const prior=req.result;
+        if(prior&&Date.parse(prior.expiresAtUtc)>now){
+          const cmp=model.compareVersion(next.version,prior.version);
+          const keys=x=>JSON.stringify(x.records.map(r=>r.contentHash).sort());
+          if(cmp<0||cmp===0&&keys(next)!==keys(prior)){error=Error('Private summary version conflict');tx.abort();return;}
+        }
+        store.put(next,'privateSummary');
+      };
+      tx.oncomplete=resolve;tx.onerror=()=>reject(error||tx.error);tx.onabort=()=>reject(error||tx.error);
+    });}finally{db.close();}
+  }
   async function stored(key) {
     const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readonly'),req=tx.objectStore(storeName).get(key);req.onsuccess=()=>resolve(req.result??null);req.onerror=()=>reject(req.error);});}finally{db.close();}
   }
@@ -44,5 +77,5 @@
     return {...current,airports,records:all,privateRecords,installedAtUtc:new Date().toISOString(),manifest:{...current.manifest,...model.stats(airports,all)}};
   }
   function preservePrivate(next,previous) {const privateRecords=model.merge(next.privateRecords||[],previous?.privateRecords||[]);const airports=next.airports.slice();for(const r of privateRecords)if(!airports.some(a=>a.icao===r.airportIcao))airports.push({icao:r.airportIcao,region:'PRIVATE IMPORT',target:false});const records=model.merge(next.records,privateRecords);return {...next,privateRecords,airports,records,manifest:{...next.manifest,...model.stats(airports,records)}};}
-  const api={stored,switchDataset,rollback,getManifest,download,importRecords,preservePrivate};if(typeof module==='object')module.exports=api;else root.McduAtisStorage=api;
+  const api={stored,switchDataset,rollback,getManifest,download,importRecords,preservePrivate,privateSummary,installPrivateSummary,removePrivateSummary};if(typeof module==='object')module.exports=api;else root.McduAtisStorage=api;
 })(globalThis);

@@ -31,3 +31,7 @@ The reference sources have not established authorization for multi-day redistrib
 ## No.10-1 changes
 
 Application 5.0.1 RC1; data revision remains independent. The initial collection registry and provider license registry are now mandatory for public raw snapshots. Update registry/evidence and hash through the build tool before publishing. `--archive` is rejected when the source registry does not permit archive storage; omit it unless permission includes archival/Git retention. For each actual issued service type populate `verifiedServiceTypes` and `serviceTypeEvidence` in the collection registry. `node tools/atis-validate.js --release` is a separate strict release gate and currently exits 1 (49 missing). Print/export of recorded real content requires `printExportAllowed: true`; unknown is not authorization. Same-version registry metadata can be refreshed without discarding private records.
+
+## RC2 factual-only private review
+
+See [ATIS_SUMMARY_IMPORT](ATIS_SUMMARY_IMPORT.md) for schema-2 private summary installation, authorization and expiry. This is not a public dataset update; do not pass a factual summary ZIP to the public raw-record build script. Only explicit private mode uses it.

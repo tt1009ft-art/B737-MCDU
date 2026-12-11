@@ -45,3 +45,7 @@
 | Total distinct cases | **163 / 163** |
 
 Results aggregate completed browser runs and targeted retries, not one uninterrupted run. During parallel execution two cases required retries (ACARS advisory timeout and Chromium coherent-old offline navigation) and WebKit geometry timed out. Advisory timing was corrected and tested, PWA new bundle/offline retry verified, and separate WebKit geometry retry passed (146.2s). Both engines swept 137 registered pages and 200 views at each of 768×1024, 1024×768, 375×900 and 320×900. No physical iPad/iPhone, SG originals, or licensed real ATIS text receipt was tested. Formal release remains blocked.
+
+## Ver.5.0.1 RC2 — ATIS factual-summary supplement
+
+122 Node tests (five new) and ten targeted browser cases (ACARS, ATIS private import, reviewed-summary pagination, print/expiry, offline and RC1→RC2 cache update) passed. Total 132/132 executed tests. The previous RC1 full browser regression is not represented as a new RC2 result; full RC2 browser re-sweep and physical device tests remain NOT TESTED. No actual provider data was installed. See [ATIS_SUMMARY_IMPORT](ATIS_SUMMARY_IMPORT.md).

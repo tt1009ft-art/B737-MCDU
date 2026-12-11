@@ -100,7 +100,7 @@
       mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC', approach: approachModel.initial(),
       navLayers: referenceData.initial(), holding: holding.initial(), fixInfo: [fixReference.initial(), fixReference.initial()],
       nextFixId: 1, efis: ndBus.initial(), ndLight: { brightness: 100 },
-      navRadio: window.McduNavRadio.initial(), printer: printer.initial(), adirs: adirs.initial(), acms: recorder.initial(), maint: maintBite.initial(), maintTraining: { hydraulic: false, apEngaged: false, enginesStopped: true }, atisMockTraining: false
+      navRadio: window.McduNavRadio.initial(), printer: printer.initial(), adirs: adirs.initial(), acms: recorder.initial(), maint: maintBite.initial(), maintTraining: { hydraulic: false, apEngaged: false, enginesStopped: true }, atisMockTraining: false, atisSummaryTraining:false
     };
   }
 
@@ -133,6 +133,7 @@
   db.efis = ndBus.preferences(hadStoredEfis ? db.efis : { rangeNm: db.settings.ndDefaultRange });
   db.perf = perfState.migrate(db.perf);
   db.perfAcars = { ...acars.initial(), ...db.perfAcars, link: datalink.restore(db.perfAcars?.link) };
+  datalink.purgeExpiredSummaries(db.perfAcars.link,Date.now());
   const acarsState = () => db.perfAcars.link;
   const acarsPower = () => db.customer.acars && power && !boot &&
     (physical().components.electricalL.validity || physical().components.electricalR.validity) && !failed('acarsMu');
@@ -648,7 +649,7 @@
     const state = cdu();
     return {
       state, session: state.acars, linkState: acarsState(), now: Date.now(), utc: system.fmcClock.utc, captainUtc: system.now,
-      powered: acarsPower(), recordedAtis:true, configuredComm: configuredComm(), airborne: !system.onGround, airport, go,
+      powered: acarsPower(), recordedAtis:true, summaryRequest:atisManager?.summaryRequest(), configuredComm: configuredComm(), airborne: !system.onGround, airport, go,
       back: acarsBack, flight: {
         route, flight: route.flt || '', from: airport(route.origin)?.icao || '', to: airport(route.dest)?.icao || '',
         eta: prediction?.etaUtc, etaFuel: prediction?.predictedFuelKg, fuel: system.performance.actualFuelWeightKg,
@@ -670,7 +671,7 @@
     const unit = acarsState();
     return unit.rx.find(item => item.id === state.acars.messageId &&
       (state.page !== 'ATS ATIS REVIEW' || item.atis)) ||
-      (state.page === 'ATS ATIS REVIEW' ? unit.rx.findLast(item => item.atis) : null);
+      (state.page === 'ATS ATIS REVIEW' ? datalink.latestAtis(unit,!!db.atisSummaryTraining) : null);
   }
 
   function pageRows(system) {
@@ -832,6 +833,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   function draw(persist = true, system = readSystem()) {
+    if(datalink.purgeExpiredSummaries(acarsState(),Date.now()))save();
     syncPinMessage();
     syncAdirsMessages(system);
     const state = cdu();
@@ -2679,12 +2681,15 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     training:(key,value)=>{if(key==='batteryVoltage')db.adirs.batteryVoltage=value;else if(key==='acknowledge')db.adirs.cautionAcknowledged=true;else if(key==='recall')db.adirs.cautionAcknowledged=false;else if(key==='backlight')db.adirs.backlight=value;else if(key==='latitudeBiasL'||key==='latitudeBiasR')db.adirs[key.at(-1)].trainingLatitudeBiasDeg=value;else if(Object.hasOwn(db.adirs.trainingAttitude,key))db.adirs.trainingAttitude[key]=value;draw();}
   });
   atisManager = window.McduAtisManager.mount({onChange:()=>{if(screenNavigator)draw(false);},readMock:()=>!!db.atisMockTraining,
-    setMock:value=>{db.atisMockTraining=value;save();}, onWeather:(record,weather)=>{db.recordedWeather={airport:record.airportIcao,issuedAtUtc:record.issuedAtUtc,source:record.sourceName,datasetVersion:record.datasetVersion,weather};save();}});
+    setMock:value=>{db.atisMockTraining=value;save();},readSummary:()=>!!db.atisSummaryTraining,setSummary:value=>{db.atisSummaryTraining=value;save();},onRemoveSummary:()=>{const unit=acarsState();datalink.purgeExpiredSummaries(unit,Infinity);if(unit.atis?.payload?.dataMode==='RECORDED_FACTUAL_SUMMARY')unit.atis=null;save();printerPanel?.update();}, onWeather:(record,weather)=>{db.recordedWeather={airport:record.airportIcao,issuedAtUtc:record.issuedAtUtc,source:record.sourceName,datasetVersion:record.datasetVersion,weather};save();}});
   mountAcmsTraining();
   mountNd();
   on(true);
   atisManager.initialize();
   function tickSimulation() {
+    const expiredCopies=datalink.purgeExpiredSummaries(acarsState(),Date.now()),expiredDataset=atisManager?.expire();
+    if(expiredCopies){save();printerPanel?.update();}
+    if(expiredDataset)atisManager.update();
     if (accountFuel()) save();
     const system = readSystem();
     syncAdirsMessages(system);

@@ -25,7 +25,7 @@
     $('remote-event').onclick = () => remote('event');
     $('remote-print').onclick = () => remote('print');
     const currentJob = () => read().jobs.find(j => j.id === selected) || read().jobs.findLast(j => j.status === 'COMPLETED');
-    $('printer-download').onclick = () => { const job = currentJob(); if (!job) return; const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([content(job)], { type: 'text/plain' })); link.download = 'report-' + job.id + '.txt'; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000); };
+    $('printer-download').onclick = () => { const job = currentJob(); if (!root.McduPrinter.exportAllowed(job)) return; const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([content(job)], { type: 'text/plain' })); link.download = 'report-' + job.id + '.txt'; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000); };
     $('printer-pdf').onclick = () => { if (currentJob()) window.print(); };
     for (const [key, label] of [['power','Printer power'],['paper','Paper installed'],['jam','Output jam'],['failed','Printer fail'],['full','Queue full']]) {
       const input = document.createElement('input'); input.type = 'checkbox'; input.checked = read().controls[key]; input.id = 'printer-' + key;

@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.5.0.1 RC2 — ATIS factual-summary private adapter
+
+- Schema 2の事実要約を原文ATISと分離するPrivate Import機能。許諾証跡、保存期限、明示モード、サービス種別、未確認時刻／単位を保持。
+- ACARS Review・Printerと連動し、許諾未確認・期限切れ・推定COMBINED・原文未収録を区別。既存ユーザーデータを維持。
+- 提供ZIPの内容は44空港・81要約、原文0件、公開許諾未確認。データ本体をPublic Repositoryへ登録せず、既存r1 Datasetを維持。
+- PWA application cache 5.0.1-rc2。正式リリース条件は未達。
+
 ## Ver.5.0.1 RC1 — No.10-1
 
 - ADIRS-002/003：MSU独立筐体、左右セレクター、実時間基準のAlignment、AC/DCとIR/ADR電源分離、状態コード・Annunciator、Ground Hornを改修。
