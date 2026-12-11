@@ -154,3 +154,71 @@ test('No.11 caching from the cover supports an offline cold launch through menu 
     await noOverflow(page);
     assert.equal(await page.locator('#training-menu .training-module, #launch-mcdu').count(), 7);
   });
+
+test('No.11 LAUNCH-06/11/12 slow dependency, early menu, Back/Forward and deferred boot',
+  {timeout:45000},async t=>{
+    const {page}=await session(t);
+    let resume;const gate=new Promise(resolve=>{resume=resolve;});t.after(()=>resume());
+    await page.route('**/data/nav-data.js',async route=>{await gate;await route.continue();});
+    await page.goto(url,{waitUntil:'commit'});
+    // The shell must work before the parser-blocking dependency has returned.
+    await page.locator('#cover-enter').click();
+    await page.locator('#launch-mcdu').click();
+    await page.locator('#training-load-status').waitFor({state:'visible'});
+    assert.equal(await page.locator('#training-simulator-entry').count(),0);
+    await page.evaluate(()=>history.back());
+    await page.locator('#training-menu').waitFor({state:'visible'});
+    await page.evaluate(()=>history.forward());
+    await page.locator('#training-simulator').waitFor({state:'visible'});
+    assert.equal(await page.locator('#training-simulator-entry').count(),0);
+    await page.locator('#training-home').click();
+    resume();
+    await page.waitForFunction(()=>document.readyState==='complete');
+    assert.equal(await page.locator('#training-menu').isVisible(),true);
+    await notInitialized(page);
+    await page.locator('#launch-mcdu').click();
+    await page.waitForFunction(()=>window.B737TrainingLauncher?.ready===true);
+    await waitForMcduMenu(page);
+    assert.equal(await page.locator('#training-simulator-entry').count(),1);
+  });
+
+test('No.11 LAUNCH-13 app loads while hidden, resumes same DOM and renders DU', {timeout:45000},async t=>{
+  const {page}=await session(t);
+  let resume;const gate=new Promise(resolve=>{resume=resolve;});t.after(()=>resume());
+  await page.route('**/app.js',async route=>{await gate;await route.continue();});
+  await page.goto(url);
+  await page.locator('#cover-enter').click();await page.locator('#launch-mcdu').click();
+  await page.locator('#training-simulator-entry').waitFor({state:'attached'});
+  await page.locator('#training-home').click();resume();
+  await page.waitForFunction(()=>window.B737TrainingLauncher?.ready===true);
+  assert.equal(await page.locator('#training-menu').isVisible(),true);
+  await page.locator('#launch-mcdu').click();await waitForMcduMenu(page);
+  await page.locator('#show-nd').click();
+  await page.waitForFunction(()=>document.querySelector('#nd-svg')?.getBoundingClientRect().width>100);
+  assert.ok(await page.locator('#nd-svg').evaluate(svg=>svg.children.length>0));
+  await page.locator('#show-mcdu').click();
+  assert.equal(await page.locator('#display > *').count(),14);
+  assert.equal(await page.locator('#training-simulator-entry').count(),1);
+});
+
+test('No.11 LAUNCH-07/09 WebKit iPad-sized cover-to-MCDU offline cold launch', {skip:!process.env.MCDU_TEST_WEBKIT,timeout:80000},async t=>{
+  const {webkit}=require('playwright'),browser=await webkit.launch();t.after(()=>browser.close());
+  const http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),root=path.resolve(__dirname,'..');
+  let disconnected=false;const server=http.createServer(async(req,res)=>{
+    if(disconnected){res.destroy();return;}
+    try{const pathname=new URL(req.url,'http://localhost').pathname;
+      const f=path.resolve(root,pathname==='/'?'index.html':pathname.slice(1));if(!f.startsWith(root+path.sep))throw Error('outside root');
+      const mime={'.js':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
+      res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});res.end(await fs.readFile(f));
+    }catch{res.destroy();}
+  });await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',resolve).once('error',reject));t.after(()=>server.close());
+  const local='http://127.0.0.1:'+server.address().port+'/';
+  const {defaultBrowserType,...device}=devices['iPad Mini'];const context=await browser.newContext(device),page=await context.newPage();
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));t.after(()=>assert.deepEqual(errors,[]));
+  await page.goto(local);await page.locator('#training-cover').waitFor({state:'visible'});
+  await page.waitForFunction(()=>navigator.serviceWorker.controller);
+  disconnected=true;await page.goto(local+'index.html');
+  await enterSimulator(page);await waitForMcduMenu(page);assert.equal(await page.locator('#display > *').count(),14);
+  await page.locator('#training-home').click();await page.locator('#training-diagram-open').click();await page.locator('#training-diagram').waitFor({state:'visible'});
+  await page.locator('#training-diagram-close').click();assert.equal(await page.locator('#training-simulator').isVisible(),false);
+});

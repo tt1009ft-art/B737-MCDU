@@ -289,3 +289,8 @@ Browserの自動試験とiPad / iPhone実機の確認は区別して記録する
 - Browser回帰：未実施。RC1時の起動試行はChromium本体がなく、アプリ到達前の実行環境エラーで終了した。Browser取得は403、Cloud BrowserもローカルPreviewへ接続できなかった。RC2ではBrowserの再試行を行っていない。
 - iPhone / iPad実機Safari、Touch操作、画面の見た目、Offline Cold Launch、ホーム画面Iconの更新、LAUNCH-13のND再表示：未確認。DOM Harnessは実ブラウザーのParserや描画を再現しない。NodeのService Worker単体試験PASSもBrowserでのOffline受入完了を意味しない。
 - `5.1.0-rc2` はReview Candidate。Browser・実機の受入項目を通過するまでは検証済みReleaseと扱わない。
+
+### 引継ぎ時再検証（2026-12-11）
+
+既存実装 fa8ce16 を保持。追加検証は遅延ロード、履歴移動、初回オフライン起動（ローカルサーバ切断）、アイコン寸法・manifestを対象とした。Chromium と Linux WebKit（iPad相当 viewport）で対象15件を確認。WebKit のオフライン切替APIが失敗したためサーバ切断方式で再試験し PASS。実機iPad/iPhone・ホーム画面の実アイコン更新は NOT TESTED。
+実装画面: [カバー](screenshots/launcher-cover-v5.1.png)、[メニュー](screenshots/launcher-menu-v5.1.png)。
