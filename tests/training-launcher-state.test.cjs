@@ -28,7 +28,7 @@ class Target {
   }
 }
 
-function harness(readyState = 'loading') {
+function harness(readyState = 'loading', workerEnv = {}) {
   const document = new Target();
   const windowEvents = new Target();
   const nodes = new Map();
@@ -36,6 +36,7 @@ function harness(readyState = 'loading') {
   const errors = [];
   let rowCount = 0;
   let lskCount = 0;
+  let rightLskCount = 0;
   let reloads = 0;
 
   function element(id = '', tagName = 'DIV') {
@@ -62,7 +63,7 @@ function harness(readyState = 'loading') {
     'launch-mcdu-label', 'training-toast', 'training-diagram', 'training-cache-status',
     'training-load-status', 'training-load-message', 'training-load-retry', 'sim-screens',
     'sim-navigation', 'cover-enter', 'training-menu-title', 'training-home', 'menu-cover',
-    'training-diagram-open', 'training-diagram-close', 'cache-label']) element(id);
+    'training-diagram-open', 'training-diagram-close', 'cache-label', 'offline']) element(id);
   const meta = { content: '' };
   document.readyState = readyState;
   document.body = element();
@@ -70,10 +71,12 @@ function harness(readyState = 'loading') {
     scripts.push({ script, viewAtAppend: document.body.dataset.trainingView });
   };
   document.getElementById = id => nodes.get(id);
-  document.querySelector = selector => selector === 'meta[name="theme-color"]' ? meta : null;
+  document.querySelector = selector => selector === 'meta[name="theme-color"]' ? meta :
+    selector === 'meta[name="training-app-version"]' ? { content: '5.1.1' } : null;
   document.querySelectorAll = selector => {
     if (selector === '#display > *') return Array.from({ length: rowCount }, () => ({}));
     if (selector === '#l button') return Array.from({ length: lskCount }, () => ({}));
+    if (selector === '#r button') return Array.from({ length: rightLskCount }, () => ({}));
     if (selector === '.training-module[aria-disabled="true"]') return [];
     throw new Error('Unexpected selector in harness: ' + selector);
   };
@@ -99,7 +102,7 @@ function harness(readyState = 'loading') {
     }
   };
   const context = vm.createContext({
-    document, history, navigator: {},
+    document, history, navigator: {}, ...workerEnv,
     location: { protocol: 'https:', reload: () => { reloads++; } },
     scrollY: 0, scrollTo() {}, getSelection: () => ({ toString: () => '' }),
     addEventListener: windowEvents.addEventListener.bind(windowEvents),
@@ -120,10 +123,12 @@ function harness(readyState = 'loading') {
     failDependency() {
       document.dispatchEvent({ type: 'error', target: element('', 'SCRIPT') });
     },
-    completeApp({ rows = 14, lsks = 6 } = {}) {
+    completeApp({ rows = 14, lsks = 6, rightLsks = 6, initialized = true } = {}) {
       assert.equal(scripts.length, 1);
       rowCount = rows;
       lskCount = lsks;
+      rightLskCount = rightLsks;
+      if (initialized) nodes.get('training-simulator').dataset.appInitialized = 'true';
       scripts[0].script.onload();
     },
     failApp() { assert.equal(scripts.length, 1); scripts[0].script.onerror(); }
@@ -273,4 +278,51 @@ test('No.11 failed dependency stops app execution and offers reload recovery', a
   assert.equal(h.nodes.get('training-load-retry').hidden, false);
   h.click('training-load-retry');
   assert.equal(h.reloads, 1);
+});
+
+test('5.1.1 rejects partial runtime boot even with all display rows and LSKs present', async () => {
+  const h = harness('complete');
+  h.click('cover-enter');
+  const boot = h.click('launch-mcdu');
+  await flush();
+  h.completeApp({ initialized: false });
+  await boot;
+  assert.equal(h.api.ready, false);
+  assert.equal(h.nodes.get('training-simulator').dataset.bootState, 'failed');
+  assert.equal(h.nodes.get('sim-screens').inert, true);
+});
+
+test('5.1.1 refuses false-positive offline readiness from an old controller or incomplete cache', async () => {
+  class Channel {
+    constructor() {
+      this.port1 = { onmessage: null, close() {} };
+      this.port2 = { deliver: data => queueMicrotask(() => this.port1.onmessage({ data })) };
+    }
+  }
+  const workers = new Target(), registration = new Target(), worker = new Target();
+  let registrationCount = 0, report = { type:'MCDU_CACHE_STATUS', version:'5.1.0-rc5', complete:true };
+  worker.postMessage = (_, [port]) => port.deliver(report);
+  worker.state = 'activated';
+  workers.controller = worker;
+  registration.active = worker;
+  workers.register = async () => { registrationCount++; return registration; };
+  const h = harness('complete', { navigator:{serviceWorker:workers}, MessageChannel:Channel });
+  await flush(); await flush();
+  assert.equal(h.nodes.get('training-cache-status').dataset.ready, 'false');
+  assert.equal(h.nodes.get('training-cache-status').dataset.state, 'reload');
+  report = { type:'MCDU_CACHE_STATUS', version:'5.1.1', complete:false };
+  workers.dispatchEvent({type:'controllerchange'});
+  await flush();
+  assert.equal(h.nodes.get('training-cache-status').dataset.ready, 'false');
+  report.complete = true;
+  workers.dispatchEvent({type:'controllerchange'});
+  await flush();
+  assert.equal(h.nodes.get('training-cache-status').dataset.ready, 'true');
+  assert.equal(h.nodes.get('offline').textContent, 'Offline cache ready');
+  const waiting = new Target(); waiting.state = 'installed'; registration.waiting = waiting;
+  registration.dispatchEvent({type:'updatefound'});
+  await flush();
+  assert.equal(h.nodes.get('training-cache-status').dataset.state, 'update-waiting');
+  assert.equal(h.nodes.get('training-cache-status').dataset.ready, 'true');
+  assert.equal(registrationCount, 1);
 });

@@ -125,3 +125,5 @@ body.training-app{padding:0;background:#081b2a;color:#152d3e;font-family:-apple-
 
 /* Preserve the established typography inside the existing instruments. */
 #training-simulator{font-family:Arial,sans-serif;-webkit-font-smoothing:auto}
+
+.training-storage-status{max-width:560px;margin:8px auto;padding:10px 14px;border:1px solid #b79452;border-radius:6px;background:#342a1b;color:#fff0d0;font:13px/1.5 Arial,sans-serif}.training-storage-status:empty{display:none}

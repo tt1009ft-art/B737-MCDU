@@ -1,6 +1,7 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const cacheName = cachePrefix + '5.1.0-rc5';
+const appVersion = '5.1.1';
+const cacheName = cachePrefix + appVersion;
 const atisCacheName = 'mcdu-atis-bundled:' + scope + ':2026.12.11-r1-licenses1';
 const atisFiles = ["data/atis/manifest.json", "data/atis/airports.json", "data/atis/licenses.json", "data/atis/ATIS_v5.0.1_collection_registry.json", "data/atis/current/RJTT.json", "data/atis/current/RJAA.json", "data/atis/current/RJBB.json", "data/atis/current/RJOO.json", "data/atis/current/RJCC.json", "data/atis/current/RJFF.json", "data/atis/current/ROAH.json", "data/atis/current/RJGG.json", "data/atis/current/RJSS.json", "data/atis/current/RJBE.json", "data/atis/current/RKSI.json", "data/atis/current/RKSS.json", "data/atis/current/RCTP.json", "data/atis/current/VHHH.json", "data/atis/current/ZBAA.json", "data/atis/current/ZSPD.json", "data/atis/current/WSSS.json", "data/atis/current/WMKK.json", "data/atis/current/VTBS.json", "data/atis/current/RPLL.json", "data/atis/current/WIII.json", "data/atis/current/KJFK.json", "data/atis/current/KLAX.json", "data/atis/current/KSFO.json", "data/atis/current/KORD.json", "data/atis/current/KSEA.json", "data/atis/current/PHNL.json", "data/atis/current/CYVR.json", "data/atis/current/CYYZ.json", "data/atis/current/EGLL.json", "data/atis/current/EGKK.json", "data/atis/current/LFPG.json", "data/atis/current/EDDF.json", "data/atis/current/EHAM.json", "data/atis/current/LIRF.json", "data/atis/current/LSZH.json", "data/atis/current/OMDB.json", "data/atis/current/OMAA.json", "data/atis/current/OTHH.json", "data/atis/current/YSSY.json", "data/atis/current/YMML.json", "data/atis/current/YBBN.json", "data/atis/current/NZAA.json", "data/atis/current/SBGR.json", "data/atis/current/SBGL.json", "data/atis/current/SCEL.json", "data/atis/current/FAOR.json", "data/atis/current/FACT.json", "data/atis/current/HECA.json"];
 const atisRoot = new URL('data/atis/',scope);
@@ -29,7 +30,7 @@ const files = [
   './navigation/navigation-performance.js', './navigation/lateral-offset.js', './systems/navigation-monitor.js',
   './display/pages/navigation-monitor.js', './systems/navigation-controls.js',
   './performance/approach.js', './navigation/reference-data.js', './navigation/fix-reference.js',
-  './guidance/holding-guidance.js', './core/message-manager.js', './core/flight-completion.js',
+  './guidance/holding-guidance.js', './core/message-manager.js', './core/training-storage.js', './core/flight-completion.js',
   './display/pages/arrival-reference.js', './systems/nd-bus.js', './systems/efis-control.js', './systems/efis-state.js', './systems/nav-radio.js',
   './display/nd/projection.js', './display/nd/nd-renderer.js', './display/nd/nd.css', './display/nd/symbology.js', './ui/screen-navigator.js', './ui/controls/rotary-selector.js',
   './ui/panels/nav-control-panel.js', './ui/panels/brightness-control.js'
@@ -60,6 +61,29 @@ self.addEventListener('activate', event => {
       }
     }));
     await self.clients.claim();
+  })());
+});
+
+// A registration can be ready while an older worker still controls this page.
+// Respond with the controlling release and verify that its bundle is complete.
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'MCDU_CACHE_STATUS' || !event.ports?.[0]) return;
+  const port = event.ports[0];
+  event.waitUntil((async () => {
+    let complete = false;
+    try {
+      const names = await caches.keys();
+      if (names.includes(cacheName) && names.includes(atisCacheName)) {
+        const cache = await caches.open(cacheName);
+        const atisCache = await caches.open(atisCacheName);
+        const assets = await Promise.all([
+          ...urls.map(url => cache.match(url)),
+          ...atisFiles.map(path => atisCache.match(new URL(path, scope).href))
+        ]);
+        complete = assets.every(Boolean);
+      }
+    } catch (_) { /* No verified offline cache. */ }
+    port.postMessage({ type: 'MCDU_CACHE_STATUS', version: appVersion, complete });
   })());
 });
 

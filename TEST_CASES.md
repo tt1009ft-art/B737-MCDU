@@ -73,3 +73,11 @@ iPad 実機 Safari で同じ HTTPS URL を開く。ホーム画面追加後の�
 | Release判断 | Review Candidate。Browser・実機の受入完了を要する |
 
 Browser Testの環境起動失敗は製品テストの不合格と区別する。Node単体試験の合格をBrowser / Offline / 実機受入の代替としない。検証の詳細は [仕様書 No.11](docs/SPECIFICATION_NO_11_TRAINING_LAUNCHER.md) を参照。
+
+
+## Ver.5.1.1 — Stability Hotfix（Review Candidate）
+
+- `node --test tests/training-launcher-state.test.cjs tests/service-worker.test.cjs tests/training-storage.test.cjs tests/printer-panel-hotfix.test.cjs`：DOM Harness と Node 単体。
+- `CHROMIUM_PATH=/path/to/chromium node --test tests/hotfix-5-1-1-browser.test.cjs`：別TerminalでHTTP Serverを起動。壊れた保存Record、部分初期化、Offline確認のBrowser受入。
+- 過去の全回帰試験をリリース前に実行する。iPad／iPhone実機 Safari と PWA更新、Offline Cold Launch、Printerの印刷Previewを別途受入。
+- 今回の実行結果は [RELEASE_5_1_1](docs/RELEASE_5_1_1.md) 参照。Browser Test実行環境の欠落は不合格・合格のいずれにも数えない。

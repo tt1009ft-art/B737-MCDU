@@ -57,7 +57,7 @@
   const navigationPredictions = window.McduNavigationPredictions;
   const offsetEngine = window.McduOffset;
   const rtaEngine = window.McduRta;
-  const storageKey = 'mcdu-v3';
+  const trainingStorage = window.McduTrainingStorage;
   const ndBus = window.McduNdBus;
   const navRadio = window.McduNavRadio;
   const efisModel = window.McduEfisState;
@@ -105,20 +105,21 @@
   }
 
   let db = initialState();
+  const storageSession = trainingStorage.open(() => localStorage, db);
   let hadVerticalPlan = false;
   let hadFixInfo = false;
   let hadStoredEfis = false;
   let storedNdLight, storedAdirs;
-  try {
-    const stored = JSON.parse(localStorage.getItem(storageKey));
+  {
+    const stored = storageSession.stored;
     storedAdirs = stored?.adirs;
     hadVerticalPlan = !!stored?.verticalPlan;
     hadFixInfo = !!stored?.fixInfo;
     hadStoredEfis = !!stored?.efis;
     storedNdLight = stored?.ndLight?.brightness ?? stored?.efis?.brightness;
     if (stored) db = { ...db, ...stored, sim: { ...db.sim, ...stored.sim },
-      drift: { ...db.drift, ...stored.drift }, draft: null, pending: {} };
-  } catch {}
+      drift: { ...db.drift, ...stored.drift }, clock: { ...db.clock, ...stored.clock }, draft: null, pending: {} };
+  }
   if (Number.isFinite(storedNdLight)) db.ndLight.brightness = Math.max(15, Math.min(100, storedNdLight));
   db.navRadio = navRadio.preferences(db.navRadio);
   db.printer = { ...printer.initial(), ...db.printer };
@@ -159,7 +160,9 @@
   }
 
   function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify(db)); } catch {}
+    storageSession.save(db);
+    const status = $('training-storage-status');
+    if (status.textContent !== storageSession.warning) status.textContent = storageSession.warning;
   }
 
   const simTime = () => clock.now(db.clock, Date.now());
@@ -2376,6 +2379,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   $('reset').onclick = () => {
+    storageSession.reset();
     db = initialState();
     radioRuntime = navRadio.runtime();
     ndReview = ndBus.review();
@@ -2774,10 +2778,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') { tickSimulation(); atisManager.check(); }
   });
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-      .then(() => navigator.serviceWorker.ready)
-      .then(() => { $('offline').textContent = 'Offline cache ready'; })
-      .catch(() => { $('offline').textContent = 'Offline setup failed'; });
-  } else $('offline').textContent = 'Local preview — PWA requires HTTPS hosting';
+  // The launcher alone manages the Service Worker and both status displays.
+  // Written only after all synchronous simulator initialization has succeeded.
+  document.getElementById('training-simulator').dataset.appInitialized = 'true';
 })();

@@ -89,7 +89,7 @@
       script.id = 'training-simulator-entry';
       script.src = 'app.js';
       script.onload = () => {
-        if (document.querySelectorAll('#display > *').length !== 14 || document.querySelectorAll('#l button').length !== 6) {
+        if (simulator.dataset.appInitialized !== 'true' || document.querySelectorAll('#display > *').length !== 14 || document.querySelectorAll('#l button').length !== 6 || document.querySelectorAll('#r button').length !== 6) {
           reject(new Error('Simulator initialization incomplete'));
           return;
         }
@@ -151,13 +151,82 @@
 
   // A full launch always opens the cover. Returning from background preserves the current session.
   show('cover', { historyMode: 'replace', focus: false });
+  // The shell owns offline status even before app.js is loaded.
+  // navigator.serviceWorker.ready alone can describe an old active release.
+  const cacheText = document.getElementById('offline');
+  function showCache(state, title, details, usable = false) {
+    cacheStatus.dataset.state = state;
+    cacheStatus.dataset.ready = String(usable);
+    cacheStatus.querySelector('span').textContent = title;
+    cacheText.textContent = details;
+  }
+
+  function probe(worker) {
+    return new Promise(resolve => {
+      if (!worker || typeof MessageChannel === 'undefined') { resolve(null); return; }
+      const channel = new MessageChannel();
+      let settled = false;
+      const finish = data => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        channel.port1.close();
+        resolve(data);
+      };
+      const timer = setTimeout(() => finish(null), 2000);
+      channel.port1.onmessage = event => finish(event.data);
+      try { worker.postMessage({ type: 'MCDU_CACHE_STATUS' }, [channel.port2]); }
+      catch (_) { finish(null); }
+    });
+  }
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-      .then(() => navigator.serviceWorker.ready)
-      .then(() => {
-        cacheStatus.dataset.ready = 'true';
-        cacheStatus.querySelector('span').textContent = 'OFFLINE READY';
-      }).catch(() => { cacheStatus.querySelector('span').textContent = 'ONLINE SESSION'; });
+    const workers = navigator.serviceWorker;
+    const expectedVersion = document.querySelector('meta[name="training-app-version"]').content;
+    let registration = null, generation = 0, registrationFailed = false;
+    const watched = new Set();
+    const inspect = async () => {
+      const token = ++generation;
+      const controller = workers.controller;
+      const report = await probe(controller);
+      // An older check must not overwrite a newer worker state.
+      if (token !== generation || controller !== workers.controller) return;
+      const ready = report?.type === 'MCDU_CACHE_STATUS' &&
+        report.version === expectedVersion && report.complete === true;
+      const waiting = !!registration?.waiting;
+      const installing = !!registration?.installing && registration.installing.state !== 'redundant';
+      if (ready) {
+        showCache(waiting ? 'update-waiting' : 'ready',
+          waiting ? 'UPDATE WAITING' : 'OFFLINE READY',
+          waiting ? 'Offline cache ready — update waiting; close other simulator tabs before reopening.' : 'Offline cache ready', true);
+      } else if (waiting) {
+        showCache('update-waiting', 'UPDATE WAITING', 'New cache is waiting for existing simulator tabs to close.');
+      } else if (installing || !registration && !registrationFailed) {
+        showCache('preparing', 'CACHE PREPARING', 'Preparing offline cache…');
+      } else if (controller && report && report.version !== expectedVersion) {
+        showCache('reload', 'RELOAD REQUIRED', 'The controlling offline cache belongs to another release. Reopen online.');
+      } else {
+        showCache('unverified', 'ONLINE SESSION', 'Offline cache not verified — keep the connection until OFFLINE READY.');
+      }
+    };
+    const watch = worker => {
+      if (!worker || watched.has(worker)) return;
+      watched.add(worker);
+      worker.addEventListener('statechange', () => { watch(registration?.waiting); watch(registration?.active); inspect(); });
+    };
+    workers.addEventListener('controllerchange', inspect);
+    root.addEventListener('online', inspect);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') inspect(); });
+    showCache('preparing', 'CACHE PREPARING', 'Preparing offline cache…');
+    inspect();
+    workers.register('./sw.js', { updateViaCache: 'none' }).then(result => {
+      registration = result;
+      const update = () => { watch(registration.installing); watch(registration.waiting); watch(registration.active); inspect(); };
+      registration.addEventListener('updatefound', update);
+      update();
+    }).catch(() => { registrationFailed = true; inspect(); });
+  } else {
+    showCache('unavailable', 'ONLINE SESSION', 'Local preview — PWA requires HTTPS hosting');
   }
   root.B737TrainingLauncher = { startMcdu, showMenu: () => show('menu'), get view() { return current; }, get ready() { return ready; } };
 })(globalThis);

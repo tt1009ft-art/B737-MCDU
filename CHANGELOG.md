@@ -1,5 +1,14 @@
 # 変更履歴
 
+## Ver.5.1.1 — Stability hotfix（Review Candidate）
+
+- Launcher起動完了を明示的な初期化完了フラグと14行・左右LSKで確認。部分起動をReady扱いしない。
+- PWA Offline確認をLauncherに集約し、制御中のService Workerの版と全Cache資産を照合。更新待ちと未確認を区別。
+- 読込不能な保存Recordを通常起動やTimerで上書きしない。端末保存失敗を画面上に表示。既存保存キー・IndexedDBは維持。
+- Virtual Printerの表示中Reportと出力対象を統一し、TXT／PDF／REPRINTに同一の出力条件を適用。
+- Application Cache／Manifest／表示Versionを5.1.1に統一。新規回帰テストを追加。SG4 D17-11の既存Source routingは原本照合済み、変更なし。
+- 詳細：[Ver.5.1.1 Release Notes](docs/RELEASE_5_1_1.md)。実ブラウザー・iPad実機受入は未完了。
+
 ## 5.1.0 RC2 — No.11 初回起動と履歴（Review Candidate）
 
 - Launcherを既存97本の依存Scriptより前へ移し、表紙・目次の操作を先に準備。MCDU本体はDOMContentLoaded後に起動し、待機中の案内を追加。

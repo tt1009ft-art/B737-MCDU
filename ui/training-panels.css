@@ -66,3 +66,5 @@
 .isdu-controls{grid-template-columns:minmax(0,1fr) minmax(140px,1fr)}
 #isdu-command-history{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto}
 @media(max-width:380px){#isdu-unit{padding:12px 7px}.isdu-controls{gap:5px}.isdu-keys button{height:44px}.isdu-mode>[data-mode="HDG/STS"]{font-size:8px}}
+
+@media print{#printer-paper[data-export-allowed="false"],#printer-paper[data-export-allowed="false"] *{visibility:hidden!important}}
