@@ -100,7 +100,7 @@
       mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC', approach: approachModel.initial(),
       navLayers: referenceData.initial(), holding: holding.initial(), fixInfo: [fixReference.initial(), fixReference.initial()],
       nextFixId: 1, efis: ndBus.initial(), ndLight: { brightness: 100 },
-      navRadio: window.McduNavRadio.initial(), printer: printer.initial(), adirs: adirs.initial(), acms: recorder.initial(), maint: maintBite.initial(), maintTraining: { hydraulic: false, apEngaged: false, enginesStopped: true }, atisMockTraining: false, atisSummaryTraining:false
+      navRadio: window.McduNavRadio.initial(), printer: printer.initial(), adirs: { ...adirs.initial(), isdu: window.McduIsdu.initial() }, acms: recorder.initial(), maint: maintBite.initial(), maintTraining: { hydraulic: false, apEngaged: false, enginesStopped: true }, atisMockTraining: false, atisSummaryTraining:false
     };
   }
 
@@ -2379,7 +2379,6 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
 
   $('reset').onclick = () => {
-    storageSession.reset();
     db = initialState();
     radioRuntime = navRadio.runtime();
     ndReview = ndBus.review();
@@ -2399,6 +2398,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     $('ground').value = 'ground';
     $('du').style.background = '#050a07';
     $('du').textContent = 'DU STANDBY';
+    storageSession.reset();
     on();
     panel.sync();
   };

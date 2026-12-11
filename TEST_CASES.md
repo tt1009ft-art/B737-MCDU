@@ -81,3 +81,9 @@ Browser Testの環境起動失敗は製品テストの不合格と区別する�
 - `CHROMIUM_PATH=/path/to/chromium node --test tests/hotfix-5-1-1-browser.test.cjs`：別TerminalでHTTP Serverを起動。壊れた保存Record、部分初期化、Offline確認のBrowser受入。
 - 過去の全回帰試験をリリース前に実行する。iPad／iPhone実機 Safari と PWA更新、Offline Cold Launch、Printerの印刷Previewを別途受入。
 - 今回の実行結果は [RELEASE_5_1_1](docs/RELEASE_5_1_1.md) 参照。Browser Test実行環境の欠落は不合格・合格のいずれにも数えない。
+
+### Ver.5.1.1 適用後の追加試験
+
+- 明示RESET後もISDU初期State、共有時計、CDU/BITE、保存が復元し、破損Recordの警告が正常保存後に消えることを確認する。
+- 既存の紙面とPaper installed checkboxのIDは異なる。完成済み許可ReportだけがPrint mediaで可視、許諾なし・CUT済みは非表示、History選択で適切な出力対象が復元することを確認する。
+- 使い捨てBrowser contextでCache資産の欠落を模擬し、Workerの応答によりOFFLINE READYが解除されることを確認する（実利用者のデータは削除しない）。

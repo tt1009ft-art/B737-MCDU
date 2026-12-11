@@ -14,6 +14,7 @@ async function session(t, serviceWorkers='block'){
 
 test('5.1.1 corrupted saved record is not overwritten by initial draw or ticks', {timeout:45000}, async t=>{
   const {page}=await session(t);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const raw='{"history":null}';
   await page.addInitScript(value=>{if(localStorage.getItem('mcdu-v3')===null)localStorage.setItem('mcdu-v3',value);},raw);
   await page.goto(url); await enterSimulator(page);
@@ -23,8 +24,12 @@ test('5.1.1 corrupted saved record is not overwritten by initial draw or ticks',
   assert.equal(await page.evaluate(()=>localStorage.getItem('mcdu-v3')),raw);
   await page.locator('#reset').click();
   await page.waitForFunction(()=>document.querySelector('#display').textContent.includes('MENU'));
-  assert.equal(await page.locator('#training-storage-status').textContent(),'');
+  await page.waitForFunction(()=>document.querySelector('#training-storage-status').textContent==='');
   assert.ok(await page.evaluate(()=>Array.isArray(JSON.parse(localStorage.getItem('mcdu-v3')).history)));
+  await page.locator('#show-adirs').click();
+  await page.waitForFunction(()=>document.querySelector('#msu-status').textContent.includes('NAV'));
+  assert.equal(await page.locator('#isdu-displays [data-slot]').count(),13);
+  assert.deepEqual(errors,[]);
 });
 
 test('5.1.1 partial startup cannot mark the simulator ready', {timeout:45000}, async t=>{

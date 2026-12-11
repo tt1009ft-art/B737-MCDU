@@ -43,7 +43,7 @@
     // Refresh the same policy immediately before browser-initiated print, too.
     root.addEventListener('beforeprint', update);
     for (const [key, label] of [['power','Printer power'],['paper','Paper installed'],['jam','Output jam'],['failed','Printer fail'],['full','Queue full']]) {
-      const input = document.createElement('input'); input.type = 'checkbox'; input.checked = read().controls[key]; input.id = 'printer-' + key;
+      const input = document.createElement('input'); input.type = 'checkbox'; input.checked = read().controls[key]; input.id = key === 'paper' ? 'printer-paper-installed' : 'printer-' + key;
       input.onchange = () => change(key, input.checked); const wrapper = document.createElement('label'); wrapper.append(input, ' ' + label); $('printer-faults').append(wrapper);
     }
     return { update };
