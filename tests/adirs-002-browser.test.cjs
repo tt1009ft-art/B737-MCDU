@@ -33,6 +33,9 @@ test('No.10-1 ISDU keypad, independent selectors, true simulation clock, ND flag
  await p.locator('#fault-adiruAcL').check();await p.locator('#show-adirs').click();await wait(p,'#msu-status','DC 28V');
  await p.locator('#msu-voltage').fill('17.9');await p.locator('#msu-voltage').press('Tab');await wait(p,'#msu-status','L ATT / OFF');
  await p.locator('#show-mcdu').click();await p.locator('#fault-gpsL').check();await p.locator('#show-adirs').click();assert.equal(await p.locator('#msu-gps').evaluate(el=>el.classList.contains('on')),false);
+ await p.locator('#msu-caution-push').focus();await p.keyboard.down('Space');
+ await p.waitForFunction(()=>document.querySelector('#msu-gps').classList.contains('on'));
+ await p.keyboard.up('Space');await p.waitForFunction(()=>!document.querySelector('#msu-gps').classList.contains('on'));
  await p.locator('#show-mcdu').click();await p.locator('#fault-gpsR').check();await p.locator('#show-adirs').click();await p.waitForFunction(()=>document.querySelector('#msu-gps').classList.contains('on'));
  await context.setOffline(true);await p.reload(); await enterSimulator(p);await wait(p,'#display','MENU');await p.locator('#show-adirs').click();await wait(p,'#msu-status','L ATT');assert.equal((await data(p)).adirs.isdu.side,'R');
 });
@@ -74,4 +77,24 @@ test('MSU original SVG and No.10-2 ISDU independent ENT/TEST, 13 slots and hold 
  await knob.press('Space');await p.locator('#show-mcdu').click();await p.locator('#show-adirs').click();await knob.press('ArrowRight');assert.equal((await data(p)).adirs.L.selectedMode,'NAV');assert.equal(await screen(),'adirs');
  const labelsBefore=await p.locator('#msu-labels-L').evaluate(el=>el.outerHTML);await knob.press('Space');await knob.press('ArrowRight');assert.equal(await p.locator('#msu-labels-L').evaluate(el=>el.outerHTML),labelsBefore);assert.equal((await data(p)).adirs.R.selectedMode,'NAV');
  await p.locator('#show-mcdu').click();await wait(p,'#display','MENU');assert.equal(await p.locator('#display').evaluate(el=>el.children.length),14);
+});
+test('No.10-2 CDU SET IRS HDG and ISDU share actual ATT manual heading without overwriting position', {timeout:45000},async t=>{
+ const {p}=await setup(t);
+ await p.locator('#show-adirs').click();await wait(p,'#msu-status','L NAV');
+ const knob=p.locator('#msu-L');await knob.press('Space');await knob.press('ArrowRight');
+ await p.locator('#msu-profile').selectOption('ACCELERATED');await wait(p,'#msu-status','L ATT / ATT ·');
+ await p.locator('#msu-profile').selectOption('REAL');
+ await knob.press('ArrowLeft');await wait(p,'#msu-status','L NAV / ATT ·');
+ for(const k of ['5',...'123','ENT'])await p.locator('[data-isdu-key="'+k+'"]').tap();
+ const prior=(await data(p)).pos.irs;
+ await p.locator('#show-mcdu').click();await wait(p,'#display','MENU');await p.locator('#unit').getByRole('button',{name:'LSK 1L',exact:true}).tap();await wait(p,'#display','IDENT');
+ await p.locator('#unit').getByRole('button',{name:'LSK 6R',exact:true}).tap();await wait(p,'#display','SET IRS HDG');
+ await wait(p,'#display','123');
+ const key=async k=>p.locator('#unit').getByRole('button',{name:k,exact:true}).tap();
+ for(let i=0;i<3;i++)await key('CLR');
+ for(const k of '321')await key(k);
+ await key('LSK 5R');
+ await p.waitForFunction(()=>JSON.parse(localStorage.getItem('mcdu-v3')).adirs.L.manualHeadingDeg===321);
+ assert.equal((await data(p)).pos.irs,prior);assert.equal((await data(p)).adirs.R.manualHeadingDeg,null);await wait(p,'#display','321');
+ await p.locator('#show-adirs').click();await wait(p,'#isdu-left','321');
 });

@@ -47,6 +47,7 @@
 }
 .sim-screen[aria-hidden="true"] { transform: translateX(var(--screen-offset, -102%)); }
 #sim-nd[aria-hidden="true"] { --screen-offset: 102%; }
+.sim-screen[data-screen-settled] { transition: none !important; }
 [data-swipe-surface] { touch-action: pan-y; }
 @media (prefers-reduced-motion: reduce) {
   .sim-screen, .sim-screen[aria-hidden="false"] { transition: none; }

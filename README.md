@@ -1,6 +1,6 @@
 # B737 Integrated Avionics Simulator
 
-## Ver.5.1.0 RC4 — Training Launcher / MSU / ISDU（develop-v5）
+## Ver.5.1.0 RC5 — Training Launcher / MSU / ISDU（develop-v5）
 
 - No.11: 既存Launcherの起動・履歴・Icon・オフライン動作を再検証。
 - MSU: 原本SVGのSHA-256照合、左右独立Detent・Pull・ATT latch・GPS警報。
@@ -14,7 +14,7 @@
 
 上部の `Training Menu` から目次へ戻っても、同じSimulatorの状態を維持します。既存Timerは継続するため、目次へ戻る操作はPauseではありません。Offline資産の準備は表紙表示時から開始します。
 
-[仕様書 No.11 — Training Launcher](docs/SPECIFICATION_NO_11_TRAINING_LAUNCHER.md) を参照してください。初期RC2の記録と今回の追加試験を区別しています。RC4は訓練用Review Candidateであり、SG4原本照合やiPad/iPhone実機、実ホーム画面Icon更新は未完了です。
+[仕様書 No.11 — Training Launcher](docs/SPECIFICATION_NO_11_TRAINING_LAUNCHER.md) を参照してください。初期RC2の記録と今回の追加試験を区別しています。RC5は訓練用Review Candidateであり、SG4原本照合やiPad/iPhone実機、実ホーム画面Icon更新は未完了です。
 
 ## Ver.5.0.1 RC2（develop-v5）
 

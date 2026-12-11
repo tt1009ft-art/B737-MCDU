@@ -157,3 +157,8 @@
 - No.10-2 ISDU: IRS DISPLAY, independent 6+7 slots, 44px touch controls, two-line keypad engravings, display and legend BRT.
 - Per-field ENT, both ADIRU command delivery with independent receipt, alignment-epoch protection and command history, TEST discrete, status code catalog.
 - Shared source/validity records and localStorage migration; offline cache version updated.
+
+## 5.1.0-rc5 — 2026-12-11
+- Regression follow-up: settle decorative screen transitions after 350ms if the browser suspends a transform; the shared application state is unchanged.
+- POS INIT 5R displays/accepts the actual ATT manual magnetic heading separately from coordinates; heading and position remain separate on CDU and ISDU.
+- UI-002 geometry checks retain the original enclosure-relative display/title/scratchpad insets; the No.11 launcher header is outside the enclosure.

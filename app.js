@@ -760,6 +760,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function value(field) {
     if (!field) return '';
     const { obj, key } = field;
+    if (field.type === 'irsHeading') return field.v ?? field.blank;
     if (obj === 'performance' || obj === 'vertical' || obj === 'navReview' || obj === 'arrivalReference' || obj === 'acars') return field.v === '' || field.v == null ? field.blank : String(field.v);
     if (!obj || obj === 'ident' || obj === 'position') return field.v || '';
     let stored;
@@ -1033,7 +1034,8 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       case 'constraint': return /^(\d{2,3})?\/(FL\d{2,3}|\d{3,5})[AB]?$/.test(input);
       case 'wind': return /^\d{3}\/\d{1,3}$/.test(input);
       case 'temp': return /^-?\d{1,2}$/.test(input);
-      case 'irs': return !!navigation.readCoordinate(input) || /^\d{3}$/.test(input) && Number(input) < 360 && adirs.sides.some(side => adirs.attitudeMode(db.adirs[side]));
+      case 'irs': return !!navigation.readCoordinate(input);
+      case 'irsHeading': return /^\d{3}$/.test(input) && Number(input) < 360;
       default: return input.length <= 24;
     }
   }
@@ -1134,7 +1136,11 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         delete db.pos.gate;
       }
     }
-    if (obj === 'pos' && key === 'irs' && !deleting && /^\d{3}$/.test(input)) return adirs.heading(db.adirs, Number(input),'CDU_KEYBOARD',simTime());
+    if (obj === 'pos' && key === 'irs' && field.type === 'irsHeading') {
+      if(deleting)return false;
+      const system=readAircraft(); // refresh actual receiver mode and power before command acceptance
+      return adirs.heading(db.adirs, Number(input),'CDU_KEYBOARD',system.simTime);
+    }
     const alignmentSender = obj === 'pos' && key === 'irs' && !deleting ? physical() : null;
     if (alignmentSender && !alignmentSender.components[alignmentSender.navigationPrimary].validity) {
       return { text: 'FMC ALIGN INHIBITED (SIM)', category: 'CONDITION' };
