@@ -23,3 +23,30 @@ No.10 reference: supplied SG3/SG4/SG1 excerpts and specifications. Original SG/F
 - HOTFIX-001: 3/3 PASS. Chromium and WebKit each covered 137 registered pages, 200 views per viewport at 768×1024, 1024×768, 375×900 and 320×900. WebKit initially timed out at 200 seconds after registry growth, then passed in isolated replay with the expanded test budget.
 - No.10 browser tests: 3/3 PASS, including actual touch swipes, ACMS held page, BITE abort, MSU pull and printer report persistence.
 - Total 135 distinct tests passed across the completed runs. Physical iPad/Safari Home Screen, real-world equipment and original technical figures NOT TESTED.
+
+## ATIS-002 / Ver.5.0.0 RC1
+
+| Requirement | Implementation / verification |
+|---|---|
+| 49 target airports, per-airport files | Implemented; 20 supplied metadata records across 10 airports; 0 licensed real text records |
+| Recorded request, ARR/DEP/COMBINED, metadata unavailable | SIMULATED local ACARS transport; original record fields retained |
+| ENROUTE / missing text / missing airport | Explicit unavailable state; no actual ATIS generated |
+| Manual JSON/CSV/normalized XML/text import | Implemented with all-or-nothing validation and local storage; provider-specific mappings UNVERIFIED |
+| SHA-256, versioned manifest and counts | Implemented; validator/build/import tools |
+| Offline IndexedDB, update check/install/restore | Implemented; validated full download before atomic install, private records retained |
+| Review / pagination / Print | Existing 14-line renderer; immutable recorded source and training metadata in printer |
+| Weather parsing / explicit ground surface application | SIMULATED, conservative explicit-token parsing; unknown fields null, no auto changes |
+| Real licensed full-text data | BLOCKED on provider storage/redistribution permission; source review in ATIS_LICENSE.md |
+| Live external ATIS | Specification superseded; no runtime backend/polling in v5 |
+| Actual iPad / SG original | NOT TESTED / UNVERIFIED |
+
+Release status: RC1 because real licensed full-text data and actual physical iPad/Safari tests remain outstanding.
+
+### Ver.5 RC1 regression result (2026-12-11 JST)
+
+- Node.js logic: 101/101 PASS (94 previous + 7 ATIS dataset tests). Initial manifest and all 49 airport file SHA-256 checks passed. CLI imports JSON, CSV and normalized XML passed using private authored test fixtures.
+- Browser core: 24/24 PASS (FMC, PWA update, ACARS, No.10, ND, HOTFIX-002–007).
+- Other existing browser tests: 14/14 PASS across completed runs. WebKit offline manifest-check initially emitted an offline rejection; SW now returns a 503 response and the case passed on rerun.
+- HOTFIX-001: 3/3 PASS; Chromium and WebKit each swept all 137 pages/200 views at four viewport sizes, plus scratchpad/key touch.
+- ATIS browser: 3/3 PASS — metadata-only request, private JSON/manual/XML import, review pagination, immutable printer snapshot, offline restore, interrupted installation, explicit update, rollback, duplicate/invalid record handling.
+- Total: 145 distinct tests passed. Test-only authored ATIS fixtures are isolated from the bundled dataset. Physical iPad/iPhone Safari and authorized raw real ATIS are NOT TESTED / NOT AVAILABLE; release remains RC1.

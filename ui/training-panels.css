@@ -4,3 +4,4 @@
 @media(max-width:380px){.training-instrument{padding:12px 8px}.msu-sides{gap:5px}.msu-lamp{padding:4px;font-size:10px}.sim-navigation button{min-width:44px;font-size:10px;padding:4px}}
 @media print{body *{visibility:hidden!important}#printer-paper,#printer-paper *{visibility:visible!important}#printer-paper{position:absolute;top:0;left:0;width:100%;color:black!important;background:white!important}.printer-paper{overflow:visible!important;max-height:none!important}}
 #nd-bite-pattern{position:absolute;inset:10%;z-index:2;border:1px solid #fff;pointer-events:none}#nd-bite-pattern[hidden]{display:none}
+.atis-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#atis-dataset-controls textarea{width:100%;font:12px/1.4 ui-monospace,monospace;box-sizing:border-box}#atis-dataset-controls pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto}

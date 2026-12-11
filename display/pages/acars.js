@@ -221,7 +221,7 @@
         const isAtis = page === 'ATS ATIS REVIEW';
         const record = isAtis && !message?.atis ? atisLatest : message;
         const pages = link.chunks(record);
-        return show([[T(isAtis ? 'RECEIVED' : 'MESSAGE TITLE', isAtis ? time(record?.receivedAtUtc) : record?.title ?? ''),
+        return show([[T(isAtis ? record?.payload?.atisRecord ? 'ISSUED UTC' : 'RECEIVED' : 'MESSAGE TITLE', isAtis ? time(record?.payload?.atisRecord ? Date.parse(record.payload.atisRecord.issuedAtUtc) : record?.receivedAtUtc) : record?.title ?? ''),
           T(isAtis ? 'STATUS' : 'FROM / DTG', isAtis && record ? (record.pagesSeen.length >= pages.length ? 'VIEWED' : 'OPEN') :
             record ? (record.from || time(record.transmittedAtUtc) || 'LOCAL') : '')],
         ...Array.from({ length: 4 }, (_, i) => [T(i === 0 ? 'MSG' : '', pages[n]?.[i]), i === 3 && record ?

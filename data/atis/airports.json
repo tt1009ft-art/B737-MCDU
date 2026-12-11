@@ -1,0 +1,247 @@
+[
+  {
+    "icao": "RJTT",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "RJAA",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "RJBB",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "RJOO",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "RJCC",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "RJFF",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "ROAH",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "RJGG",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "RJSS",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "RJBE",
+    "region": "JAPAN",
+    "target": true
+  },
+  {
+    "icao": "RKSI",
+    "region": "EAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "RKSS",
+    "region": "EAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "RCTP",
+    "region": "EAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "VHHH",
+    "region": "EAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "ZBAA",
+    "region": "EAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "ZSPD",
+    "region": "EAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "WSSS",
+    "region": "SOUTHEAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "WMKK",
+    "region": "SOUTHEAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "VTBS",
+    "region": "SOUTHEAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "RPLL",
+    "region": "SOUTHEAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "WIII",
+    "region": "SOUTHEAST ASIA",
+    "target": true
+  },
+  {
+    "icao": "KJFK",
+    "region": "NORTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "KLAX",
+    "region": "NORTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "KSFO",
+    "region": "NORTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "KORD",
+    "region": "NORTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "KSEA",
+    "region": "NORTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "PHNL",
+    "region": "NORTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "CYVR",
+    "region": "NORTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "CYYZ",
+    "region": "NORTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "EGLL",
+    "region": "EUROPE",
+    "target": true
+  },
+  {
+    "icao": "EGKK",
+    "region": "EUROPE",
+    "target": true
+  },
+  {
+    "icao": "LFPG",
+    "region": "EUROPE",
+    "target": true
+  },
+  {
+    "icao": "EDDF",
+    "region": "EUROPE",
+    "target": true
+  },
+  {
+    "icao": "EHAM",
+    "region": "EUROPE",
+    "target": true
+  },
+  {
+    "icao": "LIRF",
+    "region": "EUROPE",
+    "target": true
+  },
+  {
+    "icao": "LSZH",
+    "region": "EUROPE",
+    "target": true
+  },
+  {
+    "icao": "OMDB",
+    "region": "MIDDLE EAST",
+    "target": true
+  },
+  {
+    "icao": "OMAA",
+    "region": "MIDDLE EAST",
+    "target": true
+  },
+  {
+    "icao": "OTHH",
+    "region": "MIDDLE EAST",
+    "target": true
+  },
+  {
+    "icao": "YSSY",
+    "region": "OCEANIA",
+    "target": true
+  },
+  {
+    "icao": "YMML",
+    "region": "OCEANIA",
+    "target": true
+  },
+  {
+    "icao": "YBBN",
+    "region": "OCEANIA",
+    "target": true
+  },
+  {
+    "icao": "NZAA",
+    "region": "OCEANIA",
+    "target": true
+  },
+  {
+    "icao": "SBGR",
+    "region": "SOUTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "SBGL",
+    "region": "SOUTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "SCEL",
+    "region": "SOUTH AMERICA",
+    "target": true
+  },
+  {
+    "icao": "FAOR",
+    "region": "AFRICA",
+    "target": true
+  },
+  {
+    "icao": "FACT",
+    "region": "AFRICA",
+    "target": true
+  },
+  {
+    "icao": "HECA",
+    "region": "AFRICA",
+    "target": true
+  }
+]

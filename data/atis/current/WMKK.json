@@ -1,0 +1,41 @@
+{
+  "airportIcao": "WMKK",
+  "records": [
+    {
+      "recordId": "WMKK-ARR-20261210-1203-K",
+      "airportIcao": "WMKK",
+      "serviceType": "ARRIVAL",
+      "informationCode": "K",
+      "issuedAtUtc": "2026-12-10T12:03:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/WMKK",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    },
+    {
+      "recordId": "WMKK-DEP-20261210-0904-Q",
+      "airportIcao": "WMKK",
+      "serviceType": "DEPARTURE",
+      "informationCode": "Q",
+      "issuedAtUtc": "2026-12-10T09:04:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/WMKK",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    }
+  ]
+}

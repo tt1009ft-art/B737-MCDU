@@ -29,8 +29,7 @@
   const maintenance = window.McduMaintenance;
   const printer = window.McduPrinter;
   const adirs = window.McduAdirs;
-  const atisProvider = window.McduAtisProvider;
-  let atisRefreshPending = false;
+  let atisManager;
   const recorder = window.McduAcms;
   const acmsPages = window.McduAcmsPages;
   const maintBite = window.McduMaintenanceBite;
@@ -101,7 +100,7 @@
       mcp: verticalNav.initialMcp(), cduStyle: 'DOMESTIC', approach: approachModel.initial(),
       navLayers: referenceData.initial(), holding: holding.initial(), fixInfo: [fixReference.initial(), fixReference.initial()],
       nextFixId: 1, efis: ndBus.initial(), ndLight: { brightness: 100 },
-      navRadio: window.McduNavRadio.initial(), printer: printer.initial(), adirs: adirs.initial(), acms: recorder.initial(), maint: maintBite.initial(), maintTraining: { hydraulic: false, apEngaged: false, enginesStopped: true }, atisProvider: atisProvider.initial()
+      navRadio: window.McduNavRadio.initial(), printer: printer.initial(), adirs: adirs.initial(), acms: recorder.initial(), maint: maintBite.initial(), maintTraining: { hydraulic: false, apEngaged: false, enginesStopped: true }, atisMockTraining: false
     };
   }
 
@@ -123,7 +122,7 @@
   db.navRadio = navRadio.preferences(db.navRadio);
   db.printer = { ...printer.initial(), ...db.printer };
   db.adirs = adirs.restore(db.adirs);
-  db.atisProvider = {...atisProvider.initial(),...db.atisProvider};
+
   db.acms = recorder.restore(db.acms);
   db.maint = { ...maintBite.initial(), ...db.maint };
   db.efis = ndBus.preferences(hadStoredEfis ? db.efis : { rangeNm: db.settings.ndDefaultRange });
@@ -236,7 +235,8 @@
         trueHeading:unit.irValid?pos.heading:null,magneticHeading:unit.selectedMode==='ATT'&&unit.headingValid?unit.manualHeadingDeg:null,
         trackAngle:unit.trackValid?pos.track:null,groundSpeed:unit.irValid?pos.speed:null,inertialAltitude:unit.irValid?pos.alt:null,
         verticalSpeed:unit.irValid?pos.verticalSpeed:null,angularRate:null,linearAcceleration:null,driftAngle:null,flightPathAngle:null };
-      const pressure = db.verticalAircraft.actualPressureHpa;
+      const surface = ground() ? db.recordedWeather?.weather : null;
+      const pressure = surface?.qnhHpa??(Number.isFinite(surface?.altimeterInHg)?surface.altimeterInHg*33.8638866667:db.verticalAircraft.actualPressureHpa);
       unit.adrOutputs={altitude:unit.adrValid?pos.alt:null,altitudeRate:unit.adrValid?pos.verticalSpeed:null,
         cas:unit.adrValid?db.navReview.air.casKt??null:null,mach:unit.adrValid?db.verticalAircraft.mach??null:null,
         tas:unit.adrValid?db.navReview.air.tasKt??null:null,sat:unit.adrValid?db.navReview.air.satC??null:null,
@@ -277,7 +277,7 @@
     const runway = path.origin && database.catalog.runways[path.origin.airportRef]
       ?.find(row => row[0] === perfRoute.rwy);
     const perfEnv = {
-      config: db.perfConfig, fqis: fqis.read({...db.aircraftInputs,fuelValid:db.aircraftInputs.fuelValid&&!failed('fqis')}), onGround: ground(),
+      config: db.perfConfig, fqis: fqis.read({...db.aircraftInputs,actualOatC:ground()&&Number.isFinite(db.recordedWeather?.weather?.temperatureC)?db.recordedWeather.weather.temperatureC:db.aircraftInputs.actualOatC,fuelValid:db.aircraftInputs.fuelValid&&!failed('fqis')}), onGround: ground(),
       altitudeFt: snapshot.position.alt, route: perfRoute, engineOut: db.aircraftInputs.engineOut,
       runway: perfRoute.rwy ? { id: perfRoute.rwy, airport: path.origin?.airportRef, heading: runway?.[3] } : null,
       routeDistance: distance?.distance, routeBearing: distance?.bearing,
@@ -285,7 +285,7 @@
       page: cdu().page
     };
     const aircraft = {
-      ...db.verticalAircraft, ...snapshot.position, groundSpeedKt: snapshot.position.speed,
+      ...db.verticalAircraft, ...snapshot.position, ...(ground() && Number.isFinite(db.recordedWeather?.weather?.windDirectionDeg) && Number.isFinite(db.recordedWeather?.weather?.windSpeedKt) ? {wind:{direction:db.recordedWeather.weather.windDirectionDeg,speed:db.recordedWeather.weather.windSpeedKt}} : {}), groundSpeedKt: snapshot.position.speed,
       altitudeFt: snapshot.position.alt, verticalSpeedFpm: snapshot.position.verticalSpeed, onGround: ground(),
       grossWeightKg: null, fuelWeightKg: perfEnv.fqis.weightKg, oatC: perfEnv.fqis.oatC,
       engineOut: db.aircraftInputs.engineOut,
@@ -629,7 +629,7 @@
     const state = cdu();
     return {
       state, session: state.acars, linkState: acarsState(), now: Date.now(), utc: system.fmcClock.utc, captainUtc: system.now,
-      powered: acarsPower(), configuredComm: configuredComm(), airborne: !system.onGround, airport, go,
+      powered: acarsPower(), recordedAtis:true, configuredComm: configuredComm(), airborne: !system.onGround, airport, go,
       back: acarsBack, flight: {
         route, flight: route.flt || '', from: airport(route.origin)?.icao || '', to: airport(route.dest)?.icao || '',
         eta: prediction?.etaUtc, etaFuel: prediction?.predictedFuelKg, fuel: system.performance.actualFuelWeightKg,
@@ -847,7 +847,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       'ACARS MESSAGE' : '';
     $('acars-call').textContent = power && !boot && (acarsState().active.length || cdu().subsystem.held.ACARS) ? 'CALL' : '';
     refreshAcarsMonitor();
-    if ($('atis-status')) $('atis-status').textContent = atisProvider.freshness(db.atisProvider,Date.now()) + ' / records ' + db.atisProvider.records.length + (db.atisProvider.requestStatus ? ' / ' + db.atisProvider.requestStatus : '');
+    atisManager?.update();
     $('comm-open').hidden = !configuredComm();
     $('power').textContent = power ? 'POWER OFF' : 'POWER ON';
     const performanceDisplay = system.interfaces.cds.performance;
@@ -856,7 +856,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       [performanceDisplay.v1, performanceDisplay.vr, performanceDisplay.v2].map(value => value ?? '---').join('/');
     if ($('state').parentElement.open) {
       $('state').textContent = JSON.stringify({
-        ...db, hardware: system.hardware, navigation: system.snapshot.channels,
+        ...db, atisDatabase: atisManager?.statusText(), hardware: system.hardware, navigation: system.snapshot.channels,
         navigationMonitoring: system.monitoring, offsetStatus: system.offsetStatus, radio: system.snapshot.signals,
         guidance: system.guidance, verticalNavigation: system.vertical, interfaces: system.interfaces, startupTests,
         performance: { ...system.performance, aircraftInputs: db.aircraftInputs },
@@ -2648,17 +2648,12 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     gps: !snapshot.channels.gps.L.valid && !snapshot.channels.gps.R.valid, profile: db.adirs.profile }; },
     select: (side, step, pulled) => { if (adirs.rotate(db.adirs[side], step, pulled, simTime())) draw(); },
     profile: value => { db.adirs.profile = value; draw(); } });
-  function atisAirports(){const route=db.active||db.initial;return atisProvider.targets({origin:findAirport(route.origin,db.sim)?.icao,dest:findAirport(route.dest,db.sim)?.icao},db.settings.alternate,cdu().acars.fields.atisAirport);}
-  async function refreshAtis(){if(atisRefreshPending||!db.atisProvider.enabled)return;atisRefreshPending=true;try{await atisProvider.refresh(db.atisProvider,atisAirports());draw();}finally{atisRefreshPending=false;}}
-  $('atis-endpoint').value=db.atisProvider.endpoint;
-  $('atis-enabled').checked=db.atisProvider.enabled;
-  $('atis-endpoint').onchange=()=>{const url=atisProvider.endpoint($('atis-endpoint').value);db.atisProvider.endpoint=url?.href||'';db.atisProvider.enabled=false;$('atis-enabled').checked=false;draw();};
-  $('atis-enabled').onchange=()=>{db.atisProvider.enabled=$('atis-enabled').checked&&!!atisProvider.endpoint(db.atisProvider.endpoint);$('atis-enabled').checked=db.atisProvider.enabled;if(db.atisProvider.enabled)refreshAtis();draw();};
-  $('atis-refresh').onclick=refreshAtis;
-  window.addEventListener('online',refreshAtis);
+  atisManager = window.McduAtisManager.mount({onChange:()=>{if(screenNavigator)draw(false);},readMock:()=>!!db.atisMockTraining,
+    setMock:value=>{db.atisMockTraining=value;save();}, onWeather:(record,weather)=>{db.recordedWeather={airport:record.airportIcao,issuedAtUtc:record.issuedAtUtc,source:record.sourceName,datasetVersion:record.datasetVersion,weather};save();}});
   mountAcmsTraining();
   mountNd();
   on(true);
+  atisManager.initialize();
   function tickSimulation() {
     if (accountFuel()) save();
     const system = readSystem();
@@ -2669,10 +2664,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     save();
     publishNd(system, true);
     const acarsNow = Date.now();
-    const atisAdapter = { response: (payload,utc)=>atisProvider.response(db.atisProvider,payload,utc), identity:atisProvider.identity,
-      checkUpdate: db.atisProvider.enabled ? payload=>{const record=atisProvider.lookup(db.atisProvider,payload.station,payload.service);return record&&atisProvider.identity(record);} : null };
-    const update = datalink.tick(acarsState(), acarsNow, system.fmcClock.utc, acarsPower(), db.printer, atisAdapter);
-    if(db.atisProvider.enabled && acarsNow-(db.atisProvider.lastAttempt||0)>60000) refreshAtis();
+    const update = datalink.tick(acarsState(), acarsNow, system.fmcClock.utc, acarsPower(), db.printer, atisManager);
     for (const item of update.finished) {
       if (db.perfAcars[item.kind]?.id !== item.correlation || db.perfAcars[item.kind]?.status !== 'REQUESTED') continue;
       if (item.failed || trainingUplink(item.kind, item.payload, 'TRAINING', false)) acars.fail(db.perfAcars, item.kind);
@@ -2728,7 +2720,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   }
   setInterval(tickSimulation, 1000);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') { tickSimulation(); refreshAtis(); }
+    if (document.visibilityState === 'visible') { tickSimulation(); atisManager.check(); }
   });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })

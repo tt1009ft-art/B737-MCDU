@@ -98,7 +98,7 @@
         const service = f.service || (unit.oooi.OFF && !unit.oooi.IN || airborne ? pages.service[2] : pages.service[0]);
         const station = f.atisAirport || (service === pages.service[2] ? flight.to : flight.from);
         const mode = service === pages.service[2] ? f.atisMode || pages.atisModes[0] : pages.atisModes[0];
-        if (!station || mode !== pages.atisModes[0] && !unit.config.atisStations.includes(station)) return 'REQUIRED DATA MISSING';
+        if (!station || !ctx.recordedAtis && mode !== pages.atisModes[0] && !unit.config.atisStations.includes(station)) return 'REQUIRED DATA MISSING';
         return { station, service, mode };
       }
       case 'NOTAM': return f.notamSta || f.fir ? { station: f.notamSta, fir: f.fir } : 'ENTER STA/FIR';

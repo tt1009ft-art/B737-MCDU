@@ -42,7 +42,7 @@ test('a new cache precaches all script dependencies and retires only the same sc
     delete: async name => cached.delete(name)
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../sw.js'), 'utf8'), {
-    self, caches, URL, Request, fetch: () => { throw new Error('offline'); }
+    self, caches, URL, Request, Response, fetch: () => { throw new Error('offline'); }
   });
   const fire = async (type, options = {}) => {
     let pending;
@@ -52,7 +52,7 @@ test('a new cache precaches all script dependencies and retires only the same sc
   await fire('install');
   assert.equal(skip, false, 'open pages must retain their current worker');
   assert.ok(cached.has(oldName), 'the previous cache is retained during install');
-  assert.ok(cached.has(namespace + '4.11.0'));
+  assert.ok(cached.has(namespace + '5.0.0-rc1'));
   await fire('activate');
   assert.ok(claim);
   assert.equal(cached.has(oldName), false);
@@ -67,4 +67,8 @@ test('a new cache precaches all script dependencies and retires only the same sc
     assert.ok(assets.has(scope + match[1]), match[1] + ' must work offline');
   }
   assert.equal(await fire('fetch', { request: { url: scope, method: 'GET', mode: 'navigate' } }), 'index.html');
+  assert.ok(cached.has('mcdu-atis-bundled:' + scope + ':2026.12.11-r1'));
+  assert.equal(await fire('fetch', {request:{url:scope+'data/atis/current/RJTT.json?dataset=2026.12.11-r1',method:'GET'}}),'data/atis/current/RJTT.json');
+  const check=await fire('fetch',{request:{url:scope+'data/atis/manifest.json?check=1',method:'GET'}});
+  assert.equal(check.status,503);
 });

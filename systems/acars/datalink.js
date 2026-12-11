@@ -97,8 +97,10 @@
 
   function print(state, message, at) {
     if (!message) return;
+    const record = message.payload?.atisRecord;
+    const recordedLines = record ? [record.dataType==='SYNTHETIC_TRAINING_ATIS'?'SYNTHETIC ATIS — TRAINING ONLY':'RECORDED ATIS — TRAINING ONLY','NOT FOR FLIGHT OPERATIONS',record.airportIcao+' '+record.serviceType+' INFO '+record.informationCode,'ISSUED '+record.issuedAtUtc,'PRINTED '+new Date(at).toISOString(),'DATASET '+record.datasetVersion,'SOURCE '+record.sourceName+' '+record.sourceUrl,'--- ORIGINAL TEXT ---',...record.rawText.split('\n')] : null;
     return printer.enqueue(state.printer, { source: 'ACARS', reportId: message.id, title: message.title,
-      lines: message.lines ?? ['TRAINING DATA', ...JSON.stringify(message.payload).match(/.{1,24}/g) ?? []],
+      lines: recordedLines ?? message.lines ?? ['TRAINING DATA', ...JSON.stringify(message.payload).match(/.{1,24}/g) ?? []],
       utc: at, id: 'PR' + next(state), metadata: message.payload?.atisRecord ?? null }, { failed: state.training.printerFail });
   }
 
@@ -172,6 +174,7 @@
           if (item.kind === 'ATIS' && item.payload.mode === 'START AUTO-UPDATES') {
             state.atis = { payload: item.payload, nextAt: now + 120000, lastIdentity: result.payload?.atisRecord ? atisProvider?.identity(result.payload.atisRecord) : null };
           } else if (item.kind === 'ATIS' && item.payload.mode === 'STOP AUTO-UPDATES') state.atis = null;
+          else if (item.kind === 'ATIS' && item.automatic && state.atis && result.payload?.atisRecord) state.atis.lastIdentity = atisProvider?.identity(result.payload.atisRecord);
           if (result.fmc) finished.push({ kind: result.fmc, payload: result.payload, correlation: item.correlation });
           else receive(state, result, now, utc, item.category);
         }
@@ -191,8 +194,9 @@
     for (const [kind, update] of [['WEATHER', state.wx.status === 'IN_PROG' && state.wx], ['ATIS', state.atis]]) {
       if (!update || now < update.nextAt || !comm.media) continue;
       update.nextAt = now + 120000;
-      if (kind === 'ATIS' && atisProvider?.checkUpdate) { const identity = atisProvider.checkUpdate(update.payload); if (!identity || identity === update.lastIdentity) continue; update.lastIdentity = identity; }
-      send(state, kind, { ...update.payload, update: null, mode: 'SINGLE REPORT' }, now,
+      let recordIdentity = null;
+      if (kind === 'ATIS' && atisProvider?.checkUpdate) { recordIdentity = atisProvider.checkUpdate(update.payload,update.lastIdentity); if (!recordIdentity || recordIdentity === update.lastIdentity) continue; }
+      send(state, kind, { ...update.payload, update: null, mode: 'SINGLE REPORT', ...(recordIdentity?{recordIdentity,autoFrom:update.lastIdentity}:{}) }, now,
         { category: kind === 'ATIS' ? 'ATS' : 'AOC', automatic: true, utc });
       changed = true;
     }

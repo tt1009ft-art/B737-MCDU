@@ -1,0 +1,41 @@
+{
+  "airportIcao": "KJFK",
+  "records": [
+    {
+      "recordId": "KJFK-ARR-20261210-1451-A",
+      "airportIcao": "KJFK",
+      "serviceType": "ARRIVAL",
+      "informationCode": "A",
+      "issuedAtUtc": "2026-12-10T14:51:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/KJFK",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    },
+    {
+      "recordId": "KJFK-DEP-20261210-1251-X",
+      "airportIcao": "KJFK",
+      "serviceType": "DEPARTURE",
+      "informationCode": "X",
+      "issuedAtUtc": "2026-12-10T12:51:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/KJFK",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    }
+  ]
+}

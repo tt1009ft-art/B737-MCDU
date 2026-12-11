@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.5.0.0 RC1 — ATIS-002 World Recorded ATIS
+
+- No.10の統合Avionicsをdevelop-v5へ継承。常時稼働・外部ATIS取得機能を、手動更新のローカルDatasetへ置換。
+- 初期Dataset 2026.12.11-r1は49対象空港、10空港の提供メタデータ20件、許諾済み実ATIS原文0件。収録数をmanifestから実測集計。
+- JSON/CSV/normalized XML/Manual private import、SHA-256・schema/ライセンス検証、IndexedDBへの原子的な導入・前版復元、ACARS REVIEW / Printer、オフライン機能を追加。
+- Application SW cache 5.0.0-rc1、ATIS bundled cache/Dataset versionを分離。実ATIS原文の許可とiPad実機検証が未達のためRelease Candidate。
+
 ## Ver.4.0.3 — No.10 Integrated Avionics (development)
 
 - 4 Screen（DU / MCDU / ADIRS / Printer）、共通Simulation ClockとPrinter Spoolerを統合。

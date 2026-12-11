@@ -1,0 +1,41 @@
+{
+  "airportIcao": "RJTT",
+  "records": [
+    {
+      "recordId": "RJTT-ARR-20261210-1302-P",
+      "airportIcao": "RJTT",
+      "serviceType": "ARRIVAL",
+      "informationCode": "P",
+      "issuedAtUtc": "2026-12-10T13:02:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/RJTT",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    },
+    {
+      "recordId": "RJTT-DEP-20261210-1159-J",
+      "airportIcao": "RJTT",
+      "serviceType": "DEPARTURE",
+      "informationCode": "J",
+      "issuedAtUtc": "2026-12-10T11:59:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/RJTT",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    }
+  ]
+}

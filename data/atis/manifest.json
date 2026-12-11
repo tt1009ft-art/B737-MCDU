@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "2026.12.11-r1",
+  "applicationVersion": "5.0.0",
+  "releaseStatus": "draft",
+  "collectionReferenceDate": "2026-12-11",
+  "publishedAtUtc": null,
+  "updateIntervalDays": 14,
+  "targetAirportCount": 49,
+  "installedAirportCount": 10,
+  "verifiedMetadataAirportCount": 10,
+  "metadataOnlyRecordCount": 20,
+  "fullTextAirportCount": 0,
+  "fullTextRecordCount": 0,
+  "syntheticRecordCount": 0,
+  "recordCount": 20,
+  "trainingOnly": true,
+  "airportIndexHash": "b01df46e47870e87d9bc443a147e090c38c96fafa25dbc5af40c7652fa60ac23",
+  "files": [
+    {
+      "airportIcao": "RJTT",
+      "path": "current/RJTT.json",
+      "sha256": "c0ab961091af85ef8b55ead4e1be05c826dce1e3000711a014432848afd49142"
+    },
+    {
+      "airportIcao": "RJAA",
+      "path": "current/RJAA.json",
+      "sha256": "b843b3730e8d4a44abca9f1c358874bb9bb1815e8127b8409dcf215d20eaf193"
+    },
+    {
+      "airportIcao": "RJBB",
+      "path": "current/RJBB.json",
+      "sha256": "b306ca066b2f8ce96bf4cd092f6930e27e6a3aa73f17fcb00c87446da55b1dec"
+    },
+    {
+      "airportIcao": "RJOO",
+      "path": "current/RJOO.json",
+      "sha256": "dddaab1406070c9a687e0618f7069d3ae986c254d571f83f5b43ff2f65f70970"
+    },
+    {
+      "airportIcao": "RJCC",
+      "path": "current/RJCC.json",
+      "sha256": "b585cf11bf4ed5f3ddb34babde75265b54c0e9d91f6992d0e903d7f2ede8dc3f"
+    },
+    {
+      "airportIcao": "RJFF",
+      "path": "current/RJFF.json",
+      "sha256": "914724e837797bfef2c11db81d0430816eac097e4276b08e580d200bcc40de32"
+    },
+    {
+      "airportIcao": "ROAH",
+      "path": "current/ROAH.json",
+      "sha256": "3bed60d3b1ceeff15c2b0d087e471afea2bafaca2482caf7786bd671b9881ee3"
+    },
+    {
+      "airportIcao": "RJGG",
+      "path": "current/RJGG.json",
+      "sha256": "5a84d3159d1969d3d0cf1763762ca000d6046ad87c3c778523d30acb854e6eec"
+    },
+    {
+      "airportIcao": "RJSS",
+      "path": "current/RJSS.json",
+      "sha256": "8365e4d2e929d3fa8321103f4b4970bca411f797b979dcf0dac8baeb8205a69d"
+    },
+    {
+      "airportIcao": "RJBE",
+      "path": "current/RJBE.json",
+      "sha256": "dca15bf3c67e2fbb9c75ecc9a0d169bee83bca6d7a209f281357e13c71fec32c"
+    },
+    {
+      "airportIcao": "RKSI",
+      "path": "current/RKSI.json",
+      "sha256": "775523bbf7b567509ad813741b1dbe0b434a6117e7d773416c9ec1953c23ce57"
+    },
+    {
+      "airportIcao": "RKSS",
+      "path": "current/RKSS.json",
+      "sha256": "dd9adfa24b97b6ddfe2a53e86b07a94d89df47e4b79f278c16504588f3372d0b"
+    },
+    {
+      "airportIcao": "RCTP",
+      "path": "current/RCTP.json",
+      "sha256": "bb3093e8633872fcc5083e7c6ef3b789fb2a3aadb55ff90ba9308e350202b360"
+    },
+    {
+      "airportIcao": "VHHH",
+      "path": "current/VHHH.json",
+      "sha256": "addc44451330e6152ffc78152bcfd02b8f75eb34628a00c416c84a4c78e6d654"
+    },
+    {
+      "airportIcao": "ZBAA",
+      "path": "current/ZBAA.json",
+      "sha256": "5d98fc4b7bd87d895f9aca40b019876e3068ff87d865a812397c4e4327dab6bf"
+    },
+    {
+      "airportIcao": "ZSPD",
+      "path": "current/ZSPD.json",
+      "sha256": "9646600c7540f6af077fe415ac2dffeb5b24da9c4b1aa87e54867e3c32c710e7"
+    },
+    {
+      "airportIcao": "WSSS",
+      "path": "current/WSSS.json",
+      "sha256": "5ec66f24603c40863b9785beeb18226fa6cf5b1dfa8bff74eae9301ff491bd6c"
+    },
+    {
+      "airportIcao": "WMKK",
+      "path": "current/WMKK.json",
+      "sha256": "fc08f11dfe4ec2944361d5d91cc89723ef182481c2ba14b0984cb7c5ce03042b"
+    },
+    {
+      "airportIcao": "VTBS",
+      "path": "current/VTBS.json",
+      "sha256": "88a15014f8926801236c0098d5199ae76d6496a0bcf8eb0d96fc372ee97fd931"
+    },
+    {
+      "airportIcao": "RPLL",
+      "path": "current/RPLL.json",
+      "sha256": "f6042ab5b9b26015a936fdfd6fd1a3ab9ec67619dfe7b345fe439e91cd522c7b"
+    },
+    {
+      "airportIcao": "WIII",
+      "path": "current/WIII.json",
+      "sha256": "bde53908ffab2b84f9062f6dceefa9a9cd08e53fde93333d84e7645e1825de4b"
+    },
+    {
+      "airportIcao": "KJFK",
+      "path": "current/KJFK.json",
+      "sha256": "2000d432bec04adfb5792e2298e977a2d33583c75734b1dc5ec21c6d006f1f47"
+    },
+    {
+      "airportIcao": "KLAX",
+      "path": "current/KLAX.json",
+      "sha256": "2864580881f3951683294a1f6b6f1c421476018b0a1bf03917d6b4cd334ebafa"
+    },
+    {
+      "airportIcao": "KSFO",
+      "path": "current/KSFO.json",
+      "sha256": "c9cc19899b73878ed5877673afad8e6227eded506e3f4d073143b4ca1a965e36"
+    },
+    {
+      "airportIcao": "KORD",
+      "path": "current/KORD.json",
+      "sha256": "e1b40b8c4abc657a6cd2749db413544e0fd536c895773984fcb91ec098a4d831"
+    },
+    {
+      "airportIcao": "KSEA",
+      "path": "current/KSEA.json",
+      "sha256": "0a9d76e82f97ba89609b664609e50bc3284be96f2c64b5cd268488dacd6d15c1"
+    },
+    {
+      "airportIcao": "PHNL",
+      "path": "current/PHNL.json",
+      "sha256": "1514633ce02fa6124c53f766241fa11c9844ee431454e49aa99c764b67589d4f"
+    },
+    {
+      "airportIcao": "CYVR",
+      "path": "current/CYVR.json",
+      "sha256": "67d3642009f0c7eea17aac9928c2b08fae32554906b418e7739f27093ccb8138"
+    },
+    {
+      "airportIcao": "CYYZ",
+      "path": "current/CYYZ.json",
+      "sha256": "f6628e2d9eb5b7ec047cbf67a4a2ce64864f927cb633588eae2346583718974f"
+    },
+    {
+      "airportIcao": "EGLL",
+      "path": "current/EGLL.json",
+      "sha256": "1c6134d848ca19f6513559bdca5fc9f33c51c01dc83850853d0f3ff3d9ad2f4b"
+    },
+    {
+      "airportIcao": "EGKK",
+      "path": "current/EGKK.json",
+      "sha256": "71fcf4218cc9efb82e02a18a5e2e4bfc0f3a797811a5908d3eae979f6b1536b8"
+    },
+    {
+      "airportIcao": "LFPG",
+      "path": "current/LFPG.json",
+      "sha256": "fb9b1bfa38b4f91593a313298cc92b6fa73fe506050bcb2fb741e50e0fccee9a"
+    },
+    {
+      "airportIcao": "EDDF",
+      "path": "current/EDDF.json",
+      "sha256": "6f79359da9a6aacc751ec438ca3f1a8526415ccbf44e0ca3ffab84d74cc2af69"
+    },
+    {
+      "airportIcao": "EHAM",
+      "path": "current/EHAM.json",
+      "sha256": "53750ad0baea853915bf23db141e8d6a6aa9f67a8772a1219b49a473ba76e3e5"
+    },
+    {
+      "airportIcao": "LIRF",
+      "path": "current/LIRF.json",
+      "sha256": "19aaa6e82eae88294cd81b25b4ba27aca61944094a46378232b7fb0312cf27a2"
+    },
+    {
+      "airportIcao": "LSZH",
+      "path": "current/LSZH.json",
+      "sha256": "136f9c326c59cdd4393a9365a7880550ab6a7550de981013c3c231b601573012"
+    },
+    {
+      "airportIcao": "OMDB",
+      "path": "current/OMDB.json",
+      "sha256": "075c322e14fd3a58ec37c21a3c75782494208378ff7532d32bade35ffe382e37"
+    },
+    {
+      "airportIcao": "OMAA",
+      "path": "current/OMAA.json",
+      "sha256": "0d0cb459558faf09284e8dae61dbd0538f1d669f08a7d3dc4167a449fa729851"
+    },
+    {
+      "airportIcao": "OTHH",
+      "path": "current/OTHH.json",
+      "sha256": "cbfe73557caabfe03a2b3f310db91e11b732551241dbbc1b377c3dddbdb122fe"
+    },
+    {
+      "airportIcao": "YSSY",
+      "path": "current/YSSY.json",
+      "sha256": "9702f040ab47a223c89676e3bd041695774525b9ed86defbf6685ddf6115c4d7"
+    },
+    {
+      "airportIcao": "YMML",
+      "path": "current/YMML.json",
+      "sha256": "97e0f7241acb9d34ea061e7d7ddb86a8ed3ff57488bef80f7c9a6367755ad97f"
+    },
+    {
+      "airportIcao": "YBBN",
+      "path": "current/YBBN.json",
+      "sha256": "7cd2ecf9ccd59bdf379784aebd14d4f07c357fab8414f707febf0750a731b08b"
+    },
+    {
+      "airportIcao": "NZAA",
+      "path": "current/NZAA.json",
+      "sha256": "05b2b303c8f294993ae6361f48c9708f809effbb7ed4ae18e31970e95b438217"
+    },
+    {
+      "airportIcao": "SBGR",
+      "path": "current/SBGR.json",
+      "sha256": "dee9d33a3a7272a1096bcfb8dbbe4c2f9dda54254821ebd7099fea64f13d4618"
+    },
+    {
+      "airportIcao": "SBGL",
+      "path": "current/SBGL.json",
+      "sha256": "8da464f4b2661c313082b24aa1e04e9bf9b3ce6502ae50a40ddfeac0acddd97f"
+    },
+    {
+      "airportIcao": "SCEL",
+      "path": "current/SCEL.json",
+      "sha256": "6043011ff5aef2fac25f1412a44ef2f4580e76ed7de0efd688836d665f747a4a"
+    },
+    {
+      "airportIcao": "FAOR",
+      "path": "current/FAOR.json",
+      "sha256": "e684f2d655151268502594bc0f2baec1e1259d9a4764203c77d59b4e56c11051"
+    },
+    {
+      "airportIcao": "FACT",
+      "path": "current/FACT.json",
+      "sha256": "91454401b64a88567664924e63b2c18e1729031cb5b5339e36185045baae5b28"
+    },
+    {
+      "airportIcao": "HECA",
+      "path": "current/HECA.json",
+      "sha256": "c13022584df0c95965755c66a72bdd67083fcecefd40a25b4d3c3a3284f11415"
+    }
+  ]
+}

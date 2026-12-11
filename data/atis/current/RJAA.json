@@ -1,0 +1,41 @@
+{
+  "airportIcao": "RJAA",
+  "records": [
+    {
+      "recordId": "RJAA-ARR-20261208-0135-Y",
+      "airportIcao": "RJAA",
+      "serviceType": "ARRIVAL",
+      "informationCode": "Y",
+      "issuedAtUtc": "2026-12-08T01:35:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/RJAA",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    },
+    {
+      "recordId": "RJAA-DEP-20261208-0016-U",
+      "airportIcao": "RJAA",
+      "serviceType": "DEPARTURE",
+      "informationCode": "U",
+      "issuedAtUtc": "2026-12-08T00:16:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/RJAA",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    }
+  ]
+}

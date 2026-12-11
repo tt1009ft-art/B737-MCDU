@@ -29,17 +29,17 @@ async function fixture(t, options = {}) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   t.after(() => assert.deepEqual(errors, []));
-  await page.addInitScript(() => {
+  await page.addInitScript(mockAtis => {
     if (localStorage.getItem('mcdu-v3')) return;
     const now = Date.UTC(2026, 11, 10, 23, 40);
     localStorage.setItem('mcdu-v3', JSON.stringify({
-      cduStyle: 'INTERNATIONAL', clock: { wallTime: Date.now(), simulationTime: now, rate: 1, paused: true },
+      atisMockTraining: mockAtis, cduStyle: 'INTERNATIONAL', clock: { wallTime: Date.now(), simulationTime: now, rate: 1, paused: true },
       active: { origin: 'RJTT', dest: 'RJOO', flt: '0123', legs: [{ name: 'RJBB', via: 'DIRECT' }] },
       perf: { gw: '68.0', ci: '55', alt: 'FL250' },
       sim: { lat: 35.55, lon: 139.78, alt: 25000, at: now, speed: 240, heading: 270 },
       perfAcars: { link: { training: { delay: 400 } } }
     }));
-  });
+  }, options.mockAtis === true);
   await page.goto(origin);
   await title(page, 'MENU');
   return { page, context };
@@ -117,7 +117,7 @@ test('ACARS AOC uses shared CDU geometry; Initialize, print, company acceptance 
 });
 
 test('ACARS ATS tracks each ATIS page and prints after reading; phone layout and link failures are isolated', { timeout: 90000 }, async t => {
-  const { page } = await fixture(t, { device: 'iPhone 13' });
+  const { page } = await fixture(t, { device: 'iPhone 13', mockAtis: true });
   const baseline = await geometry(page);
   await lsk(page, '2L');
   await lsk(page, '1R');

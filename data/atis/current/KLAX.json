@@ -1,0 +1,41 @@
+{
+  "airportIcao": "KLAX",
+  "records": [
+    {
+      "recordId": "KLAX-ARR-20261209-1353-E",
+      "airportIcao": "KLAX",
+      "serviceType": "ARRIVAL",
+      "informationCode": "E",
+      "issuedAtUtc": "2026-12-09T13:53:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/KLAX",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    },
+    {
+      "recordId": "KLAX-DEP-20261209-1353-E",
+      "airportIcao": "KLAX",
+      "serviceType": "DEPARTURE",
+      "informationCode": "E",
+      "issuedAtUtc": "2026-12-09T13:53:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/KLAX",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    }
+  ]
+}
