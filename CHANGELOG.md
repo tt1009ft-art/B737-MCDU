@@ -1,5 +1,14 @@
 # 変更履歴
 
+## 5.1.0 RC1 — No.11 Training Launcher（Review Candidate）
+
+- 表紙 → Training Menu → 既存MCDUへの入口と、Training Menuへ戻る操作を追加。MCDUは初回選択時に初期化し、再訪時はDOMとセッションを保持。
+- 7つの学習項目を表示。MCDU以外の6項目は専用Iconと今後実装の案内のみ。
+- 機体の概略図Dialog、新App Icon、Responsive Layout、表紙からのPWA資産Cacheを追加。既存Avionics Runtimeは変更なし。
+- 非Browser Node回帰は16ファイル・122件PASS。Browser回帰は実行環境の制約により未実施、実機Safari・表示・Touch・Offline Cold Launchは未確認。検証済みReleaseとして扱わない。
+- 詳細と参照資料は [仕様書 No.11](docs/SPECIFICATION_NO_11_TRAINING_LAUNCHER.md) を参照。
+
+
 ## Ver.5.0.1 RC2 — ATIS factual-summary private adapter
 
 - Schema 2の事実要約を原文ATISと分離するPrivate Import機能。許諾証跡、保存期限、明示モード、サービス種別、未確認時刻／単位を保持。

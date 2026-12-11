@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { chromium, devices } = require('playwright');
@@ -48,7 +49,7 @@ async function setup(t, withOffline = false) {
         air:{tasKt:330,casKt:249,satC:-10}, trainingWeather:{KJFK:'TRAINING VMC'}, trainingRta:'' }
     }));
   });
-  await page.goto(url);
+  await page.goto(url); await enterSimulator(page);
   await text(page,'MENU');
   await page.getByText('Internal Logic Monitor',{ exact:true }).click();
   await lsk(page,'1L');
@@ -116,7 +117,7 @@ test('No.5 PROGRESS monitors route, fuel, air data, requirement sources, history
   assert.equal((await monitor(page)).navigationMonitoring.summary.from.altitudeFt,9000);
 
   await context.setOffline(true);
-  await page.reload();
+  await page.reload(); await enterSimulator(page);
   await text(page,'MENU');
   await lsk(page,'1L');
   await tap(page,'PROG');

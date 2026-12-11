@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { chromium, devices, webkit } = require('playwright');
@@ -76,7 +77,7 @@ async function start(t, { inactive = false, paused = true, offline = false, engi
       mcp: { altitudeFt: 5000, operative: true, selectedHeadingTrue: 85 }
     }));
   }, { inactive, paused, legacyBrightness });
-  await page.goto(url);
+  await page.goto(url); await enterSimulator(page);
   await activeScreen(page, 'mcdu');
   await text(page, 'MENU');
   await lsk(page, '1L');
@@ -269,7 +270,7 @@ test('ND-001 uses shared FMC data and isolates MAP, VTK, range and RNP faults, i
   assert.equal(await alert(page, 'MAP RANGE DISAGREE').count(), 0);
 
   await context.setOffline(true);
-  await page.reload();
+  await page.reload(); await enterSimulator(page);
   await activeScreen(page, 'mcdu');
   await text(page, 'MENU');
   await otherScreen(page, 'nd');
@@ -531,7 +532,7 @@ test('NAV-001 frequency controls, shared NAV STATUS, panel BITE, power and isola
   await otherScreen(page, 'nd');
   assert.equal(await active(), '111.35');
   await context.setOffline(true);
-  await page.reload();
+  await page.reload(); await enterSimulator(page);
   await activeScreen(page, 'mcdu');
   await otherScreen(page, 'nd');
   await ndAttribute(page, 'mode', 'APP');

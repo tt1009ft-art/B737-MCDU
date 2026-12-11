@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title-exterior">
+<title id="title-exterior">Exterior</title>
+  <path d="M32 5c-3 0-4 6-4 12v9L8 38v5l20-7v13l-8 6v4l12-4 12 4v-4l-8-6V36l20 7v-5L36 26v-9c0-6-1-12-4-12Z"/>
+  <path d="M30 13h4M30 17h4M32 42v12M18 31v8M46 31v8M8 38v-5M56 38v-5"/>
+</svg>

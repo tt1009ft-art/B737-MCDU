@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert=require('node:assert/strict'),test=require('node:test');
 const {chromium,devices}=require('playwright');
 const url=process.env.MCDU_TEST_URL||'http://127.0.0.1:3000/';
@@ -6,7 +7,7 @@ const wait=(p,sel,value)=>p.waitForFunction(([s,v])=>document.querySelector(s)?.
 async function setup(t,device=devices['iPad Mini']){
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});t.after(()=>browser.close());
  const {defaultBrowserType,...config}=device,context=await browser.newContext(config),p=await context.newPage(),errors=[];
- p.on('pageerror',e=>errors.push(e.message));t.after(()=>assert.deepEqual(errors,[]));await p.goto(url);await wait(p,'#display','MENU');
+ p.on('pageerror',e=>errors.push(e.message));t.after(()=>assert.deepEqual(errors,[]));await p.goto(url); await enterSimulator(p);await wait(p,'#display','MENU');
  return {p,context};
 }
 test('No.10-1 ISDU keypad, independent selectors, true simulation clock, ND flags, AC backup and PWA', {timeout:80000},async t=>{
@@ -33,7 +34,7 @@ test('No.10-1 ISDU keypad, independent selectors, true simulation clock, ND flag
  await p.locator('#msu-voltage').fill('17.9');await p.locator('#msu-voltage').press('Tab');await wait(p,'#msu-status','L ATT / OFF');
  await p.locator('#show-mcdu').click();await p.locator('#fault-gpsL').check();await p.locator('#show-adirs').click();assert.equal(await p.locator('#msu-gps').evaluate(el=>el.classList.contains('on')),false);
  await p.locator('#show-mcdu').click();await p.locator('#fault-gpsR').check();await p.locator('#show-adirs').click();await p.waitForFunction(()=>document.querySelector('#msu-gps').classList.contains('on'));
- await context.setOffline(true);await p.reload();await wait(p,'#display','MENU');await p.locator('#show-adirs').click();await wait(p,'#msu-status','L ATT');assert.equal((await data(p)).adirs.isdu.side,'R');
+ await context.setOffline(true);await p.reload(); await enterSimulator(p);await wait(p,'#display','MENU');await p.locator('#show-adirs').click();await wait(p,'#msu-status','L ATT');assert.equal((await data(p)).adirs.isdu.side,'R');
 });
 test('No.10-1 iPhone narrow hardware and portrait/landscape preserve CDU and touch target layout', {timeout:40000},async t=>{
  const {p}=await setup(t,devices['iPhone 13 Mini']);await p.locator('#show-adirs').click();await wait(p,'#msu-status','L NAV');

@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { chromium, devices } = require('playwright');
@@ -28,7 +29,7 @@ async function setup(t, side = 'CAPT') {
       settings: { rnp: 0.3 }, efis: { side, mode: 'MAP', rangeNm: 40 }
     }));
   }, side);
-  await page.goto(url);
+  await page.goto(url); await enterSimulator(page);
   await page.waitForFunction(() => document.querySelector('.cdu-title span').textContent === 'MENU');
   await page.getByText('Independent Fault Injection', { exact: true }).click();
   await page.locator('#state').evaluate(el => { el.parentElement.open = true; });

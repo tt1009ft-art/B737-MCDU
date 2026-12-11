@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { chromium, devices } = require('playwright');
@@ -32,7 +33,7 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
         history: ['DEU 1 FAULT'], logs: []
       }));
     });
-    await page.goto(url);
+    await page.goto(url); await enterSimulator(page);
     await textOnScreen(page, 'MENU');
     await page.waitForFunction(() => document.getElementById('offline').textContent === 'Offline cache ready' &&
       navigator.serviceWorker.controller);
@@ -148,7 +149,7 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await textOnScreen(page, 'MENU');
 
     await context.setOffline(true);
-    await page.reload();
+    await page.reload(); await enterSimulator(page);
     await textOnScreen(page, 'MENU');
     assert.match(await page.locator('#nav-source').innerText(), /2026-12-10/);
     await page.locator('#world-map').tap();
@@ -224,7 +225,7 @@ test('dual CDU views and transactional POS SHIFT on the simulator controls', { t
     const page = await browser.newPage({ viewport: { width: 810, height: 1080 }, hasTouch: true });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(url);
+    await page.goto(url); await enterSimulator(page);
     await textOnScreen(page, 'MENU');
     await lsk(page, 1, 'L');
     await key(page, 'INIT REF');
@@ -285,7 +286,7 @@ test('D18-01/03: cold BITE, display-only MENU status, program/data flags and IDE
       const utc = Date.UTC(2027, 0, 1, 12);
       localStorage.setItem('mcdu-v3', JSON.stringify({ clock: { wallTime: Date.now(), simulationTime: utc, rate: 1, paused: true } }));
     });
-    await page.goto(url);
+    await page.goto(url); await enterSimulator(page);
     await textOnScreen(page, 'SELF TEST');
     await textOnScreen(page, 'MENU');
     await page.getByText('Internal Logic Monitor', { exact: true }).click();
@@ -363,7 +364,7 @@ test('D18-04/05: INDEX conditions, REF/GATE errors, GPS time, internal fallback 
     const page = await browser.newPage({ viewport: { width: 810, height: 1080 }, hasTouch: true });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(url);
+    await page.goto(url); await enterSimulator(page);
     await textOnScreen(page, 'MENU');
     await lsk(page, 1, 'L');
     await key(page, 'INIT REF');
@@ -438,6 +439,8 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   const path = require('node:path');
   const root = path.resolve(__dirname, '..');
   const worker = await fs.readFile(path.join(root, 'sw.js'), 'utf8');
+  const appVersion = JSON.parse(await fs.readFile(path.join(root, 'manifest.json'), 'utf8')).version;
+  const previousVersion = 'launcher-fixture-previous';
   let release = 'before';
   let disconnected = false;
   const server = http.createServer(async (req, res) => {
@@ -458,11 +461,11 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
         res.writeHead(404).end();
         return;
       }
-      const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png' };
+      const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif' };
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       if (file === 'sw.js') {
-        res.end(release === 'before' ? worker.replace('5.0.1-rc2', '5.0.1-rc1') : worker);
+        res.end(release === 'before' ? worker.replace(appVersion, previousVersion) : worker);
       } else {
         const contents = await fs.readFile(filename);
         if (file === 'index.html') {
@@ -484,7 +487,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   t.after(() => browser.close());
   const context = await browser.newContext();
   const page = await context.newPage();
-  await page.goto(origin + '/simulator/');
+  await page.goto(origin + '/simulator/'); await enterSimulator(page);
   await textOnScreen(page, 'MENU');
   await page.waitForFunction(() => navigator.serviceWorker.controller);
   async function expectRelease(tab, expected) {
@@ -499,7 +502,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   release = 'after';
   await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
   await page.waitForFunction(async () => (await navigator.serviceWorker.ready).waiting?.state === 'installed');
-  await page.reload();
+  await page.reload(); await enterSimulator(page);
   await textOnScreen(page, 'MENU');
   await expectRelease(page, 'before');
 
@@ -512,23 +515,23 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
     window.fixturePreviousWorker = registration.active;
   });
   await page.close();
-  await observer.waitForFunction(async () => {
+  await observer.waitForFunction(async ({ appVersion, previousVersion }) => {
     const registration = await navigator.serviceWorker.getRegistration(new URL('/simulator/', location.href));
     if (registration?.active?.state !== 'activated' || registration.waiting ||
         window.fixturePreviousWorker.state !== 'redundant' || registration.active === window.fixturePreviousWorker) return false;
     const names = await caches.keys();
-    const current = names.find(name => name.endsWith(':5.0.1-rc2'));
-    if (!current || names.some(name => name.endsWith(':5.0.1-rc1'))) return false;
+    const current = names.find(name => name.endsWith(':' + appVersion));
+    if (!current || names.some(name => name.endsWith(':' + previousVersion))) return false;
     const cache = await caches.open(current);
     const html = await cache.match(new URL('index.html', registration.scope));
     const script = await cache.match(new URL('app.js', registration.scope));
     return (await html?.text())?.includes('data-release="after"') &&
       (await script?.text())?.startsWith('window.fixtureAppRelease = "after"');
-  });
+  }, { appVersion, previousVersion });
   disconnected = true;
   const updated = await context.newPage();
   // A fresh launch URL also exercises the worker's scope-to-index mapping without reusing the prior document.
-  await updated.goto(origin + '/simulator/?launch=after');
+  await updated.goto(origin + '/simulator/?launch=after'); await enterSimulator(updated);
   await textOnScreen(updated, 'MENU');
   await updated.waitForFunction(() => navigator.serviceWorker.controller !== null);
   // Chromium may retain a whole previous navigation snapshot in its renderer during worker activation.
@@ -536,7 +539,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   const firstRelease=await updated.evaluate(()=>[document.documentElement.dataset.release,window.fixtureAppRelease]);
   assert.equal(firstRelease[0],firstRelease[1]);
   if(firstRelease[0]==='before'){
-    await updated.reload();
+    await updated.reload(); await enterSimulator(updated);
     await textOnScreen(updated,'MENU');
     await updated.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   }
@@ -552,7 +555,7 @@ test('PERF INIT and PERF LIMITS use shared weight state, phase bounds and local 
     const page = await browser.newPage({ viewport: { width: 810, height: 1080 }, hasTouch: true });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(url);
+    await page.goto(url); await enterSimulator(page);
     await textOnScreen(page, 'MENU');
     await lsk(page, 1, 'L');
     await key(page, 'INIT REF');
@@ -616,7 +619,7 @@ test('N1 LIMIT and TAKEOFF REF keep actual controls separate and confirm, reject
     const page = await browser.newPage({ viewport: { width: 810, height: 1080 }, hasTouch: true });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(url);
+    await page.goto(url); await enterSimulator(page);
     await textOnScreen(page, 'MENU');
     await lsk(page, 1, 'L');
     await key(page, 'RTE');

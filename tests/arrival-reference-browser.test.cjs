@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const fs = require('node:fs/promises');
@@ -52,7 +53,7 @@ async function start(t, { offline = false } = {}) {
     };
     localStorage.setItem('mcdu-v3', JSON.stringify(values));
   });
-  await page.goto(url);
+  await page.goto(url); await enterSimulator(page);
   await text(page, 'MENU');
   await page.getByText('Internal Logic Monitor', { exact: true }).click();
   await lsk(page, '1L');
@@ -134,7 +135,7 @@ test('No.6 APPROACH REF, reference database layers, effectivity, Flight Complete
   await lsk(page, '5L');
   assert.doesNotMatch(await screen(page).innerText(), /FT\/\d+M/);
   await context.setOffline(true);
-  await page.reload();
+  await page.reload(); await enterSimulator(page);
   await text(page, 'MENU');
   await lsk(page, '1L');
   await text(page, '2026-12-10');
@@ -299,7 +300,7 @@ test('No.6 WebKit iPad-sized PWA caches both FIX pages and restores reference da
       if (denyNetwork) { response.destroy(); return; }
       const pathname = new URL(request.url, 'http://localhost').pathname;
       const file = path.resolve(root, pathname === '/' ? 'index.html' : pathname.slice(1));
-      const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png' };
+      const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif' };
       try {
         if (!file.startsWith(root + path.sep)) throw new Error('Outside app root');
         response.writeHead(200, { 'Content-Type': mime[path.extname(file)], 'Cache-Control': 'no-store' });
@@ -318,7 +319,7 @@ test('No.6 WebKit iPad-sized PWA caches both FIX pages and restores reference da
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     t.after(() => assert.deepEqual(errors, []));
-    await page.goto(origin);
+    await page.goto(origin); await enterSimulator(page);
     await text(page, 'MENU');
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     await lsk(page, '1L');
@@ -327,7 +328,7 @@ test('No.6 WebKit iPad-sized PWA caches both FIX pages and restores reference da
     await tap(page, 'NEXT PAGE');
     await enter(page, '1L', 'KJFK');
     denyNetwork = true;
-    await page.goto(origin + '/index.html');
+    await page.goto(origin + '/index.html'); await enterSimulator(page);
     await text(page, 'MENU');
     await lsk(page, '1L');
     await tap(page, 'FIX');

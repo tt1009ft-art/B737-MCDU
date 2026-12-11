@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { chromium, devices, webkit } = require('playwright');
@@ -40,7 +41,7 @@ async function fixture(t, options = {}) {
       perfAcars: { link: { training: { delay: 400 } } }
     }));
   }, options.mockAtis === true);
-  await page.goto(origin);
+  await page.goto(origin); await enterSimulator(page);
   await title(page, 'MENU');
   return { page, context };
 }
@@ -109,7 +110,7 @@ test('ACARS AOC uses shared CDU geometry; Initialize, print, company acceptance 
   assert.equal(await scratch(page), 'X');
   await key(page, 'CLR');
   await context.setOffline(true);
-  await page.reload();
+  await page.reload(); await enterSimulator(page);
   await title(page, 'MENU');
   await lsk(page, '2L');
   await lsk(page, '1L');

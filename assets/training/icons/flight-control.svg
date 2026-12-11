@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title-flight-control">
+<title id="title-flight-control">Flight Control</title>
+  <path d="m7 41 42-25 8 12-35 22-15-9Z"/>
+  <path d="m22 50 22-14 4 3-22 14-4-3ZM37 24l7 12M49 16l-5 20M16 36l7 10"/>
+  <path d="M10 25c1-8 8-14 17-14M23 7l4 4-4 4M54 43c-1 8-8 14-17 14m4-4-4 4 4 4"/>
+</svg>

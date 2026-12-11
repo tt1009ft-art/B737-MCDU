@@ -1,5 +1,13 @@
 # B737 Integrated Avionics Simulator
 
+## Ver.5.1.0 RC1 — Training Launcher（develop-v5）
+
+新しい表紙からTraining Menuへ進み、MCDUトレーニングを選択できる入口を追加しました。MCDU以外の6項目（Hydraulic Power / Electric Power / Pneumatic Power / Exterior / Interior / Flight Control）は専用Iconと「今後実装」の案内を表示します。表紙、機体の平面概略図、iPad / iPhone向けApp Iconも新しくしました。
+
+MCDUは初回選択時に起動します。上部の `Training Menu` から目次へ戻っても、同じSimulatorの状態を維持します。既存Timerは継続するため、目次へ戻る操作はPauseではありません。Offline資産の準備は表紙表示時から開始します。
+
+[仕様書 No.11 — Training Launcher](docs/SPECIFICATION_NO_11_TRAINING_LAUNCHER.md) を参照してください。No.11は表紙・目次・入口UIの更新です。MSU / ISDUの追加仕様・緊急修正の完了を意味しません。`5.1.0-rc1` はReview Candidateです。非BrowserのNode回帰試験は16ファイル・122件PASS、失敗0・Skip0。Browser回帰はChromium本体を利用できず、アプリへ到達する前に実行環境エラーで終了したため未実施です。iPad / iPhone実機Safari、Touch、画面の見た目、Offline Cold Launch、ホーム画面Iconの更新は未確認です。詳細は仕様書末尾の検証記録を参照してください。
+
 ## Ver.5.0.1 RC2（develop-v5）
 
 統合AvionicsのRelease Candidate。開発版No.10はdevelop-v4に保存。4画面（DU / MCDU / ADIRS ISDU + MSU / Virtual Printer）を共通状態で使用する。ATIS-003は記録DatasetをオフラインでACARSへ提供する。初期Dataset 2026.12.11-r1の対象は49空港、供給されたメタデータ10空港・20件、許可済み原文0件。ACARS Training Configuration → ATIS Database (Recorded) で状態を確認できる。

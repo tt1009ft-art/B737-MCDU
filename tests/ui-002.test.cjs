@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const test = require('node:test');
@@ -18,7 +19,7 @@ function near(actual, expected, message) {
 }
 
 async function load(page) {
-  await page.goto(url);
+  await page.goto(url); await enterSimulator(page);
   await title(page, 'MENU');
   await page.evaluate(() => document.fonts.ready);
 }

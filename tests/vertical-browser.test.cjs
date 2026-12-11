@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { chromium, devices } = require('playwright');
@@ -35,7 +36,7 @@ async function start(t, browserOptions = {}) {
         at: utc, irs: { lat: 37.64, lon: -122.36, at: utc, ready: utc } }
     }));
   });
-  await page.goto(url);
+  await page.goto(url); await enterSimulator(page);
   await title(page, 'MENU');
   await page.getByText('Internal Logic Monitor', { exact: true }).click();
   await page.locator('#ground').selectOption('air');
@@ -134,7 +135,7 @@ test('No.4 CDU review, modes, forecast entries and iPad offline remain independe
     assert.equal((await monitor(page)).verticalPlan.rta.waypoint, 'KDEN');
 
     await context.setOffline(true);
-    await page.reload();
+    await page.reload(); await enterSimulator(page);
     await title(page, 'MENU');
     await lsk(page, '1L');
     await key(page, 'DES');
