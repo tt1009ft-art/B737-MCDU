@@ -65,3 +65,19 @@ STB-001～004はWebアプリ固有の不具合であり、SGに規定された�
 - STB-003: 提供パッチの新規Browser試験で、破損Recordを上書きしないことは確認できたが、明示RESET時に既存ISDUの初期値が欠落し、描画・Tickが停止した。共通初期状態にISDUを含め、Reset時はControl初期化後に保存保護を解除。破損保持→明示RESET→ADIRSの13枠表示まで再試験PASS（Page Errorなし）。
 - STB-004: 追加Chromium試験で、出力紙面とPaper Installed checkboxのHTML ID重複を発見。checkboxのIDを分離し、Print CSSを明示的に許可された紙面だけに限定。合成の非公開Summary fixtureに必要なTraining/Public Release属性を設定して、許諾あり・なし、History選択、CUT、Print mediaの可視性を確認した。OSの実印刷ダイアログ・物理Printerは対象外。
 - STB-002: 独立した使い捨てBrowser Contextで実Service Workerの一資産を欠落させ、次の状態照合でOFFLINE READYにならないことを確認した。ユーザーのCacheやLocalStorageは操作していない。
+
+### 最終回帰記録
+
+| 区分 | 結果 |
+|---|---|
+| Nodeモデル・Registry・保存・Printer・Cache単体/統合 | 146 PASS / 0 FAIL |
+| Launcher / Storage / Cache / ATIS / 既存CDUブラウザー | 20件（初回RESET 1件失敗、上記修正後に新規3件を再実行PASS） |
+| ACARS / ADIRS / ND / NAV / Performance / Printer / UI-002 | 36 PASS / 0 FAIL |
+| 新規Printer Print media・実Worker資産欠落 | 2 PASS / 0 FAIL |
+| HOTFIX-001 Chromium全ページ、実Touch | 2 PASS / 0 FAIL（4 viewport × 137登録Page / 200表示） |
+| HOTFIX-001 WebKit全ページ | 1 PASS / 0 FAIL（4 viewport × 137登録Page / 200表示、162秒） |
+| **計（重複再試験を除く）** | **207件最終PASS：146非Browser + 61 Browser** |
+
+公開前のRC5のindex.html、app.js、sw.js、manifest.json、ui/training-launcher.jsを再取得してBase Commitの内容と一致することを別途確認した。追加修正は `1ce78ba` に分けて管理。原パッチと修正後の試験を区別し、未実施の実機試験をPASSとしない。207件は原パッチおよび追加修正後の試験の重複を除いた合計であり、最終Commitの一括再実行ではない。最初の追加Printer試験はfixture属性不足で既存許諾判定により除外され、正しい合成fixtureで再実行。ID重複修正後にPrinter/実Workerの2件がPASS。
+
+残る受入: iPad/iPhone実機Safari、Home Screen PWA、実機での印刷ダイアログ、SG4/AOM原本直接照合。学習専用Review Candidateとして利用する。

@@ -8,6 +8,7 @@
 - Virtual Printerの表示中Reportと出力対象を統一し、TXT／PDF／REPRINTに同一の出力条件を適用。
 - Application Cache／Manifest／表示Versionを5.1.1に統一。新規回帰テストを追加。SG4 D17-11の既存Source routingは提供資料の照合記録を維持し、変更なし。
 - 適用後の修正: RESETにISDU初期状態を含め、Paper Installedと印刷紙面のIDを分離。印刷許可が明示された紙面のみPrint mediaに表示。
+- 適用後の回帰: 非Browser146件とChromium/WebKit61件、計207件最終PASS。全CDUページ・4 viewportのLSK位置を確認。
 - 詳細：[Ver.5.1.1 Release Notes](docs/RELEASE_5_1_1.md)。iPad実機受入は未完了。
 
 ## 5.1.0 RC2 — No.11 初回起動と履歴（Review Candidate）

@@ -4,7 +4,7 @@
 
 Launcher初期化判定、PWA Cacheの版と資産存在確認、保存データの保護、Virtual Printer出力の整合を修正しました。航空機のSystem／Performanceの演算・配置は変更していません。
 
-[修正内容と検証結果](docs/RELEASE_5_1_1.md) を参照してください。既存の5.1.0 RC5の保存データとATIS Datasetを維持。現行のキャッシュ版は5.1.1です。実ブラウザー・実機の受入は未完了です。
+[修正内容と検証結果](docs/RELEASE_5_1_1.md) を参照してください。既存の5.1.0 RC5の保存データとATIS Datasetを維持。現行のキャッシュ版は5.1.1です。適用後の回帰207件（Node 146件、Chromium/WebKit 61件）を最終PASSとし、iPad/iPhone実機の受入は未完了です。
 
 ## Ver.5.1.0 RC5 — Training Launcher / MSU / ISDU（develop-v5）
 
