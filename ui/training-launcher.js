@@ -9,12 +9,41 @@
   const toast = document.getElementById('training-toast');
   const dialog = document.getElementById('training-diagram');
   const cacheStatus = document.getElementById('training-cache-status');
+  const loadStatus = document.getElementById('training-load-status');
+  const loadMessage = document.getElementById('training-load-message');
+  const loadRetry = document.getElementById('training-load-retry');
+  const simulatorControls = [document.getElementById('sim-screens'), simulator.querySelector('.sim-navigation')];
   const views = { cover, menu, simulator };
   const offsets = { cover: 0, menu: 0, simulator: 0 };
   let current = 'cover';
   let ready = false;
   let bootPromise = null;
+  let resumeBoot = null;
+  let bootFailed = false;
   let toastTimer = null;
+  let dependencyFailure = null;
+
+  // This shell runs before the ordered, parser-blocking simulator dependencies.
+  // DOMContentLoaded fires only after those scripts have finished attempting to load.
+  const recordDependencyFailure = event => {
+    if (event.target?.tagName === 'SCRIPT') dependencyFailure = new Error('Simulator dependency unavailable');
+  };
+  const dependenciesReady = new Promise(resolve => {
+    if (document.readyState !== 'loading') { resolve(); return; }
+    document.addEventListener('error', recordDependencyFailure, true);
+    document.addEventListener('DOMContentLoaded', () => {
+      document.removeEventListener('error', recordDependencyFailure, true);
+      resolve();
+    }, { once: true });
+  });
+
+  function setBootStatus(state, message) {
+    simulator.dataset.bootState = state;
+    loadStatus.hidden = state === 'ready';
+    loadMessage.textContent = message;
+    loadRetry.hidden = state !== 'failed';
+    for (const element of simulatorControls) element.inert = state !== 'ready';
+  }
 
   function notify(message) {
     clearTimeout(toastTimer);
@@ -44,18 +73,18 @@
       const target = view === 'cover' ? document.getElementById('cover-enter') : view === 'menu' ? document.getElementById('training-menu-title') : document.getElementById('training-home');
       target.focus({ preventScroll: true });
     }
+    if (view === 'simulator' && resumeBoot) { const resume = resumeBoot; resumeBoot = null; resume(); }
     root.dispatchEvent(new CustomEvent('training:viewchange', { detail: { view, simulatorInitialized: ready } }));
   }
 
-  function startMcdu({ historyMode = 'push' } = {}) {
-    if (ready) { show('simulator', { historyMode }); return Promise.resolve(); }
-    if (bootPromise) return bootPromise;
-    launch.setAttribute('aria-busy', 'true');
-    launch.disabled = true;
-    label.textContent = 'トレーニングを準備しています…';
-    // Mount visible: ND canvas uses the real layout dimensions during initialization.
-    show('simulator', { historyMode });
-    bootPromise = new Promise((resolve, reject) => {
+  async function bootSimulator() {
+    await dependenciesReady;
+    if (dependencyFailure) throw dependencyFailure;
+    // If the user left while dependencies were loading, wait for an explicit return.
+    // Do not change the current view when asynchronous loading completes.
+    while (current !== 'simulator') await new Promise(resolve => { resumeBoot = resolve; });
+    setBootStatus('loading', 'MCDUを読み込んでいます…');
+    return new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.id = 'training-simulator-entry';
       script.src = 'app.js';
@@ -64,25 +93,36 @@
           reject(new Error('Simulator initialization incomplete'));
           return;
         }
-        ready = true;
-        label.textContent = 'トレーニングを再開';
-        launch.disabled = false;
-        launch.removeAttribute('aria-busy');
-        root.dispatchEvent(new CustomEvent('training:ready'));
         resolve();
       };
       script.onerror = () => reject(new Error('Simulator script unavailable'));
       document.body.append(script);
-    }).catch(error => {
-      show('menu', { historyMode: 'replace' });
-      launch.disabled = false;
-      launch.removeAttribute('aria-busy');
-      label.textContent = '再読み込みして再試行';
-      launch.onclick = () => location.reload();
-      notify('MCDUを読み込めませんでした。再読み込みして再試行してください。');
-      console.error('Training launcher:', error.message);
     });
-    return bootPromise;
+  }
+
+  function startMcdu({ historyMode = 'push' } = {}) {
+    if (!ready && !bootPromise) {
+      launch.setAttribute('aria-busy', 'true');
+      label.textContent = 'トレーニングを準備しています…';
+      setBootStatus('loading', '必要なデータを準備しています…');
+      bootPromise = bootSimulator().then(() => {
+        ready = true;
+        label.textContent = 'トレーニングを再開';
+        launch.removeAttribute('aria-busy');
+        setBootStatus('ready', 'トレーニングの準備ができました。');
+        root.dispatchEvent(new CustomEvent('training:ready'));
+      }).catch(error => {
+        bootFailed = true;
+        launch.removeAttribute('aria-busy');
+        label.textContent = '再読み込みして再試行';
+        setBootStatus('failed', 'MCDUを読み込めませんでした。再読み込みして再試行してください。');
+        notify(loadMessage.textContent);
+        console.error('Training launcher:', error.message);
+      });
+    }
+    // A pending boot is shared, but every Back/Forward or card action still updates the view.
+    show('simulator', { historyMode });
+    return bootPromise || Promise.resolve();
   }
 
   document.getElementById('cover-enter').onclick = event => { event.stopPropagation(); show('menu'); };
@@ -91,7 +131,8 @@
   });
   document.getElementById('menu-cover').onclick = () => show('cover');
   document.getElementById('training-home').onclick = () => show('menu');
-  launch.onclick = () => startMcdu();
+  launch.onclick = () => bootFailed ? location.reload() : startMcdu();
+  loadRetry.onclick = () => location.reload();
   document.querySelectorAll('.training-module[aria-disabled="true"]').forEach(button => {
     button.addEventListener('click', () => notify(button.querySelector('.module-name').textContent + ' は今後実装予定です。'));
   });

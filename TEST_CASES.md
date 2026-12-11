@@ -34,21 +34,28 @@ iPad 実機 Safari で同じ HTTPS URL を開く。ホーム画面追加後の�
 `emergency-navigation.test.cjs` はSource routing、故障・電源、DME測距・Manual Tune、GPS Integrity、ANP/RNP、球面交点を検証する。`emergency-navigation-browser.test.cjs` は両CDUのソース・警報、FO ND、DMEの両FAIL表示、GPS RNP警報と回復を検証する。試験結果は [Emergency System Verification](docs/EMERGENCY_SYSTEM_VERIFICATION.md) に記録する。
 
 
-## No.11 Learning Launcher（Ver.5.1.0 RC1）
+## No.11 Learning Launcher（Ver.5.1.0 RC2）
 
-`5.1.0-rc1` はReview Candidate。以下は試験手順と期待結果であり、Browserでの確認済み一覧ではない。
+`5.1.0-rc2` はReview Candidate。以下は試験手順と期待結果であり、Browserでの確認済み一覧ではない。
+
+`node --test tests/training-launcher-state.test.cjs tests/service-worker.test.cjs` はBrowser不要。実LauncherをDOM Harnessで実行し、初回Readiness、非同期起動中の履歴、完了後の画面保持、失敗時再試行とCache資産を検証する。実ブラウザーのParser・LayoutやAvionics本体はこのHarnessの対象外。
 
 `node --test tests/training-launcher.test.cjs` で表紙、目次と Simulator の接続を確認する。
-既存 Browser Test は `tests/helpers/launcher.cjs` を通り、表紙 → 目次 → MCDU の実操作で起動する。
+既存 Browser Test は `tests/helpers/launcher.cjs` を通り、表紙 → 目次 → MCDU の実操作で起動し、準備中表示だけでなくLauncherの起動完了を待つ。
 
 | 要件 | 確認内容 |
 |---|---|
 | 初回起動 | 表紙を表示し、MCDU はカード選択まで初期化しない |
+| 初回Readiness | 依存Script読込前でも表紙→目次へ進める。早期MCDU選択は準備中を示し、DOMContentLoadedまでapp.jsを実行しない |
+| 読込中の履歴 | Back / Forwardで履歴と表示が一致し、二重起動しない。目次へ戻った後の読込完了で強制再遷移しない |
+| 読込開始の保留 | 依存Script読込中に目次へ戻ると、本体の読込はMCDUへの明示的な再訪まで待つ |
+| 起動失敗 | 依存Script失敗、本体取得失敗、初期化不成立で明示的なページ再読込を案内。History移動だけでは再試行しない |
 | 目次 | PDF にある 7 項目を表示。MCDU だけ起動可能、他 6 項目は今後実装の説明だけ |
 | セッション保持 | MCDU → 目次 → MCDU で DOM と未確定 Scratchpad を保持し、二重初期化を防止 |
 | Touch Layout | iPhone / iPad 相当の縦横画面で横はみ出しがなく、開始ボタンと項目が 44 CSS px 以上 |
 | Offline | 表紙から事前 Cache を開始し、MCDU を一度も起動せずに Offline 再起動 → 目次 → MCDU / ADIRS / Printer へ入れる |
 | PWA 更新 | Cache Version と新しい Launcher / Icon / 図解資産を検証。既存の同時起動ページ保護を維持 |
+| ND再表示 | 低速回線でapp.js取得中に目次へ戻り、完了後にMCDU→DUへ進む。寸法・SVG描画・操作・再表示をBrowserで確認する |
 
 実機 iPad / iPhone の Safari とホーム画面 Icon の更新は引き続き UNVERIFIED。自動化した Chromium のタッチ画面検証とは区別する。
 
@@ -57,11 +64,12 @@ iPad 実機 Safari で同じ HTTPS URL を開く。ホーム画面追加後の�
 
 | 区分 | 結果と範囲 |
 |---|---|
-| 非Browser Node回帰 | 16ファイル・122件PASS、失敗0、Skip0 |
-| Service Worker単体 | Assetの存在、Cache Version、Scope分離の試験PASS |
+| RC2 Launcher DOM Harness | 7件PASS、失敗0、Skip0。初回Readiness、非同期起動と履歴、再試行を確認 |
+| RC2 Service Worker単体 | 1件PASS。Assetの存在、RC2 Cache Version、Scope分離を再確認。今回の実行は上記と合わせて8件 |
+| RC1 非Browser Node回帰 | 過去の記録として16ファイル・122件PASS、失敗0、Skip0を保持。RC2で全件は再実行していない |
 | 静的確認 | HTMLのID・参照先、資産とService Worker一覧、JavaScript構文、差分整合を確認 |
-| Browser回帰 | 未実施。新規試験の起動を試みたがChromium本体がなく、アプリ到達前の実行環境エラーで終了。Browser取得も403で失敗した |
-| 実機・表示受入 | iPad / iPhone実機Safari、Touch、見た目、Offline Cold Launch、ホーム画面Iconの更新は未確認 |
+| Browser回帰 | 未実施。RC1時の起動試行はChromium本体がなく、アプリ到達前の環境エラーで終了。Browser取得も403。RC2では再試行していない |
+| 実機・表示受入 | iPad / iPhone実機Safari、Touch、見た目、Offline Cold Launch、ホーム画面Icon更新、ND再表示は未確認 |
 | Release判断 | Review Candidate。Browser・実機の受入完了を要する |
 
 Browser Testの環境起動失敗は製品テストの不合格と区別する。Node単体試験の合格をBrowser / Offline / 実機受入の代替としない。検証の詳細は [仕様書 No.11](docs/SPECIFICATION_NO_11_TRAINING_LAUNCHER.md) を参照。

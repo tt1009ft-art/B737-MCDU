@@ -1,5 +1,14 @@
 # 変更履歴
 
+## 5.1.0 RC2 — No.11 初回起動と履歴（Review Candidate）
+
+- Launcherを既存97本の依存Scriptより前へ移し、表紙・目次の操作を先に準備。MCDU本体はDOMContentLoaded後に起動し、待機中の案内を追加。
+- 初回読込中のBack / Forwardで履歴と画面がずれる問題を修正。同じ起動Promiseを共有し、目次へ戻った後の完了で強制的に再遷移しない。依存読込中に離れた場合は明示的な再訪まで本体の読込を保留。
+- 依存取得失敗・本体取得失敗・初期化不成立の再試行を明示的なページ再読込に統一。`app.js`、MSU / ISDU、Hardware Runtime、ND Rendererは変更なし。
+- DOM Harness 7件とService Worker単体1件、計8件PASS、失敗0・Skip0。RC1時の非Browser122件PASSは過去の記録として維持し、今回全件再実行したとは扱わない。
+- Browser回帰は未実施のままで、RC2では再試行していない。実機Safari・表示・Touch・Offline Cold Launch・非表示中に初期化が完了した場合のND再表示は未確認。
+- No.11の参照資料名を再添付された表紙・目次PDFの名前へ更新。Application Cache / Manifestを `5.1.0-rc2` に統一。
+
 ## 5.1.0 RC1 — No.11 Training Launcher（Review Candidate）
 
 - 表紙 → Training Menu → 既存MCDUへの入口と、Training Menuへ戻る操作を追加。MCDUは初回選択時に初期化し、再訪時はDOMとセッションを保持。

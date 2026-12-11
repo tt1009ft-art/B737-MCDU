@@ -3,11 +3,11 @@
 | 項目 | 内容 |
 |---|---|
 | 対象 | B737-800 Training Simulator |
-| 実装版 | 5.1.0-rc1 |
+| 実装版 | 5.1.0-rc2 |
 | 開発ブランチ | develop-v5 |
 | 作成日 | 2026-12-11 JST |
 | 位置付け | 既存MCDU Simulatorの前に、表紙とTraining Menuを追加するUI更新 |
-| 本仕様の検証状態 | Review Candidate。非BrowserのNode回帰試験122件PASS。Browser回帰は実行環境の制約により未実施、実機Safari未確認 |
+| 本仕様の検証状態 | Review Candidate。RC2でLauncherのDOM Harness 7件とService Worker単体1件、計8件PASS。RC1時の非Browser回帰122件PASSは過去の検証記録として保持。Browser回帰・実機Safariは未確認 |
 | 関連仕様 | No.10 / No.10-1の既存MCDU・ACARS・ACMS・ADIRS・Printerを引き継ぐ。MSU緊急修正・ISDU追加仕様は別途管理する |
 
 ## 1. 目的と根拠
@@ -20,8 +20,8 @@
 
 | 資料 | 参考ページ | 本仕様で採用した内容 |
 |---|---|---|
-| MCDU Simulator 表紙　イメージ.pdf | PDF p.1 | Boeing 737-800、Training Simulator for iPad、機体ビジュアル、Designed by T.F |
-| MCDU Simulator 目次.pdf | PDF p.1 | Training Menuと7つの学習項目 |
+| MCDU Simulator 表紙　イメージ(1).pdf | PDF p.1 | Boeing 737-800、Training Simulator for iPad、機体ビジュアル、Designed by T.F。再添付版で内容は従来資料と同じ |
+| MCDU Simulator 目次(1).pdf | PDF p.1 | Training Menuと7つの学習項目。再添付版で内容は従来資料と同じ |
 | ユーザーの大型アップデート指示 | 2026-12-11の会話 | 表紙をタップして次へ、項目選択、MCDU以外は今後実装、図面の追加、App Iconの変更 |
 
 分類は次の意味で使用する。
@@ -59,6 +59,8 @@ flowchart TD
 
 表紙 / Training Menu / Simulatorの3つのDOMを同一ページ内で保持し、表示中の画面以外を `hidden`、`inert`、`aria-hidden` により非表示・操作対象外にする。画面ごとのScroll位置を記憶する。
 
+LauncherのScriptは、これらのDOMの後、既存の97本の依存Scriptの前に置く。表紙や目次の操作Handlerを先に登録し、依存Scriptすべての取得が終わるまで開始Buttonが反応しない状態を解消する。依存Scriptの相互順序は変更しない。
+
 ### 3.2 表紙から目次
 
 「タップしてはじめる」Button、および表紙のButtonやLink以外の部分をタップするとTraining Menuを表示する。文字列を選択している場合の背景Clickは遷移させない。
@@ -67,23 +69,31 @@ Keyboard使用時は明示的な開始Buttonを操作できる。Training Menu�
 
 ### 3.3 MCDU起動
 
-MCDUカードを最初に選択したときに、`app.js` をScript要素で追加する。既存の依存ScriptはHTMLで読み込むが、Simulator本体の初期化を行う `app.js` は表紙表示時には実行しない。
+MCDUカードの初回選択でSimulator領域へ移り、「必要なデータを準備しています…」を表示する。既存の依存Scriptを順番通り読み込み終え、`DOMContentLoaded` が発生するまで `app.js` は追加しない。表紙・目次を見るだけではSimulator本体を初期化しない。依存Scriptの取得失敗を検知した場合は、`app.js` を実行せず起動失敗として扱う。
 
-Simulatorの各画面を可視状態で初期化するため、Simulator領域を表示してから `app.js` を読み込む。NDは既存のSVG Rendererを使用する。重複Click中は起動ButtonをBusy / Disabledにし、同一の起動Promiseを共有する。
+依存Scriptを待つ間に目次や表紙へ戻った場合、次に利用者がMCDUへ戻るまで本体の読込開始を保留する。依存Script完了だけを理由に画面を切り替えない。
+
+Simulator領域が選択された状態で `app.js` を一度だけ追加し、「MCDUを読み込んでいます…」へ更新する。準備中は内部の操作領域を `inert` と `visibility:hidden` にし、寸法を保ったまま未初期化の操作を防ぐ。上部のTraining Menu Buttonは引き続き使用できる。MCDUカードは `aria-busy="true"` とし、再選択やHistory移動は同じ起動Promiseを共有する。目次から再び準備中画面へ入れるよう、カードをNative Disabledにしない。
 
 Script読込後、MCDU表示領域の14行と左LSKの6 Buttonを確認した場合に起動完了とする。この確認は最低限の起動Guardであり、全Avionics機能の回帰試験を代替しない。
 
 初期化済みの場合は同じDOMと状態を再使用する。Training Menuへ戻っても `app.js` を再実行しない。MCDUカードの表示は「トレーニングを再開」になる。
 
+`app.js` の取得開始後に利用者が目次へ戻った場合、取得済みScriptの実行を取り消したり、既存Runtimeを作り直したりしない。初期化完了時も現在画面とFocusを変更しない。NDの現行 `mount()` は固定SVG座標を使い、初期サイズを測定して固定する実装ではないことを静的確認した。ただし、非表示中に本体初期化が終わる経路を含めたNDの描画・操作・再表示はBrowser受入項目として残す。DOM Harnessの合格をNDの画面確認と扱わない。
+
 ### 3.4 起動失敗
 
-Scriptを取得できない場合、または最低限の起動条件を満たさない場合はTraining Menuへ戻す。案内を表示し、Buttonを「再読み込みして再試行」に変更する。部分的に初期化された状態へ二重に起動処理を重ねず、ページ再読込で回復する。
+依存Scriptや本体Scriptを取得できない場合、または最低限の起動条件を満たさない場合は、現在の画面を保って失敗を案内する。Simulator領域には「再読み込みして再試行」Buttonを表示し、目次のMCDUカードも同じ再試行操作へ変更する。
+
+利用者が明示的に再試行を選択した時点でページを再読込する。部分的に初期化された状態へ二重に起動処理を重ねない。失敗後のBack / ForwardでSimulatorへ戻るだけでは、再読込や起動処理を自動実行しない。
 
 ### 3.5 戻る操作と履歴
 
 Simulator上部に `Training Menu` Buttonを追加する。これはMCDUのMENUキーと別のアプリ外枠操作である。
 
 Training MenuのブランドButtonは表紙へ戻る。Browser Historyの `pushState` / `replaceState` / `popstate` を使用し、戻る・進む操作に対応する。外部URLやHashを変更するRouterは追加しない。
+
+初回読込中も `popstate` に対応する表示を必ず更新する。起動Promiseが既に存在していても、画面切替を省略しない。Backで目次へ戻り、ForwardでSimulatorへ進んだ場合は準備中の同じ起動を表示する。Back後に読込が完了しても、目次から強制的にSimulatorへ移動しない。
 
 ### 3.6 セッション継続
 
@@ -137,7 +147,7 @@ Training Menu下部に、既存のパネル構成を左から次の順で図示�
 - 濃紺を基調に、白銀の機体、シアンの細い線、薄いGridを重ねる。
 - 機体画像と平面線図を組み合わせ、機体全体と技術学習の両方を連想できる表紙とする。
 - 文字はHTMLとして描画する。機種名や開始Buttonを背景画像へ焼き込まない。
-- 版表示は `EDITION 5.1 / RC1` とする。
+- 版表示は `EDITION 5.1 / RC2` とする。
 
 ### 5.2 目次
 
@@ -187,7 +197,7 @@ Training Menu右上の「機体の概略図」から、Native `dialog` をModal�
 
 - `name`：`B737-800 Training Simulator`
 - `short_name`：`737 Training`
-- `version`：`5.1.0-rc1`
+- `version`：`5.1.0-rc2`
 - `id` / `scope`：`./`
 - `start_url`：`./index.html`
 - `display`：`standalone`
@@ -198,7 +208,7 @@ HTMLのApple用Titleは `737 Training` とする。画面遷移に伴いTheme Co
 
 ### 7.3 Offline
 
-MCDU初回起動を待たず、表紙表示時からService Workerの登録を行う。新しいCSS / JS / 機体画像 / SVG / Iconを `sw.js` の資産一覧へ追加し、Application Cacheの版を `5.1.0-rc1` に更新する。
+MCDU初回起動を待たず、表紙表示時からService Workerの登録を行う。新しいCSS / JS / 機体画像 / SVG / Iconを `sw.js` の資産一覧へ追加し、Application Cacheの版を `5.1.0-rc2` に更新する。
 
 Service WorkerがReadyになった場合に目次Headerへ `OFFLINE READY` を表示する。これはService WorkerのReady状態に対応する表示であり、資料や機体仕様の検証完了表示ではない。
 
@@ -220,13 +230,14 @@ Service WorkerがReadyになった場合に目次Headerへ `OFFLINE READY` を�
 | `assets/training/icons/` | 7項目の線画Icon |
 | `assets/app/`、RootのIcon PNG | OS向けIconの書出し |
 | `docs/design/` | 画像生成プロンプト |
+| `tests/training-launcher-state.test.cjs` | Browserを使わず、実Launcherの非同期起動・履歴・失敗回復を検証するDOM Harness |
 | 本書 | UI要件、実装内容、検証条件 |
 
 `B737TrainingLauncher` は `startMcdu()`、`showMenu()`、`view`、`ready` を提供する。画面変更時に `training:viewchange`、Simulator初期化完了時に `training:ready` のCustom Eventを送出する。これらはアプリ内のUI連携点であり、実機Busを表すものではない。
 
 ## 9. 受入条件
 
-以下は受入条件であり、実行済みの合格一覧ではない。非BrowserのNode回帰試験は16ファイル・122件PASS、失敗0・Skip0。Browserによる画面操作、Touch、Offline Cold Launchは未実施で、iPad / iPhone実機Safariも未確認である。静的確認の範囲と実行環境の制約は末尾の検証記録に示す。
+以下は受入条件であり、実行済みの合格一覧ではない。RC2で追加したDOM Harness 7件とService Worker単体1件、計8件はPASSした。RC1時の非Browser回帰16ファイル・122件PASSは過去の記録として維持し、RC2で全件を再実行したとは扱わない。Browserによる画面操作、Touch、Offline Cold Launchは未実施で、iPad / iPhone実機Safariも未確認である。
 
 | ID | 確認内容 | 期待結果 |
 |---|---|---|
@@ -235,16 +246,19 @@ Service WorkerがReadyになった場合に目次Headerへ `OFFLINE READY` を�
 | LAUNCH-03 | 未実装6項目 | 実装予定案内のみ。学習画面を開かない |
 | LAUNCH-04 | 初回MCDU選択 | `app.js` が一度だけ実行される |
 | LAUNCH-05 | 目次へ戻りMCDUを再選択 | 同じSimulator DOM / 状態が継続する |
-| LAUNCH-06 | Browser Back / Forward | 表紙・目次・Simulatorの履歴に対応する |
+| LAUNCH-06 | 初回読込中を含むBrowser Back / Forward | 履歴と表示が一致し、同じ起動を共有。目次へ戻った後に強制再遷移しない |
 | LAUNCH-07 | 概略図Dialog | 開閉でき、概略図とNOT TO SCALEが読める |
 | LAUNCH-08 | iPad縦横・iPhone縦横 | 内容が欠けず、操作対象へ到達できる |
 | LAUNCH-09 | 初回オンラインの表紙表示後Offline再起動 | キャッシュ完了後、表紙・目次・MCDUを利用できる |
 | LAUNCH-10 | Icon / Manifest | ファイル寸法・パス・Purposeが一致する |
+| LAUNCH-11 | 低速回線で依存Script読込前に開始操作 | 表紙から目次へ進める。MCDU選択後は準備中を表示し、依存Script完了まで本体を実行しない |
+| LAUNCH-12 | 準備中に目次へ戻る | 依存Script完了だけでは本体の読込を始めず、MCDUへ戻った時点で一度だけ開始する |
+| LAUNCH-13 | 本体取得中に離れて再訪し、DUへ切替 | NDの寸法・SVG描画・操作が正常。非表示中の初期化完了を含めBrowserで確認する |
 | REG-01 | MCDU表示 | 14行、左右6 LSK、Scratchpad、既存文字色を保持 |
 | REG-02 | 既存入力・CDS BITE・Fault Injection | Launcher追加による操作回帰がない |
 | REG-03 | DU / ADIRS / Printer切替 | 既存Screen Navigatorを利用できる |
 | REG-04 | ATIS Private Import / Review | 既存のDataと表示機能を保持する |
-| REG-05 | 読込失敗 | 目次へ戻り再読込の案内を出す |
+| REG-05 | 読込失敗 | 現在画面を保ち、Simulatorと目次から明示的なページ再読込を選べる。履歴移動だけでは再試行しない |
 
 Browserの自動試験とiPad / iPhone実機の確認は区別して記録する。ViewportをiPad相当にした試験を、実機Safariの確認済みと表現しない。
 
@@ -259,10 +273,19 @@ Browserの自動試験とiPad / iPhone実機の確認は区別して記録する
 
 ## 検証記録（2026-12-11 JST）
 
-- 非BrowserのNode回帰試験：16ファイル、122件PASS、失敗0、Skip0。
-- Service WorkerのAsset・Cache Version・Scope分離：単体試験PASS。
-- HTML参照先・Resource存在・JavaScript構文・SVG ID一意性・遅延起動構造：静的確認を実施。
-- 査読で指摘されたSVG IDの重複、Simulator Fontの継承、Dialogを開いたHistory移動を修正。
-- Browser回帰：未実施。新規Browser Testの起動を試みたが、Chromium本体がなく、アプリ到達前に実行環境エラーで終了した。PlaywrightのBrowser取得は403で失敗し、Cloud BrowserからもローカルPreviewへ接続できなかった。製品上のテスト成功・失敗とは区別する。
-- iPhone / iPad実機Safari、Touch操作、画面の見た目、Offline Cold Launch、ホーム画面Iconの更新：未確認。NodeのService Worker単体試験PASSは、BrowserでのOffline受入完了を意味しない。
-- `5.1.0-rc1` はReview Candidate。Browser・実機の受入項目を通過するまでは検証済みReleaseと扱わない。
+### RC2で実行した確認
+
+`node --test tests/training-launcher-state.test.cjs tests/service-worker.test.cjs`：8件PASS、失敗0、Skip0。
+
+- DOM Harness 7件：実LauncherをNode VMで動かし、Script順序、依存読込前の表紙・目次操作、本体開始待ち、非表示中の開始保留、読込中のBack / Forward、一回だけの起動、完了時の画面・Focus保持、取得失敗・初期化不成立・依存取得失敗と明示再試行を確認した。
+- Service Worker単体1件：資産、RC2 Cache Version、Scope分離と既存Workerの保護を再確認した。
+- HTMLのID・参照先、資産とService Worker一覧、JavaScript構文、依存Script順序、差分整合を静的確認した。
+- `app.js`、MSU / ISDU、Hardware Runtime、ND Renderer、ATIS Datasetは本修正で変更していない。
+
+### 継承する検証記録と未確認項目
+
+- RC1時の非Browser回帰：16ファイル・122件PASS、失敗0、Skip0。RC2では全件再実行していない。今回の8件とは実行範囲を分け、重複するService Worker試験を加算して総合合格数にしない。
+- RC1時にSVG IDの重複、Simulator Fontの継承、Dialogを開いたHistory移動を修正済み。
+- Browser回帰：未実施。RC1時の起動試行はChromium本体がなく、アプリ到達前の実行環境エラーで終了した。Browser取得は403、Cloud BrowserもローカルPreviewへ接続できなかった。RC2ではBrowserの再試行を行っていない。
+- iPhone / iPad実機Safari、Touch操作、画面の見た目、Offline Cold Launch、ホーム画面Iconの更新、LAUNCH-13のND再表示：未確認。DOM Harnessは実ブラウザーのParserや描画を再現しない。NodeのService Worker単体試験PASSもBrowserでのOffline受入完了を意味しない。
+- `5.1.0-rc2` はReview Candidate。Browser・実機の受入項目を通過するまでは検証済みReleaseと扱わない。

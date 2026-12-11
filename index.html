@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081b2a"><meta name="apple-mobile-web-app-title" content="737 Training"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><title>B737-800 Training Simulator Ver.5.1.0 RC1</title><link rel="stylesheet" href="display/nd/nd.css"><link rel="stylesheet" href="ui/training-panels.css"><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081b2a"><meta name="apple-mobile-web-app-title" content="737 Training"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><title>B737-800 Training Simulator Ver.5.1.0 RC2</title><link rel="stylesheet" href="display/nd/nd.css"><link rel="stylesheet" href="ui/training-panels.css"><style>
 *{box-sizing:border-box}body{background:#111315;color:#ddd;font:14px Arial;margin:0;padding:16px 5px;touch-action:manipulation}button{color:#e7e7db;font-weight:600;cursor:pointer;touch-action:manipulation;user-select:none;background:linear-gradient(145deg,#454743,#282a27 40%,#1e201e);border:1px solid #101110;border-top-color:#73766e;border-left-color:#60625c;border-radius:5px;box-shadow:0 3px 0 #111,0 4px 4px #151515,inset 0 0 0 1px #333;min-height:36px;padding:3px;line-height:1.05;text-shadow:0 1px 2px #000}button:active{transform:translateY(3px);box-shadow:inset 0 2px 5px #000}
 :root{
   --cdu-enclosure:#718894;
@@ -324,7 +324,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </g>
 </svg>
 </div><img class="cover-aircraft" src="assets/training/cover-aircraft.png" alt="" width="1536" height="1024" fetchpriority="high"><span class="figure-marker marker-b">NEXT GENERATION<br><b>737–800</b></span><span class="figure-cross cross-one">＋</span><span class="figure-cross cross-two">＋</span></div></div>
-  <footer class="cover-footer"><span>Designed by <b>T.F</b></span><span class="cover-footnote">TRAINING USE ONLY</span><span>EDITION 5.1 <span class="footer-slash">/</span> RC1</span></footer>
+  <footer class="cover-footer"><span>Designed by <b>T.F</b></span><span class="cover-footnote">TRAINING USE ONLY</span><span>EDITION 5.1 <span class="footer-slash">/</span> RC2</span></footer>
 </section>
 <section id="training-menu" class="training-view training-menu" aria-labelledby="training-menu-title" hidden inert>
   <header class="menu-header"><button type="button" id="menu-cover" class="menu-brand" aria-label="表紙へ戻る"><span class="brand-monogram">TF</span><span><b>737–800</b><small>TRAINING SIMULATOR</small></span></button><div class="menu-header-right"><span class="cache-status" id="training-cache-status"><i></i><span>TRAINING LIBRARY</span></span><button type="button" id="training-diagram-open" class="diagram-open">機体の概略図 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></header>
@@ -376,7 +376,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </svg>
 </span><span class="module-name">Flight Control</span><span class="module-jp">飛行操縦システム</span><span class="module-plus" aria-hidden="true">＋</span></button></div></div>
   <section class="training-map-strip" aria-labelledby="training-map-title"><div><p class="training-eyebrow">CONNECTED FLIGHT DECK</p><h3 id="training-map-title">MCDUから、各パネルへ。</h3><p>画面を左右にスライドして、操作するパネルを切り替えます。</p></div><div class="panel-sequence" aria-label="左からDU、MCDU、ADIRS、Virtual Printerの順"><span>DU<small>DISPLAY UNIT</small></span><i aria-hidden="true">↔</i><span class="panel-current">MCDU<small>CONTROL &amp; DISPLAY</small></span><i aria-hidden="true">↔</i><span>ADIRS<small>MSU / ISDU</small></span><i aria-hidden="true">↔</i><span>PRINTER<small>VIRTUAL PRINTER</small></span></div></section>
-  <footer class="menu-footer"><span>Designed by <b>T.F</b></span><span>Boeing 737–800 <span class="footer-slash">/</span> Training Use Only</span><span>5.1.0 RC1</span></footer></div>
+  <footer class="menu-footer"><span>Designed by <b>T.F</b></span><span>Boeing 737–800 <span class="footer-slash">/</span> Training Use Only</span><span>5.1.0 RC2</span></footer></div>
 </section>
 <div id="training-toast" class="training-toast" role="status" aria-live="polite" hidden></div>
 <dialog id="training-diagram" class="training-diagram" aria-labelledby="training-diagram-title"><div class="diagram-top"><div><p class="training-eyebrow">AIRFRAME OVERVIEW</p><h2 id="training-diagram-title">Boeing 737–800</h2></div><button id="training-diagram-close" class="diagram-close" type="button" aria-label="概略図を閉じる">✕</button></div><div class="diagram-aircraft"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" >
@@ -469,6 +469,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </svg>
 </div><div class="diagram-caption"><span>PLAN VIEW <b>機体平面概略図</b></span><span>SCHEMATIC / NOT TO SCALE</span></div><p class="diagram-description">機体の全体像をつかむためのイラストです。整備作業に使用する図面・寸法図ではありません。</p></dialog>
 <div id="training-simulator" class="training-simulator" hidden inert><header class="training-simulator-header"><button type="button" id="training-home" class="training-home"><span aria-hidden="true">‹</span> Training Menu</button><span>737–800 <b>MCDU</b></span><span class="sim-session-label">TRAINING SESSION</span></header>
+<section id="training-load-status" class="training-load-status" aria-label="MCDUの準備状況" hidden><p id="training-load-message" role="status" aria-live="polite"></p><small>準備中も上部のTraining Menuから目次に戻れます。</small><button type="button" id="training-load-retry" hidden>再読み込みして再試行</button></section>
 
 <nav class="sim-navigation" aria-label="Simulator screens">
   <button type="button" id="show-nd" aria-pressed="false" aria-controls="sim-nd">DU</button>
@@ -494,7 +495,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
     <button class="brt-toggle" id="brt-toggle" type="button">BRT</button>
   </div>
-</template><span class="screw" style="bottom:7px;left:7px">−</span><span class="screw" style="bottom:7px;right:7px">−</span></div><div class="controls"><b>TRAINING CONTROL · V5.1.0 RC1 PWA</b> <button id="reset">RESET</button><pre id="status"></pre><button id="power">POWER OFF</button> <button id="cycle">POWER CYCLE</button><label><input type="checkbox" id="night"> Key Backlight</label><label>FMC Source Select Switch</label><select id="source"><option>NORMAL</option><option>BOTH ON L</option><option>BOTH ON R</option></select><label for="cdu-source">CDU Select</label><select id="cdu-source"><option value="cdu">CDU 1</option><option value="cdu2">CDU 2</option></select><label>Fault Injection</label><select id="fault"><option value="normal">NORMAL — NO FAULT</option><option value="fmc1">FMC 1 FAIL</option><option value="fmc2">FMC 2 FAIL</option><option value="cdu">MCDU FAIL</option><option value="deu">DEU 1 FAULT</option><option value="du">CAPT OUTBD DU FAULT</option></select><details><summary>Independent Fault Injection</summary>
+</template><span class="screw" style="bottom:7px;left:7px">−</span><span class="screw" style="bottom:7px;right:7px">−</span></div><div class="controls"><b>TRAINING CONTROL · V5.1.0 RC2 PWA</b> <button id="reset">RESET</button><pre id="status"></pre><button id="power">POWER OFF</button> <button id="cycle">POWER CYCLE</button><label><input type="checkbox" id="night"> Key Backlight</label><label>FMC Source Select Switch</label><select id="source"><option>NORMAL</option><option>BOTH ON L</option><option>BOTH ON R</option></select><label for="cdu-source">CDU Select</label><select id="cdu-source"><option value="cdu">CDU 1</option><option value="cdu2">CDU 2</option></select><label>Fault Injection</label><select id="fault"><option value="normal">NORMAL — NO FAULT</option><option value="fmc1">FMC 1 FAIL</option><option value="fmc2">FMC 2 FAIL</option><option value="cdu">MCDU FAIL</option><option value="deu">DEU 1 FAULT</option><option value="du">CAPT OUTBD DU FAULT</option></select><details><summary>Independent Fault Injection</summary>
 <div id="system-faults"></div>
 <details><summary>FDAU / ACMS Training</summary><div id="acms-training"></div></details>
 <label>ADIRU L drift (NM/h)<input type="number" id="drift-L" min="0" max="20" step="any"></label>
@@ -796,6 +797,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </main>
 </div>
 <noscript><p class="training-noscript">トレーニングを使用するにはJavaScriptを有効にしてください。</p></noscript>
+<script src="ui/training-launcher.js"></script>
 <script src="data/nav-data.js"></script><script src="data/terminal-data.js"></script><script src="data/world-land.js"></script><script src="data/enroute-data.js"></script><script src="data/approach-data.js"></script>
 <script src="navigation.js"></script><script src="flight.js"></script><script src="navigation-pages.js"></script><script src="terminal-pages.js"></script>
 <script src="aircraft-panel.js"></script><script src="systems/clock.js"></script>
@@ -871,4 +873,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <script src="ui/panels/brightness-control.js"></script>
 <script src="display/nd/nd-renderer.js"></script>
 <script src="ui/screen-navigator.js"></script>
-<script src="systems/adirs/msu.js"></script><script src="systems/adirs/isdu.js"></script><script src="ui/adirs-mode-select-unit.js"></script><script src="ui/virtual-printer.js"></script><script src="ui/training-launcher.js"></script></body></html>
+<script src="systems/adirs/msu.js"></script><script src="systems/adirs/isdu.js"></script><script src="ui/adirs-mode-select-unit.js"></script><script src="ui/virtual-printer.js"></script></body></html>

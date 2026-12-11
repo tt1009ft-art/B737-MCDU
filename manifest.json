@@ -27,7 +27,7 @@
       "purpose": "maskable"
     }
   ],
-  "version": "5.1.0-rc1",
+  "version": "5.1.0-rc2",
   "description": "Boeing 737-800のシステムを学ぶトレーニングシミュレーター。",
   "lang": "ja"
 }
