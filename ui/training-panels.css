@@ -31,3 +31,18 @@
 @media(max-width:380px){.adirs-hardware{padding:12px 12px}.msu-selector{min-height:115px}.adirs-hardware .msu-knob{width:58px;height:58px}.isdu-mode{height:127px}.isdu-mode>[data-mode="HDG/STS"]{font-size:7px}.isdu-controls{gap:6px}.isdu-keys button{height:38px}}
 
 .adirs-hardware:not(.adirs-backlit) .msu-detents span,.adirs-hardware:not(.adirs-backlit) .isdu-mode>span,.adirs-hardware:not(.adirs-backlit) .isdu-keys button{color:#b2b8b5}.adirs-backlit .msu-detents span,.adirs-backlit .isdu-mode>span,.adirs-backlit .msu-footer{color:#f7f3d9;text-shadow:0 0 2px #f7f3d955}
+
+/* MSU fixed reference geometry. Only the grip and lamp state change. */
+.msu-panel{width:calc(100% - 16px);max-width:520px;margin:18px auto;color:#eef0e9;text-align:center}
+.msu-svg-frame{position:relative;width:100%;aspect-ratio:360/248}
+.msu-svg-frame svg{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 7px #0008)}
+.msu-svg-frame #msu-gps{display:inline;margin:0;width:auto}
+.msu-svg-knob{position:absolute;top:77.82258%;width:16.6667%;aspect-ratio:1;min-width:44px;min-height:44px;transform:translate(-50%,-50%);background:transparent!important;border:0!important;box-shadow:none!important;border-radius:50%;padding:0;touch-action:none;cursor:grab}
+.msu-svg-knob:focus-visible{outline:2px solid #e5d8aa}
+#msu-L{left:24.1667%}#msu-R{left:75.5556%}
+#msu-svg .msu-svg-lamp.on:not(.flash-off)>rect{fill:#d08b23}
+#msu-svg .msu-svg-lamp.on:not(.flash-off)>text{fill:#fff3c5}
+#msu-svg .msu-svg-lamp.msu-white.on:not(.flash-off)>rect{fill:#eff1e7}
+#msu-svg .msu-svg-lamp.msu-white.on:not(.flash-off)>text{fill:#202629}
+#msu-svg #msu-labels-L,#msu-svg #msu-labels-R{opacity:.8}
+.msu-panel.adirs-backlit #msu-svg #msu-labels-L,.msu-panel.adirs-backlit #msu-svg #msu-labels-R{opacity:1}

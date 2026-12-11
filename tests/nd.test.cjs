@@ -165,7 +165,7 @@ test('ADIRS direction NCD preserves valid air data, ATT heading does not become 
   input.snapshot.adirs={L:{headingValid:false,trackValid:false,irValid:false,adrValid:true,selectedMode:'NAV'}};
   let result=frame();assert.ok(result.alerts.includes('TRK'));assert.equal(result.mapDataStatus,'VALID');assert.equal(result.tasKt,233);assert.equal(result.groundSpeedKt,null);
   config.mode='APP';result=frame();assert.ok(result.alerts.includes('HDG'));
-  Object.assign(input.snapshot.adirs.L,{selectedMode:'ATT',headingValid:true,manualHeadingDeg:120,irOutputs:{magneticHeading:120}});
+  Object.assign(input.snapshot.adirs.L,{selectedMode:'ATT',actualIrMode:'ATT',headingValid:true,manualHeadingDeg:120,irOutputs:{magneticHeading:120}});
   route.variationDeg=null;result=frame();assert.equal(result.orientationDisplay,120);assert.equal(result.northReference,'MAG');assert.equal(result.orientationTrue,null);assert.equal(result.trackTrue,null);assert.ok(!result.alerts.includes('HDG'));
   config.mode='PLAN';result=frame();assert.ok(result.alerts.includes('TRK'));assert.equal(result.orientationTrue,0);
 });

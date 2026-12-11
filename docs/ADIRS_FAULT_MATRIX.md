@@ -19,3 +19,5 @@
 | CLR/ACK/RECALL | display only | acknowledge | no root fault removal |
 
 Actual aircraft caution latch, horn gates, power restoration, 02 threshold, precise BITE test sequence and status format remain UNVERIFIED. FDAU, ND and BITE consume the same modeled IR/ADR state; BITE diagnostic codes are not instructions for actual maintenance.
+
+GPS単側故障はAnnunciator押下中のGPS Lampに反映、両側故障は常時反映。ACKと押下を分離。IR故障注入時は02を表示（訓練対応）。実MMR回路はUNVERIFIED。

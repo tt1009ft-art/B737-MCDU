@@ -147,3 +147,8 @@
 - FMC 故障でメニューに戻った場合に編集中のルートと EXEC 状態が食い違う問題を修正。空の経由地点に DELETE を適用しても編集状態を生成しないよう修正。電源投入時の自己診断中に Air / Ground を変更しても起動が完了するよう修正。
 - PWA のオフライン対象に地図と航法データを追加し、起動 URL と既存の端末内データを引き継ぎ。キャッシュはアプリの公開パスごとに管理。
 - 航法演算、ルートの編集と実行、測位ソースの切り替え、CDS BITE、オフライン再起動の回帰テストを追加。
+
+## 5.1.0-rc3 — 2026-12-11
+- No.11 launcher verification and user-supplied MSU original asset integration.
+- Separate physical selector / ATT latch, momentary annunciator push, shared simulation-clock lamp phase and pull reset.
+- Preserve original MSU SHA-256, existing storage and CDU geometry.

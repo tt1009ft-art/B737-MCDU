@@ -2,16 +2,22 @@
   'use strict';
   const nav = typeof module === 'object' ? require('../../navigation') : root.McduNavigation;
   const sides = ['L','R'], detents = ['OFF','ALIGN','NAV','ATT'];
+  const attitudeModes=['ATT_DELAY','ATT_ALIGN','ATT'];
+  const attitudeMode=u=>!!u.attLatched||attitudeModes.includes(u.actualIrMode);
   const aligning = ['POWER_CHECK','ALIGNING','ALIGN_COMPLETE','WAITING_FOR_POSITION','POSITION_RECHECK','MOTION_INTERRUPTED'];
   const validPoint = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat)<=90 && Math.abs(p.lon)<=180;
-  const initialSide = side => ({ side, selectedMode:'NAV', actualIrMode:'OFF', explicit:true, enteredPosition:null,
+  const initialSide = side => ({ side, selectedMode:'NAV', actualIrMode:'OFF', explicit:true, attLatched:false, enteredPosition:null,
     lastPosition:null, positionSource:null, anchor:null, started:null, alignmentStartedAt:null,
     alignmentRemainingSeconds:null, manualHeadingDeg:null, maintenanceCodes:[], faultMemory:[], dcVoltage:28, dcSince:null, dcCutoff:false });
   const initial = () => ({ schemaVersion:2, profile:'REAL', batteryVoltage:28, latitudeToleranceDeg:1, trainingAttitude:{pitchDeg:0,rollDeg:0,verticalAccelerationG:null}, backlight:true,
     horn:{dcSince:null,coolingSince:null,active:false}, L:initialSide('L'), R:initialSide('R') });
   function restore(saved, legacy={}) {
     const result=initial();
-    if(saved?.schemaVersion===2) return {...result,...saved,L:{...result.L,...saved.L},R:{...result.R,...saved.R}};
+    if(saved?.schemaVersion===2){
+      const restored={...result,...saved,L:{...result.L,...saved.L},R:{...result.R,...saved.R},annunciatorPush:false};
+      for(const side of sides){const u=restored[side];u.attLatched=u.selectedMode!=='OFF'&&(!!u.attLatched||u.selectedMode==='ATT'||attitudeModes.includes(u.actualIrMode));}
+      return restored;
+    }
     for(const side of sides){
       const previous=saved?.[side], u=result[side];
       u.selectedMode=detents.includes(previous?.selectedMode)?previous.selectedMode:'NAV';
@@ -51,8 +57,9 @@
       const wasNav=u.actualIrMode==='NAV';
       if(position&&wasNav)remember(u,position,now);
       u.explicit=true;u.selectedMode=next;i+=Math.sign(step);changed=true;
-      if(next==='OFF')Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:old==='ATT'?'OFF':'SHUTDOWN',started:now,anchor:null,enteredPosition:null,positionSource:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});
-      else if(next==='ATT')Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:'ATT_DELAY',started:now,anchor:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});
+      if(next==='OFF')Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:'SHUTDOWN',attLatched:false,started:now,anchor:null,enteredPosition:null,positionSource:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});
+      else if(attitudeMode(u))continue;
+      else if(next==='ATT')Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:'ATT_DELAY',attLatched:true,started:now,enteredPosition:null,positionSource:null,anchor:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});
       else if(old==='OFF'||old==='ATT'||wasNav&&next==='ALIGN'){
         u.enteredPosition=null;u.positionSource=null;
         begin(u,now,wasNav&&next==='ALIGN'&&position?.speed<=1);
@@ -66,7 +73,7 @@
     let accepted=false;
     for(const side of sides){
       const u=state[side];
-      if(!['ALIGN','NAV'].includes(u.selectedMode)||u.actualIrMode==='NAV'||u.powerSource==='NONE')continue;
+      if(!['ALIGN','NAV'].includes(u.selectedMode)||u.actualIrMode==='NAV'||attitudeMode(u)||u.powerSource==='NONE'||u.irFailure)continue;
       const previous=u.enteredPosition;
       if(!point){u.enteredPosition=null;u.positionSource=null;accepted=true;continue;}
       const duplicate=same(previous,point);
@@ -84,7 +91,7 @@
   function heading(state,value,source='CDU_KEYBOARD'){
     if(!Number.isInteger(value)||value<0||value>359)return false;
     let accepted=false;
-    for(const side of sides){const u=state[side];if(u.selectedMode==='ATT'&&u.powerSource!=='NONE'){u.manualHeadingDeg=value;u.headingSource=source;accepted=true;}}
+    for(const side of sides){const u=state[side];if(['ATT_ALIGN','ATT'].includes(u.actualIrMode)&&u.powerSource!=='NONE'&&!u.irFailure){u.manualHeadingDeg=value;u.headingSource=source;accepted=true;}}
     return accepted;
   }
   function read(state,{position,now,hardware,faults={},power,onGround=true}){
@@ -102,7 +109,7 @@
       const dcSeconds=u.dcCutoff?300:u.dcSince==null?0:Math.max(0,(now-u.dcSince)/1000);
       const source=evaluatePower({side,acAvailable:ac,dcAvailable:dc,dcVoltage:volts,dcOperationSeconds:dcSeconds});
       const energized=source!=='NONE',irFault=component.failure||!!faults['adiruIr'+side];
-      const previousSource=u.powerSource;u.powerSource=source;
+      const previousSource=u.powerSource;u.powerSource=source;u.irFailure=irFault;
       if(!energized){
         if(previousSource&&previousSource!=='NONE'){u.enteredPosition=null;u.positionSource=null;}
         if(!power)u.dcSince=null;
@@ -113,7 +120,8 @@
       }else if(irFault){
         if(u.actualIrMode==='NAV')remember(u,position,now);
         u.actualIrMode='FAILED';u.anchor=null;
-      }else if(u.selectedMode==='ATT'){
+      }else if(attitudeMode(u)||u.selectedMode==='ATT'){
+        u.attLatched=true;
         if(!['ATT_DELAY','ATT_ALIGN','ATT'].includes(u.actualIrMode)){u.started=now;u.actualIrMode='ATT_DELAY';}
         const elapsed=now-u.started;
         u.actualIrMode=elapsed<2000?'ATT_DELAY':elapsed<32000?'ATT_ALIGN':'ATT';
@@ -163,7 +171,7 @@
       if(u.actualIrMode==='MOTION_INTERRUPTED')codes.push('03');
       if(aligning.includes(u.actualIrMode)&&u.positionWarning)codes.push('04');
       if(u.actualIrMode==='WAITING_FOR_POSITION'&&!u.enteredPosition)codes.push('08');
-      if(u.latitudeFault&&energized)codes.push('02');
+      if((u.latitudeFault||irFault)&&energized)codes.push('02');
       if(u.actualIrMode==='ATT'&&!headingValid)codes.push('09');
       for(const code of codes)if(!u.faultMemory.some(r=>r.code===code&&r.active))u.faultMemory.push({code,at:now,active:true});
       for(const r of u.faultMemory)if(!codes.includes(r.code))r.active=false;
@@ -188,7 +196,8 @@
     state.horn.dcInput=dcInput;state.horn.coolingInput=coolingInput;
     return result;
   }
-  function outputs(state,units,gpsFailure=false){
+  function outputs(state,units,gps=false){
+    const gpsFailure=typeof gps==='boolean'?gps:!!(gps.L&&gps.R||state.annunciatorPush&&(gps.L||gps.R));
     const powered=s=>units[s].powerSource!=='NONE';
     if(gpsFailure&&!state.gpsCautionPrevious)state.cautionAcknowledged=false;state.gpsCautionPrevious=gpsFailure;
     const caution=gpsFailure||sides.some(s=>['onDc','fault','dcFail'].some(k=>units[s].lamps[k]));
@@ -203,7 +212,8 @@
       else u.anchor={...anchorPosition(u,previous,now),at:now};
     }
   }
-  function powerCycle(state){for(const side of sides){const u=state[side];if(u.lastKnownPosition)u.lastPosition=u.lastKnownPosition;Object.assign(u,{actualIrMode:'OFF',anchor:null,enteredPosition:null,started:null,manualHeadingDeg:null,dcSince:null,dcCutoff:false});}}
-  const api={sides,detents,initial,restore,duration,evaluatePower,validPoint,rotate,enter,heading,read,outputs,reanchor,powerCycle};
+  function powerCycle(state){state.annunciatorPush=false;for(const side of sides){const u=state[side];if(u.lastKnownPosition)u.lastPosition=u.lastKnownPosition;Object.assign(u,{actualIrMode:'OFF',anchor:null,enteredPosition:null,started:null,manualHeadingDeg:null,dcSince:null,dcCutoff:false});}}
+  const lampPhase=now=>Math.floor(now/500)%2===0;
+  const api={sides,detents,attitudeMode,lampPhase,initial,restore,duration,evaluatePower,validPoint,rotate,enter,heading,read,outputs,reanchor,powerCycle};
   if(typeof module==='object')module.exports=api;else root.McduAdirs=api;
 })(globalThis);

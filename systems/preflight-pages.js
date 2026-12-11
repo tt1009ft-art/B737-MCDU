@@ -65,7 +65,7 @@
             gate ? { ...A(coordinate(gate), 'gate'), label: 'GATE POSITION' } : T('GATE POSITION', '')],
           [snapshot.gps ? { ...A(gpsLat, 'gps'), label: 'GPS POS' } : T('GPS POS', gpsLat), T('', gpsLon)],
           [{ ...F('TIME / ' + fmcClock.source, 'position', 'time', '', 'time'), v: utcTime(fmcClock.utc),
-            copy: false, deletable: false }, F(snapshot.adirs && Object.values(snapshot.adirs).some(unit => unit.selectedMode === 'ATT') ? 'SET IRS HDG' : 'SET IRS POS', 'pos', 'irs', '□□□□□□□□', 'irs')],
+            copy: false, deletable: false }, F(snapshot.adirs && Object.values(snapshot.adirs).some(unit => unit.attLatched || ['ATT_DELAY','ATT_ALIGN','ATT'].includes(unit.actualIrMode)) ? 'SET IRS HDG' : 'SET IRS POS', 'pos', 'irs', '□□□□□□□□', 'irs')],
           [goto('<INDEX', 'INIT/REF INDEX'), goto('ROUTE>', 'RTE 1')]) };
       }
 

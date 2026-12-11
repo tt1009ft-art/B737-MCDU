@@ -74,3 +74,5 @@ See RELEASE_5_0_1.md for full test results and formal release restrictions.
 ## RC2 ATIS factual-summary adapter
 
 Private schema-2 validation, source-labeled service matching, independent recorded summary mode, review/print gating and wall-clock expiry: SIMULATED, tested with authored fixtures. Actual attached package authorization UNVERIFIED, NOT INSTALLED. Actual full-text public release remains BLOCKED 0/49. See [ATIS_SUMMARY_IMPORT](ATIS_SUMMARY_IMPORT.md).
+
+- 5.1.0 RC3 MSU: [H01–H12](EMERGENCY_SPEC_ADIRS_MSU.md)。原本ハッシュ一致、提供仕様の範囲のみDOCUMENTED。

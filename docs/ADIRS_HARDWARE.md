@@ -5,3 +5,5 @@ The supplied MSU drawing is the appearance reference. Original, responsive CSS e
 ![Simulated iPad layout](screenshots/adirs-5.0.1-ipad.png)
 
 No change to CDU display font, 14 lines, LSK geometry or UI-002 keypad; DU / MCDU / ADIRS / Printer remain four screens with the same swipe direction.
+
+MSUはユーザー再添付原本のSHA-256を照合済み。原本を保全し、別途組込み用Semantic SVGへ状態を接続した。操作値・光学特性はSIMULATED。

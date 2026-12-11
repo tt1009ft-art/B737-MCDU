@@ -80,7 +80,7 @@
     const ir = system.snapshot.adirs?.[config.side === 'FO' ? 'R' : 'L'];
     const radioMode=['APP','VOR'].includes(config.mode);
     const directionValid=!ir||(radioMode?ir.headingValid:ir.trackValid);
-    const attMag=ir?.selectedMode==='ATT'&&ir.headingValid?ir.manualHeadingDeg:null;
+    const attMag=ir?.actualIrMode==='ATT'&&ir.headingValid?ir.manualHeadingDeg:null;
     const trueDirection=radioMode?(attMag!==null?(variation===null?null:nav.normalizeHeading(attMag+variation)):heading):track;
     const displayedDirection=radioMode&&attMag!==null?attMag:convert(trueDirection);
     const useMag=variation!==null||radioMode&&attMag!==null;
@@ -100,7 +100,7 @@
       directionValid, orientationTrue: planMode?0:directionValid?trueDirection:null, orientationDisplay:planMode?0:directionValid?displayedDirection:null,
       position, center: planMode ? reviewFix?.point ?? route.review.anchor : position, reviewLegIndex: index,
       centeredWaypointId: reviewFix ? legId(route.reviewKey.split('|').slice(0, 2).join('/'), index) : null, centeredWaypoint: reviewFix?.name ?? null,
-      headingTrue: ir && !ir.headingValid ? null : ir?.irOutputs?.trueHeading ?? (ir?.selectedMode==='ATT'?null:heading), headingMagnetic: ir?.irOutputs?.magneticHeading ?? (ir && !ir.headingValid || variation===null?null:convert(heading)), headingDisplay: ir && !ir.headingValid?null:ir?.irOutputs?.magneticHeading??convert(heading),
+      headingTrue: ir && !ir.headingValid ? null : ir?.irOutputs?.trueHeading ?? (ir?.actualIrMode==='ATT'?null:heading), headingMagnetic: ir?.irOutputs?.magneticHeading ?? (ir && !ir.headingValid || variation===null?null:convert(heading)), headingDisplay: ir && !ir.headingValid?null:ir?.irOutputs?.magneticHeading??convert(heading),
       trackTrue: ir && !ir.trackValid?null:track, trackMagnetic: ir && !ir.trackValid || variation===null?null:convert(track),
       groundSpeedKt: ir&&!ir.trackValid?null:speed, tasKt:ir&&!ir.adrValid?null:system.monitoring.air.tasKt, wind:ir&&(!ir.irValid||!ir.adrValid)?null:system.monitoring.air.wind,
       activePrediction: system.monitoring.summary.to, selectedHeadingTrue: route.selectedHeadingTrue,

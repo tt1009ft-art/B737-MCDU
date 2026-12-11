@@ -1,20 +1,40 @@
 (function(root){
   'use strict';
   const PULL_MS=450;
-  function mount({select,profile,read,isduChange,isduKey,training}){
-    const el=document.getElementById('msu-sides'),{sides,detents}=root.McduAdirs,model=root.McduIsdu;
-    const $=id=>document.getElementById(id);
-    for(const side of sides){
-      const box=document.createElement('div');box.className='msu-side';
-      box.innerHTML=`<div class="msu-lamps">${['ALIGN','ON DC','FAULT','DC FAIL'].map(label=>`<span class="msu-lamp ${label==='ALIGN'?'align':''}" data-lamp="${label}">${label}</span>`).join('')}</div><div class="msu-selector"><div class="msu-detents">${detents.map(mode=>`<span data-detent="${mode}">${mode}</span>`).join('')}</div><button class="msu-knob" id="msu-${side}" aria-label="IRS ${side} mode selector" data-no-swipe data-pulled="false"><span class="msu-grip"></span></button></div>`;
-      el.append(box);const knob=box.querySelector('button');let start=null,timer;
-      const pull=()=>{knob.dataset.pulled='true';};
-      const turn=step=>{select(side,step,knob.dataset.pulled==='true');knob.dataset.pulled='false';update();};
-      knob.onpointerdown=e=>{if(!e.isPrimary)return;start=e.clientX;knob.setPointerCapture(e.pointerId);timer=setTimeout(pull,PULL_MS);};
-      knob.onpointerup=e=>{clearTimeout(timer);if(start===null)return;const dx=e.clientX-start;start=null;if(Math.abs(dx)>12)turn(Math.sign(dx)*Math.min(3,Math.max(1,Math.round(Math.abs(dx)/44))));else if(knob.dataset.pulled!=='true'){const r=knob.getBoundingClientRect();turn(e.clientX>r.left+r.width/2?1:-1);}};
-      knob.onpointercancel=()=>{clearTimeout(timer);start=null;knob.dataset.pulled='false';};
-      knob.onkeydown=e=>{if(e.key===' '){e.preventDefault();pull();}else if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?1:-1);}else if(e.key==='Escape')knob.dataset.pulled='false';};
+  function mount({select,profile,read,isduChange,isduKey,training,now=()=>Date.now()}){
+    const {sides,detents,lampPhase}=root.McduAdirs,model=root.McduIsdu;
+    const $=id=>document.getElementById(id), resets=[];
+    const active=()=>document.querySelector('#sim-screens')?.dataset.screen==='adirs'&&!$('training-simulator')?.hidden&&!document.hidden;
+    let frame=0;
+    function flash(){
+      for(const lamp of document.querySelectorAll('#msu-svg [data-flash]'))lamp.classList.toggle('flash-off',lamp.dataset.flash==='true'&&!lampPhase(now()));
+      if(active())frame=requestAnimationFrame(flash);else frame=0;
     }
+    for(const side of sides){
+      const knob=$('msu-'+side);let start=null,timer,mode='NAV';
+      const paint=()=>{const x=side==='L'?87:272,y=193,pulled=knob.dataset.pulled==='true';
+        $('msu-grip-'+side).setAttribute('transform',`rotate(${[-60,-32,23,60][detents.indexOf(mode)]} ${x} ${y})`+(pulled?` translate(${x} ${y}) scale(1.12) translate(${-x} ${-y})`:''));
+        knob.setAttribute('aria-label',`IRS ${side} mode selector ${mode}${pulled?' pulled':''}`);
+      };
+      const pull=()=>{knob.dataset.pulled='true';paint();};
+      const reset=()=>{clearTimeout(timer);start=null;knob.dataset.pulled='false';paint();};
+      resets.push(reset);
+      knob.refreshMode=value=>{mode=value;paint();};
+      const turn=step=>{const pulled=knob.dataset.pulled==='true';reset();select(side,step,pulled);update();};
+      knob.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;reset();start=e.clientX;knob.setPointerCapture(e.pointerId);timer=setTimeout(()=>{if(start!==null)pull();},PULL_MS);};
+      knob.onpointerup=e=>{clearTimeout(timer);if(start===null)return;const dx=e.clientX-start;if(Math.abs(dx)>12)turn(Math.sign(dx)*Math.min(3,Math.max(1,Math.round(Math.abs(dx)/44))));else if(knob.dataset.pulled!=='true'){const r=knob.getBoundingClientRect();turn(e.clientX>r.left+r.width/2?1:-1);}else reset();};
+      knob.onpointercancel=knob.onlostpointercapture=knob.onblur=reset;
+      knob.onkeydown=e=>{if(e.key===' '){e.preventDefault();if(!e.repeat){reset();pull();}}else if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?1:-1);}else if(e.key==='Escape')reset();};
+    }
+    const caution=$('msu-caution-push');
+    function pushCaution(value){if(caution.getAttribute('aria-pressed')===String(value))return;caution.setAttribute('aria-pressed',String(value));training('annunciatorPush',value);}
+    caution.onpointerdown=e=>{if(e.isPrimary){caution.setPointerCapture(e.pointerId);pushCaution(true);}};
+    caution.onpointerup=caution.onpointercancel=caution.onlostpointercapture=caution.onblur=()=>pushCaution(false);
+    caution.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();pushCaution(true);}else if(e.key==='Escape')pushCaution(false);};
+    caution.onkeyup=e=>{if([' ','Enter'].includes(e.key))pushCaution(false);};
+    function deactivate(){for(const reset of resets)reset();pushCaution(false);cancelAnimationFrame(frame);frame=0;sound(false);}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)deactivate();else update();});
+    root.addEventListener('training:viewchange',e=>{if(e.detail?.view!=='simulator')deactivate();else update();});
     const selector=$('isdu-mode');
     selector.innerHTML=model.modes.map((mode,i)=>`<span style="--index:${i}" data-mode="${mode}">${mode}</span>`).join('')+`<button class="isdu-selector-knob" id="isdu-mode-knob" aria-label="ISDU display selector" data-no-swipe><span></span></button><button id="isdu-brt" class="isdu-brt" aria-label="ISDU brightness" data-no-swipe>BRT</button>`;
     function rotary(button,action){let start=null;button.onpointerdown=e=>{start=e.clientX;button.setPointerCapture(e.pointerId);};button.onpointerup=e=>{if(start===null)return;const delta=e.clientX-start;start=null;const b=button.getBoundingClientRect();action(Math.abs(delta)>8?Math.sign(delta):e.clientX>b.left+b.width/2?1:-1);};button.onpointercancel=()=>{start=null;};button.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();action(e.key==='ArrowRight'?1:-1);}};}
@@ -43,15 +63,16 @@
       for(const panel of [$('isdu-unit'),$('adirs-unit')])panel.classList.toggle('adirs-backlit',backlight);$('msu-backlight').checked=backlight;
       for(const [id,key] of [['msu-pitch','pitchDeg'],['msu-roll','rollDeg'],['msu-accel','verticalAccelerationG']])if(document.activeElement!==$(id))$(id).value=trainingAttitude[key]??'';
       $('msu-profile').value=profile;if(document.activeElement!==$('msu-voltage'))$('msu-voltage').value=batteryVoltage;
-      for(const [i,side] of sides.entries()){
+      for(const side of sides){
         const unit=units[side];if(!unit)continue;
-        const box=el.children[i],knob=box.querySelector('button');
-        knob.style.setProperty('--pointer',[-56,-22,22,56][detents.indexOf(unit.selectedMode)]+'deg');
-        knob.setAttribute('aria-valuetext',unit.selectedMode);
-        for(const mark of box.querySelectorAll('[data-detent]'))mark.classList.toggle('active',mark.dataset.detent===unit.selectedMode);
-        const lamps={ALIGN:unit.lamps.align,'ON DC':unit.lamps.onDc,FAULT:unit.lamps.fault,'DC FAIL':unit.lamps.dcFail};
-        for(const lamp of box.querySelectorAll('[data-lamp]')){lamp.classList.toggle('on',!!lamps[lamp.dataset.lamp]);lamp.classList.toggle('flash',lamp.dataset.lamp==='ALIGN'&&unit.lamps.flash);}
+        $('msu-'+side).refreshMode(unit.selectedMode);
+        for(const [key,on] of Object.entries({align:unit.lamps.align,'on-dc':unit.lamps.onDc,fault:unit.lamps.fault,'dc-fail':unit.lamps.dcFail})){
+          const lamp=$('msu-lamp-'+side+'-'+key);
+          lamp.classList.toggle('on',!!on);lamp.dataset.flash=String(key==='align'&&unit.lamps.flash);
+          lamp.classList.toggle('flash-off',lamp.dataset.flash==='true'&&!lampPhase(now()));
+        }
       }
+      if(active()&&!frame)frame=requestAnimationFrame(flash);
       $('msu-gps').classList.toggle('on',outputs.gpsFailure);
       const view=model.read(isdu,units,outputs);
       $('isdu-left').textContent=view.left;$('isdu-right').textContent=view.right;
@@ -62,9 +83,9 @@
       $('isdu-side').style.setProperty('--pointer',isdu.side==='L'?'-42deg':'42deg');$('isdu-side').setAttribute('aria-valuetext',isdu.side);
       for(const [key,on] of [['ENT',view.ent],['CLR',view.clr]])$('isdu-keys').querySelector('[data-isdu-key="'+key+'"]').classList.toggle('lit',on);
       $('msu-status').textContent=sides.map(s=>{const u=units[s];return `${s} ${u.selectedMode} / ${u.actualIrMode} · ${u.powerSource} ${u.dcVoltage}V · DC ${Math.floor(u.dcOperationSeconds)}s\nIR ${u.irValid?'VALID':'NCD'} · ADR ${u.adrValid?'VALID':'NCD'} · ALIGN ${u.alignmentRemainingSeconds??'—'} s · CODE ${u.maintenanceCodes.join(' ')||'—'}\nSOURCE ${u.positionSource||'—'}`;}).join('\n\n')+`\n\nISDU ${outputs.isduPowered?'POWERED':'OFF'} · IRS ${outputs.irsAnnunciator?'ON':'OFF'} · MASTER CAUTION ${outputs.masterCaution?'ON':'OFF'}\nGROUND HORN ${outputs.horn.active?'ON':'OFF'} · DC INPUT ${outputs.horn.dcInput?'ON':'OFF'} · COOLING ${outputs.horn.coolingInput?'FAIL':'NORMAL'}`;
-      sound($('msu-horn-audio').checked&&outputs.horn.active);
+      sound(active()&&$('msu-horn-audio').checked&&outputs.horn.active);
     }
-    return {update,sound};
+    return {update,sound,deactivate};
   }
   root.McduAdirsPanel={mount};
 })(globalThis);
