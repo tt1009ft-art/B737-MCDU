@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title-electric-power">
+<title id="title-electric-power">Electric Power</title>
+  <circle cx="17" cy="32" r="10"/>
+  <path d="M11 32c2-8 4-8 6 0s4 8 6 0M27 32h11M38 10v44M38 14h12M38 32h12M38 50h12"/>
+  <path d="M50 10h7v8h-7zM50 28h7v8h-7zM50 46h7v8h-7zM12 47h10M17 42v5"/>
+  <path d="M9 11h5m-2.5-2.5v5M22 11h5"/>
+</svg>

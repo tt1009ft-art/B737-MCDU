@@ -14,9 +14,12 @@
     const offsets = Object.fromEntries(order.map(id => [id, 0]));
     let current = 'mcdu';
     let gesture = null;
+    let settleTimer = null;
 
     function show(id, focus = false) {
       if (current === id) return;
+      clearTimeout(settleTimer);
+      for (const panel of Object.values(panels)) panel.removeAttribute('data-screen-settled');
       offsets[current] = window.scrollY;
       if (panels[current].contains(document.activeElement)) document.activeElement.blur();
       current = id;
@@ -30,6 +33,13 @@
       }
       window.scrollTo(0, offsets[id]);
       if (focus) buttons[id].focus({ preventScroll: true });
+      // A hidden page or some WebKit compositing paths can suspend a CSS
+      // transition before it reaches its final transform. The screen state
+      // must settle even when the decorative transition never finishes.
+      settleTimer = setTimeout(() => {
+        if (current !== id) return;
+        for (const panel of Object.values(panels)) panel.setAttribute('data-screen-settled', '');
+      }, 350);
       onChange(id);
     }
 

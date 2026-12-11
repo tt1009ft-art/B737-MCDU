@@ -25,7 +25,7 @@
     const implemented=['FMCS','DFCS','A/T','ADIRS L','ADIRS R','FQIS'].includes(system)&&['GROUND','AUTO','INTERACTIVE','SURFACE'].includes(test);
     state.session={system,test,status:reason?'INHIBITED':implemented?'IN_PROGRESS':'NOT IMPLEMENTED',reason,started:now};return true;
   }
-  function tick(state,context,now,fault){const s=state.session;if(!s||s.status!=='IN_PROGRESS')return false;if(eligibility(s.system,context,s.test==='SURFACE'?'SURFACE':'AUTO')){s.status='ABORTED';return true;}if(now-s.started<1800)return false;s.status=(catalog[s.system]||[]).some(fault)?'FAIL':'PASS';s.completedAt=now;return true;}
+  function tick(state,context,now,fault){const s=state.session;if(!s||s.status!=='IN_PROGRESS')return false;if(eligibility(s.system,context,s.test==='SURFACE'?'SURFACE':'AUTO')){s.status='ABORTED';return true;}if(now-s.started<1800)return false;const adiru=s.system.startsWith('ADIRS')?context.adirs?.[s.system.at(-1)]:null;s.status=(catalog[s.system]||[]).some(fault)||adiru&&(adiru.faultActive||adiru.powerSource==='NONE'||!adiru.adrValid)?'FAIL':'PASS';s.completedAt=now;return true;}
   function abort(state){if(state.session?.status==='IN_PROGRESS')state.session.status='ABORTED';}
   function erase(state,system){state.history=state.history.filter(item=>!item.sourceSystem.includes(system));}
   const api={catalog,initial,update,eligibility,request,tick,abort,erase};if(typeof module==='object')module.exports=api;else root.McduMaintenanceBite=api;

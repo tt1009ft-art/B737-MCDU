@@ -1,0 +1,41 @@
+{
+  "airportIcao": "EGLL",
+  "records": [
+    {
+      "recordId": "EGLL-ARR-20261209-2050-L",
+      "airportIcao": "EGLL",
+      "serviceType": "ARRIVAL",
+      "informationCode": "L",
+      "issuedAtUtc": "2026-12-09T20:50:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/EGLL",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    },
+    {
+      "recordId": "EGLL-DEP-20261209-1750-O",
+      "airportIcao": "EGLL",
+      "serviceType": "DEPARTURE",
+      "informationCode": "O",
+      "issuedAtUtc": "2026-12-09T17:50:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/EGLL",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    }
+  ]
+}

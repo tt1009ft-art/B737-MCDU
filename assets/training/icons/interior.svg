@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title-interior">
+<title id="title-interior">Interior</title>
+  <path d="M8 55V23C8 12 17 6 32 6s24 6 24 17v32M8 55h48M12 17h40M27 18v37M37 18v37"/>
+  <rect x="12" y="22" width="10" height="16" rx="3"/>
+  <rect x="42" y="22" width="10" height="16" rx="3"/>
+  <path d="M11 39h12v6H11zM41 39h12v6H41zM14 45v7m6-7v7M44 45v7m6-7v7M29 12h6M6 29h2M56 29h2"/>
+</svg>

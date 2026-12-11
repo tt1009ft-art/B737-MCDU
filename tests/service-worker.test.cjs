@@ -42,7 +42,7 @@ test('a new cache precaches all script dependencies and retires only the same sc
     delete: async name => cached.delete(name)
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../sw.js'), 'utf8'), {
-    self, caches, URL, Request, fetch: () => { throw new Error('offline'); }
+    self, caches, URL, Request, Response, fetch: () => { throw new Error('offline'); }
   });
   const fire = async (type, options = {}) => {
     let pending;
@@ -52,7 +52,8 @@ test('a new cache precaches all script dependencies and retires only the same sc
   await fire('install');
   assert.equal(skip, false, 'open pages must retain their current worker');
   assert.ok(cached.has(oldName), 'the previous cache is retained during install');
-  assert.ok(cached.has(namespace + '4.11.0'));
+  const appVersion = JSON.parse(fs.readFileSync(require.resolve('../manifest.json'), 'utf8')).version;
+  assert.ok(cached.has(namespace + appVersion));
   await fire('activate');
   assert.ok(claim);
   assert.equal(cached.has(oldName), false);
@@ -60,6 +61,7 @@ test('a new cache precaches all script dependencies and retires only the same sc
   assert.equal(cached.has(anotherApp) && cached.has('unrelated'), true);
   assert.deepEqual([...legacy], ['https://example.test/other/index.html']);
   const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
+  assert.equal(html.match(/<meta name="training-app-version" content="([^"]+)"/)[1], appVersion);
   for (const match of html.matchAll(/<script src="([^"]+)"/g)) {
     assert.ok(assets.has(scope + match[1]), match[1] + ' must work offline');
   }
@@ -67,4 +69,15 @@ test('a new cache precaches all script dependencies and retires only the same sc
     assert.ok(assets.has(scope + match[1]), match[1] + ' must work offline');
   }
   assert.equal(await fire('fetch', { request: { url: scope, method: 'GET', mode: 'navigate' } }), 'index.html');
+  assert.ok(cached.has('mcdu-atis-bundled:' + scope + ':2026.12.11-r1-licenses1'));
+  assert.equal(await fire('fetch', {request:{url:scope+'data/atis/current/RJTT.json?dataset=2026.12.11-r1',method:'GET'}}),'data/atis/current/RJTT.json');
+  let status;
+  await fire('message', {data:{type:'MCDU_CACHE_STATUS'},ports:[{postMessage:value=>{status=value;}}]});
+  assert.equal(status.version, appVersion);
+  assert.equal(status.complete, true);
+  assets.delete(scope+'app.js');
+  await fire('message', {data:{type:'MCDU_CACHE_STATUS'},ports:[{postMessage:value=>{status=value;}}]});
+  assert.equal(status.complete, false, 'missing resource is not offline-ready');
+  const check=await fire('fetch',{request:{url:scope+'data/atis/manifest.json?check=1',method:'GET'}});
+  assert.equal(check.status,503);
 });

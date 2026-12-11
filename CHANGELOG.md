@@ -1,5 +1,57 @@
 # 変更履歴
 
+## Ver.5.1.1 — Stability hotfix（Review Candidate）
+
+- Launcher起動完了を明示的な初期化完了フラグと14行・左右LSKで確認。部分起動をReady扱いしない。
+- PWA Offline確認をLauncherに集約し、制御中のService Workerの版と全Cache資産を照合。更新待ちと未確認を区別。
+- 読込不能な保存Recordを通常起動やTimerで上書きしない。端末保存失敗を画面上に表示。既存保存キー・IndexedDBは維持。
+- Virtual Printerの表示中Reportと出力対象を統一し、TXT／PDF／REPRINTに同一の出力条件を適用。
+- Application Cache／Manifest／表示Versionを5.1.1に統一。新規回帰テストを追加。SG4 D17-11の既存Source routingは提供資料の照合記録を維持し、変更なし。
+- 適用後の修正: RESETにISDU初期状態を含め、Paper Installedと印刷紙面のIDを分離。印刷許可が明示された紙面のみPrint mediaに表示。
+- 適用後の回帰: 非Browser146件とChromium/WebKit61件、計207件最終PASS。全CDUページ・4 viewportのLSK位置を確認。
+- 詳細：[Ver.5.1.1 Release Notes](docs/RELEASE_5_1_1.md)。iPad実機受入は未完了。
+
+## 5.1.0 RC2 — No.11 初回起動と履歴（Review Candidate）
+
+- Launcherを既存97本の依存Scriptより前へ移し、表紙・目次の操作を先に準備。MCDU本体はDOMContentLoaded後に起動し、待機中の案内を追加。
+- 初回読込中のBack / Forwardで履歴と画面がずれる問題を修正。同じ起動Promiseを共有し、目次へ戻った後の完了で強制的に再遷移しない。依存読込中に離れた場合は明示的な再訪まで本体の読込を保留。
+- 依存取得失敗・本体取得失敗・初期化不成立の再試行を明示的なページ再読込に統一。`app.js`、MSU / ISDU、Hardware Runtime、ND Rendererは変更なし。
+- DOM Harness 7件とService Worker単体1件、計8件PASS、失敗0・Skip0。RC1時の非Browser122件PASSは過去の記録として維持し、今回全件再実行したとは扱わない。
+- Browser回帰は未実施のままで、RC2では再試行していない。実機Safari・表示・Touch・Offline Cold Launch・非表示中に初期化が完了した場合のND再表示は未確認。
+- No.11の参照資料名を再添付された表紙・目次PDFの名前へ更新。Application Cache / Manifestを `5.1.0-rc2` に統一。
+
+## 5.1.0 RC1 — No.11 Training Launcher（Review Candidate）
+
+- 表紙 → Training Menu → 既存MCDUへの入口と、Training Menuへ戻る操作を追加。MCDUは初回選択時に初期化し、再訪時はDOMとセッションを保持。
+- 7つの学習項目を表示。MCDU以外の6項目は専用Iconと今後実装の案内のみ。
+- 機体の概略図Dialog、新App Icon、Responsive Layout、表紙からのPWA資産Cacheを追加。既存Avionics Runtimeは変更なし。
+- 非Browser Node回帰は16ファイル・122件PASS。Browser回帰は実行環境の制約により未実施、実機Safari・表示・Touch・Offline Cold Launchは未確認。検証済みReleaseとして扱わない。
+- 詳細と参照資料は [仕様書 No.11](docs/SPECIFICATION_NO_11_TRAINING_LAUNCHER.md) を参照。
+
+
+## Ver.5.0.1 RC2 — ATIS factual-summary private adapter
+
+- Schema 2の事実要約を原文ATISと分離するPrivate Import機能。許諾証跡、保存期限、明示モード、サービス種別、未確認時刻／単位を保持。
+- ACARS Review・Printerと連動し、許諾未確認・期限切れ・推定COMBINED・原文未収録を区別。既存ユーザーデータを維持。
+- 提供ZIPの内容は44空港・81要約、原文0件、公開許諾未確認。データ本体をPublic Repositoryへ登録せず、既存r1 Datasetを維持。
+- PWA application cache 5.0.1-rc2。正式リリース条件は未達。
+
+## Ver.5.0.1 RC1 — No.10-1
+
+- ADIRS-002/003：MSU独立筐体、左右セレクター、実時間基準のAlignment、AC/DCとIR/ADR電源分離、状態コード・Annunciator、Ground Hornを改修。
+- ISDU-001：二つのDisplay、5モード、輝度、キーパッド、位置・Heading入力、状態コード、側選択を追加。
+- MAINT-002/SYS-001：共通IR/ADR出力、FMC/ND HDG・TRK、FDAU/ACMS、BITEとの連動、旧localStorage移行を修正。
+- ATIS-003：提供された49空港Registry、License Registry、公開/印刷/Archive制約、チェックサム、正式リリースGateを追加。許諾済み実ATIS 0/49のためRC。
+- ACARS低優先度の一時Advisoryが上位表示の終了前に消失する場合に、最小表示余裕を付与（訓練タイムアウト）。
+- PWA Cache 5.0.1-rc1。実機資料未照合部分・iPad実機は未確認。
+
+## Ver.5.0.0 RC1 — ATIS-002 World Recorded ATIS
+
+- No.10の統合Avionicsをdevelop-v5へ継承。常時稼働・外部ATIS取得機能を、手動更新のローカルDatasetへ置換。
+- 初期Dataset 2026.12.11-r1は49対象空港、10空港の提供メタデータ20件、許諾済み実ATIS原文0件。収録数をmanifestから実測集計。
+- JSON/CSV/normalized XML/Manual private import、SHA-256・schema/ライセンス検証、IndexedDBへの原子的な導入・前版復元、ACARS REVIEW / Printer、オフライン機能を追加。
+- Application SW cache 5.0.0-rc1、ATIS bundled cache/Dataset versionを分離。実ATIS原文の許可とiPad実機検証が未達のためRelease Candidate。
+
 ## Ver.4.0.3 — No.10 Integrated Avionics (development)
 
 - 4 Screen（DU / MCDU / ADIRS / Printer）、共通Simulation ClockとPrinter Spoolerを統合。
@@ -106,3 +158,19 @@
 - FMC 故障でメニューに戻った場合に編集中のルートと EXEC 状態が食い違う問題を修正。空の経由地点に DELETE を適用しても編集状態を生成しないよう修正。電源投入時の自己診断中に Air / Ground を変更しても起動が完了するよう修正。
 - PWA のオフライン対象に地図と航法データを追加し、起動 URL と既存の端末内データを引き継ぎ。キャッシュはアプリの公開パスごとに管理。
 - 航法演算、ルートの編集と実行、測位ソースの切り替え、CDS BITE、オフライン再起動の回帰テストを追加。
+
+## 5.1.0-rc3 — 2026-12-11
+- No.11 launcher verification and user-supplied MSU original asset integration.
+- Separate physical selector / ATT latch, momentary annunciator push, shared simulation-clock lamp phase and pull reset.
+- Preserve original MSU SHA-256, existing storage and CDU geometry.
+
+## 5.1.0-rc4 — 2026-12-11
+- No.10-2 ISDU: IRS DISPLAY, independent 6+7 slots, 44px touch controls, two-line keypad engravings, display and legend BRT.
+- Per-field ENT, both ADIRU command delivery with independent receipt, alignment-epoch protection and command history, TEST discrete, status code catalog.
+- Shared source/validity records and localStorage migration; offline cache version updated.
+
+## 5.1.0-rc5 — 2026-12-11
+- Regression follow-up: settle decorative screen transitions after 350ms if the browser suspends a transform; the shared application state is unchanged.
+- POS INIT 5R displays/accepts the actual ATT manual magnetic heading separately from coordinates; heading and position remain separate on CDU and ISDU.
+- UI-002 geometry checks retain the original enclosure-relative display/title/scratchpad insets; the No.11 launcher header is outside the enclosure.
+- Handoff regression: 138 model/config and 56 browser tests (194 distinct, RC3–RC5) ultimately passed. Recorded initial timeout/failures, fixes and retries; actual iPad/iPhone and original manual verification remain outstanding.

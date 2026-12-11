@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title-pneumatic-power">
+<title id="title-pneumatic-power">Pneumatic Power</title>
+  <path d="M6 26h18M6 38h18M40 26h18M40 38h18M26 24V7M38 24V7M26 40v17M38 40v17"/>
+  <circle cx="32" cy="32" r="11"/>
+  <path d="m25 39 14-14M14 32h6m-3-3 3 3-3 3M44 32h6m-3-3 3 3-3 3M32 16v-5m-3 3 3-3 3 3M32 47v6m-3-3 3 3 3-3"/>
+</svg>

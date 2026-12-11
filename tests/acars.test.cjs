@@ -210,3 +210,5 @@ test('a non-MOD review resumes only after 30 uninterrupted seconds without chang
   assert.equal(state.supplemental.status, 'REVIEW_PENDING');
   assert.deepEqual(state.supplemental.payload, { records: ['training fixture'] });
 });
+
+test('lower-priority ACARS transient advisory remains visible after higher priority expires',()=>{const state=link.initial();link.advisory(state,'UTC UPDATED',0);link.advisory(state,'SELECT LOG NO',500,'cdu');assert.equal(link.inactive(state,9999,'cdu'),'UTC UPDATED');assert.equal(link.inactive(state,11000,'cdu'),'SELECT LOG NO');assert.equal(link.inactive(state,12000,'cdu'),'');});

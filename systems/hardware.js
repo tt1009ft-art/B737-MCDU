@@ -23,6 +23,7 @@
     adiruAcL: 'ADIRU L AC loss (SIM)', adiruAcR: 'ADIRU R AC loss (SIM)',
     adiruDcL: 'ADIRU L DC loss (SIM)', adiruDcR: 'ADIRU R DC loss (SIM)',
     adiruLowDcL: 'ADIRU L low DC voltage (SIM)', adiruLowDcR: 'ADIRU R low DC voltage (SIM)',
+    swHotBatteryBus:'SW HOT BATTERY BUS unavailable (SIM)', equipmentCooling:'Equipment cooling failure (SIM)',
     irsMotionL: 'IRS L motion (SIM)', irsMotionR: 'IRS R motion (SIM)',
     fdau: 'FDAU fault (SIM)', eecL: 'EEC L fault (SIM)', eecR: 'EEC R fault (SIM)', apuEcu: 'APU ECU fault (SIM)', fqis: 'FQIS fault (SIM)', autothrottle: 'A/T fault (SIM)',
     deu2: 'DEU 2 fault (SIM)', duCaptIn: 'CAPT INBD DU fault (SIM)', duFoIn: 'FO INBD DU fault (SIM)', duFoOut: 'FO OUTBD DU fault (SIM)', duUpper: 'UPPER DU fault (SIM)', duLower: 'LOWER DU fault (SIM)', efisL: 'EFIS L fault (SIM)', efisR: 'EFIS R fault (SIM)',

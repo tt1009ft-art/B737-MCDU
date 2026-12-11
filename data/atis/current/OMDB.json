@@ -1,0 +1,41 @@
+{
+  "airportIcao": "OMDB",
+  "records": [
+    {
+      "recordId": "OMDB-ARR-20261209-1001-M",
+      "airportIcao": "OMDB",
+      "serviceType": "ARRIVAL",
+      "informationCode": "M",
+      "issuedAtUtc": "2026-12-09T10:01:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/OMDB",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    },
+    {
+      "recordId": "OMDB-DEP-20261209-0931-Q",
+      "airportIcao": "OMDB",
+      "serviceType": "DEPARTURE",
+      "informationCode": "Q",
+      "issuedAtUtc": "2026-12-09T09:31:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/OMDB",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    }
+  ]
+}

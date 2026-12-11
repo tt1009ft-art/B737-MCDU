@@ -1,0 +1,11 @@
+# ADIRU alignment and position validation
+
+D01-29–40 supplied specification: 5 sec DC check, 30 sec motion recheck with full restart, no-position Code 08, last-position difference greater than 1° Code 04, post-alignment latitude mismatch and repeated latitude Code 02. These are DOCUMENTED in supplied text, not validated against original SG.
+
+Time model: equator 300 sec, 0–60° interpolated 300+5×abs(latitude), 60–70.2° 600 sec, >70.2° and <78.25° 1020 sec, ≥78.25° unavailable. Lower-latitude interpolation and exact 70.2/78.25 threshold inclusion are provisional. One shared simulation clock, 1× or 120× acceleration (other existing rates also work); the physical simulated duration is unchanged. No 5-second FAST alignment in the new application. Legacy ready anchors migrate once; new/missing anchors require full timing. App suspension uses elapsed simulation time, no fabricated sampling frames.
+
+Position entry: CDU LAST POS, REF AIRPORT, typed coordinate, GPS copy and ISDU typed coordinates each carry origin. GPS reception alone does not satisfy entry. Entry passes syntax before geometric validation. Both aligning sides get the same entry, NAV side remains untouched. Last saved position is compared independently per unit; longitude wrap accounts for the date line. Repeating Code 04 coordinate acknowledges warning but does not guarantee correctness.
+
+Post-alignment computed latitude is training truth plus optional side-specific bias. Tolerance 1° is a **SIMULATED** configurable model constant, not a known OEM tolerance. It is independent of the documented 1° last-position comparison. Longitude is not solved by alignment. First mismatch: SET IRS POSITION, ALIGN flashing, remaining time 0; same latitude again: Code 02, steady ALIGN and FAULT. In the modeled recovery, select ALIGN and enter latitude within tolerance; NAV is subsequently selectable. Actual F01-39 recovery and exact threshold are UNVERIFIED.
+
+Motion >1 kt or injected motion is a training detector, not an actual inertial motion threshold. New alignment only after the 30-second recheck reports stationary. CLR only acknowledges the message. Code history remains until explicitly removed by applicable maintenance management; selector OFF is not history erase.

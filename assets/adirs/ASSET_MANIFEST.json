@@ -1,0 +1,32 @@
+{
+  "documentSet": "ADIRS-MSU-HOTFIX_AND_NO-10-2",
+  "revision": "1.1",
+  "dateJst": "2026-12-11",
+  "implementationStatus": "SPECIFICATION_ONLY_FOR_MSU_AND_ISDU",
+  "sourceAsset": {
+    "originalName": "ADIRU Mode Select Unit.svg",
+    "deliverableName": "ADIRS_MSU_reference.svg",
+    "sha256": "95628fb4bf2af98ca47c10c06a130c2d16ceb60c0c72a40eb807fa17fe6d65fa",
+    "viewBox": [
+      0,
+      0,
+      360,
+      248
+    ],
+    "originalBytesPreserved": true,
+    "previousOriginalName": "Unknown.svg",
+    "reattachmentByteIdentical": true
+  },
+  "primaryReference": {
+    "file": "B737 SG4.pdf",
+    "aircraft": "737-800",
+    "ata": "34-21",
+    "mainPhysicalPages": [
+      302,
+      303,
+      304,
+      305
+    ]
+  },
+  "unavailableReference": "AOM B737 [20230401].pdf"
+}

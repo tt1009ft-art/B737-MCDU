@@ -1,1 +1,33 @@
-{"name": "B737 MCDU Simulator Ver.4.0", "short_name": "B737 MCDU", "id": "./", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#111315", "theme_color": "#111315", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "name": "B737-800 Training Simulator",
+  "short_name": "737 Training",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081b2a",
+  "theme_color": "#081b2a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "version": "5.1.1",
+  "description": "Boeing 737-800のシステムを学ぶトレーニングシミュレーター。",
+  "lang": "ja"
+}

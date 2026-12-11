@@ -58,3 +58,6 @@ PLANのレビューはルート改訂に関連付けた別インデックスで�
 ## Ver.4.0.2 — Emergency System Logic Correction
 
 `systems/hardware.js` のComponent別電源表とInterface Routingを使用する。両CDUのFMCデータはNORMAL／BOTH ON LでFMC 1、BOTH ON RでFMC 2。ND・DFCS・A/Tの出力ソースは個別に評価（SIMULATED、配線図未照合）。`systems/radio.js` は独立したDME受信状態、測距、手動選局されたVOR/LOCの観測値を提供し、`navigation/radio-fix.js` により位置を演算する。ADIRUとGPS Integrity、測位モード、ANP、NAV STATUSは`systems/navigation-system.js`の共通Snapshotで評価する。既存保存キーを継承しキャッシュ4.10.0に更新。詳細は [Verification Matrix](EMERGENCY_SYSTEM_VERIFICATION.md)。
+
+## No.10-1
+ADIRS and ISDU share Simulation Clock with FMC, CDS and FDAU. ADIRU power/processor/availability and selected/actual modes are independent. Modeled sensor outputs carry validity and source; ND directions and IR/ADR data are gated separately. See [power](ADIRU_POWER_LOGIC.md), [alignment](ADIRU_ALIGNMENT_LOGIC.md), [ISDU](ISDU_LOGIC.md). Public ATIS build/installation uses manifest-hashed collection and license registries and retains private data under source policy.

@@ -98,8 +98,8 @@
         const service = f.service || (unit.oooi.OFF && !unit.oooi.IN || airborne ? pages.service[2] : pages.service[0]);
         const station = f.atisAirport || (service === pages.service[2] ? flight.to : flight.from);
         const mode = service === pages.service[2] ? f.atisMode || pages.atisModes[0] : pages.atisModes[0];
-        if (!station || mode !== pages.atisModes[0] && !unit.config.atisStations.includes(station)) return 'REQUIRED DATA MISSING';
-        return { station, service, mode };
+        if (!station || !ctx.recordedAtis && mode !== pages.atisModes[0] && !unit.config.atisStations.includes(station)) return 'REQUIRED DATA MISSING';
+        return { station, service, mode, ...(ctx.summaryRequest||{}) };
       }
       case 'NOTAM': return f.notamSta || f.fir ? { station: f.notamSta, fir: f.fir } : 'ENTER STA/FIR';
       case 'FREE TEXT':
@@ -150,7 +150,7 @@
   function action(ctx, command, arg) {
     const { linkState: unit, session: ui, now, utc, powered, go, back } = ctx;
     if (command === 'open') {
-      if (arg === 'ATS ATIS REVIEW') ui.messageId = unit.rx.findLast(item => item.atis)?.id ?? null;
+      if (arg === 'ATS ATIS REVIEW') ui.messageId = link.latestAtis(unit,!!ctx.summaryRequest)?.id??null;
       go(arg);
     } else if (command === 'menu') go('MENU');
     else if (command === 'back') back();

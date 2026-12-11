@@ -57,15 +57,20 @@
         const [latitude] = nav.coordinateParts(stored.sim);
         const [gpsLat, gpsLon] = nav.coordinateParts(snapshot.gps);
         const gate = preflight.gate(gates, reference, stored.pos.gate);
+        const attitude = Object.values(snapshot.adirs || {}).filter(unit => unit.attLatched || ['ATT_DELAY','ATT_ALIGN','ATT'].includes(unit.actualIrMode));
+        const heading = attitude.find(unit => unit.headingValid && Number.isFinite(unit.manualHeadingDeg))?.manualHeadingDeg;
+        const irsField = attitude.length
+          ? {...F('SET IRS HDG', 'pos', 'irs', '□□□', 'irsHeading'), v:Number.isFinite(heading)?String(heading).padStart(3,'0'):null, deletable:false}
+          : F('SET IRS POS', 'pos', 'irs', '□□□□□□□□', 'irs');
         return { rows: P(
-          [T('SET POSITION', latitude), T('LAST POS', coordinate(stored.pos.last))],
+          [T('SET POSITION', latitude), stored.pos.last?{...A(coordinate(stored.pos.last),'last-position'),label:'LAST POS'}:T('LAST POS','')],
           [F('REF AIRPORT', 'pos', 'ref', '□□□□', 'airport'),
             reference ? { ...A(coordinate(reference), 'ref'), label: 'AIRPORT POSITION' } : T('AIRPORT POSITION', '')],
           [F('GATE', 'pos', 'gate', '-----', 'gate'),
             gate ? { ...A(coordinate(gate), 'gate'), label: 'GATE POSITION' } : T('GATE POSITION', '')],
           [snapshot.gps ? { ...A(gpsLat, 'gps'), label: 'GPS POS' } : T('GPS POS', gpsLat), T('', gpsLon)],
           [{ ...F('TIME / ' + fmcClock.source, 'position', 'time', '', 'time'), v: utcTime(fmcClock.utc),
-            copy: false, deletable: false }, F(snapshot.adirs && Object.values(snapshot.adirs).some(unit => unit.selectedMode === 'ATT') ? 'SET IRS HDG' : 'SET IRS POS', 'pos', 'irs', '□□□□□□□□', 'irs')],
+            copy: false, deletable: false }, irsField],
           [goto('<INDEX', 'INIT/REF INDEX'), goto('ROUTE>', 'RTE 1')]) };
       }
 

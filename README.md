@@ -1,4 +1,34 @@
-# B737 MCDU Simulator Ver.4.0
+# B737 Integrated Avionics Simulator
+
+## Ver.5.1.1 — Stability Hotfix（Review Candidate / develop-v5）
+
+Launcher初期化判定、PWA Cacheの版と資産存在確認、保存データの保護、Virtual Printer出力の整合を修正しました。航空機のSystem／Performanceの演算・配置は変更していません。
+
+[修正内容と検証結果](docs/RELEASE_5_1_1.md) を参照してください。既存の5.1.0 RC5の保存データとATIS Datasetを維持。現行のキャッシュ版は5.1.1です。適用後の回帰207件（Node 146件、Chromium/WebKit 61件）を最終PASSとし、iPad/iPhone実機の受入は未完了です。
+
+## Ver.5.1.0 RC5 — Training Launcher / MSU / ISDU（develop-v5）
+
+- No.11: 既存Launcherの起動・履歴・Icon・オフライン動作を再検証。
+- MSU: 原本SVGのSHA-256照合、左右独立Detent・Pull・ATT latch・GPS警報。
+- ISDU No.10-2: 左6/右7文字、FieldごとのENT、両ADIRUへのCommandと独立受理、TEST、BRT、Code・給電・Validity。
+
+[RC5リリース記録](docs/RELEASE_5_1_0.md) · [MSU緊急修正](docs/EMERGENCY_SPEC_ADIRS_MSU.md) · [No.10-2](docs/SPECIFICATION_NO_10_2_ISDU.md) · [回帰試験](docs/MASTER_REGRESSION_TEST.md)
+
+新しい表紙からTraining Menuへ進み、MCDUトレーニングを選択できる入口を追加しました。MCDU以外の6項目（Hydraulic Power / Electric Power / Pneumatic Power / Exterior / Interior / Flight Control）は専用Iconと「今後実装」の案内を表示します。表紙、機体の平面概略図、iPad / iPhone向けApp Iconも新しくしました。
+
+表紙と目次の操作は既存の依存Scriptより先に準備します。MCDUを早く選択した場合は準備中を表示し、依存Scriptの読込完了後に本体を一度だけ起動します。読込中のBack / Forwardでも履歴と画面を一致させ、目次へ戻った後に勝手にSimulatorへ移動しません。読込失敗時は「再読み込みして再試行」を選択できます。
+
+上部の `Training Menu` から目次へ戻っても、同じSimulatorの状態を維持します。既存Timerは継続するため、目次へ戻る操作はPauseではありません。Offline資産の準備は表紙表示時から開始します。
+
+[仕様書 No.11 — Training Launcher](docs/SPECIFICATION_NO_11_TRAINING_LAUNCHER.md) を参照してください。初期RC2の記録と今回の追加試験を区別しています。RC5は訓練用Review Candidateであり、SG4原本照合やiPad/iPhone実機、実ホーム画面Icon更新は未完了です。
+
+## Ver.5.0.1 RC2（develop-v5）
+
+統合AvionicsのRelease Candidate。開発版No.10はdevelop-v4に保存。4画面（DU / MCDU / ADIRS ISDU + MSU / Virtual Printer）を共通状態で使用する。ATIS-003は記録DatasetをオフラインでACARSへ提供する。初期Dataset 2026.12.11-r1の対象は49空港、供給されたメタデータ10空港・20件、許可済み原文0件。ACARS Training Configuration → ATIS Database (Recorded) で状態を確認できる。
+
+RC2追加：明示選択した記録事実要約の許諾確認付きPrivate Import（Schema 2）とACARS Review、期限管理を追加。提供ZIPの事実項目は44空港・81件、実ATIS全文0件・許諾未確認のため未収録。公開版Datasetは変更なし。 [操作と収録監査](docs/ATIS_SUMMARY_IMPORT.md)
+
+[No.10-1 実装とリリース状況](docs/RELEASE_5_0_1.md) · [ADIRS 操作](docs/ISDU_LOGIC.md) · [ATIS更新ガイド](docs/ATIS_UPDATE_GUIDE.md) · [データライセンス](docs/ATIS_LICENSE.md) · [Master Verification Matrix](docs/MASTER_VERIFICATION_MATRIX.md)
 
 B737 NG の MCDU 操作を学ぶための訓練用シミュレーターです。実機運航、飛行計画、整備の判断には使用できません。
 

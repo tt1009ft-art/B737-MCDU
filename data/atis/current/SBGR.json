@@ -1,0 +1,41 @@
+{
+  "airportIcao": "SBGR",
+  "records": [
+    {
+      "recordId": "SBGR-ARR-20261209-0813-J",
+      "airportIcao": "SBGR",
+      "serviceType": "ARRIVAL",
+      "informationCode": "J",
+      "issuedAtUtc": "2026-12-09T08:13:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/SBGR",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    },
+    {
+      "recordId": "SBGR-DEP-20261209-0813-J",
+      "airportIcao": "SBGR",
+      "serviceType": "DEPARTURE",
+      "informationCode": "J",
+      "issuedAtUtc": "2026-12-09T08:13:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/SBGR",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    }
+  ]
+}
