@@ -1,5 +1,14 @@
 # 変更履歴
 
+## Ver.5.0.1 RC1 — No.10-1
+
+- ADIRS-002/003：MSU独立筐体、左右セレクター、実時間基準のAlignment、AC/DCとIR/ADR電源分離、状態コード・Annunciator、Ground Hornを改修。
+- ISDU-001：二つのDisplay、5モード、輝度、キーパッド、位置・Heading入力、状態コード、側選択を追加。
+- MAINT-002/SYS-001：共通IR/ADR出力、FMC/ND HDG・TRK、FDAU/ACMS、BITEとの連動、旧localStorage移行を修正。
+- ATIS-003：提供された49空港Registry、License Registry、公開/印刷/Archive制約、チェックサム、正式リリースGateを追加。許諾済み実ATIS 0/49のためRC。
+- ACARS低優先度の一時Advisoryが上位表示の終了前に消失する場合に、最小表示余裕を付与（訓練タイムアウト）。
+- PWA Cache 5.0.1-rc1。実機資料未照合部分・iPad実機は未確認。
+
 ## Ver.5.0.0 RC1 — ATIS-002 World Recorded ATIS
 
 - No.10の統合Avionicsをdevelop-v5へ継承。常時稼働・外部ATIS取得機能を、手動更新のローカルDatasetへ置換。

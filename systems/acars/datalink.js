@@ -62,7 +62,13 @@
 
   function advisory(state, code, now, cdu = null) {
     state.inactive = state.inactive.filter(item => item.code !== code || item.cdu !== cdu);
-    state.inactive.push({ code, expires: now + 10000, cdu, sequence: next(state) });
+    // A lower priority advisory must have at least two display ticks after earlier
+    // higher priority transient items expire. Otherwise a valid entry error may
+    // expire entirely before the crew sees it. This is a training timeout.
+    const rank = value => inactiveOrder.includes(value) ? inactiveOrder.indexOf(value) : inactiveOrder.length;
+    const higher = state.inactive.filter(item=>item.expires>now&&(!cdu||!item.cdu||item.cdu===cdu)&&rank(item.code)<rank(code));
+    const expires = Math.max(now+10000,...higher.map(item=>item.expires+2000));
+    state.inactive.push({ code, expires, cdu, sequence: next(state) });
   }
 
   const inactive = (state, now, cdu, powered = true) => {
@@ -98,6 +104,7 @@
   function print(state, message, at) {
     if (!message) return;
     const record = message.payload?.atisRecord;
+    if(record?.dataType==='RECORDED_REAL_ATIS'&&record.printExportAllowed!==true)return null;
     const recordedLines = record ? [record.dataType==='SYNTHETIC_TRAINING_ATIS'?'SYNTHETIC ATIS — TRAINING ONLY':'RECORDED ATIS — TRAINING ONLY','NOT FOR FLIGHT OPERATIONS',record.airportIcao+' '+record.serviceType+' INFO '+record.informationCode,'ISSUED '+record.issuedAtUtc,'PRINTED '+new Date(at).toISOString(),'DATASET '+record.datasetVersion,'SOURCE '+record.sourceName+' '+record.sourceUrl,'--- ORIGINAL TEXT ---',...record.rawText.split('\n')] : null;
     return printer.enqueue(state.printer, { source: 'ACARS', reportId: message.id, title: message.title,
       lines: recordedLines ?? message.lines ?? ['TRAINING DATA', ...JSON.stringify(message.payload).match(/.{1,24}/g) ?? []],

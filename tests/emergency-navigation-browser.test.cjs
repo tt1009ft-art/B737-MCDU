@@ -102,7 +102,11 @@ test('HOTFIX-003/004 GPS integrity, DME fault propagation and live ND RNP alert'
   await page.locator('#show-nd').click();
   const warning = page.locator('#nd-svg [data-alert="UNABLE REQD NAV PERF - RNP"]');
   await warning.waitFor();
-  assert.equal(await page.locator('#nd-svg [data-layer="map"]').count(), 1);
+  // With both IR processors failed the RNP message does not invalidate FMC map data,
+  // but the independent TRK flag suppresses the track-oriented map rendering.
+  assert.equal(await page.locator('#nd-svg').getAttribute('data-map-status'),'VALID');
+  assert.equal(await page.locator('#nd-svg [data-alert="TRK"]').count(),1);
+  assert.equal(await page.locator('#nd-svg [data-layer="map"]').count(),0);
   await page.locator('#show-mcdu').click();
   await fault(page, 'gpsDegradedR', false);
   await page.locator('#show-nd').click();

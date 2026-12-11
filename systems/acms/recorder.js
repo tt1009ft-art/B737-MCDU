@@ -4,7 +4,7 @@
   const reportTypes = ['MAINTENANCE REPORT','ENGINE START REPORT','ENGINE TREND MONITORING REPORT','ENGINE TAKEOFF RMR','ENGINE STABLE FRAME REPORT','ENGINE OIL MONITORING REPORT','AIRCRAFT STABLE FRAME REPORT','ENGINE REVERSE RMR','APU PERFORMANCE REPORT','APU AUTO SHUTDOWN REPORT','TURBULENCE INSPECTION REPORT','OVERWEIGHT LANDING REPORT','ENGINE EXCEEDANCE REPORT','ENGINE EXCEEDANCE RMR','OTHER EXCEEDANCE RMR','MAX SPEED REPORT','ENGINE DATA REPORT','FLYING REPORT','PERFORMANCE CHECK REPORT','DITS DATA REPORT','MNEMONIC REPORT','QAR DATA REPORT','REPROGRAMMABLE REPORT'];
   const sets = [ ['ISFC','TRA','N1TARGET','N1','N2','FF','EGT','SW'], ['ISFC','N1','N2','VFAN','VHPC','VHPT','VLPT','LPTIMB','N1IMB'], ['ISFC','N1','N2','OILT','OILQ','OILP','HPTC','LPTC'], ['ISFC','N1','N2','T12','T25','T3','P0','PS3'], ['ISFC','N1','N2','FMV','VSV','VBV','TBV'], ['ISFC','N1','N2','REVP-L','REVP-R','REVD','GSPD'] ];
   const parameterSets = { ACMS_6: sets, SG_5: sets.slice(0,5), TAKEOFF: sets.slice(0,5), REVERSE: [...sets.slice(0,3),sets[5]] };
-  const units = { N1:'%', N1TARGET:'%', N2:'%', FF:'KG/H', EGT:'C', OILT:'C', OILQ:'%', OILP:'PSI', T12:'C', T25:'C', T3:'C', P0:'PSI', PS3:'PSI', TRA:'DEG', GSPD:'KT', CAS:'KT', MACH:'MACH', ALT:'FT', VSPD:'FT/MIN', FUEL:'KG', GW:'KG', ISFC:'SEC', FLAP:'DEG', G:'G', RA:'FT', LAT:'DEG', LON:'DEG', HDG:'DEG', SAT:'C', TAS:'KT' };
+  const units = { N1:'%', N1TARGET:'%', N2:'%', FF:'KG/H', EGT:'C', OILT:'C', OILQ:'%', OILP:'PSI', T12:'C', T25:'C', T3:'C', P0:'PSI', PS3:'PSI', TRA:'DEG', GSPD:'KT', CAS:'KT', MACH:'MACH', ALT:'FT', VSPD:'FT/MIN',TRACK:'DEG',ROLL:'DEG',PITCH:'DEG',VERTACC:'G',POSDIFF:'DEG', FUEL:'KG', GW:'KG', ISFC:'SEC', FLAP:'DEG', G:'G', RA:'FT', LAT:'DEG', LON:'DEG', HDG:'DEG', SAT:'C', TAS:'KT' };
   const engineMnemonics = [...new Set(sets.flat())].filter(id => !['ISFC','GSPD'].includes(id));
   const clone = value => JSON.parse(JSON.stringify(value));
   function initial() {
@@ -43,8 +43,8 @@
     add('ISFC','ISFC','FDAU',null,state.powerAt == null ? null : Math.max(0,Math.floor((now-state.powerAt)/1000)));
     for (const side of ['L','R']) {
       const unit = system.snapshot.adirs?.[side];
-      for (const [key,value] of Object.entries({ LAT:unit?.position?.lat,LON:unit?.position?.lon,HDG:pos.heading,GSPD:pos.speed,VSPD:pos.verticalSpeed })) add(key+'-'+side,key,'ADIRU',side,value,unit?.irValid ?? false);
-      for (const [key,value] of Object.entries({ ALT:pos.alt,CAS:air.casKt,MACH:air.mach,TAS:air.tasKt,SAT:air.satC })) add(key+'-'+side,key,'ADR',side,value,unit?.adrValid ?? true);
+      for (const [key,value] of Object.entries({ LAT:unit?.position?.lat,LON:unit?.position?.lon,HDG:unit?.irOutputs?.trueHeading??unit?.irOutputs?.magneticHeading,GSPD:unit?.irOutputs?.groundSpeed,VSPD:unit?.irOutputs?.verticalSpeed,TRACK:unit?.irOutputs?.trackAngle,ROLL:unit?.irOutputs?.roll,PITCH:unit?.irOutputs?.pitch,VERTACC:unit?.irOutputs?.linearAcceleration,IRMODE:unit?.actualIrMode,POSDIFF:unit?.position?Math.abs(unit.position.lat-pos.lat):null })) add(key+'-'+side,key,'ADIRU',side,value,key==='IRMODE'?!!unit?.irAvailable:key==='HDG'?!!unit?.headingValid:['ROLL','PITCH','VERTACC'].includes(key)?!!unit?.attitudeValid:!!unit?.irValid);
+      for (const [key,value] of Object.entries({ ALT:unit?.adrOutputs?.altitude,CAS:unit?.adrOutputs?.cas,MACH:unit?.adrOutputs?.mach,TAS:unit?.adrOutputs?.tas,SAT:unit?.adrOutputs?.sat })) add(key+'-'+side,key,'ADR',side,value,unit?.adrValid ?? true);
       for (const key of engineMnemonics) {
         const id=key+'-'+side;
         const value = key==='N1' ? db.aircraftInputs['actualEngine'+(side==='L'?1:2)+'N1'] : key==='N1TARGET' ? system.performance.n1Target : state.inputs[id];
@@ -141,7 +141,7 @@
     const cas=registry.CAS.value,mach=registry.MACH.value,flap=registry.FLAP.value;
     if(Number.isFinite(cas)){const k=pos.alt<10000?'low':'high';if(!max[k]||cas>max[k].cas)max[k]={cas,mach,alt:pos.alt,isfc:registry.ISFC.value};if(flap!=null&&(!max.byFlap[flap]||cas>max.byFlap[flap].cas))max.byFlap[flap]={cas,mach,alt:pos.alt};}
     const stable=state.mode==='ER'&&Math.abs(pos.verticalSpeed)<100;state.stable={aircraft:stable,engine:engines&&stable,seconds:stable&&last===second-1?state.stable.seconds+1:0};
-    const faults=Object.keys(db.faults).filter(key=>db.faults[key]);for(const id of faults)if(!state.activeFaults.includes(id))state.faultHistory.unshift({id,utc:now,legId:state.legId});state.activeFaults=faults;state.faultHistory=state.faultHistory.slice(0,120);
+    const faults=Object.keys(db.faults).filter(key=>db.faults[key]).concat(['L','R'].flatMap(side=>(system.snapshot.adirs?.[side]?.maintenanceCodes||[]).map(code=>'ADIRS-'+side+'-'+code)));for(const id of faults)if(!state.activeFaults.includes(id))state.faultHistory.unshift({id,utc:now,legId:state.legId});state.activeFaults=faults;state.faultHistory=state.faultHistory.slice(0,120);
   }
   function manual(state,context){
     const mode=state.options.remotePrint;const type=mode==='ENG'||mode==='DEF'&&context.system.onGround?'ENGINE DATA REPORT':mode==='PER'?'PERFORMANCE CHECK REPORT':'FLYING REPORT';

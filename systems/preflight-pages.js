@@ -58,7 +58,7 @@
         const [gpsLat, gpsLon] = nav.coordinateParts(snapshot.gps);
         const gate = preflight.gate(gates, reference, stored.pos.gate);
         return { rows: P(
-          [T('SET POSITION', latitude), T('LAST POS', coordinate(stored.pos.last))],
+          [T('SET POSITION', latitude), stored.pos.last?{...A(coordinate(stored.pos.last),'last-position'),label:'LAST POS'}:T('LAST POS','')],
           [F('REF AIRPORT', 'pos', 'ref', '□□□□', 'airport'),
             reference ? { ...A(coordinate(reference), 'ref'), label: 'AIRPORT POSITION' } : T('AIRPORT POSITION', '')],
           [F('GATE', 'pos', 'gate', '-----', 'gate'),

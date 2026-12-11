@@ -32,3 +32,16 @@
 ## Ver.4.0.2 HOTFIX-002～007
 
 全124件（既存115件と新規9件）が最終的にPASS。実機iPad／SG原本はNOT TESTED。テスト内訳、再試験、近似モデルと残りの照合は [Emergency System Verification](EMERGENCY_SYSTEM_VERIFICATION.md) に記載。
+
+
+## Ver.5.0.1 RC1 — No.10-1 (2026-12-11 JST)
+
+| Suite | Final consolidated result |
+|---|---:|
+| Node logic / schema / cache / data | 117 / 117 |
+| Avionics (ADIRS / ISDU / ND / emergency / reference) | 16 / 16 |
+| Other browser regressions incl. ATIS / ACARS / PWA | 23 / 23 |
+| HOTFIX-001 / UI-002 geometry and touch | 7 / 7 |
+| Total distinct cases | **163 / 163** |
+
+Results aggregate completed browser runs and targeted retries, not one uninterrupted run. During parallel execution two cases required retries (ACARS advisory timeout and Chromium coherent-old offline navigation) and WebKit geometry timed out. Advisory timing was corrected and tested, PWA new bundle/offline retry verified, and separate WebKit geometry retry passed (146.2s). Both engines swept 137 registered pages and 200 views at each of 768×1024, 1024×768, 375×900 and 320×900. No physical iPad/iPhone, SG originals, or licensed real ATIS text receipt was tested. Formal release remains blocked.

@@ -78,7 +78,12 @@
     const convert = course => Number.isFinite(course) ? nav.normalizeHeading(course - (variation ?? 0)) : null;
     const { heading, track, speed } = system.snapshot.position;
     const ir = system.snapshot.adirs?.[config.side === 'FO' ? 'R' : 'L'];
-    const directionValid = !ir?.explicit || (['APP','VOR'].includes(config.mode) ? ir.headingValid : ir.trackValid);
+    const radioMode=['APP','VOR'].includes(config.mode);
+    const directionValid=!ir||(radioMode?ir.headingValid:ir.trackValid);
+    const attMag=ir?.selectedMode==='ATT'&&ir.headingValid?ir.manualHeadingDeg:null;
+    const trueDirection=radioMode?(attMag!==null?(variation===null?null:nav.normalizeHeading(attMag+variation)):heading):track;
+    const displayedDirection=radioMode&&attMag!==null?attMag:convert(trueDirection);
+    const useMag=variation!==null||radioMode&&attMag!==null;
     if (!directionValid) alerts.push(['APP','VOR'].includes(config.mode) ? 'HDG' : 'TRK');
     const index = selection(route.review, route.reviewRoute, route.reviewKey, route.reviewActiveIndex);
     const reviewFix = planMode && index !== null ? route.reviewRoute.waypoints[index] : null;
@@ -91,13 +96,13 @@
       verticalDeviationStatus: vertical.status, verticalDeviationFt: vertical.ft,
       verticalDeviationValid: vertical.draw, alerts, weatherAllowed: efis.weatherAllowed(config),
       lateralAnpNm: lateralAnp, lateralRnpNm: performance.lateralRnpNm,
-      northReference: variation === null ? 'TRUE' : 'MAG', variationDeg: variation,
-      directionValid, orientationTrue: planMode || !directionValid ? 0 : track, orientationDisplay: planMode ? 0 : directionValid ? convert(track) : null,
+      northReference: useMag?'MAG':'TRUE', variationDeg: variation,
+      directionValid, orientationTrue: planMode?0:directionValid?trueDirection:null, orientationDisplay:planMode?0:directionValid?displayedDirection:null,
       position, center: planMode ? reviewFix?.point ?? route.review.anchor : position, reviewLegIndex: index,
       centeredWaypointId: reviewFix ? legId(route.reviewKey.split('|').slice(0, 2).join('/'), index) : null, centeredWaypoint: reviewFix?.name ?? null,
-      headingTrue: heading, headingMagnetic: variation === null ? null : convert(heading), headingDisplay: convert(heading),
-      trackTrue: track, trackMagnetic: variation === null ? null : convert(track),
-      groundSpeedKt: speed, tasKt: system.monitoring.air.tasKt, wind: system.monitoring.air.wind,
+      headingTrue: ir && !ir.headingValid ? null : ir?.irOutputs?.trueHeading ?? (ir?.selectedMode==='ATT'?null:heading), headingMagnetic: ir?.irOutputs?.magneticHeading ?? (ir && !ir.headingValid || variation===null?null:convert(heading)), headingDisplay: ir && !ir.headingValid?null:ir?.irOutputs?.magneticHeading??convert(heading),
+      trackTrue: ir && !ir.trackValid?null:track, trackMagnetic: ir && !ir.trackValid || variation===null?null:convert(track),
+      groundSpeedKt: ir&&!ir.trackValid?null:speed, tasKt:ir&&!ir.adrValid?null:system.monitoring.air.tasKt, wind:ir&&(!ir.irValid||!ir.adrValid)?null:system.monitoring.air.wind,
       activePrediction: system.monitoring.summary.to, selectedHeadingTrue: route.selectedHeadingTrue,
       turnRateDegPerSec: route.turnRateDegPerSec, utc: system.now, ...route.layers,
       positionValid: !!position, activeIndex: route.activeIndex, routeRevision: route.revision,

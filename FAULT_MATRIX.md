@@ -32,3 +32,6 @@
 | いずれかのバス | Source Select、Radio、FCC、CDS、BITE | SIMULATEDの共有供給 |
 
 LRUごとの詳細な実機給電・電圧変換・切替順序はUNVERIFIED。
+
+## 5.0.1 No.10-1
+Updated [ADIRS fault matrix](docs/ADIRS_FAULT_MATRIX.md): dual DC backup, right cutoff, Code 02/03/04/08/09, GPS dual fault, IR/ADR separate. Cooling and battery-bus faults are synthetic, independently configurable.

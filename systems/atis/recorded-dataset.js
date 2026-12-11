@@ -60,7 +60,8 @@
     const contentHash=rawText===null?null:await hash(rawText);
     if(input.contentHash!=null&&input.contentHash!==contentHash)throw Error('Content hash mismatch');
     if(input.recordId!=null&&(!nonblank(input.recordId)||input.recordId.length>160))throw Error('Invalid record ID');
-    const record={recordId:input.recordId||`${airportIcao}-${service}-${(issuedAtUtc||'UNKNOWN').replace(/[:.]/g,'')}-${informationCode||'X'}-${contentHash?.slice(0,12)||'META'}`,airportIcao,serviceType:service,informationCode,issuedAtUtc,retrievedAtUtc,rawText,sourceName:input.sourceName,sourceUrl:url,redistributionPermitted,offlineStoragePermitted,licenseName:input.licenseName??null,licenseEvidence:input.licenseEvidence??null,datasetVersion,dataType:input.dataType,contentHash};
+    const printExportPermitted=flag(input.printExportAllowed),archiveAllowed=flag(input.archiveAllowed);
+    const record={recordId:input.recordId||`${airportIcao}-${service}-${(issuedAtUtc||'UNKNOWN').replace(/[:.]/g,'')}-${informationCode||'X'}-${contentHash?.slice(0,12)||'META'}`,airportIcao,serviceType:service,informationCode,issuedAtUtc,retrievedAtUtc,rawText,sourceName:input.sourceName,sourceUrl:url,redistributionPermitted,offlineStoragePermitted,licenseName:input.licenseName??null,licenseEvidence:input.licenseEvidence??null,datasetVersion,dataType:input.dataType,contentHash,...(rawText!==null?{printExportAllowed:printExportPermitted,archiveAllowed}: {})};
     return record;
   }
   function merge(existing,incoming) {

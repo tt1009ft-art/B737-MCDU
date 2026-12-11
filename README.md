@@ -1,10 +1,10 @@
-# B737 MCDU Simulator Ver.4.0
+# B737 Integrated Avionics Simulator
 
-## Ver.5.0.0 RC1（develop-v5）
+## Ver.5.0.1 RC1（develop-v5）
 
-統合AvionicsのRelease Candidate。開発版No.10はdevelop-v4に保存。4画面（DU / MCDU / ADIRS MSU / Virtual Printer）を共通状態で使用する。ATIS-002は記録DatasetをオフラインでACARSへ提供する。初期Dataset 2026.12.11-r1の対象は49空港、供給されたメタデータ10空港・20件、許可済み原文0件。ACARS Training Configuration → ATIS Database (Recorded) で状態を確認できる。
+統合AvionicsのRelease Candidate。開発版No.10はdevelop-v4に保存。4画面（DU / MCDU / ADIRS ISDU + MSU / Virtual Printer）を共通状態で使用する。ATIS-003は記録DatasetをオフラインでACARSへ提供する。初期Dataset 2026.12.11-r1の対象は49空港、供給されたメタデータ10空港・20件、許可済み原文0件。ACARS Training Configuration → ATIS Database (Recorded) で状態を確認できる。
 
-[ATIS更新ガイド](docs/ATIS_UPDATE_GUIDE.md) · [データライセンス](docs/ATIS_LICENSE.md) · [Master Verification Matrix](docs/MASTER_VERIFICATION_MATRIX.md)
+[No.10-1 実装とリリース状況](docs/RELEASE_5_0_1.md) · [ADIRS 操作](docs/ISDU_LOGIC.md) · [ATIS更新ガイド](docs/ATIS_UPDATE_GUIDE.md) · [データライセンス](docs/ATIS_LICENSE.md) · [Master Verification Matrix](docs/MASTER_VERIFICATION_MATRIX.md)
 
 B737 NG の MCDU 操作を学ぶための訓練用シミュレーターです。実機運航、飛行計画、整備の判断には使用できません。
 

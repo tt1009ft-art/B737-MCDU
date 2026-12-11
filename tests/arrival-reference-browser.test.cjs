@@ -336,7 +336,9 @@ test('No.6 WebKit iPad-sized PWA caches both FIX pages and restores reference da
     await text(page, 'KJFK');
     await page.locator('#show-nd').click();
     await page.waitForFunction(() => document.querySelector('#nd-svg').dataset.receivedRange === '40');
-    assert.equal(await page.locator('#nd-svg [data-layer="compass"]').count(), 1);
+    // Cold IR is unaligned; the cached ND is still functional and reports TRK NCD.
+    assert.equal(await page.locator('#nd-svg [data-layer="compass"]').count(), 0);
+    assert.equal(await page.locator('#nd-svg [data-alert="TRK"]').count(), 1);
     assert.equal(await page.locator('.nd-bezel').evaluate(element => getComputedStyle(element).aspectRatio), '1 / 1');
     assert.ok(await page.evaluate(() => Object.keys(window.MCDU_RADIO_DETAILS.ils).length > 1000));
     await page.locator('#nav-outer').press('ArrowRight');

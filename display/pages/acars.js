@@ -224,7 +224,7 @@
         return show([[T(isAtis ? record?.payload?.atisRecord ? 'ISSUED UTC' : 'RECEIVED' : 'MESSAGE TITLE', isAtis ? time(record?.payload?.atisRecord ? Date.parse(record.payload.atisRecord.issuedAtUtc) : record?.receivedAtUtc) : record?.title ?? ''),
           T(isAtis ? 'STATUS' : 'FROM / DTG', isAtis && record ? (record.pagesSeen.length >= pages.length ? 'VIEWED' : 'OPEN') :
             record ? (record.from || time(record.transmittedAtUtc) || 'LOCAL') : '')],
-        ...Array.from({ length: 4 }, (_, i) => [T(i === 0 ? 'MSG' : '', pages[n]?.[i]), i === 3 && record ?
+        ...Array.from({ length: 4 }, (_, i) => [T(i === 0 ? 'MSG' : '', pages[n]?.[i]), i === 3 && record && (record.payload?.atisRecord?.dataType!=='RECORDED_REAL_ATIS'||record.payload.atisRecord.printExportAllowed===true) ?
           prompt('PRINT>', 'print', record.id) : null]), isAtis ? [rr[0], go('ATS ATIS RQ', true, 'REQ')] : rr], pages.length);
       }
       case 'ATS MENU': return show([[go('ATS ATIS RQ'), atisLatest ? go('ATS ATIS REVIEW', true) : null],

@@ -108,9 +108,10 @@
   let hadVerticalPlan = false;
   let hadFixInfo = false;
   let hadStoredEfis = false;
-  let storedNdLight;
+  let storedNdLight, storedAdirs;
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
+    storedAdirs = stored?.adirs;
     hadVerticalPlan = !!stored?.verticalPlan;
     hadFixInfo = !!stored?.fixInfo;
     hadStoredEfis = !!stored?.efis;
@@ -121,7 +122,11 @@
   if (Number.isFinite(storedNdLight)) db.ndLight.brightness = Math.max(15, Math.min(100, storedNdLight));
   db.navRadio = navRadio.preferences(db.navRadio);
   db.printer = { ...printer.initial(), ...db.printer };
-  db.adirs = adirs.restore(db.adirs);
+  const migrationNow=clock.now(db.clock,Date.now());
+  const legacyIrs=flight.readFlight(db.sim,migrationNow,{powered:true,fmcAvailable:true});
+  db.adirs=adirs.restore(storedAdirs,{now:migrationNow,fix:legacyIrs.irs,entry:db.sim.irs});
+  db.adirs.isdu={...window.McduIsdu.initial(),...db.adirs.isdu};
+  db.sim.irs=null;
 
   db.acms = recorder.restore(db.acms);
   db.maint = { ...maintBite.initial(), ...db.maint };
@@ -229,15 +234,19 @@
   function readAircraft(now = simTime(), state = physical()) {
     const aircraft = flight.readFlight(db.sim, now, { powered: power, fmcAvailable: true });
     const irUnits = adirs.read(db.adirs, { position: aircraft.position, now, hardware: state, faults: db.faults,
-      legacyPosition: aircraft.irs, legacyMode: aircraft.irsStatus, power });
+      power, onGround:ground() });
     for(const side of adirs.sides){const unit=irUnits[side], pos=aircraft.position;
-      unit.irOutputs={ pitch:null,roll:null,yaw:null,latitude:unit.position?.lat??null,longitude:unit.position?.lon??null,
+      const tas=db.navReview.air.tasKt,rad=Math.PI/180;
+      const windEast=Number.isFinite(tas)?pos.speed*Math.sin(pos.track*rad)-tas*Math.sin(pos.heading*rad):null;
+      const windNorth=Number.isFinite(tas)?pos.speed*Math.cos(pos.track*rad)-tas*Math.cos(pos.heading*rad):null;
+      const calculatedWind=unit.irValid&&unit.adrValid&&windEast!==null?{speed:Math.hypot(windEast,windNorth),direction:Math.hypot(windEast,windNorth)>.001?navigation.normalizeHeading(Math.atan2(-windEast,-windNorth)/rad):null}:null;
+      unit.irOutputs={ pitch:unit.attitudeValid?db.adirs.trainingAttitude.pitchDeg:null,roll:unit.attitudeValid?db.adirs.trainingAttitude.rollDeg:null,yaw:null,latitude:unit.position?.lat??null,longitude:unit.position?.lon??null,
         trueHeading:unit.irValid?pos.heading:null,magneticHeading:unit.selectedMode==='ATT'&&unit.headingValid?unit.manualHeadingDeg:null,
         trackAngle:unit.trackValid?pos.track:null,groundSpeed:unit.irValid?pos.speed:null,inertialAltitude:unit.irValid?pos.alt:null,
-        verticalSpeed:unit.irValid?pos.verticalSpeed:null,angularRate:null,linearAcceleration:null,driftAngle:null,flightPathAngle:null };
+        verticalSpeed:unit.irValid?pos.verticalSpeed:null,velocity:unit.irValid?pos.speed:null,windDirection:calculatedWind?.direction??null,windSpeed:calculatedWind?.speed??null,angularRate:null,linearAcceleration:unit.attitudeValid?db.adirs.trainingAttitude.verticalAccelerationG:null,driftAngle:unit.irValid?((pos.track-pos.heading+540)%360)-180:null,flightPathAngle:unit.irValid&&pos.speed>0?Math.atan2(pos.verticalSpeed,pos.speed*6076.12/60)*180/Math.PI:null };
       const surface = ground() ? db.recordedWeather?.weather : null;
       const pressure = surface?.qnhHpa??(Number.isFinite(surface?.altimeterInHg)?surface.altimeterInHg*33.8638866667:db.verticalAircraft.actualPressureHpa);
-      unit.adrOutputs={altitude:unit.adrValid?pos.alt:null,altitudeRate:unit.adrValid?pos.verticalSpeed:null,
+      unit.adrOutputs={altitude:unit.adrValid?pos.alt:null,actualAtmosphericPressureHpa:unit.adrValid?pressure??null:null,pressureAltitude:unit.adrValid&&Number.isFinite(pressure)?pos.alt+(1013.25-pressure)*27:null,altitudeRate:unit.adrValid?pos.verticalSpeed:null,
         cas:unit.adrValid?db.navReview.air.casKt??null:null,mach:unit.adrValid?db.verticalAircraft.mach??null:null,
         tas:unit.adrValid?db.navReview.air.tasKt??null:null,sat:unit.adrValid?db.navReview.air.satC??null:null,
         baroCorrectedAltitude:unit.adrValid&&Number.isFinite(pressure)?efisModel.displayState(db.efis,{actualAltitudeFt:pos.alt,actualPressureHpa:pressure}).correctedAltitudeFt??null:null,
@@ -255,7 +264,17 @@
           airportRef: database.find(db.active.dest, aircraft.position, true)?.airportRef, runway: db.active.arrRwy
         } : null }
     });
-    return { ...snapshot, adirs: irUnits, gpsEnabled: db.sim.gps, autoTrack: db.sim.track === null,
+    for(const side of adirs.sides){
+      const unit=irUnits[side],channel=snapshot.channels.adiru[side];
+      if(unit.positionValid&&channel.position){
+        unit.position=channel.position;unit.calculatedLatitude=channel.position.lat;unit.calculatedLongitude=channel.position.lon;
+        unit.irOutputs.latitude=channel.position.lat;unit.irOutputs.longitude=channel.position.lon;
+      }
+      const signal=(key,value,source)=>({source:source+' '+side,value,unit:({latitude:'deg',longitude:'deg',trueHeading:'deg',magneticHeading:'deg',trackAngle:'deg',groundSpeed:'kt',altitude:'ft',baroCorrectedAltitude:'ft',verticalSpeed:'ft/min',cas:'kt',tas:'kt',sat:'C',tat:'C'})[key]||null,validity:value==null?'NCD':'VALID',timestamp:now});
+      unit.outputBus={IR:Object.fromEntries(Object.entries(unit.irOutputs).map(([key,value])=>[key,signal(key,value,'IR')])),ADR:Object.fromEntries(Object.entries(unit.adrOutputs).map(([key,value])=>[key,signal(key,value,'ADR')]))};
+    }
+    const adirsSystem=adirs.outputs(db.adirs,irUnits,state.components.gpsL.failure&&state.components.gpsR.failure);
+    return { ...snapshot, adirs: irUnits, adirsSystem, gpsEnabled: db.sim.gps, autoTrack: db.sim.track === null,
       simTime: now, rate: db.clock.rate, paused: db.clock.paused };
   }
 
@@ -804,13 +823,17 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     display.replaceChildren(...rows, scratch);
   }
 
-  function draw(persist = true, system = readSystem()) {
-    syncPinMessage();
-    for (const [code, text] of [['03','IRS MOTION'],['08','ENTER IRS POSITION'],['09','ENTER IRS HEADING']]) {
+  function syncAdirsMessages(system) {
+    for (const [code, text] of [['03','IRS MOTION'],['04/08','ENTER IRS POSITION'],['RECHECK','SET IRS POSITION'],['09','ENTER IRS HEADING']]) {
       const condition = 'adirs-' + code;
-      if (power && Object.values(system.snapshot.adirs || {}).some(unit => unit.maintenanceCodes.includes(code))) messageManager.add(messages, {text,category:'ADVISORY',conditionId:condition,createdAtUtc:system.now});
+      if (power && Object.values(system.snapshot.adirs || {}).some(unit => code==='RECHECK'?unit.latitudeWarning:code.split('/').some(c=>unit.maintenanceCodes.includes(c)))) messageManager.add(messages, {text,category:'ADVISORY',conditionId:condition,createdAtUtc:system.now});
       else messageManager.resolve(messages,condition);
     }
+  }
+
+  function draw(persist = true, system = readSystem()) {
+    syncPinMessage();
+    syncAdirsMessages(system);
     const state = cdu();
     syncFmcAlerts(system.hardware);
     const alerts = messageManager.displayState(messages, cduId);
@@ -856,7 +879,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       [performanceDisplay.v1, performanceDisplay.vr, performanceDisplay.v2].map(value => value ?? '---').join('/');
     if ($('state').parentElement.open) {
       $('state').textContent = JSON.stringify({
-        ...db, atisDatabase: atisManager?.statusText(), hardware: system.hardware, navigation: system.snapshot.channels,
+        ...db, atisDatabase: atisManager?.statusText(), hardware: system.hardware, navigation: system.snapshot.channels,adirsOutputs:system.snapshot.adirs,adirsSystem:system.snapshot.adirsSystem,
         navigationMonitoring: system.monitoring, offsetStatus: system.offsetStatus, radio: system.snapshot.signals,
         guidance: system.guidance, verticalNavigation: system.vertical, interfaces: system.interfaces, startupTests,
         performance: { ...system.performance, aircraftInputs: db.aircraftInputs },
@@ -1124,14 +1147,14 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       const raw = deleting ? null : input;
       plan.stage(db, key, key === 'posShift' ? { value: raw, fmc: primary() } : raw);
     } else {
-      if (deleting) delete db[obj][key];
-      else db[obj][key] = input;
       if (obj === 'pos' && key === 'irs') {
-        flight.align(db.sim, deleting ? null : navigation.readCoordinate(input), simTime());
-        adirs.enter(db.adirs, deleting ? null : navigation.readCoordinate(input), simTime());
+        if(!adirs.enter(db.adirs,deleting?null:navigation.readCoordinate(input),simTime(),cdu().positionEntrySource||'CDU_KEYBOARD'))return {text:'IRS ENTRY INHIBITED (SIM)',category:'CONDITION'};
+        cdu().positionEntrySource=null;
         db.corrections = {};
         if (db.sim.irs) db.sim.irs.sourceFmc = alignmentSender?.navigationPrimary ?? null;
       }
+      if (deleting) delete db[obj][key];
+      else db[obj][key] = input;
     }
     log('SET ' + obj + '.' + key);
     return true;
@@ -1969,8 +1992,9 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
         break;
       }
       case 'connect': connect(); return;
-      case 'gps': pad.data(state.pad, encoded(snapshot().gps)); break;
-      case 'ref': pad.data(state.pad, encoded(findAirport(db.pos.ref, snapshot().position))); break;
+      case 'gps': pad.data(state.pad, encoded(snapshot().gps)); state.positionEntrySource='CDU_GPS'; break;
+      case 'last-position': pad.data(state.pad,encoded(db.pos.last)); state.positionEntrySource='CDU_LAST_POS'; break;
+      case 'ref': pad.data(state.pad, encoded(findAirport(db.pos.ref, snapshot().position))); state.positionEntrySource='CDU_REF_AIRPORT'; break;
       case 'gate': pad.data(state.pad, encoded(preflight.gate(gates, findAirport(db.pos.ref, snapshot().position), db.pos.gate))); break;
       case 'nav-flight-report':
       case 'nav-weather':
@@ -2124,7 +2148,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     }
     if (name === 'EXEC' && pad.notice(state.pad)?.category !== 'ENTRY_ERROR') execute();
     else if (name === 'NEXT PAGE' || name === 'PREV PAGE') changePage(name === 'NEXT PAGE' ? 1 : -1);
-    else pad.press(state.pad, name);
+    else { state.positionEntrySource=null; pad.press(state.pad, name); }
     draw();
   }
 
@@ -2194,7 +2218,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     stopBite();
     if (!cold) {
       flight.align(db.sim, null, simTime());
-      for (const side of adirs.sides) if (db.adirs[side].explicit) { db.adirs[side].actualIrMode = 'OFF'; db.adirs[side].anchor = null; db.adirs[side].enteredPosition = null; }
+      adirs.powerCycle(db.adirs);
       delete db.pos.irs;
       db.corrections = {};
     }
@@ -2230,6 +2254,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     clearTimeout(bootTimer);
     stopBite();
     if (power && lastCalculated[primary()]) db.pos.last = lastCalculated[primary()];
+    if (power) { readAircraft(); adirs.powerCycle(db.adirs); }
     power = false;
     boot = false;
     recorder.tick(db.acms, acmsContext());
@@ -2391,7 +2416,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     reset: () => {
       const now = simTime();
       db.sim = flight.initialFlight(now);
-      db.adirs = adirs.initial();
+      db.adirs = adirs.initial(); db.adirs.isdu=window.McduIsdu.initial();
       db.clock = clock.configure(db.clock, Date.now(), { paused: false, rate: 1 });
       db.corrections = {};
       delete db.pos.irs;
@@ -2532,7 +2557,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   mountAcarsControls();
   function acmsContext(system = readSystem()) { return { system, db, now: system.now, powered: power && !boot && !failed('fdau') }; }
   function maintContext(system = readSystem()) {
-    return { ground: system.onGround, fmcValid: available(), apEngaged: db.maintTraining.apEngaged,
+    return { ground: system.onGround, adirs:system.snapshot.adirs, fmcValid: available(), apEngaged: db.maintTraining.apEngaged,
       enginesStopped: db.maintTraining.enginesStopped && ['L','R'].every(side => db.acms.inputs['N2-'+side] == null || db.acms.inputs['N2-'+side] <= 50), hydraulic: db.maintTraining.hydraulic };
   }
   function outputReport(report, destination, selection = null) {
@@ -2644,10 +2669,15 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
       else db.printer[key] = value;
       draw();
     }, remote: command => { if (command === 'event') recorder.event(db.acms, acmsContext(), 'EVENT'); else { const report = recorder.manual(db.acms, acmsContext()); outputReport(report, 'PRINTER'); } draw(); } });
-  adirsPanel = window.McduAdirsPanel.mount({ read: () => { const snapshot = readAircraft(); return { units: snapshot.adirs,
-    gps: !snapshot.channels.gps.L.valid && !snapshot.channels.gps.R.valid, profile: db.adirs.profile }; },
-    select: (side, step, pulled) => { if (adirs.rotate(db.adirs[side], step, pulled, simTime())) draw(); },
-    profile: value => { db.adirs.profile = value; draw(); } });
+  adirsPanel = window.McduAdirsPanel.mount({ read: () => { const snapshot=readAircraft(); return { units:snapshot.adirs,
+    outputs:snapshot.adirsSystem, profile:db.clock.rate>1?'ACCELERATED':'REAL', isdu:db.adirs.isdu, batteryVoltage:db.adirs.batteryVoltage, backlight:db.adirs.backlight, trainingAttitude:db.adirs.trainingAttitude, latitudeBias:Object.fromEntries(adirs.sides.map(s=>[s,db.adirs[s].trainingLatitudeBiasDeg||0])) }; },
+    select:(side,step,pulled)=>{const snapshot=readAircraft();if(adirs.rotate(db.adirs[side],step,pulled,simTime(),snapshot.position))draw();},
+    profile:value=>configureClock({rate:value==='REAL'?1:120}),
+    isduChange:(key,value)=>{db.adirs.isdu[key]=value;draw();},
+    isduKey:key=>{const snapshot=readAircraft(),isdu=window.McduIsdu;
+      isdu.key(db.adirs.isdu,key,{position:p=>{const accepted=adirs.enter(db.adirs,p,simTime(),'ISDU_KEYBOARD');if(accepted)db.pos.irs=encoded(p);return accepted;},heading:v=>adirs.heading(db.adirs,v,'ISDU_KEYBOARD')},isdu.read(db.adirs.isdu,snapshot.adirs,snapshot.adirsSystem));draw();},
+    training:(key,value)=>{if(key==='batteryVoltage')db.adirs.batteryVoltage=value;else if(key==='acknowledge')db.adirs.cautionAcknowledged=true;else if(key==='recall')db.adirs.cautionAcknowledged=false;else if(key==='backlight')db.adirs.backlight=value;else if(key==='latitudeBiasL'||key==='latitudeBiasR')db.adirs[key.at(-1)].trainingLatitudeBiasDeg=value;else if(Object.hasOwn(db.adirs.trainingAttitude,key))db.adirs.trainingAttitude[key]=value;draw();}
+  });
   atisManager = window.McduAtisManager.mount({onChange:()=>{if(screenNavigator)draw(false);},readMock:()=>!!db.atisMockTraining,
     setMock:value=>{db.atisMockTraining=value;save();}, onWeather:(record,weather)=>{db.recordedWeather={airport:record.airportIcao,issuedAtUtc:record.issuedAtUtc,source:record.sourceName,datasetVersion:record.datasetVersion,weather};save();}});
   mountAcmsTraining();
@@ -2657,6 +2687,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
   function tickSimulation() {
     if (accountFuel()) save();
     const system = readSystem();
+    syncAdirsMessages(system);
     recorder.tick(db.acms, acmsContext(system));
     maintBite.update(db.maint, failed, db.acms.legId, system.now);
     const biteChanged = maintBite.tick(db.maint, maintContext(system), system.now, failed);
@@ -2673,6 +2704,7 @@ case'DU LOOP TEST':case'DEU SELF-TEST':return P([A('<START TEST','test')],[],[T(
     if (acars.resumeReview(db.perfAcars, 'supplemental', acarsNow)) save();
     if (update.changed) { for (const job of acarsState().printer) if (job.source === 'ACMS' && job.status === 'COMPLETED') { const report = db.acms.reports.find(r=>r.id===job.reportId); if(report)report.printed=true; } save(); }
     if (screenNavigator.active() === 'adirs') adirsPanel.update();
+    else adirsPanel.sound(document.getElementById('msu-horn-audio').checked&&system.snapshot.adirsSystem.horn.active);
     if (screenNavigator.active() === 'printer') printerPanel.update();
     const requested = db.verticalPlan.requestedCruiseAltitudeFt;
     const arrivalAtCruise = !db.clock.paused && verticalRuntime.intervention && system.guidance.vertical.active &&

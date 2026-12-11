@@ -1,115 +1,209 @@
 (function (root) {
   'use strict';
   const nav = typeof module === 'object' ? require('../../navigation') : root.McduNavigation;
-  const sides = ['L','R'];
-  const detents = ['OFF','ALIGN','NAV','ATT'];
-  const initialSide = () => ({ selectedMode: 'NAV', actualIrMode: 'WAITING_FOR_POSITION', explicit: false, enteredPosition: null,
-    alignmentStartedAt: null, alignmentRemainingSeconds: null, manualHeadingDeg: null, maintenanceCodes: [], dcVoltage: 28 });
-  const initial = () => ({ profile: 'FAST', L: initialSide(), R: initialSide() });
-  function restore(saved) {
-    return { profile: saved?.profile === 'REAL' ? 'REAL' : 'FAST', ...Object.fromEntries(sides.map(side => [side, { ...initialSide(), ...saved?.[side] }])) };
-  }
-  function duration(latitude, profile) {
-    const abs = Math.abs(latitude);
-    if (!Number.isFinite(abs) || abs >= 78.25) return null;
-    if (profile === 'FAST') return 5;
-    return abs <= 60 ? 300 + 5 * abs : abs <= 70.2 ? 600 : 1020;
-  }
-  function rotate(unit, step, pulled, now) {
-    const index = detents.indexOf(unit.selectedMode);
-    const next = detents[index + Math.sign(step)];
-    if (!next || !step || !pulled && (unit.selectedMode === 'NAV' && next === 'ATT' || unit.selectedMode === 'ALIGN' && next === 'OFF')) return false;
-    const old = unit.selectedMode;
-    unit.explicit = true;
-    unit.selectedMode = next;
-    unit.maintenanceCodes = [];
-    if (next === 'OFF' || next === 'ATT' || old === 'OFF' || old === 'ATT') unit.motionUntil = null;
-    if (next === 'OFF') Object.assign(unit, { actualIrMode: 'OFF', enteredPosition: null, anchor: null, manualHeadingDeg: null, alignmentStartedAt: null, alignmentRemainingSeconds: null });
-    else if (next === 'ATT') Object.assign(unit, { actualIrMode: 'ATT_ALIGN', started: now, manualHeadingDeg: null, anchor: null });
-    else if (old === 'OFF' || old === 'ATT' || next === 'ALIGN' && unit.actualIrMode === 'NAV' || unit.started == null && unit.alignmentStartedAt == null) {
-      Object.assign(unit, { actualIrMode: 'POWER_CHECK', started: now, alignmentStartedAt: null, alignmentRemainingSeconds: null, enteredPosition: null, anchor: null });
-    }
-    return true;
-  }
-  function enter(state, point, now) {
-    for (const side of sides) {
-      const unit = state[side];
-      if (['ALIGN','NAV'].includes(unit.selectedMode) && unit.actualIrMode !== 'NAV') {
-        unit.enteredPosition = point && { ...point };
-        if (point && unit.actualIrMode === 'WAITING_FOR_POSITION' && unit.alignmentStartedAt != null) unit.readyAt = now;
+  const sides = ['L','R'], detents = ['OFF','ALIGN','NAV','ATT'];
+  const aligning = ['POWER_CHECK','ALIGNING','ALIGN_COMPLETE','WAITING_FOR_POSITION','POSITION_RECHECK','MOTION_INTERRUPTED'];
+  const validPoint = p => p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat)<=90 && Math.abs(p.lon)<=180;
+  const initialSide = side => ({ side, selectedMode:'NAV', actualIrMode:'OFF', explicit:true, enteredPosition:null,
+    lastPosition:null, positionSource:null, anchor:null, started:null, alignmentStartedAt:null,
+    alignmentRemainingSeconds:null, manualHeadingDeg:null, maintenanceCodes:[], faultMemory:[], dcVoltage:28, dcSince:null, dcCutoff:false });
+  const initial = () => ({ schemaVersion:2, profile:'REAL', batteryVoltage:28, latitudeToleranceDeg:1, trainingAttitude:{pitchDeg:0,rollDeg:0,verticalAccelerationG:null}, backlight:true,
+    horn:{dcSince:null,coolingSince:null,active:false}, L:initialSide('L'), R:initialSide('R') });
+  function restore(saved, legacy={}) {
+    const result=initial();
+    if(saved?.schemaVersion===2) return {...result,...saved,L:{...result.L,...saved.L},R:{...result.R,...saved.R}};
+    for(const side of sides){
+      const previous=saved?.[side], u=result[side];
+      u.selectedMode=detents.includes(previous?.selectedMode)?previous.selectedMode:'NAV';
+      u.lastPosition=previous?.lastPosition??null;
+      u.faultMemory=previous?.faultMemory??[];
+      const fix=previous?.actualIrMode==='NAV'&&previous?.anchor?previous.anchor:legacy.fix;
+      if(u.selectedMode==='NAV'&&validPoint(fix)){
+        Object.assign(u,{actualIrMode:'NAV',anchor:{...fix,at:fix.at??legacy.now},enteredPosition:{lat:fix.lat,lon:fix.lon},navigationSince:legacy.now,positionSource:'MIGRATED'});
+      } else if(validPoint(previous?.enteredPosition??legacy.entry)) {
+        u.enteredPosition=previous?.enteredPosition??legacy.entry;
+        u.positionSource='MIGRATED';
       }
-    }
-  }
-  function heading(state, value) {
-    if (!Number.isFinite(value) || value < 0 || value > 359) return false;
-    let accepted = false;
-    for (const side of sides) if (state[side].selectedMode === 'ATT') { state[side].manualHeadingDeg = value; accepted = true; }
-    return accepted;
-  }
-  function anchorPosition(unit, position, now) {
-    return unit.anchor && nav.advance(unit.anchor, position.track, position.speed * Math.max(0, now - unit.anchor.at) / 3600000);
-  }
-  function read(state, { position, now, hardware, faults = {}, legacyPosition, legacyMode, power }) {
-    const result = {};
-    for (const side of sides) {
-      const unit = state[side];
-      const component = hardware.components['adiru' + side];
-      const ac = power && component.power && !faults['adiruAc' + side];
-      const dc = power && !faults['adiruDc' + side];
-      const volts = dc ? faults['adiruLowDc' + side] ? 16 : 28 : 0;
-      const energized = ac || volts >= 18;
-      const irFault = component.failure || !!faults['adiruIr' + side];
-      const adrValid = energized && !faults['adiruAdr' + side];
-      let fix = null;
-      if (!unit.explicit) {
-        unit.actualIrMode = !ac ? 'OFF' : legacyMode === 'NAV' ? 'NAV' : legacyMode === 'ALIGNING' ? 'ALIGNING' : 'WAITING_FOR_POSITION';
-        fix = energized && !irFault && unit.actualIrMode === 'NAV' ? legacyPosition : null;
-      } else if (!energized || unit.selectedMode === 'OFF' || irFault) {
-        unit.actualIrMode = 'OFF'; unit.started = null; unit.alignmentStartedAt = null; unit.anchor = null;
-      } else if (unit.selectedMode === 'ATT') {
-        if (unit.started == null) unit.started = now;
-        unit.actualIrMode = now - unit.started < 2000 ? 'ATT_ALIGN' : now - unit.started < 32000 || unit.manualHeadingDeg == null ? 'ATT_ALIGN' : 'ATT';
-      } else {
-        if (unit.actualIrMode === 'OFF') { unit.actualIrMode = 'POWER_CHECK'; unit.started = now; }
-        if (unit.actualIrMode === 'POWER_CHECK' && now - unit.started >= 5000) {
-          unit.actualIrMode = 'ALIGNING'; unit.alignmentStartedAt = now; unit.readyAt = null;
-        }
-        if (unit.actualIrMode === 'ALIGNING') {
-          const moving = position.speed > 1 || faults['irsMotion' + side];
-          if (moving) unit.motionUntil = now + 30000;
-          else if (unit.motionUntil != null && now >= unit.motionUntil) { unit.alignmentStartedAt = now; unit.motionUntil = null; }
-          const seconds = duration(position.lat, state.profile);
-          unit.alignmentRemainingSeconds = seconds == null || unit.motionUntil != null ? null : Math.max(0, seconds - Math.floor((now - unit.alignmentStartedAt) / 1000));
-          if (unit.alignmentRemainingSeconds === 0 && unit.motionUntil == null) unit.actualIrMode = 'WAITING_FOR_POSITION';
-        }
-        if (unit.actualIrMode === 'WAITING_FOR_POSITION' && unit.enteredPosition && unit.selectedMode === 'NAV' && duration(position.lat, state.profile) !== null) {
-          unit.actualIrMode = 'NAV'; unit.anchor = { ...unit.enteredPosition, at: now }; unit.navigationSince = now;
-        }
-        if (unit.actualIrMode === 'NAV') fix = anchorPosition(unit, position, now);
-      }
-      const codes = [];
-      if (unit.explicit && unit.motionUntil != null) codes.push('03');
-      if (unit.explicit && unit.actualIrMode === 'WAITING_FOR_POSITION' && !unit.enteredPosition) codes.push('08');
-      if (unit.explicit && unit.selectedMode === 'ATT' && now - unit.started >= 32000 && unit.manualHeadingDeg == null) codes.push('09');
-      unit.maintenanceCodes = codes;
-      const navValid = energized && !irFault && !!fix && unit.actualIrMode === 'NAV';
-      const attValid = energized && !irFault && (navValid || unit.actualIrMode === 'ATT');
-      const align = energized && !irFault && ['ALIGNING','WAITING_FOR_POSITION','ATT_ALIGN'].includes(unit.actualIrMode);
-      result[side] = { ...unit, acPowerAvailable: ac, dcPowerAvailable: dc, dcVoltage: volts, irValid: navValid, adrValid,
-        positionValid: navValid, position: navValid ? fix : null, attitudeValid: attValid,
-        headingValid: unit.explicit ? attValid : !irFault, trackValid: unit.explicit ? navValid : !irFault,
-        faultActive: irFault, maintenanceCodes: codes, lamps: { align, flash: codes.length > 0, onDc: energized && (!ac || unit.actualIrMode === 'POWER_CHECK'), fault: irFault && energized, dcFail: power && volts < 18 } };
     }
     return result;
   }
-  function reanchor(state, previous, now, reposition) {
-    for (const side of sides) {
-      const unit = state[side];
-      if (!unit.explicit || !unit.anchor) continue;
-      if (reposition) { unit.actualIrMode = 'POWER_CHECK'; unit.started = now; unit.anchor = null; unit.enteredPosition = null; }
-      else unit.anchor = { ...anchorPosition(unit, previous, now), at: now };
+  function duration(latitude) {
+    if(!Number.isFinite(latitude))return null;
+    const abs=Math.abs(latitude);
+    return abs>=78.25?null:abs<=60?300+5*abs:abs<=70.2?600:1020;
+  }
+  const evaluatePower = u => u.acAvailable?'AC':!u.dcAvailable||!Number.isFinite(u.dcVoltage)||u.dcVoltage<18||
+    (u.side==='R'&&u.dcOperationSeconds>=300)?'NONE':'DC';
+  function begin(u,now,fast=false) {
+    Object.assign(u,{actualIrMode:fast?'ALIGNING':'POWER_CHECK',started:now,alignmentStartedAt:fast?now:null,
+      fastRealignment:fast,alignmentRemainingSeconds:null,alignmentElapsedSeconds:0,alignmentRequiredSeconds:null,
+      anchor:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false,manualHeadingDeg:null});
+  }
+  function anchorPosition(u,p,now){return u.anchor&&nav.advance(u.anchor,p.track,p.speed*Math.max(0,now-u.anchor.at)/3600000);}
+  function remember(u,p,now){const fix=anchorPosition(u,p,now);if(validPoint(fix))u.lastPosition={lat:fix.lat,lon:fix.lon};}
+  function rotate(u,step,pulled,now,position=null) {
+    let i=detents.indexOf(u.selectedMode);
+    if(!Number.isFinite(step)||!step||i<0)return false;
+    let changed=false;
+    for(let n=0;n<Math.min(3,Math.abs(Math.trunc(step)));n++){
+      const old=detents[i], next=detents[i+Math.sign(step)];
+      if(!next||!pulled&&(old==='NAV'&&next==='ATT'||old==='ALIGN'&&next==='OFF'))break;
+      const wasNav=u.actualIrMode==='NAV';
+      if(position&&wasNav)remember(u,position,now);
+      u.explicit=true;u.selectedMode=next;i+=Math.sign(step);changed=true;
+      if(next==='OFF')Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:old==='ATT'?'OFF':'SHUTDOWN',started:now,anchor:null,enteredPosition:null,positionSource:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});
+      else if(next==='ATT')Object.assign(u,{alignmentRemainingSeconds:null,actualIrMode:'ATT_DELAY',started:now,anchor:null,manualHeadingDeg:null,motionUntil:null,positionWarning:false,latitudeWarning:false,latitudeFault:false});
+      else if(old==='OFF'||old==='ATT'||wasNav&&next==='ALIGN'){
+        u.enteredPosition=null;u.positionSource=null;
+        begin(u,now,wasNav&&next==='ALIGN'&&position?.speed<=1);
+      }
+    }
+    return changed;
+  }
+  const same=(a,b)=>validPoint(a)&&validPoint(b)&&Math.abs(a.lat-b.lat)<1e-7&&Math.abs(nav.normalizeLongitude(a.lon-b.lon))<1e-7;
+  function enter(state,point,now,source='CDU_KEYBOARD') {
+    if(point!==null&&!validPoint(point))return false;
+    let accepted=false;
+    for(const side of sides){
+      const u=state[side];
+      if(!['ALIGN','NAV'].includes(u.selectedMode)||u.actualIrMode==='NAV'||u.powerSource==='NONE')continue;
+      const previous=u.enteredPosition;
+      if(!point){u.enteredPosition=null;u.positionSource=null;accepted=true;continue;}
+      const duplicate=same(previous,point);
+      u.positionWarning=!!(validPoint(u.lastPosition)&&(Math.abs(point.lat-u.lastPosition.lat)>1||
+        Math.abs(nav.normalizeLongitude(point.lon-u.lastPosition.lon))>1)&&!duplicate);
+      if(u.latitudeWarning&&validPoint(previous)&&Math.abs(previous.lat-point.lat)<1e-7){u.latitudeFault=true;u.latitudeWarning=false;}
+      else if(Number.isFinite(u.computedLatitude)&&Math.abs(point.lat-u.computedLatitude)<=state.latitudeToleranceDeg){
+        u.latitudeWarning=false;
+        if(u.selectedMode==='ALIGN')u.latitudeFault=false;
+      }
+      u.enteredPosition={lat:point.lat,lon:point.lon};u.positionSource=source;u.enteredAt=now;accepted=true;
+    }
+    return accepted;
+  }
+  function heading(state,value,source='CDU_KEYBOARD'){
+    if(!Number.isInteger(value)||value<0||value>359)return false;
+    let accepted=false;
+    for(const side of sides){const u=state[side];if(u.selectedMode==='ATT'&&u.powerSource!=='NONE'){u.manualHeadingDeg=value;u.headingSource=source;accepted=true;}}
+    return accepted;
+  }
+  function read(state,{position,now,hardware,faults={},power,onGround=true}){
+    const result={};
+    for(const side of sides){
+      const u=state[side],component=hardware.components['adiru'+side],moving=position.speed>1||!!faults['irsMotion'+side];
+      const ac=!!(power&&component.power&&!faults['adiruAc'+side]);
+      const dc=!!(power&&!faults.swHotBatteryBus&&!faults['adiruDc'+side]);
+      const volts=dc?(faults['adiruLowDc'+side]?16:state.batteryVoltage):0;
+      if(ac){u.dcSince=null;u.dcCutoff=false;}
+      else if(dc&&volts>=18&&!u.dcCutoff){
+        if(u.dcSince==null)u.dcSince=now;
+        if(side==='R'&&now-u.dcSince>=300000)u.dcCutoff=true;
+      }else if(!u.dcCutoff)u.dcSince=null;
+      const dcSeconds=u.dcCutoff?300:u.dcSince==null?0:Math.max(0,(now-u.dcSince)/1000);
+      const source=evaluatePower({side,acAvailable:ac,dcAvailable:dc,dcVoltage:volts,dcOperationSeconds:dcSeconds});
+      const energized=source!=='NONE',irFault=component.failure||!!faults['adiruIr'+side];
+      const previousSource=u.powerSource;u.powerSource=source;
+      if(!energized){
+        if(previousSource&&previousSource!=='NONE'){u.enteredPosition=null;u.positionSource=null;}
+        if(!power)u.dcSince=null;
+        if(u.actualIrMode==='NAV')remember(u,position,now);
+        Object.assign(u,{actualIrMode:'OFF',started:null,alignmentStartedAt:null,anchor:null,alignmentRemainingSeconds:null});
+      }else if(u.selectedMode==='OFF'){
+        if(u.actualIrMode==='SHUTDOWN'&&now-u.started>=30000)u.actualIrMode='OFF';
+      }else if(irFault){
+        if(u.actualIrMode==='NAV')remember(u,position,now);
+        u.actualIrMode='FAILED';u.anchor=null;
+      }else if(u.selectedMode==='ATT'){
+        if(!['ATT_DELAY','ATT_ALIGN','ATT'].includes(u.actualIrMode)){u.started=now;u.actualIrMode='ATT_DELAY';}
+        const elapsed=now-u.started;
+        u.actualIrMode=elapsed<2000?'ATT_DELAY':elapsed<32000?'ATT_ALIGN':'ATT';
+      }else{
+        if(['OFF','FAILED','SHUTDOWN'].includes(u.actualIrMode))begin(u,now);
+        if(u.actualIrMode==='POWER_CHECK'&&now-u.started>=5000){
+          u.actualIrMode='ALIGNING';u.alignmentStartedAt=u.started+5000;
+        }
+        if(['ALIGNING','ALIGN_COMPLETE','WAITING_FOR_POSITION','POSITION_RECHECK'].includes(u.actualIrMode)&&moving){
+          u.actualIrMode='MOTION_INTERRUPTED';u.motionUntil=now+30000;u.alignmentStartedAt=null;u.fastRealignment=false;
+        }
+        if(u.actualIrMode==='MOTION_INTERRUPTED'&&now>=u.motionUntil){
+          if(moving)u.motionUntil=now+30000;
+          else{u.actualIrMode='ALIGNING';u.alignmentStartedAt=now;u.motionUntil=null;}
+        }
+        if(u.actualIrMode==='ALIGNING'){
+          const required=u.fastRealignment?30:duration(position.lat);
+          u.alignmentRequiredSeconds=required;
+          u.alignmentElapsedSeconds=Math.max(0,(now-u.alignmentStartedAt)/1000);
+          u.alignmentRemainingSeconds=required==null?null:Math.max(0,Math.ceil(required-u.alignmentElapsedSeconds));
+          if(u.alignmentRemainingSeconds===0){
+            u.computedLatitude=position.lat+(u.trainingLatitudeBiasDeg||0);
+            u.actualIrMode='WAITING_FOR_POSITION';
+          }
+        }
+        if(['WAITING_FOR_POSITION','POSITION_RECHECK','ALIGN_COMPLETE'].includes(u.actualIrMode)){
+          if(!u.enteredPosition)u.actualIrMode='WAITING_FOR_POSITION';
+          else if(u.positionWarning)u.actualIrMode='POSITION_RECHECK';
+          else if(u.latitudeFault)u.actualIrMode='POSITION_RECHECK';
+          else if(Math.abs(u.enteredPosition.lat-u.computedLatitude)>state.latitudeToleranceDeg){
+            u.latitudeWarning=true;u.actualIrMode='POSITION_RECHECK';
+          }else{
+            u.latitudeWarning=false;
+            u.actualIrMode='ALIGN_COMPLETE';
+            if(u.selectedMode==='NAV'){
+              u.actualIrMode='NAV';u.anchor={...u.enteredPosition,at:now};u.navigationSince=now;u.alignmentRemainingSeconds=null;
+            }
+          }
+        }
+      }
+      const fix=u.actualIrMode==='NAV'?anchorPosition(u,position,now):null;
+      const navValid=energized&&!irFault&&validPoint(fix);
+      const attValid=energized&&!irFault&&(navValid||u.actualIrMode==='ATT');
+      const headingValid=attValid&&(navValid||Number.isFinite(u.manualHeadingDeg));
+      const adrValid=energized&&!component.failure&&!faults['adiruAdr'+side];
+      const codes=[];
+      if(u.actualIrMode==='MOTION_INTERRUPTED')codes.push('03');
+      if(aligning.includes(u.actualIrMode)&&u.positionWarning)codes.push('04');
+      if(u.actualIrMode==='WAITING_FOR_POSITION'&&!u.enteredPosition)codes.push('08');
+      if(u.latitudeFault&&energized)codes.push('02');
+      if(u.actualIrMode==='ATT'&&!headingValid)codes.push('09');
+      for(const code of codes)if(!u.faultMemory.some(r=>r.code===code&&r.active))u.faultMemory.push({code,at:now,active:true});
+      for(const r of u.faultMemory)if(!codes.includes(r.code))r.active=false;
+      u.faultMemory=u.faultMemory.slice(-100);u.maintenanceCodes=codes;
+      const align=energized&&!irFault&&['ALIGNING','ALIGN_COMPLETE','WAITING_FOR_POSITION','POSITION_RECHECK','MOTION_INTERRUPTED','ATT_ALIGN','SHUTDOWN'].includes(u.actualIrMode);
+      const flash=align&&!u.latitudeFault&&(u.positionWarning||u.latitudeWarning||codes.includes('08'));
+      if(navValid)u.lastKnownPosition={lat:fix.lat,lon:fix.lon};
+      result[side]={...u,acAvailable:ac,dcAvailable:dc,acPowerAvailable:ac,dcPowerAvailable:dc,dcVoltage:volts,dcOperationSeconds:dcSeconds,
+        irAvailable:energized&&!irFault,adrAvailable:adrValid,irValid:!!navValid,adrValid,positionValid:!!navValid,position:navValid?fix:null,
+        attitudeValid:!!attValid,headingValid:!!headingValid,trackValid:!!navValid,enteredLatitude:u.enteredPosition?.lat??null,enteredLongitude:u.enteredPosition?.lon??null,
+        calculatedLatitude:fix?.lat??null,calculatedLongitude:fix?.lon??null,lastLatitude:u.lastPosition?.lat??null,lastLongitude:u.lastPosition?.lon??null,
+        manualMagneticHeading:u.manualHeadingDeg,faultActive:irFault||!!u.latitudeFault,
+        annunciators:{align:flash?'FLASH':align?'STEADY':'OFF',onDc:energized&&(source==='DC'||u.actualIrMode==='POWER_CHECK'),fault:energized&&(irFault||u.latitudeFault),dcFail:!!(power&&energized&&volts<18)},
+        lamps:{align,flash,onDc:energized&&(source==='DC'||u.actualIrMode==='POWER_CHECK'),fault:!!(energized&&(irFault||u.latitudeFault)),dcFail:!!(power&&energized&&volts<18)}};
+    }
+    const dcInput=sides.some(s=>result[s].powerSource==='DC');
+    const coolingInput=!!faults.equipmentCooling;
+    for(const [key,input] of [['dcSince',dcInput],['coolingSince',coolingInput]])state.horn[key]=power&&onGround&&input?(state.horn[key]??now):null;
+    const currentCautions=sides.flatMap(s=>['onDc','fault','dcFail'].filter(key=>result[s].lamps[key]).map(key=>s+':'+key));
+    if(currentCautions.some(key=>!(state.lastCautions||[]).includes(key)))state.cautionAcknowledged=false;state.lastCautions=currentCautions;
+    state.horn.active=[state.horn.dcSince,state.horn.coolingSince].some(t=>t!=null&&now-t>=20000);
+    state.horn.dcInput=dcInput;state.horn.coolingInput=coolingInput;
+    return result;
+  }
+  function outputs(state,units,gpsFailure=false){
+    const powered=s=>units[s].powerSource!=='NONE';
+    if(gpsFailure&&!state.gpsCautionPrevious)state.cautionAcknowledged=false;state.gpsCautionPrevious=gpsFailure;
+    const caution=gpsFailure||sides.some(s=>['onDc','fault','dcFail'].some(k=>units[s].lamps[k]));
+    return {isduPowered:sides.some(powered),isduFeeds:Object.fromEntries(sides.map(s=>[s,powered(s)?28:null])),
+      adm:Object.fromEntries(sides.flatMap(s=>['Pitot','Static'].map(type=>[s+type,powered(s)?13.5:null]))),
+      aoaReference:Object.fromEntries(sides.map(s=>[s,{available:powered(s),voltage:null}])),
+      gpsFailure,irsAnnunciator:caution,masterCaution:!!(caution&&!state.cautionAcknowledged),horn:{...state.horn}};
+  }
+  function reanchor(state,previous,now,reposition){
+    for(const side of sides){const u=state[side];if(!u.anchor)continue;
+      if(reposition){remember(u,previous,now);begin(u,now);u.enteredPosition=null;}
+      else u.anchor={...anchorPosition(u,previous,now),at:now};
     }
   }
-  const api = { sides, detents, initial, restore, duration, rotate, enter, heading, read, reanchor };
-  if (typeof module === 'object') module.exports = api; else root.McduAdirs = api;
+  function powerCycle(state){for(const side of sides){const u=state[side];if(u.lastKnownPosition)u.lastPosition=u.lastKnownPosition;Object.assign(u,{actualIrMode:'OFF',anchor:null,enteredPosition:null,started:null,manualHeadingDeg:null,dcSince:null,dcCutoff:false});}}
+  const api={sides,detents,initial,restore,duration,evaluatePower,validPoint,rotate,enter,heading,read,outputs,reanchor,powerCycle};
+  if(typeof module==='object')module.exports=api;else root.McduAdirs=api;
 })(globalThis);

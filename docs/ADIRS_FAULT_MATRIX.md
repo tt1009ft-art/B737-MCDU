@@ -1,13 +1,21 @@
-# ADIRS fault matrix
+# No.10-1 ADIRS fault matrix (supplied D01-05–43; model SIMULATED)
 
-| Injection | SIMULATED effect |
-|---|---|
-| ADIRU / IR failure L/R | IR invalid, MSU FAULT, excluded from FMC update, onside ND directional flag |
-| ADR failure L/R | ADR invalid independently; FDAU parameters invalid |
-| AC loss | DC backup available when adequate; ON DC |
-| DC loss/low | DC FAIL, IR continues if AC available |
-| Motion | Code 03, restart alignment |
-| Missing position / heading | Code 08 / 09 and ALIGN flash |
-| GPS failure / drift | existing receiver failure and independent drift; update guidance re-evaluation |
+| Condition | MSU | ISDU / CDU | System effect |
+|---|---|---|---|
+| IR/whole ADIRU fault | FAULT | IR NCD / BITE fault | FMC IR excluded; CAPT/FO HDG/TRK flag as applicable |
+| Only ADR failed | No IR FAULT solely for ADR | ADR NCD | Valid IR retained; invalid air outputs not substituted |
+| AC loss, DC ≥18 V | ON DC | Timer/valid IR as appropriate | R cutoff at 300s, L no fixed cutoff |
+| DC low/lost with AC | DC FAIL | voltage state | IR/ADR still valid if otherwise healthy |
+| DC low/lost without AC or R cutoff | De-energized | powered side outputs NCD | related ADM/ISDU supply assessment |
+| Motion in alignment | ALIGN | 03 / IRS MOTION | restart after stationary recheck; CLR is not motion removal |
+| Last-position difference >1° | ALIGN flash | 04 / ENTER IRS POSITION | repeat acknowledges mismatch, not proof of correct longitude |
+| Missing position after completion | ALIGN flash | 08 / ENTER IRS POSITION | no NAV |
+| Latitude mismatch after completion | ALIGN flash | SET IRS POSITION, time 0 | no NAV |
+| Repeated same wrong latitude | ALIGN steady, FAULT | 02 | correction through simulated ALIGN entry; history retained |
+| ATT missing magnetic heading | ATT mode | 09 / ENTER IRS HEADING | attitude valid; heading/track/position distinct |
+| GPS L or R fail | GPS off for single failure | independent receiver | navigation update reevaluated |
+| Both GPS receivers fail | GPS on | caution request | independent root failure; does not automatically kill IR |
+| Equipment cooling fault | separate horn input | training warning | ground gated 20s delay |
+| CLR/ACK/RECALL | display only | acknowledge | no root fault removal |
 
-Actual aircraft power, latch, dispatch and maintenance criteria remain UNVERIFIED.
+Actual aircraft caution latch, horn gates, power restoration, 02 threshold, precise BITE test sequence and status format remain UNVERIFIED. FDAU, ND and BITE consume the same modeled IR/ADR state; BITE diagnostic codes are not instructions for actual maintenance.

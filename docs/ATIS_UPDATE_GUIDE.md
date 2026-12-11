@@ -27,3 +27,7 @@ On the device, CHECK DATASET UPDATE fetches the same-origin published manifest w
 ## Release gates
 
 The reference sources have not established authorization for multi-day redistribution/storage of real texts. Initial dataset is therefore metadata only. Ver.5.0.0 remains RC1 until licensed real full text and device iPad/Safari installation and offline tests are available. Training simulation only; not for navigation, flight operations, maintenance or ATC.
+
+## No.10-1 changes
+
+Application 5.0.1 RC1; data revision remains independent. The initial collection registry and provider license registry are now mandatory for public raw snapshots. Update registry/evidence and hash through the build tool before publishing. `--archive` is rejected when the source registry does not permit archive storage; omit it unless permission includes archival/Git retention. For each actual issued service type populate `verifiedServiceTypes` and `serviceTypeEvidence` in the collection registry. `node tools/atis-validate.js --release` is a separate strict release gate and currently exits 1 (49 missing). Print/export of recorded real content requires `printExportAllowed: true`; unknown is not authorization. Same-version registry metadata can be refreshed without discarding private records.

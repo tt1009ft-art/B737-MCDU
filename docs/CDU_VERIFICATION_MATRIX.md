@@ -122,7 +122,7 @@ D18-01 の Power Up/BITE は MENU 外の状態機械で実装。D18-02 は Prefl
 | Reference Page | CDU Page | LSK Address | Display Condition | Font | Highlight | Input Condition | Action | State Transition / EXEC | Message | Verification Status | Implementation Status | Test Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | D18-05 | POS INIT | 1L | PAGE_CELL_CONDITION | — | — | NEVER | SET POSITION | — | — | UNVERIFIED | SIMULATED | REGISTRY |
-| D18-05 | POS INIT | 1R | LAST_PRIMARY_FMC_POSITION_SAVED | — | — | NEVER | LAST POS | — | — | DOCUMENTED | SIMULATED | REGISTRY / PWA |
+| D18-05 | POS INIT | 1R | LAST_PRIMARY_FMC_POSITION_SAVED | — | — | CDU_AND_PAGE_AVAILABLE | LAST POS / last-position | scratchpad | — | DOCUMENTED | SIMULATED | REGISTRY / PWA |
 | D18-05 | POS INIT | 2L | PAGE_CELL_CONDITION | — | — | CDU_AND_PAGE_AVAILABLE / airport / FIELD_RULE | REF AIRPORT / COPY_VALUE / STORE_VALUE / DELETE_VALUE | pos.ref | FIELD_RESULT | DOCUMENTED | SIMULATED | REGISTRY / PWA |
 | D18-05 | POS INIT | 2R | VALID_REF_AIRPORT | — | — | CDU_AND_PAGE_AVAILABLE | AIRPORT POSITION / ref | ref | — | DOCUMENTED | SIMULATED | REGISTRY / PWA |
 | D18-05 | POS INIT | 3L | PAGE_CELL_CONDITION | — | — | CDU_AND_PAGE_AVAILABLE / gate / FIELD_RULE | GATE / COPY_VALUE / STORE_VALUE / DELETE_VALUE | pos.gate | ENTER_REF_AIRPORT_OR_GATE_NOT_IN_DB | DOCUMENTED | SIMULATED | REGISTRY / PWA |

@@ -47,6 +47,9 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     assert.match(await page.locator('#sim-position').innerText(), /10000 ft.*90.0°T.*250 kt/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
+    // Stationary alignment; acceleration changes only the shared simulation clock.
+    await page.locator('#sim-speed').fill('0');
+    await page.getByRole('button', { name: 'APPLY' }).click();
     await lsk(page, 1, 'L');
     await textOnScreen(page, 'OURAIRPORTS');
     await lsk(page, 6, 'R');
@@ -63,7 +66,11 @@ test('iPad-sized touch PWA: navigation, Ver.3.0 data, fault handling and offline
     await page.locator('#fault-radio').check();
     await page.locator('#sim-gps').uncheck();
     await textOnScreen(page, 'FMC POS / NONE');
+    await page.locator('#sim-rate').selectOption('120');
     await textOnScreen(page, 'FMC POS / IRS');
+    await page.locator('#sim-rate').selectOption('1');
+    await page.locator('#sim-speed').fill('250');
+    await page.getByRole('button', { name: 'APPLY' }).click();
     await page.locator('#sim-gps').check();
     await textOnScreen(page, 'FMC POS / GPS');
     await page.locator('#fault-radio').uncheck();
@@ -455,7 +462,7 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
       res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
       res.setHeader('Cache-Control', 'no-store');
       if (file === 'sw.js') {
-        res.end(release === 'before' ? worker.replace('5.0.0-rc1', '4.11.0') : worker);
+        res.end(release === 'before' ? worker.replace('5.0.1-rc1', '5.0.0-rc1') : worker);
       } else {
         const contents = await fs.readFile(filename);
         if (file === 'index.html') {
@@ -510,8 +517,8 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
     if (registration?.active?.state !== 'activated' || registration.waiting ||
         window.fixturePreviousWorker.state !== 'redundant' || registration.active === window.fixturePreviousWorker) return false;
     const names = await caches.keys();
-    const current = names.find(name => name.endsWith(':5.0.0-rc1'));
-    if (!current || names.some(name => name.endsWith(':4.11.0'))) return false;
+    const current = names.find(name => name.endsWith(':5.0.1-rc1'));
+    if (!current || names.some(name => name.endsWith(':5.0.0-rc1'))) return false;
     const cache = await caches.open(current);
     const html = await cache.match(new URL('index.html', registration.scope));
     const script = await cache.match(new URL('app.js', registration.scope));
@@ -524,6 +531,15 @@ test('PWA upgrade keeps each open page on one release and goes offline with the 
   await updated.goto(origin + '/simulator/?launch=after');
   await textOnScreen(updated, 'MENU');
   await updated.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  // Chromium may retain a whole previous navigation snapshot in its renderer during worker activation.
+  // Never accept a mixed HTML/script version; verify a single offline reload under the activated worker.
+  const firstRelease=await updated.evaluate(()=>[document.documentElement.dataset.release,window.fixtureAppRelease]);
+  assert.equal(firstRelease[0],firstRelease[1]);
+  if(firstRelease[0]==='before'){
+    await updated.reload();
+    await textOnScreen(updated,'MENU');
+    await updated.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+  }
   await expectRelease(updated, 'after');
   await lsk(updated, 1, 'L');
   await key(updated, 'RTE');

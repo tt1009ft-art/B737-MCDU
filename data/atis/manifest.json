@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "datasetVersion": "2026.12.11-r1",
-  "applicationVersion": "5.0.0",
+  "applicationVersion": "5.0.1",
   "releaseStatus": "draft",
   "collectionReferenceDate": "2026-12-11",
   "publishedAtUtc": null,
@@ -262,5 +262,7 @@
       "path": "current/HECA.json",
       "sha256": "c13022584df0c95965755c66a72bdd67083fcecefd40a25b4d3c3a3284f11415"
     }
-  ]
+  ],
+  "licenseHash": "8fa83d5eec0dfa21a9020ccc49565a7e8718f21fe11b9543d7785e3e06d6e54d",
+  "collectionRegistryHash": "4f36ed784e371cdf122932b6f9d23445faeae8cc8adf876c61aa08984e77438c"
 }

@@ -98,7 +98,9 @@ test('ACARS AOC uses shared CDU geometry; Initialize, print, company acceptance 
   await lsk(page, '6R');
   await text(page, 'LOG NO');
   await lsk(page, '1R');
-  await text(page, 'SELECT LOG NO');
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('mcdu-v3')).perfAcars.link.inactive.some(a=>a.code==='SELECT LOG NO'));
+  // The earlier INIT/UTC advisories have higher priority; wait for their simulated timeout.
+  await page.waitForFunction(()=>document.querySelector('#display').textContent.includes('SELECT LOG NO'),null,{timeout:15000});
   await lsk(page, '1L');
   await lsk(page, '1R');
   assert.ok((await store(page)).perfAcars.link.rx.some(message => message.title === 'FLT PLAN' && message.crewAcknowledged));

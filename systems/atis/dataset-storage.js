@@ -1,6 +1,7 @@
 (function (root) {
   'use strict';
   const model=typeof module==='object'?require('./recorded-dataset'):root.McduRecordedAtis;
+  const policy=typeof module==='object'?require('./license-policy'):root.McduAtisLicenses;
   const dbName='mcdu-recorded-atis-v1',storeName='datasets';
   function open() {
     return new Promise((resolve,reject)=>{const req=indexedDB.open(dbName,1);req.onupgradeneeded=()=>req.result.createObjectStore(storeName);req.onerror=()=>reject(req.error);req.onsuccess=()=>resolve(req.result);});
@@ -9,10 +10,10 @@
     const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readonly'),req=tx.objectStore(storeName).get(key);req.onsuccess=()=>resolve(req.result??null);req.onerror=()=>reject(req.error);});}finally{db.close();}
   }
   async function switchDataset(next) {
-    const db=await open();try{await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName),req=store.get('current');req.onsuccess=()=>{if(req.result)store.put(req.result,'previous');store.put(next,'current');};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}
+    const db=await open();try{await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName),req=store.get('current');req.onsuccess=()=>{if(req.result){const prior=req.result;const privateIds=new Set((prior.privateRecords||[]).map(model.identity));const publicRecords=prior.records.filter(r=>!privateIds.has(model.identity(r)));if(policy.canArchive(publicRecords,prior.licenseRegistry))store.put({...prior,records:publicRecords,privateRecords:[],manifest:{...prior.manifest,...model.stats(prior.airports,publicRecords)}},'previous');else store.delete('previous');}store.put(next,'current');};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}
   }
   async function rollback() {
-    const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName),curr=store.get('current'),prev=store.get('previous');let restored=null;prev.onsuccess=()=>{if(prev.result){restored=preservePrivate(prev.result,curr.result);if(curr.result)store.put(curr.result,'previous');store.put(restored,'current');}};tx.oncomplete=()=>resolve(restored);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}
+    const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName),curr=store.get('current'),prev=store.get('previous');let restored=null;prev.onsuccess=()=>{if(prev.result){restored=preservePrivate(prev.result,curr.result);if(curr.result){const old=curr.result;const privateIds=new Set((old.privateRecords||[]).map(model.identity));const records=old.records.filter(r=>!privateIds.has(model.identity(r)));if(policy.canArchive(records,old.licenseRegistry))store.put({...old,records,privateRecords:[],manifest:{...old.manifest,...model.stats(old.airports,records)}},'previous');else store.delete('previous');}store.put(restored,'current');}};tx.oncomplete=()=>resolve(restored);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}
   }
   async function getText(path,fetcher=fetch,cache='default') {const res=await fetcher(path,{cache,credentials:'same-origin'});if(!res.ok)throw Error('Dataset asset unavailable: '+path);return res.text();}
   async function getManifest(base,fetcher=fetch,networkOnly=false) {const raw=await getText(base+'manifest.json'+(networkOnly?'?check=1':''),fetcher,networkOnly?'no-store':'default');const manifest=JSON.parse(raw);if(manifest.schemaVersion!==1||!model.validVersion(manifest.datasetVersion)||manifest.trainingOnly!==true||!Array.isArray(manifest.files))throw Error('Dataset manifest invalid');return manifest;}
@@ -22,7 +23,17 @@
     if(!Array.isArray(airports)||manifest.files.length!==airports.length||manifest.files.length>1000)throw Error('Dataset airport count mismatch');
     const seen=new Set();for(const file of manifest.files){if(!model.validAirport(file.airportIcao)||file.path!=='current/'+file.airportIcao+'.json'||seen.has(file.airportIcao)||!airports.some(a=>a.icao===file.airportIcao))throw Error('Invalid dataset file list');seen.add(file.airportIcao);}
     const groups=await Promise.all(manifest.files.map(async file=>{const text=await getText(base+file.path+'?dataset='+encodeURIComponent(manifest.datasetVersion),fetcher,'no-store');if(await model.hash(text)!==file.sha256)throw Error('Dataset hash mismatch: '+file.airportIcao);const json=JSON.parse(text);if(json.airportIcao!==file.airportIcao||!Array.isArray(json.records)||json.records.some(r=>r.airportIcao!==file.airportIcao||r.datasetVersion!==manifest.datasetVersion))throw Error('Dataset record airport mismatch');return json.records;}));
-    const validated=await model.validateDataset(manifest,airports,groups.flat(),true);return {...validated,installedAtUtc:new Date().toISOString(),privateRecords:[]};
+    const validated=await model.validateDataset(manifest,airports,groups.flat(),true);
+    let licenseRegistry=null,collectionRegistry=null,releaseSummary=null;
+    const hasReal=validated.records.some(r=>r.rawText!==null&&r.dataType==='RECORDED_REAL_ATIS');
+    if(manifest.licenseHash||manifest.collectionRegistryHash||hasReal){
+      if(!manifest.licenseHash||!manifest.collectionRegistryHash)throw Error('Public ATIS requires license and collection registries');
+      const [licenseText,collectionText]=await Promise.all([getText(base+'licenses.json?dataset='+encodeURIComponent(manifest.datasetVersion),fetcher,'no-store'),getText(base+'ATIS_v5.0.1_collection_registry.json?dataset='+encodeURIComponent(manifest.datasetVersion),fetcher,'no-store')]);
+      if(await model.hash(licenseText)!==manifest.licenseHash||await model.hash(collectionText)!==manifest.collectionRegistryHash)throw Error('ATIS registry hash mismatch');
+      licenseRegistry=JSON.parse(licenseText);collectionRegistry=JSON.parse(collectionText);releaseSummary=policy.releaseSummary(validated,collectionRegistry,licenseRegistry);
+      if(releaseSummary.fullTextRecords!==releaseSummary.licensedFullTextRecords)throw Error('Unapproved public ATIS license');
+    }
+    return {...validated,licenseRegistry,collectionRegistry,releaseSummary,installedAtUtc:new Date().toISOString(),privateRecords:[]};
   }
   async function importRecords(current,inputs,version) {
     const normalized=[];for(const input of inputs)normalized.push(await model.normalize(input,{version,publicData:false,metadataAllowed:false}));
