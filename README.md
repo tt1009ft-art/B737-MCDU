@@ -6,7 +6,7 @@
 - MSU: 原本SVGのSHA-256照合、左右独立Detent・Pull・ATT latch・GPS警報。
 - ISDU No.10-2: 左6/右7文字、FieldごとのENT、両ADIRUへのCommandと独立受理、TEST、BRT、Code・給電・Validity。
 
-[MSU緊急修正](docs/EMERGENCY_SPEC_ADIRS_MSU.md) · [No.10-2](docs/SPECIFICATION_NO_10_2_ISDU.md) · [回帰試験](docs/MASTER_REGRESSION_TEST.md)
+[RC5リリース記録](docs/RELEASE_5_1_0.md) · [MSU緊急修正](docs/EMERGENCY_SPEC_ADIRS_MSU.md) · [No.10-2](docs/SPECIFICATION_NO_10_2_ISDU.md) · [回帰試験](docs/MASTER_REGRESSION_TEST.md)
 
 新しい表紙からTraining Menuへ進み、MCDUトレーニングを選択できる入口を追加しました。MCDU以外の6項目（Hydraulic Power / Electric Power / Pneumatic Power / Exterior / Interior / Flight Control）は専用Iconと「今後実装」の案内を表示します。表紙、機体の平面概略図、iPad / iPhone向けApp Iconも新しくしました。
 

@@ -162,3 +162,4 @@
 - Regression follow-up: settle decorative screen transitions after 350ms if the browser suspends a transform; the shared application state is unchanged.
 - POS INIT 5R displays/accepts the actual ATT manual magnetic heading separately from coordinates; heading and position remain separate on CDU and ISDU.
 - UI-002 geometry checks retain the original enclosure-relative display/title/scratchpad insets; the No.11 launcher header is outside the enclosure.
+- Handoff regression: 138 model/config and 56 browser tests (194 distinct, RC3–RC5) ultimately passed. Recorded initial timeout/failures, fixes and retries; actual iPad/iPhone and original manual verification remain outstanding.
