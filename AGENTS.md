@@ -35,3 +35,5 @@
 - 5.1.0 RC4: No.11 Launcher, MSU Emergency, No.10-2 ISDU changes are tracked separately. Original `assets/adirs/ADIRS_MSU_reference.svg` is byte-preserved; regenerate embedding with `python3 tools/build-msu-svg.py`. Do not edit original. Keep No.10-2 individual-field ENT / Both ADIRU receipt separate from ISDU display-side selection; exact TEST sequence remains UNVERIFIED.
 
 - RC5 regression: Keep the UI-002 hardware-relative 42/54/275 CSS px display/title/scratchpad insets, even with the external No.11 launcher header. Screen transition completion is independent of the simulation clock. POS INIT 5R in ATT uses a dynamic heading field; never write an ATT heading into `pos.irs` coordinates.
+
+- 版番号は大型変更でX、新規ATA等の中型変更でY、修正パッチでZを上げる。ATA29はVer.5.2.0。専用入口と保存キーを使用し、実機図の重ね合わせ・端末試験・境界値は未実施の場合に明記する。

@@ -38,7 +38,7 @@ async function waitForMcduMenu(page) {
   await page.waitForFunction(() => document.getElementById('display').textContent.includes('MENU'));
 }
 
-test('No.11 cover, seven learning modules, six future modules and one-time MCDU initialization',
+test('No.11 cover, seven learning modules, five future modules and one-time MCDU initialization',
   { timeout: 45000 }, async t => {
     const { page } = await session(t);
     await page.goto(url);
@@ -57,8 +57,8 @@ test('No.11 cover, seven learning modules, six future modules and one-time MCDU 
     for (const name of availableModules) assert.ok(labels.some(label => label.includes(name)), name);
     // aria-disabled communicates unavailable learning content; the explanatory toast stays clickable.
     const locked = page.locator('#training-menu .training-module[aria-disabled="true"]');
-    assert.equal(await locked.count(), 6);
-    for (let i = 0; i < 6; i++) {
+    assert.equal(await locked.count(), 5);
+    for (let i = 0; i < 5; i++) {
       await locked.nth(i).click({ force: true });
       await page.waitForFunction(() => /実装|準備|今後|COMING SOON/i.test(document.getElementById('training-toast').textContent));
       assert.equal(await page.locator('#training-menu').isVisible(), true);

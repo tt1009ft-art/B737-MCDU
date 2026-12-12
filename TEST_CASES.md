@@ -87,3 +87,7 @@ Browser Testの環境起動失敗は製品テストの不合格と区別する�
 - 明示RESET後もISDU初期State、共有時計、CDU/BITE、保存が復元し、破損Recordの警告が正常保存後に消えることを確認する。
 - 既存の紙面とPaper installed checkboxのIDは異なる。完成済み許可ReportだけがPrint mediaで可視、許諾なし・CUT済みは非表示、History選択で適切な出力対象が復元することを確認する。
 - 使い捨てBrowser contextでCache資産の欠落を模擬し、Workerの応答によりOFFLINE READYが解除されることを確認する（実利用者のデータは削除しない）。
+
+## Ver.5.2.0 ATA 29
+
+`tests/hydraulic-power.test.cjs` は主系統、Standby、PTU、表示故障と7演習を検証する。`tests/hydraulic-power-browser.test.cjs` は別Document起動、画面復帰、保存分離、操作域とオフライン起動を検証する。実施範囲と結果は [ATA 29検証表](docs/ATA29_VERIFICATION.md) に記録する。

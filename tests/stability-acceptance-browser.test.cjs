@@ -44,7 +44,8 @@ test('5.1.1 real worker refuses OFFLINE READY when a precached resource is missi
   await page.goto(url);await page.locator('#cover-enter').click();
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
   const removed=await page.evaluate(async()=>{
-    const name=(await caches.keys()).find(k=>k.startsWith('mcdu-pwa:')&&k.endsWith(':5.1.1'));
+    const version=document.querySelector('meta[name="training-app-version"]').content;
+    const name=(await caches.keys()).find(k=>k.startsWith('mcdu-pwa:')&&k.endsWith(':'+version));
     if(!name)return false;
     const cache=await caches.open(name);
     const result=await cache.delete(new URL('app.js',location.href).href);

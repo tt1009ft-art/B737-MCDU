@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const appVersion = '5.1.1';
+const appVersion = '5.2.0';
 const cacheName = cachePrefix + appVersion;
 const atisCacheName = 'mcdu-atis-bundled:' + scope + ':2026.12.11-r1-licenses1';
 const atisFiles = ["data/atis/manifest.json", "data/atis/airports.json", "data/atis/licenses.json", "data/atis/ATIS_v5.0.1_collection_registry.json", "data/atis/current/RJTT.json", "data/atis/current/RJAA.json", "data/atis/current/RJBB.json", "data/atis/current/RJOO.json", "data/atis/current/RJCC.json", "data/atis/current/RJFF.json", "data/atis/current/ROAH.json", "data/atis/current/RJGG.json", "data/atis/current/RJSS.json", "data/atis/current/RJBE.json", "data/atis/current/RKSI.json", "data/atis/current/RKSS.json", "data/atis/current/RCTP.json", "data/atis/current/VHHH.json", "data/atis/current/ZBAA.json", "data/atis/current/ZSPD.json", "data/atis/current/WSSS.json", "data/atis/current/WMKK.json", "data/atis/current/VTBS.json", "data/atis/current/RPLL.json", "data/atis/current/WIII.json", "data/atis/current/KJFK.json", "data/atis/current/KLAX.json", "data/atis/current/KSFO.json", "data/atis/current/KORD.json", "data/atis/current/KSEA.json", "data/atis/current/PHNL.json", "data/atis/current/CYVR.json", "data/atis/current/CYYZ.json", "data/atis/current/EGLL.json", "data/atis/current/EGKK.json", "data/atis/current/LFPG.json", "data/atis/current/EDDF.json", "data/atis/current/EHAM.json", "data/atis/current/LIRF.json", "data/atis/current/LSZH.json", "data/atis/current/OMDB.json", "data/atis/current/OMAA.json", "data/atis/current/OTHH.json", "data/atis/current/YSSY.json", "data/atis/current/YMML.json", "data/atis/current/YBBN.json", "data/atis/current/NZAA.json", "data/atis/current/SBGR.json", "data/atis/current/SBGL.json", "data/atis/current/SCEL.json", "data/atis/current/FAOR.json", "data/atis/current/FACT.json", "data/atis/current/HECA.json"];
@@ -9,6 +9,9 @@ const files = [
   './assets/adirs/ADIRS_MSU_reference.svg', './ui/training-launcher.css', './ui/training-launcher.js', './assets/app/icon-180.png', './assets/app/icon-maskable-512.png', './assets/app/icon-master-1024.png', './assets/training/cover-aircraft.png', './assets/training/aircraft-plan.svg', './assets/training/icons/flight-control.svg', './assets/training/icons/electric-power.svg', './assets/training/icons/hydraulic-power.svg', './assets/training/icons/mcdu.svg', './assets/training/icons/pneumatic-power.svg', './assets/training/icons/interior.svg', './assets/training/icons/exterior.svg',
   './systems/atis/recorded-dataset.js', './systems/atis/factual-summary.js', './systems/atis/license-policy.js', './systems/atis/dataset-storage.js', './ui/atis-database-manager.js',
   './systems/printer/spooler.js', './systems/adirs/msu.js', './systems/adirs/isdu.js', './ui/adirs-mode-select-unit.js', './ui/virtual-printer.js', './ui/training-panels.css', './systems/acms/recorder.js', './systems/maintenance-bite.js', './display/pages/acms.js', './display/pages/maintenance.js',
+  './modules/hydraulic-power/index.html', './modules/hydraulic-power/hydraulic.css',
+  './modules/hydraulic-power/model.js', './modules/hydraulic-power/session.js',
+  './modules/hydraulic-power/app.js', './modules/hydraulic-power/schematic.js',
   './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png',
   './navigation.js', './flight.js', './navigation-pages.js', './terminal-pages.js', './aircraft-panel.js',
   './data/nav-data.js', './data/enroute-data.js', './data/approach-data.js', './data/radio-details.js', './data/terminal-data.js', './data/world-land.js',
@@ -38,6 +41,8 @@ const files = [
 const urls = files.map(path => new URL(path, scope).href);
 const homeUrl = new URL(scope);
 const indexUrl = new URL('index.html', scope);
+const hydraulicUrl = new URL('modules/hydraulic-power/index.html', scope);
+const hydraulicDirectory = new URL('.', hydraulicUrl);
 const legacyCaches = /^mcdu-v[34]-pwa-/;
 
 self.addEventListener('install', event => {
@@ -105,8 +110,10 @@ self.addEventListener('fetch', event => {
   }
   const homeNavigation = request.mode === 'navigate' && url.origin === homeUrl.origin &&
     (url.pathname === homeUrl.pathname || url.pathname === indexUrl.pathname);
-  if (!homeNavigation && !urls.includes(url.href)) return;
-  const key = homeNavigation ? indexUrl.href : request;
+  const hydraulicNavigation = request.mode === 'navigate' && url.origin === hydraulicUrl.origin &&
+    (url.pathname === hydraulicUrl.pathname || url.pathname === hydraulicDirectory.pathname);
+  if (!homeNavigation && !hydraulicNavigation && !urls.includes(url.href)) return;
+  const key = homeNavigation ? indexUrl.href : hydraulicNavigation ? hydraulicUrl.href : request;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     return await cache.match(key) || fetch(request);

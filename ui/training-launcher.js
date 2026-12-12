@@ -14,7 +14,13 @@
   const loadRetry = document.getElementById('training-load-retry');
   const simulatorControls = [document.getElementById('sim-screens'), simulator.querySelector('.sim-navigation')];
   const views = { cover, menu, simulator };
-  const offsets = { cover: 0, menu: 0, simulator: 0 };
+  const offsets = { cover: 0, menu: 0, simulator: 0, hydraulic: 0 };
+  const hydraulic = document.getElementById('training-hydraulic');
+  const hydraulicCard = hydraulic && document.querySelector('[data-module="hydraulic-power"]');
+  if (hydraulic) views.hydraulic = hydraulic;
+  let hydraulicFrame = null;
+  let hydraulicTimer;
+  let hydraulicGeneration = 0;
   let current = 'cover';
   let ready = false;
   let bootPromise = null;
@@ -55,7 +61,8 @@
   function show(view, { historyMode = 'push', focus = true } = {}) {
     if (!views[view]) return;
     if (dialog.open) dialog.close();
-    if (view !== current) offsets[current] = root.scrollY;
+    const previous = current;
+    if (view !== previous) offsets[previous] = root.scrollY;
     current = view;
     for (const [name, element] of Object.entries(views)) {
       const active = name === view;
@@ -64,17 +71,71 @@
       element.setAttribute('aria-hidden', String(!active));
     }
     document.body.dataset.trainingView = view;
-    document.querySelector('meta[name="theme-color"]').content = view === 'menu' ? '#eff3f4' : view === 'simulator' ? '#111315' : '#081b2a';
+    document.querySelector('meta[name="theme-color"]').content = view === 'menu' ? '#eff3f4' : view === 'simulator' ? '#111315' : view === 'hydraulic' ? '#101b22' : '#081b2a';
     if (historyMode !== 'none') {
       try { history[historyMode === 'replace' ? 'replaceState' : 'pushState']({ trainingView: view }, ''); } catch (_) { /* Local file previews may restrict History. */ }
     }
     root.scrollTo(0, offsets[view]);
     if (focus) {
-      const target = view === 'cover' ? document.getElementById('cover-enter') : view === 'menu' ? document.getElementById('training-menu-title') : document.getElementById('training-home');
+      const defaultTarget = { cover: 'cover-enter', menu: 'training-menu-title', simulator: 'training-home', hydraulic: 'hydraulic-launch-title' }[view];
+      const target = view === 'menu' && previous === 'hydraulic' ? hydraulicCard : document.getElementById(defaultTarget);
       target.focus({ preventScroll: true });
     }
+    if (previous === 'hydraulic' && view !== previous) messageHydraulic('deactivate');
+    if (view === 'hydraulic' && hydraulic.dataset.bootState === 'ready') messageHydraulic('activate');
     if (view === 'simulator' && resumeBoot) { const resume = resumeBoot; resumeBoot = null; resume(); }
     root.dispatchEvent(new CustomEvent('training:viewchange', { detail: { view, simulatorInitialized: ready } }));
+  }
+
+  function messageHydraulic(type) {
+    hydraulicFrame?.contentWindow?.postMessage({ channel: 'b737-ata29', type }, location.origin);
+  }
+
+  function hydraulicStatus(state, message) {
+    hydraulic.dataset.bootState = state;
+    document.getElementById('hydraulic-launch-status').hidden = state === 'ready';
+    document.getElementById('hydraulic-launch-message').textContent = message;
+    document.getElementById('hydraulic-retry').hidden = state !== 'failed';
+    if (hydraulicFrame) hydraulicFrame.hidden = state !== 'ready';
+  }
+
+  function failHydraulic(generation) {
+    if (generation !== hydraulicGeneration || hydraulic.dataset.bootState !== 'loading') return;
+    clearTimeout(hydraulicTimer);
+    hydraulicStatus('failed', '油圧モジュールを読み込めませんでした。');
+    if (current === 'hydraulic') document.getElementById('hydraulic-retry').focus({ preventScroll: true });
+  }
+
+  function startHydraulic({ historyMode = 'push', retry = false } = {}) {
+    if (current !== 'hydraulic' || historyMode === 'none') show('hydraulic', { historyMode });
+    if (hydraulicFrame && !retry) return;
+    clearTimeout(hydraulicTimer);
+    const generation = ++hydraulicGeneration;
+    const frame = document.createElement('iframe');
+    frame.title = 'ATA 29 Hydraulic Power';
+    frame.src = 'modules/hydraulic-power/index.html';
+    frame.onerror = () => failHydraulic(generation);
+    hydraulicFrame = frame;
+    hydraulicStatus('loading', '油圧モジュールを読み込んでいます…');
+    document.getElementById('hydraulic-frame-slot').replaceChildren(frame);
+    hydraulicTimer = setTimeout(() => failHydraulic(generation), 10000);
+  }
+
+  if (hydraulic) {
+    hydraulicCard.onclick = () => startHydraulic();
+    document.getElementById('hydraulic-retry').onclick = () => startHydraulic({ retry: true });
+    document.getElementById('hydraulic-home').onclick = () => show('menu');
+    root.addEventListener('message', event => {
+      if (event.origin !== location.origin || !hydraulicFrame || event.source !== hydraulicFrame.contentWindow ||
+          event.data?.channel !== 'b737-ata29') return;
+      if (event.data.type === 'ready' && hydraulic.dataset.bootState === 'loading') {
+        clearTimeout(hydraulicTimer);
+        hydraulicStatus('ready', '');
+        if (current === 'hydraulic') messageHydraulic('activate');
+      }
+      if (event.data.type === 'failed') failHydraulic(hydraulicGeneration);
+      if (event.data.type === 'request-menu' && current === 'hydraulic') show('menu');
+    });
   }
 
   async function bootSimulator() {
@@ -146,11 +207,18 @@
   root.addEventListener('popstate', event => {
     const view = event.state?.trainingView;
     if (view === 'simulator' && !ready) startMcdu({ historyMode: 'none' });
+    else if (view === 'hydraulic' && hydraulic) startHydraulic({ historyMode: 'none' });
     else show(views[view] ? view : 'cover', { historyMode: 'none' });
   });
 
   // A full launch always opens the cover. Returning from background preserves the current session.
-  show('cover', { historyMode: 'replace', focus: false });
+  const directMenu = Boolean(location.search && new URLSearchParams(location.search).get('training') === 'menu');
+  show(directMenu ? 'menu' : 'cover', { historyMode: 'replace', focus: false });
+  if (directMenu) {
+    const url = new URL(location.href);
+    url.searchParams.delete('training');
+    try { history.replaceState({ trainingView: 'menu' }, '', url.href); } catch (_) { /* Local preview restriction. */ }
+  }
   // The shell owns offline status even before app.js is loaded.
   // navigator.serviceWorker.ready alone can describe an old active release.
   const cacheText = document.getElementById('offline');

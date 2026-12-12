@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.5.2.0 — ATA 29 Hydraulic Power
+
+- Training Menuの01を有効化。System A/B、Standby、PTU、地上加圧・補給、供給先と故障の学習モジュールを追加。
+- P5、左右P7、P2とSYS、操作できる系統図、E1～E7演習、専用の時計とチェックポイントを追加。
+- Service Workerのアプリキャッシュを5.2.0へ更新。ATA29を独立起動・オフライン利用できる構成。
+- [実装仕様](docs/ATA29_HYDRAULIC_POWER.md) · [検証表](docs/ATA29_VERIFICATION.md)
+
 ## Ver.5.1.1 — Stability hotfix（Review Candidate）
 
 - Launcher起動完了を明示的な初期化完了フラグと14行・左右LSKで確認。部分起動をReady扱いしない。

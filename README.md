@@ -1,10 +1,16 @@
 # B737 Integrated Avionics Simulator
 
+## Ver.5.2.0 — ATA 29 Hydraulic Power（develop-v5）
+
+表紙から **Training Menu → 01 Hydraulic Power** を開きます。P5・P7・P2とSYS、油圧系統図、故障注入、E1～E7演習を利用できます。MCDUとATA29はそれぞれの教材データを保存します。
+
+[ATA 29 実装仕様](docs/ATA29_HYDRAULIC_POWER.md) · [検証表](docs/ATA29_VERIFICATION.md)
+
 ## Ver.5.1.1 — Stability Hotfix（Review Candidate / develop-v5）
 
 Launcher初期化判定、PWA Cacheの版と資産存在確認、保存データの保護、Virtual Printer出力の整合を修正しました。航空機のSystem／Performanceの演算・配置は変更していません。
 
-[修正内容と検証結果](docs/RELEASE_5_1_1.md) を参照してください。既存の5.1.0 RC5の保存データとATIS Datasetを維持。現行のキャッシュ版は5.1.1です。適用後の回帰207件（Node 146件、Chromium/WebKit 61件）を最終PASSとし、iPad/iPhone実機の受入は未完了です。
+[修正内容と検証結果](docs/RELEASE_5_1_1.md) を参照してください。既存の5.1.0 RC5の保存データとATIS Datasetを維持。当時のキャッシュ版は5.1.1です。適用後の回帰207件（Node 146件、Chromium/WebKit 61件）を最終PASSとし、iPad/iPhone実機の受入は未完了です。
 
 ## Ver.5.1.0 RC5 — Training Launcher / MSU / ISDU（develop-v5）
 
