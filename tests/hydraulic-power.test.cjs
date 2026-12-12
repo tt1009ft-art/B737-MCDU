@@ -102,6 +102,7 @@ test('ATA29 A11 A12 leaks, hold-up, independent air and liquid servicing', () =>
   d = snapshot(s);
   assert.deepEqual([d.standby.gallons, d.lamps.standbyQty, d.b.psi], [0, true, 3000]);
   assert.ok(d.b.gallons < 8.2);
+  assert.equal(d.b.quantity, 72); // Training scale at the B Fill & Balance connection.
   s = input(s, { bleed1: false, bleed2: false });
   assert.equal(snapshot(s).a.headPsi, 47.5);
   s = input(s, { groundAir: 50 });

@@ -14,7 +14,7 @@
     ['electric-a', 275, 188, 'ELEC 2 · A EMDP', 'DC 2 で制御し、AC XFR 2 で駆動。低圧と過熱は独立。', '29-10 F2-17・29-30 D4-13', (s, d) => [['吐出', psi(d.a.electric.psi)], ['測定値の出所', source(d.a.electric.pressureSource)], ['Motor', truth(d.a.electric.rotation)], ['Ground Fault Trip', truth(d.a.electric.trip)]]],
     ['electric-b', 685, 188, 'ELEC 1 · B EMDP', 'DC 1 で制御し、AC XFR 1 で駆動。低圧と過熱は独立。', '29-10 F2-17・29-30 D4-13', (s, d) => [['吐出', psi(d.b.electric.psi)], ['測定値の出所', source(d.b.electric.pressureSource)], ['Motor', truth(d.b.electric.rotation)], ['Ground Fault Trip', truth(d.b.electric.trip)]]],
     ['edp-b', 855, 188, 'ENG 2 · B EDP', 'S855 はこのポンプの出口圧を監視し、R353 の起動条件に使用。', '29-10 F2-10・29-25 F3-17', (s, d) => [['吐出', psi(d.b.edp.psi)], ['測定値の出所', source(d.b.edp.pressureSource)], ['低圧監視点', psi(d.b.edp.monitorPsi)], ['Supply Shutoff 指令 / 実位置', position(d.b.edp.supplyCommand) + ' / ' + position(d.b.edp.shutoff)], ['S855', truth(d.ptu.s855Low)]]],
-    ['reservoir-standby', 480, 104, 'Standby Reservoir', 'B Reservoir と Fill & Balance。独立した容器から EMDP が吸込む。', '29-22 D3-04', (s, d) => [['QTY', qty(d.standby.quantity)], ['Head', psi(d.standby.headPsi)], ['液量', d.standby.gallons.toFixed(2) + ' gal']]],
+    ['reservoir-standby', 480, 104, 'Standby Reservoir', 'B Reservoir と Fill & Balance。独立した容器から EMDP が吸込む。', '29-22 D3-04', (s, d) => [['QTY', qty(d.standby.quantity)], ['Head', psi(d.standby.headPsi)], ['B 補給接続の液量条件', truth(d.standby.balanceOpen)], ['液量', d.standby.gallons.toFixed(2) + ' gal']]],
     ['standby', 480, 188, 'Standby · EMDP', '手動、ARM、低圧自動、FFM 個別要求。AC XFR 2 駆動。', '29-22 F3-09 / F3-12', (s, d) => [['QTY / 出口', qty(d.standby.quantity) + ' / ' + psi(d.standby.psi)], ['測定値の出所', source(d.standby.pressureSource)], ['手動 / ARM', truth(d.standby.manual) + ' / ' + truth(s.switches.alt)], ['低圧自動 / FFM', truth(d.automatic) + ' / ' + truth(d.standby.ffm)], ['FFM 継続', (s.memory.ffmMs / 1000).toFixed(2) + ' s'], ['要求 / Relay / Motor', [d.standby.request, d.standby.relay, d.standby.rotation].map(truth).join(' / ')]]],
     ['standby-module', 480, 302, 'Standby Module', '出口の Filter、低圧接点、Relief、独立した Shutoff Valve と Volume Fuse。', '29-22 D3-06 / D3-08・29-30 D4-10', (s, d) => [['低圧監視', psi(d.standby.monitorPsi)], ['警報 Arm / 低圧', truth(d.standby.arm) + ' / ' + truth(d.signals.standbyLow)], ['T/R Fuse', position(d.standby.trOpen) + ' / ' + d.standby.trFuseIn3.toFixed(1) + ' in³']]],
     ['filter-a', 190, 259, 'A Filter / Checks', '各 Pump 出口の Filter と Check Valve。Cart は下流から加圧。', '29-10 F2-10', (s, d) => [['EDP / EMDP', psi(d.a.edp.psi) + ' / ' + psi(d.a.electric.psi)], ['Cart', psi(d.a.cart)]]],
@@ -43,7 +43,7 @@
   // Routing and geometry are an original teaching diagram. Each edge uses a shared model signal.
   const edges = [
     ['signal', 'M480 36V75H190V104 M480 75H770V104', (s,d) => d.a.headPsi > 0],
-    ['signal', 'M770 104H480', (s,d) => d.b.gallons >= 6.67],
+    ['signal', 'M770 104H480', (s,d) => d.standby.balanceOpen],
     ['pressure', 'M480 104V188', (s,d) => d.standby.gallons > 0],
     ['signal', 'M855 188H935V287H646L375 413', (s,d) => d.ptu.s855Low],
     ['pressure', 'M105 350H190L245 330', (s,d) => d.a.cart > 1600],
@@ -66,9 +66,13 @@
     ['pressure', 'M585 413V470H480V501', (s,d) => d.ptu.psi > 1600],
     ['pressure', 'M565 260V351H649V475H480V501', (s,d) => d.standby.leActual && d.standby.leOpen && d.standby.psi > 1600],
     ['pressure', 'M715 330H695V460H480V501', (s,d) => d.b.psi > 1600],
-    ['return', 'M105 188H55V574H190 M275 188H230V553H190V574', (s,d) => d.a.edp.caseDrain || d.a.electric.caseDrain],
-    ['return', 'M855 188H925V574H770 M685 188H717V553H770V574 M585 413V553H770', (s,d) => d.b.edp.caseDrain || d.b.electric.caseDrain || d.ptu.driven],
-    ['return', 'M190 501V574H8V104H190 M770 501V574H952V104H770', (s,d) => d.a.psi > 1600 || d.b.psi > 1600],
+    ['return', 'M105 188H55V574H190', (s,d) => d.a.edp.caseDrain],
+    ['return', 'M275 188H230V553H190V574', (s,d) => d.a.electric.caseDrain],
+    ['return', 'M855 188H925V574H770', (s,d) => d.b.edp.caseDrain],
+    ['return', 'M685 188H717V553H770V574', (s,d) => d.b.electric.caseDrain],
+    ['return', 'M585 413V553H770', (s,d) => d.ptu.driven && d.ptu.fluid],
+    ['return', 'M190 501V574H8V104H190', (s,d) => d.a.psi > 1600],
+    ['return', 'M770 501V574H952V104H770', (s,d) => d.b.psi > 1600],
     ['return', 'M395 260H312V574H480 M565 260H610V574H480', (s,d) => d.standby.caseDrain],
     ['return', 'M480 574H327V104H480', (s,d) => d.standby.caseDrain]
   ];

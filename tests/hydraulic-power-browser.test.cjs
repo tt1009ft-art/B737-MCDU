@@ -74,6 +74,10 @@ test('ATA29 C01 C03 C07 C08 C11 D07 isolated training entry, schematic, reload a
   await tab(frame, 'training');
   await inputs(frame, { eng1Loss: true });
   await tab(frame, 'flow');
+  const mapWidth = await frame.locator('#diagram svg').evaluate(el => el.getBoundingClientRect().width);
+  await frame.locator('#zoom').click();
+  assert.ok(await frame.locator('#diagram svg').evaluate(el => el.getBoundingClientRect().width) > mapWidth);
+  await frame.locator('#zoom').click();
   await frame.locator('#observe').selectOption('edp-a');
   assert.match(await frame.locator('#observation').textContent(), /吐出0 psi/);
   await frame.locator('[aria-label="A Manifold"]').press('Enter');

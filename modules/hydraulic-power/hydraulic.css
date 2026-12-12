@@ -201,7 +201,7 @@ details form { padding-bottom: .65rem; }
 .legend .signal { border-bottom: 2px dotted #a8bad1; }
 .diagram-scroll { margin: 0 .6rem .75rem; border: 1px solid #3b565f; border-radius: 4px; overflow: auto; background: #09171d; }
 .diagram-scroll svg { display: block; width: 100%; }
-.diagram-scroll.zoomed svg { min-width: 960px; }
+.diagram-scroll.zoomed svg { width: 140%; min-width: 960px; }
 .diagram-scroll svg path { stroke-width: 2; stroke: #3d5962; fill: none; }
 .diagram-scroll svg .pressure.energized { stroke: #69dbe6; }
 .diagram-scroll svg .return { stroke: #516070; stroke-dasharray: 6 5; }

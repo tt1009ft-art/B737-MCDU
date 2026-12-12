@@ -9,7 +9,7 @@
   const SIDES = ['a', 'b'];
   const GEOMETRY = {
     a: { full: 5.7, refill: 4.7, standpipe: 2.3, capacity: 6.8 },
-    b: { full: 8.2, refill: 6.9, standpipe: 1.3, capacity: 10.7, balance: 6.67 },
+    b: { full: 8.2, refill: 6.9, standpipe: 1.3, capacity: 10.7, balance: 6.5 },
     standby: { full: 3.6, capacity: 3.6 }
   };
   const defaults = {
@@ -141,7 +141,7 @@
     const standby = {
       pressureSource: i.standbyPsi == null ? 'MODEL' : 'FIXTURE',
       id: 'standby', psi: standbyPsi, monitorPsi: standbyPsi, quantity: perc('standby', m.gallons.standby),
-      gallons: m.gallons.standby, headPsi: m.headPsi, manual, automatic, ffm, ffmEligible,
+      gallons: m.gallons.standby, headPsi: m.headPsi, balanceOpen: m.gallons.b > GEOMETRY.b.balance, manual, automatic, ffm, ffmEligible,
       leOpen: m.fuseVolumeIn3.le < FUSES.le.limitIn3, trOpen: m.fuseVolumeIn3.tr < FUSES.tr.limitIn3,
       leFuseIn3: m.fuseVolumeIn3.le, trFuseIn3: m.fuseVolumeIn3.tr, request: standbyRequest, relay: standbyRelay,
       rotation: standbyMotor, arm: standbyRequest, rudderRequest, rudderCommand, rudderActual, leCommand, leActual,
