@@ -21,7 +21,7 @@ function seeded(initial) {
 
 test('CBT publishes only unique, source-linked questions with separate subject settings and figure files',async()=>{
   const x=await fixture();
-  assert.deepEqual(x.subjects.map(s=>[s.count,s.seconds,s.targetBank]),[[20,3600,400],[25,4800,600],[25,4800,600],[25,4800,600]]);
+  assert.deepEqual(x.subjects.map(s=>[s.count,s.seconds,s.targetBank]),[[20,2400,400],[25,4800,600],[25,4800,600],[25,4800,600]]);
   assert.deepEqual(x.subjects.map(s=>x.bank.questions.filter(q=>q.subject===s.id&&x.eligible(q,x.bank)).length),[27,27,27,28]);
   assert.ok(x.bank.questions.every(q=>q.questionType!=='OFFICIAL_PAST_QUESTION'&&q.officialExamDate===null));
   for(const drawing of x.bank.figures.values())assert.ok(fs.existsSync(new URL(drawing.src)),drawing.src);

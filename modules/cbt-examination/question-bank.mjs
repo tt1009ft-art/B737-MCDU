@@ -1,5 +1,5 @@
 export const subjects = Object.freeze([
-  { id: 'aviation-law', name: '航空法規', count: 20, seconds: 3600, targetBank: 400 },
+  { id: 'aviation-law', name: '航空法規', count: 20, seconds: 2400, targetBank: 400 },
   { id: 'airframe', name: '機体', count: 25, seconds: 4800, targetBank: 600 },
   { id: 'electrical-equipment', name: '電気装備品', count: 25, seconds: 4800, targetBank: 600 },
   { id: 'turbine-engine', name: 'タービン発動機', count: 25, seconds: 4800, targetBank: 600 }

@@ -132,6 +132,29 @@ test('CBT installed assets work offline and advancing the wall clock finalizes a
   assert.match(await again.locator('.subjects .card').filter({hasText:'電気装備品'}).textContent(),/1回/);
 });
 
+test('aviation law starts at 40 minutes and submits at the deadline', {timeout:45000}, async t=>{
+  const {page}=await environment(t);
+  const started=new Date('2026-12-14T03:00:00.000Z');
+  await page.clock.setFixedTime(started);
+  await page.goto(examUrl);
+  const law=page.locator('.subjects .card').filter({has:page.getByRole('heading',{name:'航空法規',exact:true})});
+  assert.match(await law.textContent(),/20問\s*·\s*40分/);
+  await law.getByRole('button',{name:'模擬試験を開始'}).click();
+  assert.match(await page.locator('.terms').textContent(),/制限時間40分/);
+  await page.locator('#start-exam').click();
+  await page.locator('#question-title').waitFor();
+  assert.equal(await page.locator('#clock').textContent(),'40:00');
+  await answer(page);
+  await page.clock.setFixedTime(new Date(started.getTime()+2399000));
+  await page.reload();
+  await page.locator('#question-title').waitFor();
+  assert.equal(await page.locator('#clock').textContent(),'00:01');
+  await page.clock.setFixedTime(new Date(started.getTime()+2400000));
+  await page.locator('#result-title').waitFor();
+  assert.equal(await page.locator('.score strong').textContent(),'5');
+  assert.match(await page.locator('#content').textContent(),/未解答19問.*解答時間40分00秒/s);
+});
+
 test('CBT WebKit works by touch in iPad landscape and portrait', {skip:!process.env.MCDU_TEST_WEBKIT,timeout:50000},async t=>{
   const {page}=await environment(t,{safari:true});
   await page.goto(examUrl);

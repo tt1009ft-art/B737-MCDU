@@ -150,7 +150,6 @@ function subjectSelection() {
 function setupScreen(subject) {
   const card = element('section', undefined, 'card narrow');
   card.append(terms([['出題数', `${subject.count}問`], ['制限時間', `${subject.seconds / 60}分`], ['学習目標', `${targetScore}点`], ['問題バンク', bank.version]]));
-  if (subject.id === 'aviation-law') card.append(element('p', '国土交通省の現行案内では法規は40分です。この模擬試験では60分で練習します。', 'muted'));
   const rules = element('ul', undefined, 'rules');
   for (const rule of ['開始後は締切まで時間が進みます。画面を閉じたり、端末がスリープしたりしている間も時間に含まれます。',
     '試験中は番号で移動し、見直しを登録できます。締切までは回答を変更できます。',
