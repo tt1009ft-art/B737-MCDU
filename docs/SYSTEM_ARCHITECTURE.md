@@ -67,3 +67,7 @@ ADIRS and ISDU share Simulation Clock with FMC, CDS and FDAU. ADIRU power/proces
 `modules/hydraulic-power/` は同一オリジンの独立Document。Launcherが初回の表示、履歴とフォーカスを管理し、子ページが演算、描画、時計と保存を管理する。親子の通知は起動結果・表示状態・Menu帰還を扱う。ATA29の機体条件は訓練入力で設定する。A/B合流圧、ポンプ出口、Flight Control圧、各ユーザー入口とDU計測値は独立の信号として一つのrevisionに確定する。永続化キーは `b737.training.ata29.v1`。MCDUの `mcdu-v3` とATISのIndexedDBは固有のデータ経路を使う。
 
 詳しくは [ATA 29 実装仕様](ATA29_HYDRAULIC_POWER.md) を参照。
+
+## Ver.5.3.0の独立教材
+
+Launcherはモデルの所有権を各専用Documentへ渡す。`modules/training-kit` は時計、観察図、入力、復元の共通処理を持つ。モデルは相手ATAから受ける状態をローカルの訓練入力として扱い、MCDU実行状態や別ATAのDBを参照しない。ATA24／21／36／75とEngineはIndexedDB、Exteriorは専用localStorageを使用。 [モジュールと資料対応](TRAINING_SYSTEMS_5_3_0.md)

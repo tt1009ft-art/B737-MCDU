@@ -1,5 +1,9 @@
 # B737 Integrated Avionics Simulator
 
+## Ver.5.3.0 — System Training（develop-v5）
+
+Training Menuに6つの学習モジュールを追加しました。Electric Power、Pneumatic Power、Exterior、Air Conditioning、Engine Bleed Air、Engineを各カードから起動できます。 [実装仕様・PDF対応表](docs/TRAINING_SYSTEMS_5_3_0.md)
+
 ## Ver.5.2.0 — ATA 29 Hydraulic Power（develop-v5）
 
 表紙から **Training Menu → 01 Hydraulic Power** を開きます。P5・P7・P2とSYS、油圧系統図、故障注入、E1～E7演習を利用できます。MCDUとATA29はそれぞれの教材データを保存します。

@@ -140,3 +140,5 @@ body.training-app{padding:0;background:#081b2a;color:#152d3e;font-family:-apple-
   display: block; width: 100%; border: 0; height: 100vh; height: 100dvh;
 }
 #hydraulic-frame-slot iframe[hidden] { display: none; }
+.systems-frames iframe { display: block; width: 100%; border: 0; height: 100vh; height: 100dvh; }
+.systems-frames iframe[hidden] { display: none; }

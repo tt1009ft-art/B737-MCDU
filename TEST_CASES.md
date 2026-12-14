@@ -91,3 +91,7 @@ Browser Testの環境起動失敗は製品テストの不合格と区別する�
 ## Ver.5.2.0 ATA 29
 
 `tests/hydraulic-power.test.cjs` は主系統、Standby、PTU、表示故障と7演習を検証する。`tests/hydraulic-power-browser.test.cjs` は別Document起動、画面復帰、保存分離、操作域とオフライン起動を検証する。実施範囲と結果は [ATA 29検証表](docs/ATA29_VERIFICATION.md) に記録する。
+
+## Ver.5.3.0 System Training
+
+`tests/training-systems.test.cjs` は6つのモデルの88プリセット、代表境界、状態の分離・保存を確認する。`tests/training-systems-browser.test.cjs` はLauncher・操作・再起動・PWAを検証する。既存ATA29およびLauncher回帰は同じカタログ構成に更新した。 [検証の範囲](docs/TRAINING_SYSTEMS_5_3_0.md)

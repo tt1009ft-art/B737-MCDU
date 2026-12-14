@@ -69,6 +69,15 @@ test('a new cache precaches all script dependencies and retires only the same sc
     assert.ok(assets.has(scope + match[1]), match[1] + ' must work offline');
   }
   assert.equal(await fire('fetch', { request: { url: scope, method: 'GET', mode: 'navigate' } }), 'index.html');
+  for (const match of html.matchAll(/data-training-entry="([^"]+)"/g)) {
+    const root = 'modules/' + match[1] + '/';
+    assert.equal(await fire('fetch', { request: { url: scope + root + '?training=1', method: 'GET', mode: 'navigate' } }), root + 'index.html');
+    assert.ok(assets.has(scope + root + 'model.mjs'));
+  }
+  for (const path of ['entry.mjs','controller.mjs','model.mjs','session.mjs','style.css','instruments.mjs']) {
+    assert.ok(assets.has(scope + 'modules/training-kit/' + path));
+  }
+
   assert.ok(cached.has('mcdu-atis-bundled:' + scope + ':2026.12.11-r1-licenses1'));
   assert.equal(await fire('fetch', {request:{url:scope+'data/atis/current/RJTT.json?dataset=2026.12.11-r1',method:'GET'}}),'data/atis/current/RJTT.json');
   let status;

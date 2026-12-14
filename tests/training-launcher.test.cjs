@@ -6,7 +6,7 @@ const { enterSimulator } = require('./helpers/launcher.cjs');
 const url = process.env.MCDU_TEST_URL || 'http://localhost:3000/';
 const availableModules = [
   'Hydraulic Power', 'Electric Power', 'Pneumatic Power',
-  'MCDU', 'Exterior', 'Interior', 'Flight Control'
+  'MCDU', 'Exterior', 'Interior', 'Flight Control', 'Air Conditioning', 'Engine Bleed Air', 'Engine'
 ];
 
 async function session(t, device = devices['iPad Mini'], offline = false) {
@@ -38,7 +38,7 @@ async function waitForMcduMenu(page) {
   await page.waitForFunction(() => document.getElementById('display').textContent.includes('MENU'));
 }
 
-test('No.11 cover, seven learning modules, five future modules and one-time MCDU initialization',
+test('No.11 cover, ten learning modules, two future modules and one-time MCDU initialization',
   { timeout: 45000 }, async t => {
     const { page } = await session(t);
     await page.goto(url);
@@ -52,13 +52,13 @@ test('No.11 cover, seven learning modules, five future modules and one-time MCDU
     assert.equal(await page.locator('#training-cover').isVisible(), false);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'training-menu-title');
     const cards = page.locator('#training-menu .training-module, #launch-mcdu');
-    assert.equal(await cards.count(), 7);
+    assert.equal(await cards.count(), 10);
     const labels = await cards.allTextContents();
     for (const name of availableModules) assert.ok(labels.some(label => label.includes(name)), name);
     // aria-disabled communicates unavailable learning content; the explanatory toast stays clickable.
     const locked = page.locator('#training-menu .training-module[aria-disabled="true"]');
-    assert.equal(await locked.count(), 5);
-    for (let i = 0; i < 5; i++) {
+    assert.equal(await locked.count(), 2);
+    for (let i = 0; i < 2; i++) {
       await locked.nth(i).click({ force: true });
       await page.waitForFunction(() => /実装|準備|今後|COMING SOON/i.test(document.getElementById('training-toast').textContent));
       assert.equal(await page.locator('#training-menu').isVisible(), true);
@@ -152,7 +152,7 @@ test('No.11 caching from the cover supports an offline cold launch through menu 
     await page.locator('#training-home').click();
     await page.locator('#training-menu').waitFor({ state: 'visible' });
     await noOverflow(page);
-    assert.equal(await page.locator('#training-menu .training-module, #launch-mcdu').count(), 7);
+    assert.equal(await page.locator('#training-menu .training-module, #launch-mcdu').count(), 10);
   });
 
 test('No.11 LAUNCH-06/11/12 slow dependency, early menu, Back/Forward and deferred boot',
@@ -201,14 +201,14 @@ test('No.11 LAUNCH-13 app loads while hidden, resumes same DOM and renders DU', 
   assert.equal(await page.locator('#training-simulator-entry').count(),1);
 });
 
-test('No.11 LAUNCH-07/09 WebKit iPad-sized cover-to-MCDU offline cold launch', {skip:!process.env.MCDU_TEST_WEBKIT,timeout:80000},async t=>{
+test('No.11 LAUNCH-07/09 WebKit iPad-sized offline cold launch into MCDU and independent modules', {skip:!process.env.MCDU_TEST_WEBKIT,timeout:80000},async t=>{
   const {webkit}=require('playwright'),browser=await webkit.launch();t.after(()=>browser.close());
   const http=require('node:http'),fs=require('node:fs/promises'),path=require('node:path'),root=path.resolve(__dirname,'..');
   let disconnected=false;const server=http.createServer(async(req,res)=>{
     if(disconnected){res.destroy();return;}
     try{const pathname=new URL(req.url,'http://localhost').pathname;
       const f=path.resolve(root,pathname==='/'?'index.html':pathname.slice(1));if(!f.startsWith(root+path.sep))throw Error('outside root');
-      const mime={'.js':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
+      const mime={'.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.png':'image/png','.svg':'image/svg+xml'};
       res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});res.end(await fs.readFile(f));
     }catch{res.destroy();}
   });await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',resolve).once('error',reject));t.after(()=>server.close());
@@ -221,4 +221,8 @@ test('No.11 LAUNCH-07/09 WebKit iPad-sized cover-to-MCDU offline cold launch', {
   await enterSimulator(page);await waitForMcduMenu(page);assert.equal(await page.locator('#display > *').count(),14);
   await page.locator('#training-home').click();await page.locator('#training-diagram-open').click();await page.locator('#training-diagram').waitFor({state:'visible'});
   await page.locator('#training-diagram-close').click();assert.equal(await page.locator('#training-simulator').isVisible(),false);
+  await page.locator('[data-module="pneumatic-power"]').click();
+  const frame=page.frameLocator('#systems-frames iframe[data-module="pneumatic-power"]');
+  await frame.locator('#tab-panel').click();
+  assert.equal(await frame.locator('[data-reading="ductL"]').textContent(),'0 psi');
 });

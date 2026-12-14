@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b22">
+  <title>Exterior · 737 Training</title>
+  <link rel="stylesheet" href="../training-kit/style.css">
+  <script type="module" src="../training-kit/entry.mjs"></script>
+</head>
+<body data-module="structure-general">
+<header class="top"><div class="top-inner">
+  <a class="menu-link" id="training-return" href="../../index.html?training=menu">‹ Training Menu</a>
+  <div class="top-actions"><span id="clock" aria-label="教材経過時間">00:00.00</span><button type="button" id="pause">開始／再開</button></div>
+</div></header>
+<main>
+  <div class="heading"><div><p class="eyebrow">B737-800 · ATA 00・50–57</p><h1 id="module-title" tabindex="-1">Exterior</h1></div><p id="checkpoint" class="checkpoint"></p></div>
+  <nav class="tabs" role="tablist" aria-label="Exterior">
+    <button role="tab" type="button" id="tab-overview" aria-controls="overview" aria-selected="true">学習</button>
+    <button role="tab" type="button" id="tab-panel" aria-controls="panel" aria-selected="false" tabindex="-1">パネル</button>
+    <button role="tab" type="button" id="tab-schematic" aria-controls="schematic" aria-selected="false" tabindex="-1">系統・構成</button>
+    <button role="tab" type="button" id="tab-exercise" aria-controls="exercise" aria-selected="false" tabindex="-1">演習</button>
+    <button role="tab" type="button" id="tab-references" aria-controls="references" aria-selected="false" tabindex="-1">根拠</button>
+  </nav>
+  <section id="overview" role="tabpanel" aria-labelledby="tab-overview"><div class="card"><div class="card-head"><h2>機体外部</h2></div><div class="content"><p id="lesson-intro"></p><div class="lesson-list" id="lesson-list"></div></div></div></section>
+  <section id="panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
+    <div class="kit-grid">
+      <div class="stack" id="panel-controls"></div>
+      <div class="stack">
+        <article class="card"><div class="card-head"><h2>測定・表示</h2></div><dl id="measurement-values" class="meters"></dl></article>
+        <article class="card"><div class="card-head"><h2>教材時刻</h2></div><div class="content">
+          <div class="actions"><button id="step100" type="button">+0.1 s</button><button id="step1000" type="button">+1 s</button></div>
+          <form id="step-value"><label>停止中の任意送り (ms) <input id="step-ms" type="number" min="1" max="1800000" step="1" inputmode="numeric"></label> <button type="submit">進める</button></form>
+          <ol id="journal" class="event-list"></ol>
+        </div></article>
+      </div>
+    </div>
+  </section>
+  <section id="schematic" role="tabpanel" aria-labelledby="tab-schematic" hidden>
+    <article class="card"><div class="card-head"><h2>系統・構成図</h2></div>
+      <div class="flow-toolbar"><label for="observe">観測点</label><select id="observe"></select><button type="button" id="zoom" aria-pressed="false">拡大</button></div>
+      <div id="diagram" class="diagram-scroll kit-diagram"></div>
+      <div class="observation"><h3 id="observation-name"></h3><p id="observation-description"></p><output id="observation-value"></output><p class="evidence" id="observation-ref"></p></div>
+    </article>
+  </section>
+  <section id="exercise" role="tabpanel" aria-labelledby="tab-exercise" hidden>
+    <article class="card exercise-layout"><div class="card-head"><h2>演習</h2><span id="exercise-count"></span></div>
+      <div class="content"><div class="exercise-picker"><label for="scenario-select">課題</label><select id="scenario-select"></select><button type="button" id="scenario-start">読み込む</button></div>
+        <h3 id="exercise-name">自由学習</h3><p id="exercise-task"></p><p id="exercise-detail"></p>
+        <div class="actions"><button type="button" id="scenario-check" hidden>観察結果を判定</button><button type="button" id="scenario-restart" hidden>やり直す</button><button type="button" id="scenario-exit" hidden>自由学習へ戻る</button></div>
+        <p id="exercise-result" role="status"></p><p id="exercise-progress"></p>
+      </div>
+    </article>
+  </section>
+  <section id="references" role="tabpanel" aria-labelledby="tab-references" hidden>
+    <article class="card"><div class="card-head"><h2>根拠と適用範囲</h2></div><div class="content references">
+      <p id="source-notes"></p><h3>DOCUMENTED</h3><p>提供仕様書が出典を示す作動・構成。各観測点に参照を表示します。</p>
+      <h3>SIMULATED</h3><p>起動条件、仮想時刻、外部信号の教材入力、連続応答、操作パネルと系統図、演習の採点。</p>
+      <h3>UNVERIFIED</h3><p>実機の公差・全機番のEffectivity・原図と同寸の外観・同時故障の全順序。詳細は観測点の注記を参照。</p>
+      <button type="button" id="reset-module">このモジュールを初期化</button>
+    </div></article>
+  </section>
+  <dialog id="reset-confirm"><p>このモジュールの自由学習・演習・進捗を初期化しますか？</p><form method="dialog"><button type="submit">戻る</button><button type="submit" id="reset-accept">初期化</button></form></dialog>
+  <p id="module-failure" role="status" hidden>教材を初期化できませんでした。</p>
+  <footer>自主学習専用。実機の運航・整備判断には使用しないでください。<span>Ver.5.3.0</span></footer>
+</main>
+</body>
+</html>

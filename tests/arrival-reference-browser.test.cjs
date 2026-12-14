@@ -300,7 +300,7 @@ test('No.6 WebKit iPad-sized PWA caches both FIX pages and restores reference da
       if (denyNetwork) { response.destroy(); return; }
       const pathname = new URL(request.url, 'http://localhost').pathname;
       const file = path.resolve(root, pathname === '/' ? 'index.html' : pathname.slice(1));
-      const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif' };
+      const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.mjs': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif' };
       try {
         if (!file.startsWith(root + path.sep)) throw new Error('Outside app root');
         response.writeHead(200, { 'Content-Type': mime[path.extname(file)], 'Cache-Control': 'no-store' });

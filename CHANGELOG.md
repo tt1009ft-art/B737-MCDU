@@ -1,5 +1,11 @@
 # 変更履歴
 
+## Ver.5.3.0 — System Training
+
+- Electric Power、Pneumatic Power、Exterior、Air Conditioning、Engine Bleed Air、Engineの6モジュールを追加。
+- 独立起動、教材時計、保存、Fault入力、系統図と88演習。Trainerのカード番号08の重複を解消し、Engineを10へ割り当て。
+- PWAキャッシュを5.3.0へ更新。[PDF対応・実装範囲](docs/TRAINING_SYSTEMS_5_3_0.md)
+
 ## Ver.5.2.0 — ATA 29 Hydraulic Power
 
 - Training Menuの01を有効化。System A/B、Standby、PTU、地上加圧・補給、供給先と故障の学習モジュールを追加。

@@ -18,6 +18,18 @@
   const hydraulic = document.getElementById('training-hydraulic');
   const hydraulicCard = hydraulic && document.querySelector('[data-module="hydraulic-power"]');
   if (hydraulic) views.hydraulic = hydraulic;
+  const systems = document.getElementById('training-systems');
+  const systemEntries = new Map();
+  if (systems) {
+    for (const card of document.querySelectorAll('[data-training-entry]')) {
+      const id = card.dataset.trainingEntry;
+      systemEntries.set(id, { id, card, name: card.querySelector('.module-name').textContent, state: 'new', frame: null });
+    }
+    const cards = document.querySelectorAll('#training-menu .training-module, #launch-mcdu');
+    const future = [...cards].filter(card => card.getAttribute('aria-disabled') === 'true').length;
+    document.querySelector('.module-count strong').textContent = String(cards.length - future).padStart(2, '0');
+    document.querySelector('.module-count span').replaceChildren('ACTIVE MODULES', document.createElement('br'), String(future).padStart(2, '0') + ' COMING SOON');
+  }
   let hydraulicFrame = null;
   let hydraulicTimer;
   let hydraulicGeneration = 0;
@@ -59,10 +71,13 @@
   }
 
   function show(view, { historyMode = 'push', focus = true } = {}) {
-    if (!views[view]) return;
+    if (!views[view] && !systemEntries.has(view)) return;
     if (dialog.open) dialog.close();
     const previous = current;
     if (view !== previous) offsets[previous] = root.scrollY;
+    const previousSystem = systemEntries.get(previous);
+    const system = systemEntries.get(view);
+    if (previousSystem && previous !== view) messageSystem(previousSystem, 'deactivate');
     current = view;
     for (const [name, element] of Object.entries(views)) {
       const active = name === view;
@@ -70,19 +85,27 @@
       element.inert = !active;
       element.setAttribute('aria-hidden', String(!active));
     }
+    if (systems) {
+      systems.hidden = !system;
+      systems.inert = !system;
+      systems.setAttribute('aria-hidden', String(!system));
+      reflectSystem(system);
+    }
     document.body.dataset.trainingView = view;
     document.querySelector('meta[name="theme-color"]').content = view === 'menu' ? '#eff3f4' : view === 'simulator' ? '#111315' : view === 'hydraulic' ? '#101b22' : '#081b2a';
     if (historyMode !== 'none') {
       try { history[historyMode === 'replace' ? 'replaceState' : 'pushState']({ trainingView: view }, ''); } catch (_) { /* Local file previews may restrict History. */ }
     }
-    root.scrollTo(0, offsets[view]);
+    root.scrollTo(0, offsets[view] ?? 0);
     if (focus) {
       const defaultTarget = { cover: 'cover-enter', menu: 'training-menu-title', simulator: 'training-home', hydraulic: 'hydraulic-launch-title' }[view];
-      const target = view === 'menu' && previous === 'hydraulic' ? hydraulicCard : document.getElementById(defaultTarget);
+      const target = view === 'menu' && (previous === 'hydraulic' || previousSystem) ? previousSystem?.card ?? hydraulicCard :
+        system ? document.getElementById('systems-load-title') : document.getElementById(defaultTarget);
       target.focus({ preventScroll: true });
     }
     if (previous === 'hydraulic' && view !== previous) messageHydraulic('deactivate');
     if (view === 'hydraulic' && hydraulic.dataset.bootState === 'ready') messageHydraulic('activate');
+    if (system?.state === 'ready') messageSystem(system, 'activate');
     if (view === 'simulator' && resumeBoot) { const resume = resumeBoot; resumeBoot = null; resume(); }
     root.dispatchEvent(new CustomEvent('training:viewchange', { detail: { view, simulatorInitialized: ready } }));
   }
@@ -135,6 +158,65 @@
       }
       if (event.data.type === 'failed') failHydraulic(hydraulicGeneration);
       if (event.data.type === 'request-menu' && current === 'hydraulic') show('menu');
+    });
+  }
+
+  function messageSystem(entry, type) {
+    entry.frame?.contentWindow?.postMessage({ channel: 'b737-training-module', id: entry.id, type }, location.origin);
+  }
+
+  function reflectSystem(entry) {
+    for (const item of systemEntries.values()) if (item.frame) item.frame.hidden = item !== entry || item.state !== 'ready';
+    if (!entry) return;
+    systems.dataset.module = entry.id;
+    systems.dataset.bootState = entry.state;
+    document.getElementById('systems-load-status').hidden = entry.state === 'ready';
+    document.getElementById('systems-load-title').textContent = entry.name;
+    document.getElementById('systems-retry').hidden = entry.state !== 'failed';
+    document.getElementById('systems-load-message').textContent = entry.state === 'failed' ? '教材を読み込めませんでした。' : '教材を読み込んでいます…';
+  }
+
+  function settleSystem(entry, frame, state) {
+    // The current frame identifies the generation, including delayed messages from a failed load.
+    if (entry.frame !== frame || entry.state !== 'loading') return;
+    clearTimeout(entry.timer);
+    entry.state = state;
+    if (current !== entry.id) return;
+    reflectSystem(entry);
+    if (state === 'ready') messageSystem(entry, 'activate');
+    else document.getElementById('systems-retry').focus({ preventScroll: true });
+  }
+
+  function startSystem(entry, historyMode = 'push', retry = false) {
+    if (current !== entry.id || historyMode === 'none') show(entry.id, { historyMode });
+    if (entry.frame && !retry) return;
+    clearTimeout(entry.timer);
+    entry.frame?.remove();
+    const frame = document.createElement('iframe');
+    entry.frame = frame;
+    entry.state = 'loading';
+    frame.title = entry.name;
+    frame.src = 'modules/' + entry.id + '/index.html';
+    frame.dataset.module = entry.id;
+    frame.onerror = () => settleSystem(entry, frame, 'failed');
+    reflectSystem(entry);
+    document.getElementById('systems-frames').append(frame);
+    entry.timer = setTimeout(() => settleSystem(entry, frame, 'failed'), 10000);
+  }
+
+  if (systems) {
+    for (const entry of systemEntries.values()) entry.card.onclick = () => startSystem(entry);
+    document.getElementById('systems-home').onclick = () => show('menu');
+    document.getElementById('systems-retry').onclick = () => {
+      const entry = systemEntries.get(current);
+      if (entry?.state === 'failed') startSystem(entry, 'push', true);
+    };
+    root.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.data?.channel !== 'b737-training-module') return;
+      const entry = systemEntries.get(event.data.id);
+      if (!entry?.frame || event.source !== entry.frame.contentWindow) return;
+      if (event.data.type === 'ready' || event.data.type === 'failed') settleSystem(entry, entry.frame, event.data.type);
+      if (event.data.type === 'request-menu' && current === entry.id) show('menu');
     });
   }
 
@@ -207,6 +289,7 @@
   root.addEventListener('popstate', event => {
     const view = event.state?.trainingView;
     if (view === 'simulator' && !ready) startMcdu({ historyMode: 'none' });
+    else if (systemEntries.has(view)) startSystem(systemEntries.get(view), 'none');
     else if (view === 'hydraulic' && hydraulic) startHydraulic({ historyMode: 'none' });
     else show(views[view] ? view : 'cover', { historyMode: 'none' });
   });
