@@ -15,8 +15,15 @@ test('CBT-610 public release excludes all legacy and unapproved items', async ()
   const [rules, engine] = await scripts;
   const bank = await rules.buildBank(release);
   assert.deepEqual(rules.subjects.map(s => [s.count,s.seconds,s.points]), [[20,2400,5],[25,4800,4],[25,4800,4],[25,4800,4]]);
-  assert.equal(bank.questions.length, 0);
-  for (const subject of rules.subjects) assert.throws(() => engine.makeExam(bank, subject, null, start, 'one'), /不足/);
+  assert.equal(bank.questions.length, 155);
+  assert.deepEqual(rules.subjects.map(subject => bank.questions.filter(q => q.subject === subject.id).length), [23,42,43,47]);
+  for (const subject of rules.subjects) {
+    const session = engine.makeExam(bank, subject, null, start, 'one', seeded(1));
+    assert.equal(session.questions.length, subject.count);
+    assert.ok(session.questions.every(q => q.questionSourceUrl.startsWith('https://www.mlit.go.jp/') &&
+      q.answerSourceUrl.startsWith('https://www.mlit.go.jp/') && q.validation.reviewStatus === 'APPROVED'));
+  }
+  assert.deepEqual(rules.acceptedChoiceIds(bank.questions.find(q => q.id === '2023-07:M30:Q023')), ['3']);
   const legacy = require('../data/examination/aviation-law.json');
   await assert.rejects(rules.importBank(bank, legacy), /CBT-610/);
   assert.equal(rules.normalizeTableCode('Ｍ０１'), 'M1');

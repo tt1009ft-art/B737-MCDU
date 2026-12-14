@@ -1,18 +1,32 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { officialFixture } = require('./helpers/cbt-610-fixture.cjs');
+const publicRelease = require('../data/cbt/release.json');
 const {chromium,webkit,devices} = require('playwright');
 const root = process.env.MCDU_TEST_URL || 'http://localhost:3000/';
 const menuUrl = new URL('?training=menu',root).href;
 const examUrl = new URL('modules/cbt-examination/',root).href;
 const launch = {executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']};
 
-async function environment(t,{offline=false,safari=false}={}) {
+async function environment(t,{offline=false,safari=false,realBank=false}={}) {
   const browser=await (safari?webkit.launch():chromium.launch(launch));
   t.after(()=>browser.close());
   const {defaultBrowserType,...device}=devices['iPad Mini landscape'];
   const context=await browser.newContext({...device,serviceWorkers:offline?'allow':'block'});
   const page=await context.newPage();
+  if (!realBank) {
+    const empty = {...publicRelease, questions:[], approvedManifest:[], sources:[], evidence:[]};
+    await page.addInitScript(bundle => {
+      const fetchRelease = window.fetch;
+      window.fetch = (input, init) => {
+        const url = new URL(input instanceof Request ? input.url : input, location.href);
+        if (url.origin === location.origin && url.pathname.endsWith('/data/cbt/release.json')) {
+          return Promise.resolve(Response.json(bundle));
+        }
+        return fetchRelease.call(window, input, init);
+      };
+    }, empty);
+  }
   return {context,page};
 }
 async function fromMenu(page) {
@@ -192,20 +206,38 @@ test('CBT WebKit works by touch in iPad landscape and portrait', {skip:!process.
   }
 });
 
-test('CBT public and offline routes report held candidates and never draw an old question', {timeout:45000}, async t=>{
-  const {page,context}=await environment(t,{offline:true});
+test('CBT public offline route starts with official past questions in every subject and grades the law exam', {timeout:60000}, async t=>{
+  const {page,context}=await environment(t,{offline:true,realBank:true});
   await page.goto(menuUrl);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
   await context.setOffline(true);
   await page.goto(examUrl);
   const starts=page.getByRole('button',{name:'模擬試験を開始'});
   assert.equal(await starts.count(),4);
-  for (const control of await starts.all()) assert.equal(await control.isDisabled(),true);
-  assert.match(await page.locator('.subjects .card').first().textContent(),/収録候補160問.*保留（公開資料）160問.*利用可能 0問/s);
-  await page.getByRole('button',{name:'復習',exact:true}).first().click();
-  await page.getByRole('button',{name:'未出題',exact:true}).click();
-  await page.getByText('該当する問題はありません。').waitFor();
-  assert.equal(await page.locator('.choice-notes').count(),0);
+  for (const control of await starts.all()) assert.equal(await control.isEnabled(),true);
+  assert.match(await page.locator('.subjects .card').first().textContent(),/20問.*40分.*承認済み23問/s);
+  await begin(page,'航空法規');
+  const active = await page.evaluate(async () => {
+    const {openExamStorage} = await import('./storage.mjs');
+    const storage = await openExamStorage();
+    return (await storage.read()).active;
+  });
+  assert.equal(active.questions.length,20);
+  assert.equal(active.deadline-active.startedAt,2400000);
+  const official = new Map(publicRelease.questions.map(q => [q.id,q]));
+  for (const [index,q] of active.questions.entries()) {
+    assert.deepEqual(q.officialKey,official.get(q.id).officialKey);
+    await page.locator('#question-'+(index+1)).click();
+    await page.locator('#question-'+(index+1)+'[aria-current]').waitFor();
+    await answer(page,q.officialKey.acceptedChoiceIds[0]);
+  }
+  await page.locator('#confirm-exam').click();
+  await page.locator('#submit-exam').click();
+  assert.equal(await page.locator('.score strong').textContent(),'100');
+  await page.locator('#open-review').click();
+  await page.locator('#review-title').waitFor();
+  const source = page.getByRole('link',{name:'国土交通省の公式解答PDF'}).first();
+  assert.match(await source.getAttribute('href'),/^https:\/\/www\.mlit\.go\.jp\/koku\/content\/.+#page=2$/);
 });
 
 test('CBT migration completes an old saved attempt offline and keeps it in history only', {timeout:50000}, async t=>{

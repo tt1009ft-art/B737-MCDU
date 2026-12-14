@@ -151,12 +151,14 @@ function prepare(q, sources, evidence) {
     ...(explanation.statementExplanations ?? []).flatMap(item => item.evidenceIds)
   ]) : [];
   const choices = q.originalChoices.map(choice => ({ id: choice.id, number: choice.originalNumber, text: choice.originalText }));
+  const questionFile = sources.get(q.questionSourceId);
+  const answerFile = sources.get(q.officialKey.answerSourceId);
   return {
     ...q, questionId: q.id, subject: byCode.get(q.tableCode).id, prompt: q.originalText, choices, explanation,
     duplicateFingerprint: normalized(q.originalText) + '\u0000' + choices.map(c => normalized(c.text)).sort().join('\u0000'),
     references: [...evidenceIds].map(id => evidence.get(id)),
-    questionSource: sources.get(q.questionSourceId).originalFilename,
-    answerSource: sources.get(q.officialKey.answerSourceId).originalFilename
+    questionSource: questionFile.originalFilename, questionSourceUrl: questionFile.sourceUrl,
+    answerSource: answerFile.originalFilename, answerSourceUrl: answerFile.sourceUrl
   };
 }
 
@@ -229,6 +231,6 @@ export async function loadBank() {
   const response = await fetch(new URL('release.json', root));
   if (!response.ok) throw new Error(`問題バンクを取得できません (${response.status})。`);
   const bundle = await response.json();
-  if (bundle.version !== '6.1.2') throw new Error('画面と問題バンクの版が一致しません。');
+  if (bundle.version !== '6.1.3') throw new Error('画面と問題バンクの版が一致しません。');
   return buildBank(bundle);
 }

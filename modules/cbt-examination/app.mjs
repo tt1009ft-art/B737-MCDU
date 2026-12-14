@@ -35,6 +35,19 @@ function button(label, action, { className = '', disabled = false, id = '' } = {
   return node;
 }
 
+function sourceLink(label, address, pdfPage) {
+  if (typeof label !== 'string' || typeof address !== 'string') return null;
+  let url;
+  try { url = new URL(address); } catch (_) { return null; }
+  if (url.protocol !== 'https:') return null;
+  if (pdfPage) url.hash = 'page=' + pdfPage;
+  const link = element('a', label);
+  link.href = url.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
 function actionRow(...controls) {
   const row = element('div', undefined, 'actions');
   row.append(...controls);
@@ -153,7 +166,9 @@ function subjectSelection() {
   if (data.privateBank && data.privateBank.schemaVersion !== 2) {
     info.append(element('p', '旧取込バンクは端末に保持しています。新しい受験と復習にはCBT-610方式のバンクが必要です。', 'muted'));
   }
-  return [header, grid, info];
+  const attribution = element('p', '出典：国土交通省「航空従事者学科試験問題・解答」。原本をもとに本教材向けに転記し、表示・採点用に加工しています。 ', 'muted');
+  attribution.append(sourceLink('国土交通省の利用条件', 'https://www.mlit.go.jp/link.html'));
+  return [header, grid, attribution, info];
 }
 
 function setupScreen(subject) {
@@ -321,6 +336,21 @@ function explanation(q, answer, number) {
       ['採点出典', `${q.answerSource} · ${key.sourceRevision} · PDF p.${key.answerPdfPage} ${key.answerTableCode}列 問${key.answerRowNumber}行`],
       ...(q.validation.legalAsOf ? [['法令の適用確認日', q.validation.legalAsOf]] : [])
     ]));
+    const legalSources = Array.isArray(q.validation.legalSources) ? q.validation.legalSources : [];
+    const links = [
+      sourceLink('国土交通省の問題PDF', q.questionSourceUrl, q.sourceSpans[0]?.pdfPage),
+      sourceLink('国土交通省の公式解答PDF', q.answerSourceUrl, key.answerPdfPage),
+      ...legalSources.map(source => sourceLink(source?.title, source?.url))
+    ].filter(Boolean);
+    if (links.length) {
+      const list = element('ul', undefined, 'refs');
+      for (const link of links) {
+        const item = element('li');
+        item.append(link);
+        list.append(item);
+      }
+      card.append(list);
+    }
     if (details) card.append(element('h3', '青本根拠'));
     for (const ref of q.references) {
       card.append(terms([[ref.bookTitle, `${ref.edition} · ${ref.chapter} ${ref.section} · ${ref.printedPage === null ? '' : '印刷 p.' + ref.printedPage + ' / '}PDF p.${ref.pdfPage}${ref.figureOrTable ? ' · ' + ref.figureOrTable : ''}`]]),
