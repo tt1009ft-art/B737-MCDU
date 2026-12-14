@@ -79,10 +79,11 @@ test('a new cache precaches all script dependencies and retires only the same sc
   for (const path of ['entry.mjs','controller.mjs','model.mjs','session.mjs','style.css','instruments.mjs']) {
     assert.ok(assets.has(scope + 'modules/training-kit/' + path));
   }
-  for (const modulePath of ['styles.css','app.mjs','question-bank.mjs','exam-engine.mjs','storage.mjs']) {
+  for (const modulePath of ['styles.css','app.mjs','question-bank.mjs','exam-engine.mjs','explanations.mjs','storage.mjs']) {
     assert.ok(assets.has(scope + 'modules/cbt-examination/' + modulePath), modulePath);
   }
   assert.ok(assets.has(scope + 'data/cbt/release.json'));
+  assert.ok(assets.has(scope + 'data/cbt/explanations.json'));
   assert.ok(![...assets.keys()].some(url => url.startsWith(scope + 'data/examination/') && url.endsWith('.json')));
 
   assert.ok(cached.has('mcdu-atis-bundled:' + scope + ':2026.12.11-r1-licenses1'));

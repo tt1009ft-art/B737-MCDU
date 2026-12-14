@@ -28,5 +28,22 @@ export async function openExamStorage(provider = indexedDB, clock = Date.now) {
       };
     });
   }
-  return { read: () => operation(null), apply: command => operation(command), close: () => database.close() };
+  function bookOperation(mode, requestForStore) {
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction('exam', mode);
+      const request = requestForStore(transaction.objectStore('exam'));
+      transaction.oncomplete = () => resolve(request.result);
+      transaction.onabort = () => reject(transaction.error);
+    });
+  }
+  return {
+    read: () => operation(null),
+    apply: command => operation(command),
+    bookIds: async () => (await bookOperation('readonly', store => store.getAllKeys(IDBKeyRange.bound('bluebook:', 'bluebook;'))))
+      .map(key => key.slice('bluebook:'.length)),
+    readBook: id => bookOperation('readonly', store => store.get('bluebook:' + id)),
+    saveBook: (id, file) => bookOperation('readwrite', store => store.put(file, 'bluebook:' + id)),
+    removeBook: id => bookOperation('readwrite', store => store.delete('bluebook:' + id)),
+    close: () => database.close()
+  };
 }

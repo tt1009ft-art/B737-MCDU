@@ -8,10 +8,10 @@ const menuUrl = new URL('?training=menu',root).href;
 const examUrl = new URL('modules/cbt-examination/',root).href;
 const launch = {executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']};
 
-async function environment(t,{offline=false,safari=false,realBank=false}={}) {
+async function environment(t,{offline=false,safari=false,realBank=false,deviceName='iPad Mini landscape'}={}) {
   const browser=await (safari?webkit.launch():chromium.launch(launch));
   t.after(()=>browser.close());
-  const {defaultBrowserType,...device}=devices['iPad Mini landscape'];
+  const {defaultBrowserType,...device}=devices[deviceName];
   const context=await browser.newContext({...device,serviceWorkers:offline?'allow':'block'});
   const page=await context.newPage();
   if (!realBank) {
@@ -38,7 +38,7 @@ async function examFrame(page) {
   return page.frameLocator('iframe[data-module="cbt-examination"]');
 }
 async function importFixture(frame, fixture = officialFixture()) {
-  await frame.locator('.private summary').click();
+  await frame.getByText('問題バンクの管理',{exact:true}).click();
   await frame.locator('#private-bank').setInputFiles({
     name: 'cbt-610-test.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(fixture))
   });
@@ -77,11 +77,12 @@ test('CBT launches without the MCDU, persists the set, confirms submission, expl
   await frame.locator('#question-2[aria-current]').waitFor();
   assert.notEqual(await frame.locator('#question-title').textContent(),first);
   await frame.locator('#confirm-exam').click();
-  assert.equal(await frame.locator('#submit-exam').isDisabled(),true);
+  assert.equal(await frame.locator('#submit-exam').isDisabled(),false);
+  assert.match(await frame.locator('#content').textContent(),/解答済み 1問.*未解答 19問/s);
   await page.reload();
   frame=await examFrame(page);
   await frame.locator('#confirm-title').waitFor();
-  assert.equal(await frame.locator('#submit-exam').isDisabled(),true);
+  assert.equal(await frame.locator('#submit-exam').isDisabled(),false);
   await frame.getByRole('button',{name:'試験に戻る'}).click();
   await frame.locator('#question-title').waitFor();
   await frame.locator('#question-1').click();
@@ -129,6 +130,83 @@ test('CBT launches without the MCDU, persists the set, confirms submission, expl
   await page.waitForFunction(()=>window.B737TrainingLauncher.ready);
   assert.deepEqual(await page.evaluate(()=>['#display > *','#l button','#r button'].map(sel=>document.querySelectorAll(sel).length)),[14,6,6]);
   assert.deepEqual(unexpected,[]);
+});
+
+test('No.12-8 public explanations and manual all-blank submission work offline on iPhone WebKit', {
+  skip:!process.env.MCDU_TEST_WEBKIT,timeout:60000
+}, async t=>{
+  const {createServer}=require('node:http');
+  const {resolve,extname,sep}=require('node:path');
+  const {readFile}=require('node:fs/promises');
+  const site=resolve(__dirname,'..');
+  const types={'.html':'text/html','.mjs':'application/javascript','.js':'application/javascript','.css':'text/css','.json':'application/json'};
+  let disconnected=false;
+  const server=createServer(async (req,res)=>{
+    if (disconnected) { res.destroy(); return; }
+    try {
+      const pathname=new URL(req.url,'http://localhost/').pathname;
+      const filename=resolve(site,pathname==='/'?'index.html':pathname.slice(1));
+      if (!filename.startsWith(site+sep) || pathname.split('/').some(name=>name.startsWith('.'))) throw new Error('Outside fixture root');
+      const bytes=await readFile(filename);
+      res.writeHead(200,{'Content-Type':types[extname(filename)] ?? 'application/octet-stream','Cache-Control':'no-store'});
+      res.end(bytes);
+    } catch { res.writeHead(404); res.end(); }
+  });
+  await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',resolve).once('error',reject));
+  t.after(()=>server.close());
+  const {page}=await environment(t,{offline:true,safari:true,realBank:true,deviceName:'iPhone 13 Mini'});
+  await page.goto(`http://127.0.0.1:${server.address().port}/?training=menu`);
+  await page.waitForFunction(()=>navigator.serviceWorker.controller && document.querySelector('#training-cache-status').dataset.ready==='true');
+  disconnected=true;
+  const frame=await fromMenu(page);
+  await begin(frame,'航空法規');
+  assert.equal(await frame.locator('.explanation').count(),0);
+  await frame.locator('#confirm-exam').tap();
+  await frame.locator('#confirm-title').waitFor();
+  assert.match(await frame.locator('#content').textContent(),/0問.*未解答 20問/s);
+  assert.match(await frame.locator('#content').textContent(),/未解答は0点/);
+  await frame.locator('#submit-exam').tap();
+  await frame.locator('#result-title').waitFor();
+  assert.equal(await frame.locator('.score strong').textContent(),'0');
+  assert.match(await frame.locator('#content').textContent(),/不正解0問.*未解答20問/s);
+  await frame.locator('#open-review').tap();
+  await frame.locator('#review-filter').selectOption('verified');
+  assert.ok(await frame.locator('.explanation').count()>0);
+  assert.match(await frame.locator('.explanation').first().textContent(),/獲得点0点.*公式正答.*新航空法規解説.*印刷 p\.\d+.*PDF p\.\d+/s);
+  assert.equal(await frame.getByRole('button',{name:/青本を開く/}).count(),0);
+  await frame.locator('#review-filter').selectOption('unanswered');
+  assert.equal(await frame.locator('.explanation').count(),20);
+  await frame.locator('#review-filter').selectOption('incorrect');
+  assert.equal(await frame.locator('.explanation').count(),0);
+});
+
+test('No.12-8 imports a matching Blue Book locally and creates a page-specific open action', {timeout:35000},async t=>{
+  const {page}=await environment(t,{realBank:true});
+  const {createHash} = require('node:crypto');
+  const pdf=Buffer.from('%PDF-1.4\n%%EOF');
+  const fixture=structuredClone(require('../data/cbt/explanations.json'));
+  fixture.books.find(book=>book.bookId==='BB11').sha256=createHash('sha256').update(pdf).digest('hex');
+  await page.route('**/data/cbt/explanations.json',route=>route.fulfill({json:fixture}));
+  await page.addInitScript(()=>{
+    window.open=()=>({ location:{replace(url){ window.openedBlueBook=url; }}, close(){} });
+  });
+  await page.goto(examUrl);
+  await page.getByText('青本PDFの端末内管理',{exact:true}).click();
+  const pick=page.locator('#bluebook-pdf');
+  await pick.setInputFiles({name:'different.pdf',mimeType:'application/pdf',buffer:Buffer.concat([pdf,Buffer.from('\n')])});
+  await page.getByRole('status').filter({hasText:'版と一致しません'}).waitFor();
+  await pick.setInputFiles({name:'same.pdf',mimeType:'application/pdf',buffer:pdf});
+  await page.getByRole('status').filter({hasText:'この端末に保存しました'}).waitFor();
+  await page.reload();
+  await begin(page,'航空法規');
+  await page.locator('#confirm-exam').click();
+  await page.locator('#submit-exam').click();
+  await page.locator('#open-review').click();
+  await page.locator('#review-filter').selectOption('verified');
+  const open=page.getByRole('button',{name:/青本を開く/}).first();
+  const physical=Number((await open.textContent()).match(/p\.(\d+)$/)[1]);
+  await open.click();
+  await page.waitForFunction(page=>window.openedBlueBook?.endsWith('#page='+page),physical);
 });
 
 test('CBT installed assets work offline and advancing the wall clock finalizes an incomplete session once', {timeout:60000},async t=>{
@@ -212,6 +290,7 @@ test('CBT public offline route starts with official past questions in every subj
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
   await context.setOffline(true);
   await page.goto(examUrl);
+  await page.locator('#subjects-title').waitFor();
   const starts=page.getByRole('button',{name:'模擬試験を開始'});
   assert.equal(await starts.count(),4);
   for (const control of await starts.all()) assert.equal(await control.isEnabled(),true);
@@ -316,6 +395,6 @@ test('CBT scores an explanation-pending bank offline and shows the official sour
   await airframe.getByRole('button',{name:'復習',exact:true}).click();
   await page.getByRole('button',{name:'分野別',exact:true}).click();
   await page.getByRole('button',{name:'公式正答を表示',exact:true}).click();
-  await page.getByText('青本で解説を未確認',{exact:true}).waitFor();
+  await page.getByText('出典不明 · 青本で解説を未確認',{exact:true}).waitFor();
   assert.match(await page.locator('.explanation').textContent(),/公式正答.*採点出典/s);
 });

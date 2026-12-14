@@ -1,0 +1,1372 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "books": [
+    {
+      "bookId": "BB01",
+      "filename": "［ 1 ］航空力学 2.pdf",
+      "title": "航空力学",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 195,
+      "sha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+      "edition": null
+    },
+    {
+      "bookId": "BB02",
+      "filename": "［ 2 ］飛行機構造 2.pdf",
+      "title": "飛行機構造",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 210,
+      "sha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+      "edition": null
+    },
+    {
+      "bookId": "BB03",
+      "filename": "［ 3 ］航空機システム 2.pdf",
+      "title": "航空機システム",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 266,
+      "sha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+      "edition": null
+    },
+    {
+      "bookId": "BB04",
+      "filename": "［ 4 ］航空機材料 2.pdf",
+      "title": "航空機材料",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 200,
+      "sha256": "0d4681f351a2d8c2b977f876df67776eb106e10558e5e3c0765a4f7c8f4110f0",
+      "edition": null
+    },
+    {
+      "bookId": "BB05",
+      "filename": "［ 5 ］ピストン・エンジン 2.pdf",
+      "title": "ピストン・エンジン",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 286,
+      "sha256": "cd0dcb0eefb05a3359878b1ebde203a270a090ac19d3fa59b557c598f2899547",
+      "edition": null
+    },
+    {
+      "bookId": "BB06",
+      "filename": "［ 6 ］プロペラ 2.pdf",
+      "title": "プロペラ",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 116,
+      "sha256": "467387f67a6fdcaf8f463c09322dcdeb531e6013ea0aab000c9163f20a3eaa12",
+      "edition": null
+    },
+    {
+      "bookId": "BB07",
+      "filename": "［ 7 ］タービン・エンジン 2.pdf",
+      "title": "タービン・エンジン",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 311,
+      "sha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+      "edition": null
+    },
+    {
+      "bookId": "BB08",
+      "filename": "［ 8 ］航空計器 2.pdf",
+      "title": "航空計器",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 224,
+      "sha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b",
+      "edition": null
+    },
+    {
+      "bookId": "BB09",
+      "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+      "title": "航空電子・電気の基礎",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 302,
+      "sha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4",
+      "edition": null
+    },
+    {
+      "bookId": "BB10",
+      "filename": "［10］航空電子・電気装備 2.pdf",
+      "title": "航空電子・電気装備",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 286,
+      "sha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+      "edition": "改訂第5版（2021年）"
+    },
+    {
+      "bookId": "BB11",
+      "filename": "［11］新航空法規解説.pdf",
+      "title": "新航空法規解説",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 299,
+      "sha256": "657fd12dabae16cd91def0db2877061bb4fe69810a574eb40301a086d6fbb3fd",
+      "edition": "第20版（2024年2月の改訂版説明）"
+    }
+  ],
+  "records": [
+    {
+      "questionId": "2023-09:M1:Q001",
+      "questionHash": "67b6fcdcfe3b435c76585040899788c9f59c5f83643199e5f34cecad7695b570",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "航空法第1条に示される目的に照らし、国際民間航空条約、起因する障害、航空の脱炭素化、航空の発達の組合せが一致する。",
+      "choiceNotes": {
+        "1": "国際欧州航空安全・航空の無人化は条文の語句ではない。",
+        "2": "二国間航空協定・自動化の発達ではない。",
+        "3": "起因する遅延・航空業界の発達ではない。",
+        "4": "4つの空欄が第1条の記述に一致。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "1-1 航空法の基本的理念及び沿革",
+          "printedPage": 1,
+          "pdfPage": 14
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q002",
+      "questionHash": "c5c58058990b70829d2dce1acf7cee8d579319940bb9f6841c34f255532432d9",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "第2条の航空機の定義には、人が乗って航空の用に供する飛行機、回転翼航空機、滑空機、飛行船などが含まれる。本書では政令で定める追加の機器はないとしている。",
+      "choiceNotes": {
+        "1": "超軽量動力機は列挙されている飛行船に置き換えられない。",
+        "2": "宇宙船は列挙されていない。",
+        "3": "列挙された4種類と一致。",
+        "4": "気球はここで列挙されていない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "1-4-2 定義",
+          "printedPage": 13,
+          "pdfPage": 26
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q003",
+      "questionHash": "baf87e11ccacf7ae677fc4b88d8f3307ba42ae9d14c169e34d4baf607aaa903e",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "変更登録は航空機の定置場、又は所有者の氏名・名称・住所の変更が対象。所有者は原則15日以内に申請する。",
+      "choiceNotes": {
+        "1": "登録記号変更はここで定める変更登録事由ではない。",
+        "2": "製造者名称ではなく所有者の氏名・名称・住所が対象。",
+        "3": "定置場の変更は対象。",
+        "4": "使用者の変更はこの規定の対象ではない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "2-1-4 c. 変更登録（法第7条）",
+          "printedPage": 36,
+          "pdfPage": 49
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q004",
+      "questionHash": "63f92ad52319205d9f59c2de72ebbcb0e7589f9109ebb3b4b1a479dec9314265",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "航空機登録と耐空証明は別制度。耐空証明は基準適合性の検査等を経て行われるので、登録のみで自動交付されるものではない。",
+      "choiceNotes": {
+        "1": "誤り。登録だけでは耐空証明は交付されない。",
+        "2": "原則として日本国籍機が対象で政令による例外がある。",
+        "3": "用途・運用限界を指定する。",
+        "4": "設計・製造過程・現状の検査が原則（検査の省略規定あり）。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "3-2-1〜4、3-2-6",
+          "printedPage": 43,
+          "pdfPage": 56
+        },
+        {
+          "bookId": "BB11",
+          "section": "3-2-1〜4、3-2-6",
+          "printedPage": 44,
+          "pdfPage": 57
+        },
+        {
+          "bookId": "BB11",
+          "section": "3-2-1〜4、3-2-6",
+          "printedPage": 47,
+          "pdfPage": 60
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q005",
+      "questionHash": "1e8d8cb38bca8553d1a8947cdaff32c778f617d1c52bfac8d1800f32d62654a0",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "法第8条の3第2項では、打刻を受けるため指定期日に航空機を国土交通大臣に提示する義務は所有者にある。",
+      "choiceNotes": {
+        "1": "機長ではない。",
+        "2": "使用者ではない。",
+        "3": "整備責任者ではない。",
+        "4": "所有者が提示義務を負う。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "2-1-4 b. 新規登録後行わなければならない事項",
+          "printedPage": 33,
+          "pdfPage": 46
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q006",
+      "questionHash": "175d0e8cc152a87afacf75c29953e7fb544773340ebf30e99444a8af21b00546",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "6"
+      ],
+      "status": "VERIFIED",
+      "summary": "規則第5条の4の飛行規程の記載事項に、飛行中に発生した不具合の是正方法という項目はない。非常時の操作・措置と整備上の不具合是正は別である。",
+      "choiceNotes": {
+        "1": "航空機の概要は記載事項。",
+        "2": "性能は記載事項。",
+        "3": "限界事項は記載事項。",
+        "4": "騒音に関する事項は記載事項。",
+        "5": "通常の操作方法は記載事項。",
+        "6": "誤り。規則第5条の4に列挙されない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "3-2-6 b. 飛行規程",
+          "printedPage": 49,
+          "pdfPage": 62
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q007",
+      "questionHash": "e4a373cc24023d9454b7c5a00cdc9b42404ba378db7a34e0e8dd71d4d047dbb0",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "用途は耐空類別を明らかにするもの（規則第12条の3第1項）。運用限界は飛行規程の限界事項であり、用途とは区別する。",
+      "choiceNotes": {
+        "1": "等級を指すのではない。",
+        "2": "制限事項は用途の定義と異なる。",
+        "3": "耐空類別が用途。",
+        "4": "事業の種類そのものではない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "3-2-6 a. 航空機の用途及び運用限界",
+          "printedPage": 47,
+          "pdfPage": 60
+        },
+        {
+          "bookId": "BB11",
+          "section": "3-2-6 a. 航空機の用途及び運用限界",
+          "printedPage": 48,
+          "pdfPage": 61
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q008",
+      "questionHash": "f80bb947ccd2cfa2d2b7e8e4815d7199e5cf880c97d08931fada119899fd7cf6",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "法第14条では原則1年。例外となる航空運送事業用機又は認定整備規程による整備機は国土交通大臣が定める期間。規程の変更に関する空欄は認定・届出の順。",
+      "choiceNotes": {
+        "1": "1年／認定／届出／国土交通大臣が定める期間の組合せが一致。",
+        "2": "原則と例外の期間が逆。",
+        "3": "認定・届出が逆。",
+        "4": "原則・例外と認定・届出が異なる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "3-2-9 耐空証明の有効期間（法第14条）",
+          "printedPage": 53,
+          "pdfPage": 66
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q009",
+      "questionHash": "a254c2ae9e40afe508182daa797cec3f07ccee1b09fc77a6c2ddccd26b2fe4b5",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "型式証明は個々の機体でなく型式の設計が基準に適合することの証明。国土交通大臣が申請により行い、取得自体は義務ではない。",
+      "choiceNotes": {
+        "1": "型式設計についての証明で正しい。",
+        "2": "国産航空機全てへの義務ではない。",
+        "3": "証明するのは国土交通大臣。",
+        "4": "個々の航空機の設計適合性の証明と混同している。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "3-3-1 型式証明とは（法第12条）",
+          "printedPage": 57,
+          "pdfPage": 70
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q010",
+      "questionHash": "7e5d9199a9f5d9db4cf4e100321f8bf695d00a10c2b1c07aec18f4857ccb02c0",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "法第17条の検査対象は、耐空証明のある航空機の使用者が行う所定範囲の修理又は改造。計画・実施の検査を受けることが原則で、設計に関して条文の例外がある。",
+      "choiceNotes": {
+        "1": "機長・整備・修理・国土交通省通達ではない。",
+        "2": "使用者・修理・改造・国土交通省令が一致。",
+        "3": "確認主任者・修理・大修理ではない。",
+        "4": "製造者・小改造・大改造ではない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "3-5 修理改造検査（法第17条）",
+          "printedPage": 69,
+          "pdfPage": 82
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q011",
+      "questionHash": "4a2d1d822e9341384d7df5fa8f0fdff9039101b8e865d6a5ed14140434fea231",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "業務規程で求められる確認業務の主体は確認主任者。航空整備士の行う確認という一般的な規定ではない。",
+      "choiceNotes": {
+        "1": "認定業務の能力・範囲・限定は記載事項。",
+        "2": "誤り。確認主任者の行う確認業務が規定される。",
+        "3": "組織・人員は記載事項。",
+        "4": "品質管理制度等は記載事項。",
+        "5": "設備・作業場・保管施設等は記載事項。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "3-11-3 業務規程",
+          "printedPage": 93,
+          "pdfPage": 106
+        },
+        {
+          "bookId": "BB11",
+          "section": "3-11-3 業務規程",
+          "printedPage": 94,
+          "pdfPage": 107
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q012",
+      "questionHash": "8f6dd16d4d6397d0d3aab6a08f74ae9bd7cc611d68e52db549804c3f43e5bbf3",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "搭載用航空日誌の航行記録では機長の署名が要求される。運航管理者の署名とは規定されていない。",
+      "choiceNotes": {
+        "1": "耐空類別・耐空証明書番号は記載事項。",
+        "2": "製造年月日は記載事項。",
+        "3": "航行目的又は便名は記載事項。",
+        "4": "誤り。機長の署名。",
+        "5": "発動機及びプロペラの型式は記載事項。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "6-2-2 a. 搭載用航空日誌",
+          "printedPage": 137,
+          "pdfPage": 150
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q014",
+      "questionHash": "c41bc9b1a975414eda07fa1d7775b0c76a86669db94b21d60bcb80bcff6f0789",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "技能証明書を携帯せず航空業務を行った場合、法第150条の罰則は50万円以下の罰金である。技能証明自体を持たない場合の罰則とは区別する。",
+      "choiceNotes": {
+        "1": "この違反に規定されていない。",
+        "2": "法第150条に一致。",
+        "3": "100万円以下ではない。",
+        "4": "この違反に規定された刑罰ではない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "13-7、13-8 罰則",
+          "printedPage": 249,
+          "pdfPage": 262
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q015",
+      "questionHash": "5d17fc9b47437771ee8921e32cebe911d99083bc3cdc84330cf7aafbbaad9ee8",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "法第20条第6項により、認定の基準不適合や業務規程・関連省令違反等では業務の改善、停止、取消しが可能。保有機の滅失・解体はこの規定の停止事由として挙げられていない。",
+      "choiceNotes": {
+        "1": "能力が基準不適合となった場合は対象。",
+        "2": "業務規程違反は対象。",
+        "3": "同項の関連省令への違反は対象。",
+        "4": "誤り。登録機の滅失や解体そのものはこの条項の事由ではない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "3-11-10 業務改善命令及び業務の停止等",
+          "printedPage": 103,
+          "pdfPage": 116
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q016",
+      "questionHash": "3a319e940e6431961167af8d11155b1ace73fa214378c39ec564ee640dc8a789",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "法第104条の運航規程・整備規程と、法第103条の2の安全管理規程は本邦航空運送事業者に関する規程。業務規程は法第20条の認定事業場に関する制度である。",
+      "choiceNotes": {
+        "1": "法第104条の規程。",
+        "2": "法第104条の規程。",
+        "3": "法第103条の2の規程。",
+        "4": "誤り。認定事業場の規程で、航空運送事業者であることだけでは要求されない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "7-5-2、7-7、3-11-3",
+          "printedPage": 93,
+          "pdfPage": 106
+        },
+        {
+          "bookId": "BB11",
+          "section": "7-5-2、7-7、3-11-3",
+          "printedPage": 188,
+          "pdfPage": 201
+        },
+        {
+          "bookId": "BB11",
+          "section": "7-5-2、7-7、3-11-3",
+          "printedPage": 195,
+          "pdfPage": 208
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q019",
+      "questionHash": "1ddd3515707d637a00842d86768d96cc8675e2fe51cfcb4ec0244715cb86e033",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "PARTIAL",
+      "summary": "青本第10章は国土交通大臣が脱炭素化の推進方針を策定し、政府施策や航空会社・空港関係者の取組を定めることを説明している。ただし本ページは法の列挙事項を全文掲載していないため、各選択肢の完全な照合は未完了。",
+      "choiceNotes": {},
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "10-1 航空脱炭素化推進基本方針",
+          "printedPage": 208,
+          "pdfPage": 221
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M1:Q020",
+      "questionHash": "9f3f64ad5d3a5fc76aabac6cb2a520011a1c8baedba302d013f1f90a4fbb23ef",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "法第103条の2第2項が列挙するのは安全に関する運営方針・体制・方法及び安全統括管理者。事業を統括する者一般の権限・責務という記述ではない。",
+      "choiceNotes": {
+        "1": "第1号の運営方針に該当。",
+        "2": "第2号の実施・管理体制に該当。",
+        "3": "第3号の実施・管理方法に該当。",
+        "4": "誤り。第4号は安全統括管理者に関する規定。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "7-5-2 安全管理規程等",
+          "printedPage": 188,
+          "pdfPage": 201
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q002",
+      "questionHash": "11ba75b34fdf71146391b0376bdd54c18b697bbb776162675be3290e35c34603",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "フェール・セーフ構造では、一部の破壊が全体の危険な破壊に発展しないよう荷重を分担・移転する。バック・アップ方式は通常荷重を負担しない部材を予備として設ける。",
+      "choiceNotes": {
+        "1": "破壊部材の荷重は他の部材へ再分配される。",
+        "2": "亀裂進展を結合面で阻止し、かなりの強度を保持するが、元の強度をそのまま保持するとは限らない。",
+        "3": "通常の部材が破壊してから予備部材が荷重を負担する。",
+        "4": "弱い部材が変形・破壊し始めると強い補強材へ荷重が移る方式。「遊んでいる」部材の説明はバック・アップ方式と混同。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "1-3-4 フェール・セーフ構造",
+          "printedPage": 12,
+          "pdfPage": 22,
+          "figureOrTable": "図1-13"
+        },
+        {
+          "bookId": "BB02",
+          "section": "1-3-4 フェール・セーフ構造",
+          "printedPage": 13,
+          "pdfPage": 23,
+          "figureOrTable": "図1-13"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q005",
+      "questionHash": "ea0677d0b35f346eefda784569a2fca68c0da2d307432c62723c21944f5e1fdf",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "ISAは乾燥完全ガスを仮定し、気圧・気温・密度を高度の関数として一義的に決める。地球半径に比べ高度が小さい場合は幾何学的高度とゼオポテンシャル高度の差は小さい。高度が大きい場合とした(4)は逆。",
+      "choiceNotes": {
+        "1": "乾燥完全ガスの状態方程式を仮定する。",
+        "2": "標準大気では各量を高度に対して定義する。",
+        "3": "標準大気表にはゼオポテンシャル高度を用いる。",
+        "4": "誤り。近似できるのは地球半径に対して高度が小さい場合。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "1-4 標準大気",
+          "printedPage": 7,
+          "pdfPage": 18,
+          "figureOrTable": "図1-7、図1-8"
+        },
+        {
+          "bookId": "BB01",
+          "section": "1-4 標準大気",
+          "printedPage": 8,
+          "pdfPage": 19,
+          "figureOrTable": "図1-7、図1-8"
+        },
+        {
+          "bookId": "BB01",
+          "section": "1-4 標準大気",
+          "printedPage": 9,
+          "pdfPage": 20,
+          "figureOrTable": "図1-7、図1-8"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q015",
+      "questionHash": "319dc87a4b5377ba6b9937a642f6952a68d1862b463895b6490d31925daf42da",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "損傷許容設計は微小な傷の存在・進展を前提に、許容亀裂長と進展速度を求め、必要な検査時期・間隔・方法を設定して安全性を確保する。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。フェール・セーフ構造の考え方を発展させたもの。",
+        "B": "正。飛行回数や時間とともに亀裂が伸長することを考慮。",
+        "C": "正。試験・解析で許容長さや進展速度を求める。",
+        "D": "正。適切な初度検査時期と検査間隔等を整備方式に定める。"
+      },
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "1-3-6 損傷許容設計",
+          "printedPage": 13,
+          "pdfPage": 23,
+          "figureOrTable": "図1-14"
+        },
+        {
+          "bookId": "BB02",
+          "section": "1-3-6 損傷許容設計",
+          "printedPage": 14,
+          "pdfPage": 24,
+          "figureOrTable": "図1-14"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q002",
+      "questionHash": "5497183326b4437a077ac9249959537de44bedc420e42e9146567688bdfda275",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "航空エンジンは小型軽量で高い出力・推力、低い燃料消費率、信頼性、環境適合性等が要求される。比推力が小さいことを具備条件とするBは誤り。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。騒音・有害排出物低減が必要。",
+        "B": "誤。出力に対して小型・軽量であることが要求される。",
+        "C": "正。ターボプロップの燃料消費率は相当燃料消費率で評価し、低いことが望ましい。",
+        "D": "正。飛行中の停止率が低く長期間使えることが望ましい。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "1-1 航空エンジンの具備条件",
+          "printedPage": 1,
+          "pdfPage": 16
+        },
+        {
+          "bookId": "BB07",
+          "section": "1-1 航空エンジンの具備条件",
+          "printedPage": 2,
+          "pdfPage": 17
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q003",
+      "questionHash": "37d0a5aa0d2480402e2f4e64b98a51dd6a6f7a00d234426eb95475113a2cc3b9",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "タービン・エンジンの発達では高バイパス比、高圧力比、タービン入口温度の上昇、推力重量比の改善が進んだ。入口温度を下げるというCが誤り。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。バイパス比増加により効率・騒音を改善。",
+        "B": "正。高圧力比化。",
+        "C": "誤。材料・冷却技術の発展によって高温化が進んだ。",
+        "D": "正。推力重量比は増加傾向。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "3-3 最新の民間航空機用タービン・エンジンの発達の推移",
+          "printedPage": 17,
+          "pdfPage": 32,
+          "figureOrTable": "図3-7〜10"
+        },
+        {
+          "bookId": "BB07",
+          "section": "3-3 最新の民間航空機用タービン・エンジンの発達の推移",
+          "printedPage": 18,
+          "pdfPage": 33,
+          "figureOrTable": "図3-7〜10"
+        },
+        {
+          "bookId": "BB07",
+          "section": "3-3 最新の民間航空機用タービン・エンジンの発達の推移",
+          "printedPage": 19,
+          "pdfPage": 34,
+          "figureOrTable": "図3-7〜10"
+        },
+        {
+          "bookId": "BB07",
+          "section": "3-3 最新の民間航空機用タービン・エンジンの発達の推移",
+          "printedPage": 20,
+          "pdfPage": 35,
+          "figureOrTable": "図3-7〜10"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q004",
+      "questionHash": "17c550f8db9a8d0220b11b322307ba6ba8d1bda9512075159362a0ffd8170a87",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "一定質量の完全ガスではPV=mRT。したがって容積Vは絶対温度Tに比例し、絶対圧力Pに反比例する。(3)は両者の関係を逆にしている。",
+      "choiceNotes": {
+        "1": "正。青本の完全ガスの定義に一致。",
+        "2": "正。圧力一定ならV∝T。",
+        "3": "誤。V=mRT/Pである。",
+        "4": "正。温度一定ならV∝1/P。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "4-1-4 完全ガスの定義および性質",
+          "printedPage": 23,
+          "pdfPage": 38
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q022",
+      "questionHash": "b623b1a5b59da4d85358c0e0a9663de5972117a0449ad630cbc341e2133d324b",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "ギアード・ターボファンは減速装置によってファンを低圧系の回転数から分離し、双方を効率のよい回転域で作動させる。燃費と騒音を改善し、低圧タービン段数を減らすことが可能になる。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。ファン駆動減速装置を用いる。",
+        "B": "正。各部を効率のよい回転域で運転可能。",
+        "C": "正。低圧タービンを高速回転させ、少ない段数とできる。",
+        "D": "正。低いファン回転数で騒音低減が可能。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "3-2-2 (2) ターボファン・エンジン",
+          "printedPage": 13,
+          "pdfPage": 28,
+          "figureOrTable": "図3-4"
+        },
+        {
+          "bookId": "BB07",
+          "section": "3-2-2 (2) ターボファン・エンジン",
+          "printedPage": 14,
+          "pdfPage": 29,
+          "figureOrTable": "図3-4"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q023",
+      "questionHash": "41bf608d129bdd3600009e483cdf66e6a255b589e9ea6d9bff51ac3193a6d233",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "ピッチ、静止推力、トラックの説明は正しい。剛率（Solidity）は全ブレード面積と円板面積の比であり、馬力吸収能力に関係する指標。材料の強度を示す指標とするCが誤り。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。1回転で進む距離で幾何ピッチと有効ピッチがある。",
+        "B": "正。青本は前進速度0で得られる推力を静止推力と説明する。",
+        "C": "誤。剛率は面積の比で馬力吸収能力に関係する。",
+        "D": "正。各ブレード先端の回転軌跡と相対位置。"
+      },
+      "references": [
+        {
+          "bookId": "BB06",
+          "section": "1-5 プロペラのピッチ",
+          "printedPage": 8,
+          "pdfPage": 16
+        },
+        {
+          "bookId": "BB06",
+          "section": "1-5 プロペラのピッチ",
+          "printedPage": 9,
+          "pdfPage": 17
+        },
+        {
+          "bookId": "BB06",
+          "section": "1-5 プロペラのピッチ",
+          "printedPage": 10,
+          "pdfPage": 18
+        },
+        {
+          "bookId": "BB06",
+          "section": "1-12〜1-14 静止推力、剛率、トラック",
+          "printedPage": 14,
+          "pdfPage": 22
+        },
+        {
+          "bookId": "BB06",
+          "section": "1-12〜1-14 静止推力、剛率、トラック",
+          "printedPage": 15,
+          "pdfPage": 23
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q024",
+      "questionHash": "3f2aa279b45064a430e5b36769fb9e59da3a0ccca900f6496dbfa2deec8bedc2",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "P-ファクタは機首上げ等でプロペラ面に対する流入が非対称となり、左右で推力差が生じる現象。後方から見て時計回りの場合、機首上げ時に右側の推力が大きくなり機首は左へ向く。",
+      "choiceNotes": {
+        "1": "正。機首上げ時のヨーイング要因。",
+        "2": "正。設問の回転方向では左向きヨーイング。",
+        "3": "正。臨界発動機の判定要素。",
+        "4": "誤。トルク反作用と安定板効果は別の相互作用。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB06",
+          "section": "1-17-2、1-17-3 飛行機とプロペラの相互作用",
+          "printedPage": 17,
+          "pdfPage": 25,
+          "figureOrTable": "図1-17"
+        },
+        {
+          "bookId": "BB06",
+          "section": "1-17-2、1-17-3 飛行機とプロペラの相互作用",
+          "printedPage": 18,
+          "pdfPage": 26,
+          "figureOrTable": "図1-17"
+        },
+        {
+          "bookId": "BB06",
+          "section": "1-17-2、1-17-3 飛行機とプロペラの相互作用",
+          "printedPage": 19,
+          "pdfPage": 27,
+          "figureOrTable": "図1-17"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q025",
+      "questionHash": "37de14a282f4d34c43c301c0c0029a4432f1b378eb36ed1fdcaa7f6c153e7210",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "プロペラ効率は推力馬力とブレーキ馬力の比。飛行速度をft/sに換算し、推力と速度の積をHPへ換算する。",
+      "choiceNotes": {
+        "1": "50%は計算値から離れる。",
+        "2": "60%は計算値から離れる。",
+        "3": "70%は80%より離れる。",
+        "4": "約80%で最も近い。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB06",
+          "section": "1-7 プロペラの効率",
+          "printedPage": 11,
+          "pdfPage": 19,
+          "figureOrTable": "式1-10"
+        },
+        {
+          "bookId": "BB05",
+          "section": "3-1-3 仕事・動力",
+          "printedPage": 17,
+          "pdfPage": 26
+        },
+        {
+          "bookId": "BB05",
+          "section": "3-1-3 仕事・動力",
+          "printedPage": 18,
+          "pdfPage": 27
+        }
+      ],
+      "calculation": "V=250×5280÷3600=366.666… ft/s。推力馬力=540×366.666…÷550=360 HP。η=360÷450×100=80%。"
+    },
+    {
+      "questionId": "2023-09:M30:Q001",
+      "questionHash": "0f028ae49a54cf28860234b375f619d91bfd24ae2c15fa4483e5a850d3e534cc",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "計器ケースは外部・内部の電気的及び磁気的な影響の有無に応じて材料を選ぶ。アルミニウム合金は電気的な遮蔽効果があるが、磁気の遮蔽には磁性材料が必要となる。",
+      "choiceNotes": {
+        "1": "正。電磁気的影響を考慮する必要のない計器にプラスチックケースが使われる。",
+        "2": "正。アルミ合金は加工性、強度、価格等が有利。",
+        "3": "誤。アルミ合金は電気的影響の遮蔽に有効。",
+        "4": "正。磁気遮蔽には鉄等の磁性材料が必要。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "1-5 航空計器の外箱",
+          "printedPage": 5,
+          "pdfPage": 18
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q002",
+      "questionHash": "965f10fe0360d6d20d3423aadce7757cc9e44fcc3c9d1f56df5422b536fa5c4d",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "29.92 inHg（約1013 hPa）はQNE Settingの標準気圧。QNH適用区域外等で共通の気圧基準を用いて気圧高度を表示する。QNHは海面基準、QFEは飛行場基準。",
+      "choiceNotes": {
+        "1": "滑走路標高を知るにはQNH設定。",
+        "2": "滑走路上で0を指示させる設定はQFE。",
+        "3": "管制官からの質問だけではQNEに設定する条件にならない。",
+        "4": "QNH適用区域外の洋上で用いるQNEに該当。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "3-4-3 高度計の補正",
+          "printedPage": 24,
+          "pdfPage": 37
+        },
+        {
+          "bookId": "BB08",
+          "section": "3-4-3 高度計の補正",
+          "printedPage": 25,
+          "pdfPage": 38
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q009",
+      "questionHash": "14114c63b9249866e4ceaa294b9a300dca346ba88787dace4772885aeaa7288f",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "VAは皮相電力、varは無効電力、Cは電気量、Wは仕事率（電力）の単位。VAを有効電力とする記述が誤り。",
+      "choiceNotes": {
+        "1": "誤。VAは皮相電力の単位。",
+        "2": "正。varは無効電力。",
+        "3": "正。1 C=1 A·s。",
+        "4": "正。1 W=1 J/s。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "1-4 組立単位",
+          "printedPage": 9,
+          "pdfPage": 17,
+          "figureOrTable": "表1-4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "1-4 組立単位",
+          "printedPage": 10,
+          "pdfPage": 18,
+          "figureOrTable": "表1-4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "1-4 組立単位",
+          "printedPage": 11,
+          "pdfPage": 19,
+          "figureOrTable": "表1-4"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q019",
+      "questionHash": "07601c981a3a743ad5e443c642106042df7f1ec0911ac7badffe9ce03b546db4",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "波長λは電波の伝搬速度cを周波数fで割って得る（λ=c/f）。周波数÷伝搬速度とする(2)は逆である。電波は大地の吸収・反射等で減衰し、マイクロ波にはIEEEによるバンド分類もある。",
+      "choiceNotes": {
+        "1": "正。電波の強さは発生源の高周波電流の周波数の影響を受ける。",
+        "2": "誤。波長は速度÷周波数。",
+        "3": "正。大地による吸収や反射で減衰する。",
+        "4": "正。L、S、Ku等のバンド分類も用いる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "2-3 電波の性質",
+          "printedPage": 36,
+          "pdfPage": 42,
+          "figureOrTable": "式2-1、表2-1"
+        },
+        {
+          "bookId": "BB10",
+          "section": "2-3 電波の性質",
+          "printedPage": 37,
+          "pdfPage": 43,
+          "figureOrTable": "式2-1、表2-1"
+        },
+        {
+          "bookId": "BB10",
+          "section": "2-3 電波の性質",
+          "printedPage": 38,
+          "pdfPage": 44,
+          "figureOrTable": "式2-1、表2-1"
+        },
+        {
+          "bookId": "BB10",
+          "section": "2-3 電波の性質",
+          "printedPage": 39,
+          "pdfPage": 45,
+          "figureOrTable": "式2-1、表2-1"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q021",
+      "questionHash": "935aa9fe244650c5a0452f9ee82925fed792a193a6b525a34e95b9c1d8c565c5",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "PARTIAL",
+      "summary": "個別アドレスを用いた選択呼出し、データ交換、Mode A/Cとの両立性が確認できる。周波数についての直接の根拠は未確認。公式正答は変更しない。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "公式正答との照合では誤り。青本でMode Sの周波数を直接裏付ける記述は未確認（出典不明）。",
+        "B": "誤。Mode S機器はA/C質問にも対応する。",
+        "C": "正。TCAS、MLAT、ADS-Bなどにデータリンクを利用。",
+        "D": "正。スキッタには個別アドレスが含まれる。"
+      },
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 114,
+          "pdfPage": 120
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 115,
+          "pdfPage": 121
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 116,
+          "pdfPage": 122
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 117,
+          "pdfPage": 123
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 118,
+          "pdfPage": 124
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 119,
+          "pdfPage": 125
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-5 ATCトランスポンダ",
+          "printedPage": 110,
+          "pdfPage": 116
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q022",
+      "questionHash": "f895dc27ff574c5b9837f52b12665da0993a9f09f7d29690433fb42052d56412",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "IRSはストラップ・ダウン方式で機体軸に直付けした計測装置を使用する。高緯度ほど地球自転率の受感が困難でAlignmentが長くなる。真方位を基に磁方位を求め、NAVでは位置・速度等の航法データも算出する。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。高緯度でAlignment所要時間が長くなる。",
+        "B": "正。加速度計とジャイロを機体に直付け。",
+        "C": "誤。真方位が基準で磁方位へ換算する。",
+        "D": "誤。NAVでは航法データも計算する。"
+      },
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "4-11-1 慣性基準装置の原理および計測装置",
+          "printedPage": 148,
+          "pdfPage": 154,
+          "figureOrTable": "図4-73"
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-11-1 慣性基準装置の原理および計測装置",
+          "printedPage": 149,
+          "pdfPage": 155,
+          "figureOrTable": "図4-73"
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-11-1 慣性基準装置の原理および計測装置",
+          "printedPage": 150,
+          "pdfPage": 156,
+          "figureOrTable": "図4-73"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q023",
+      "questionHash": "a47de16e3357e31def7f2e1c2552e7c8883c2d12805321633d482fe07a7d0c4c",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "ADCは静圧から気圧高度、静圧とピトー圧の差から指示対気速度、両圧力の比からMachを算出する。TASは静温度とMachから求める。全温度とMachは静温度を求めるために使用する。",
+      "choiceNotes": {
+        "1": "正。静圧を基に気圧高度を計算。",
+        "2": "正。静圧とピトー圧の差に基づく。",
+        "3": "誤。青本の直接のTAS演算入力は静温度とMach。",
+        "4": "正。ピトー圧と静圧の比を使う。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "7-1 エア・データ・コンピュータ",
+          "printedPage": 215,
+          "pdfPage": 221
+        },
+        {
+          "bookId": "BB10",
+          "section": "7-1 エア・データ・コンピュータ",
+          "printedPage": 216,
+          "pdfPage": 222
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q024",
+      "questionHash": "9b948bae4a5b81742358e2b3de1657737617b9100d3f7eb6c920bd8b1177a55f",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "平板アンテナとDopplerを用いるTurbulence Modeの記述は正しい。気象レーダーの高周波・高電力伝送には導波管が用いられる。Predictive Windshearは機体前方のウインドシアを検出する機能。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。平板アンテナにより鋭いビームが得られる。",
+        "B": "誤。導波管は同軸ケーブルの遮蔽材ではなく独立した給電線。",
+        "C": "正。反射波のDoppler偏位で擾乱を検出する。",
+        "D": "誤。Predictiveは突入後ではなく機体前方を検出する。"
+      },
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "4-8-2、4-8-3 気象レーダー",
+          "printedPage": 132,
+          "pdfPage": 138
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-8-2、4-8-3 気象レーダー",
+          "printedPage": 133,
+          "pdfPage": 139
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q025",
+      "questionHash": "9771dd723f7e592b731964ea5ad4b265f7826ef48ceb4aea0bb018ca15442fa8",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "ELTは内蔵電池で作動し、遭難位置を知らせる。指定青本では406MHz帯は24時間の間欠送信、121.5MHz/243MHzは電池が供給不能になるまで連続送信と説明している。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。遭難位置を知らせ捜索を容易にする。",
+        "B": "正。内蔵電池を使用。",
+        "C": "誤。本文の406MHz帯は24時間で停止。",
+        "D": "誤。24時間で停止するという説明が逆。"
+      },
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "6-6 航空機用救命無線機",
+          "printedPage": 208,
+          "pdfPage": 214
+        },
+        {
+          "bookId": "BB10",
+          "section": "6-6 航空機用救命無線機",
+          "printedPage": 209,
+          "pdfPage": 215
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q020",
+      "questionHash": "506708abad1e3a649851cee29a7095b3c7e7803ad8f82b91f1957d3f63d3bdf0",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "PARTIAL",
+      "summary": "個別アドレスを用いた選択呼出し、データ交換、Mode A/Cとの両立性が確認できる。周波数についての直接の根拠は未確認。公式正答は変更しない。",
+      "choiceNotes": {
+        "1": "正。スキッタにMode Sアドレスが含まれる。",
+        "2": "正。個別アドレスによる選択呼出し。",
+        "3": "正。TCAS、MLAT、ADS-B等に利用。",
+        "4": "公式正答との照合では誤り。青本でMode Sの周波数を直接裏付ける記述は未確認（出典不明）。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 114,
+          "pdfPage": 120
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 115,
+          "pdfPage": 121
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 116,
+          "pdfPage": 122
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 117,
+          "pdfPage": 123
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 118,
+          "pdfPage": 124
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-6-1〜4-6-4 個別識別トランスポンダ",
+          "printedPage": 119,
+          "pdfPage": 125
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-5 ATCトランスポンダ",
+          "printedPage": 110,
+          "pdfPage": 116
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { acceptedChoiceIds, distinctQuestions, importBank, loadBank, subjects } from './question-bank.mjs';
-import { earnsCredit, makeExam, missing, remainingSeconds, summarize, targetScore } from './exam-engine.mjs';
+import { answerResult, makeExam, missing, remainingSeconds, summarize, targetScore } from './exam-engine.mjs';
+import { verifyBlueBook } from './explanations.mjs';
 import { openExamStorage } from './storage.mjs';
 
 const moduleId = 'cbt-examination';
@@ -17,6 +18,7 @@ const percent = (correct, total) => `${Math.round(100 * correct / total)}%`;
 const points = score => score === null ? '—' : `${Number(score.toFixed(1))}点`;
 let storage, data, baseBank, bank;
 let setup = null, practice = null, statsSubject = null;
+let booksOnDevice = new Set(), reviewSelection = {};
 let updates = Promise.resolve();
 let broadcast;
 
@@ -121,6 +123,65 @@ function listFor(subject, settings = bank) {
   return settings.questions.filter(q => q.subject === subject.id);
 }
 
+async function openBlueBook(ref) {
+  const tab = window.open('about:blank', '_blank');
+  if (!tab) { warn('青本を開くには、新しいタブの表示を許可してください。'); return; }
+  tab.opener = null;
+  try {
+    const file = await storage.readBook(ref.bookId);
+    const books = baseBank.explanations.books;
+    const book = file && await verifyBlueBook(file, books);
+    if (book?.bookId !== ref.bookId || !Number.isInteger(ref.pdfPage) || ref.pdfPage < 1 || ref.pdfPage > book.pdfPages) {
+      throw new Error('書籍の版またはPDFページが一致しません。');
+    }
+    const url = URL.createObjectURL(new Blob([file], { type: 'application/pdf' }));
+    tab.location.replace(url + '#page=' + ref.pdfPage);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (error) {
+    tab.close();
+    warn('青本を開けませんでした。' + error.message);
+  }
+}
+
+function blueBookManagement() {
+  const books = baseBank.explanations?.books;
+  if (!books?.size) return null;
+  const details = element('details', undefined, 'card private');
+  const label = element('label', '青本PDFを選択');
+  const picker = element('input'); picker.id = 'bluebook-pdf'; picker.type = 'file'; picker.accept = 'application/pdf,.pdf';
+  label.htmlFor = picker.id;
+  picker.addEventListener('change', async () => {
+    const file = picker.files[0];
+    if (!file) return;
+    picker.disabled = true;
+    try {
+      const book = await verifyBlueBook(file, books);
+      await storage.saveBook(book.bookId, file);
+      booksOnDevice.add(book.bookId);
+      render();
+      document.getElementById('bluebook-pdf').closest('details').open = true;
+      warn(`「${book.title}」をこの端末に保存しました。`);
+    } catch (error) { warn(error.message); }
+    finally { picker.value = ''; picker.disabled = false; }
+  });
+  details.append(element('summary', '青本PDFの端末内管理'),
+    element('p', '台帳と同じ版のPDFを取り込むと、解説の参照ページを開けます。PDFはこの端末に保存します。', 'muted'),
+    label, picker);
+  for (const id of booksOnDevice) {
+    const book = books.get(id);
+    if (!book) continue;
+    details.append(actionRow(element('span', book.title), button('端末から外す', async () => {
+      try {
+        await storage.removeBook(id);
+        booksOnDevice.delete(id);
+        render();
+        document.getElementById('bluebook-pdf').closest('details').open = true;
+      } catch (error) { warn(error.message); }
+    })));
+  }
+  return details;
+}
+
 function subjectSelection() {
   const header = title('一等航空整備士（飛行機）', '科目選択', '原本と公式正答を照合した問題を出題します。青本で確認できた解説は採点後に表示します。');
   const grid = element('div', undefined, 'subjects');
@@ -131,11 +192,13 @@ function subjectSelection() {
     const ready = distinctQuestions(questions).length;
     const candidates = baseBank.candidateCounts[subject.id] ?? 0;
     const published = baseBank.questions.filter(q => q.subject === subject.id).length;
-    const explained = questions.filter(q => q.explanation).length;
+    const explained = questions.filter(q => q.explanation && !['PARTIAL', 'SOURCE_CONFLICT'].includes(q.explanation.status)).length;
+    const partial = questions.filter(q => q.explanation?.status === 'PARTIAL').length;
     const card = element('section', undefined, 'card');
     card.append(element('h2', subject.name), element('p', `${subject.count}問　·　${subject.seconds / 60}分`, 'subject-format'),
       terms([['収録候補', `${candidates}問`], ['保留（公開資料）', `${Math.max(0, candidates - published)}問`],
         ['承認済み', `${questions.length}問（重複除外後 ${ready}問）`], ['青本で解説を照合', `${explained}問`],
+        ...(partial ? [['解説を部分確認', `${partial}問`]] : []),
         ['受験回数', history.length ? `${history.length}回` : '未受験'],
         ['前回', points(summary.last)], ['最高', points(summary.best)], ['直近5回平均', points(summary.five)]]),
       actionRow(button('模擬試験を開始', () => { setup = subject; render(); main.querySelector('h1').focus(); }, { className: 'primary', disabled: ready < subject.count }),
@@ -168,7 +231,7 @@ function subjectSelection() {
   }
   const attribution = element('p', '出典：国土交通省「航空従事者学科試験問題・解答」。原本をもとに本教材向けに転記し、表示・採点用に加工しています。 ', 'muted');
   attribution.append(sourceLink('国土交通省の利用条件', 'https://www.mlit.go.jp/link.html'));
-  return [header, grid, attribution, info];
+  return [header, grid, attribution, info, blueBookManagement()].filter(Boolean);
 }
 
 function setupScreen(subject) {
@@ -177,7 +240,7 @@ function setupScreen(subject) {
   const rules = element('ul', undefined, 'rules');
   for (const rule of ['開始後は締切まで時間が進みます。画面を閉じたり、端末がスリープしたりしている間も時間に含まれます。',
     '試験中は番号で移動し、見直しを登録できます。締切までは回答を変更できます。',
-    '時間内は全問解答後に提出できます。時間切れの場合は未解答を含めて提出されます。']) rules.append(element('li', rule));
+    '未解答があっても提出できます。未解答は0点です。時間切れの場合は自動で提出されます。']) rules.append(element('li', rule));
   card.append(rules, actionRow(button('科目選択へ', () => { setup = null; render(); }), button('試験を開始する', () => {
     try {
       const previous = summarize(data.history.filter(item => item.subject === subject.id)).recent[0];
@@ -257,9 +320,12 @@ function examScreen(session) {
 
 function confirmation(session) {
   const unanswered = missing(session);
-  const header = title(bySubject(session.subject).name, '解答確認', unanswered.length ? '時間内に提出するには、すべての問題に解答してください。' : '全問に解答しました。提出すると採点が始まり、以後の解答変更はできません。');
+  const header = title(bySubject(session.subject).name, '解答確認', unanswered.length
+    ? '未解答を含めて提出できます。未解答は0点です。'
+    : '全問に解答しました。提出すると採点が始まり、以後の解答変更はできません。');
   header.querySelector('h1').id = 'confirm-title';
   const card = element('section', undefined, 'card narrow');
+  card.append(element('p', `解答済み ${session.questions.length - unanswered.length}問 / 全${session.questions.length}問`));
   const flagged = session.questions.flatMap((q,i) => session.flags.includes(q.questionId) ? [i] : []);
   for (const [label,indexes] of [['未解答',unanswered], ['見直し登録',flagged]]) {
     card.append(element('h2', `${label} ${indexes.length}問`));
@@ -268,7 +334,7 @@ function confirmation(session) {
     card.append(row);
   }
   card.append(actionRow(button('試験に戻る', () => apply({type:'jump', id:session.id, index:session.index}, {focus:'question-title'})),
-    button('提出して採点', () => apply({ type:'submit', id:session.id }, {focus:'result-title'}), {className:'primary', disabled:unanswered.length>0, id:'submit-exam'})));
+    button('提出して採点', () => apply({ type:'submit', id:session.id }, {focus:'result-title'}), {className:'primary', id:'submit-exam'})));
   return [header, card];
 }
 
@@ -294,23 +360,33 @@ function rate(label, correct, count) {
   return row;
 }
 
-function explanation(q, answer, number) {
+const resultLabels = { correct: '正解', incorrect: '不正解', unanswered: '未解答' };
+const evidenceLabels = {
+  VERIFIED: '根拠確認済み', PARTIAL: '部分確認 · 出典不明の記述あり', SOURCE_UNKNOWN: '出典不明 · 青本で解説を未確認',
+  SOURCE_CONFLICT: '青本の記述と公式正答に相違あり'
+};
+const evidenceStatus = q => q.officialKey && q.explanation ? q.explanation.status ?? 'VERIFIED' : 'SOURCE_UNKNOWN';
+
+function explanation(q, graded, number) {
   const card = element('article', undefined, 'card explanation');
   const choice = id => {
     const item = q.choices.find(item => item.id === id);
     return item ? (item.number ? `${item.number} ${item.text}` : item.text) : '未解答';
   };
   const accepted = acceptedChoiceIds(q);
-  if (number) card.append(element('p', `第${number}問　${answer === undefined ? '未解答' : earnsCredit(q, answer) ? '正解' : '不正解'}`, 'eyebrow'));
+  if (number) card.append(element('p', `第${number}問　${resultLabels[graded.status]}`, 'eyebrow'));
   card.append(element('h2',q.prompt), element('p', `分野　${q.topic} / ${q.subtopic}`, 'muted'));
   const drawing = figure(q);
   if (drawing) card.append(drawing);
   const fullCredit = q.officialKey?.policy === 'ALL_CANDIDATES_CREDIT' ? '全員に加点' : accepted.map(choice).join(' / ');
-  card.append(terms([...(number ? [['あなたの解答', choice(answer)]] : []),
+  card.append(terms([...(number ? [['あなたの解答', choice(graded.answer)], ['配点', points(graded.points)], ['獲得点', points(graded.earned)]] : []),
     [q.officialKey ? '公式正答' : '正答', fullCredit]]));
   const details = q.officialKey ? q.explanation : null;
-  if (q.officialKey && !details) card.append(element('p', '青本で解説を未確認', 'muted'));
-  else card.append(element('p', details?.summary ?? q.explanation, 'explain-text'));
+  if (q.officialKey) card.append(element('p', evidenceLabels[evidenceStatus(q)], 'muted'));
+  if (details || !q.officialKey) card.append(element('p', details?.summary ?? q.explanation, 'explain-text'));
+  if (details?.sourceRevision && q.tableCode === 'M1') {
+    card.append(element('p', '解説は記載された青本の版に基づきます。青本解説の現行法令との照合は未確認です。', 'muted'));
+  }
   const answers = element('ul', undefined, 'choice-notes');
   const truth = { TRUE: '記述は正しい', FALSE: '記述は誤り', CONDITIONAL: '条件による' };
   for (const c of q.choices) {
@@ -321,6 +397,7 @@ function explanation(q, answer, number) {
       : q.choiceExplanations?.[c.id];
     row.append(element('strong', `${accepted.includes(c.id) ? '正答 · ' : ''}${choice(c.id)}`));
     if (reasoning) row.append(element('p', reasoning));
+    else if (details?.status === 'PARTIAL' && !details.statementExplanations?.length) row.append(element('p', '出典不明', 'muted'));
     answers.append(row);
   }
   card.append(answers);
@@ -329,7 +406,7 @@ function explanation(q, answer, number) {
     if (key.correctionNote) card.append(element('p', key.correctionNote));
     if (details?.calculation) card.append(element('h3', '計算過程'), element('p', details.calculation, 'explain-text'));
     for (const statement of details?.statementExplanations ?? []) {
-      card.append(terms([[statement.originalStatementLabel, `${truth[statement.truth] ?? statement.truth} · ${statement.reasoning}`]]));
+      card.append(terms([[statement.originalStatementLabel, [truth[statement.truth] ?? statement.truth, statement.reasoning].filter(Boolean).join(' · ')]]));
     }
     card.append(terms([
       ['問題出典', `${q.examPeriodRaw}期 ${q.rawTableCode} 原本問${q.originalQuestionNumber} · ${q.questionSource} PDF p.${[...new Set(q.sourceSpans.map(span => span.pdfPage))].join(', ')}`],
@@ -353,8 +430,14 @@ function explanation(q, answer, number) {
     }
     if (details) card.append(element('h3', '青本根拠'));
     for (const ref of q.references) {
-      card.append(terms([[ref.bookTitle, `${ref.edition} · ${ref.chapter} ${ref.section} · ${ref.printedPage === null ? '' : '印刷 p.' + ref.printedPage + ' / '}PDF p.${ref.pdfPage}${ref.figureOrTable ? ' · ' + ref.figureOrTable : ''}`]]),
-        element('p', `${ref.claim} · ${ref.evidenceSummary}`));
+      const locator = [ref.publisher,ref.edition ?? '版未確認', [ref.chapter,ref.section].filter(Boolean).join(' '),
+        ref.printedPage === null ? '印刷ページ未確認' : '印刷 p.' + ref.printedPage, 'PDF p.' + ref.pdfPage,ref.figureOrTable]
+        .filter(Boolean).join(' · ');
+      card.append(terms([[ref.bookTitle, locator]]));
+      if (ref.claim || ref.evidenceSummary) card.append(element('p', [ref.claim,ref.evidenceSummary].filter(Boolean).join(' · ')));
+      if (ref.bookId && booksOnDevice.has(ref.bookId)) {
+        card.append(button('青本を開く · PDF p.' + ref.pdfPage, () => openBlueBook(ref)));
+      }
     }
     return card;
   }
@@ -375,7 +458,29 @@ function explanation(q, answer, number) {
 
 function review(result) {
   const header = title(bySubject(result.subject).name, '解答・解説'); header.querySelector('h1').id='review-title';
-  return [header, ...result.questions.map((q,i) => explanation(q,result.answers[q.questionId],i+1)),
+  if (reviewSelection.id !== result.id) reviewSelection = { id: result.id, filter: 'all' };
+  const panel = element('section', undefined, 'card');
+  const label = element('label', '表示する問題');
+  const filter = element('select'); filter.id = 'review-filter'; label.htmlFor = filter.id;
+  for (const [value, caption] of [['all','全問'], ...Object.entries(resultLabels),
+    ['verified','根拠確認済み'], ['unknown','出典不明']]) filter.add(new Option(caption, value));
+  filter.value = reviewSelection.filter;
+  filter.addEventListener('change', () => {
+    reviewSelection.filter = filter.value;
+    render();
+    document.getElementById(filter.id).focus();
+  });
+  panel.append(label, filter);
+  const rows = result.questions.map((q,i) => ({ q, number: i + 1, graded: answerResult(result,q) })).filter(row => {
+    switch (reviewSelection.filter) {
+      case 'all': return true;
+      case 'verified': return evidenceStatus(row.q) === 'VERIFIED';
+      case 'unknown': return ['SOURCE_UNKNOWN','PARTIAL'].includes(evidenceStatus(row.q));
+      default: return row.graded.status === reviewSelection.filter;
+    }
+  });
+  const count = element('p', `${rows.length}問を表示`, 'muted'); count.setAttribute('role', 'status'); panel.append(count);
+  return [header, panel, ...rows.map(({q,graded,number}) => explanation(q,graded,number)),
     actionRow(button('採点結果に戻る', () => apply({type:'result',resultId:result.id}, {focus:'result-title'})),
       button('終了・科目選択へ', () => apply({type:'subjects'}, {focus:'subjects-title'}), {className:'primary', id:'finish-review'}))];
 }
@@ -490,6 +595,7 @@ document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refresh
 
 try {
   [baseBank, storage] = await Promise.all([loadBank(), openExamStorage()]);
+  booksOnDevice = new Set(await storage.bookIds());
   if ('BroadcastChannel' in window) {
     broadcast = new BroadcastChannel('b737-training-cbt');
     broadcast.onmessage = refresh;
@@ -499,6 +605,7 @@ try {
   await refreshBank(next);
   data = next;
   render();
+  if (baseBank.explanationUnavailable) warn('解説台帳を読み込めませんでした。問題と公式正答は利用できます。');
   setInterval(updateClock, 250);
   relay('ready');
 } catch (error) {

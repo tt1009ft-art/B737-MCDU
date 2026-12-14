@@ -1,9 +1,11 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const release = require('../data/cbt/release.json');
+const receivedExplanations = require('../data/cbt/explanations.json');
 const { officialFixture } = require('./helpers/cbt-610-fixture.cjs');
 const start = 1_800_000_000_000;
 const scripts = Promise.all([import('../modules/cbt-examination/question-bank.mjs'), import('../modules/cbt-examination/exam-engine.mjs')]);
+const explanations = import('../modules/cbt-examination/explanations.mjs');
 const choose = (q, choiceId) => ({ type: 'answer', id: 'one', questionId: q.id, choiceId });
 
 function seeded(initial) {
@@ -173,7 +175,7 @@ test('CBT-610 deadlines and finalization retain the answer revision and historic
   const data = engine.emptyExamData();
   assert.equal(engine.updateExam(data, {type:'start',session:exam}, start), true);
   assert.equal(engine.updateExam(data, {type:'confirm',id:'one'}, start + 1), true);
-  assert.equal(engine.updateExam(data, {type:'submit',id:'one'}, start + 2), false);
+  assert.equal(engine.updateExam(data, {type:'jump',id:'one',index:0}, start + 2), true);
   engine.updateExam(data, choose(exam.questions[0], 'a'), start + 3);
   const restored = structuredClone(data);
   assert.equal(engine.remainingSeconds(restored.active, exam.deadline - 1), 1);
@@ -192,4 +194,82 @@ test('CBT-610 deadlines and finalization retain the answer revision and historic
   assert.equal(restored.legacyPrivateBank.version, 'legacy');
   assert.equal(engine.updateExam(restored, { type:'import', bundle:officialFixture(), revision:1 }, exam.deadline), false);
   assert.equal(restored.history[0].questions[0].officialKey.sourceRevision, 'fixture-correction');
+});
+
+test('No.12-8 scores blank answers against the entire exam and locks the submitted snapshot', async () => {
+  const [rules,engine] = await scripts;
+  const bank = await rules.buildBank(officialFixture(), 'local');
+  for (const [subjectIndex, correct, wrong, blank, score] of [[1,18,2,5,72],[0,14,0,6,70],[0,0,0,20,0],[0,0,20,0,0]]) {
+    const subject = rules.subjects[subjectIndex];
+    const session = engine.makeExam(bank, subject, null, start, 'one', seeded(12));
+    const data = engine.emptyExamData();
+    engine.updateExam(data, {type:'start',session}, start);
+    session.questions.slice(0,correct + wrong).forEach((q,i) => {
+      engine.updateExam(data, choose(q, i < correct ? 'a' : 'b'), start + 1);
+    });
+    engine.updateExam(data, {type:'confirm',id:'one'}, start + 2);
+    assert.equal(engine.updateExam(data, {type:'submit',id:'one'}, start + 3), true);
+    const result = data.history[0];
+    assert.deepEqual([result.correct,result.incorrect,result.unanswered,result.score], [correct,wrong,blank,score]);
+    if (blank) assert.deepEqual(engine.answerResult(result, result.questions.at(-1)),
+      { answer:undefined, status:'unanswered', points:subject.points, earned:0 });
+    assert.equal(engine.updateExam(data, {type:'submit',id:'one'}, start + 4), false);
+    assert.equal(engine.updateExam(data, choose(session.questions[0], 'b'), start + 4), false);
+    assert.equal(data.history.length, 1);
+  }
+  const altered = engine.makeExam(bank,rules.subjects[1],null,start,'one',seeded(12));
+  altered.answers[altered.questions[0].id] = 'invalid';
+  assert.throws(() => engine.scoreExam(altered,start + 1,false), /選択値/);
+  altered.answers = {};
+  delete altered.questions[0].officialKey;
+  assert.throws(() => engine.scoreExam(altered,start + 1,false), /公式正答/);
+  altered.questions.pop();
+  assert.throws(() => engine.scoreExam(altered,start + 1,false), /出題数/);
+});
+
+test('No.12-8 overlay keeps the original choices and official key untouched', async () => {
+  const [rules] = await scripts;
+  const {prepareExplanations,withExplanation} = await explanations;
+  const bank = await rules.buildBank(release);
+  const overlay = prepareExplanations(receivedExplanations);
+  const applied = bank.questions.map(q => withExplanation(q,overlay));
+  const counts = status => rules.subjects.map(s => applied.filter(q => q.subject === s.id && q.explanation?.status === status).length);
+  assert.deepEqual(counts('VERIFIED'), [16,3,8,7]);
+  assert.deepEqual(counts('PARTIAL'), [1,0,2,0]);
+  assert.equal(applied.filter(q => !q.explanation).length,118);
+  for (const [i,q] of applied.entries()) {
+    assert.equal(q.prompt, bank.questions[i].prompt);
+    assert.deepEqual(q.choices, bank.questions[i].choices);
+    assert.deepEqual(q.officialKey, bank.questions[i].officialKey);
+  }
+  const partial = applied.find(q => q.id === '2023-09:M30:Q021');
+  assert.match(partial.explanation.statementExplanations[0].reasoning,/出典不明/);
+  assert.ok(partial.references.length > 1);
+  assert.equal(partial.references[0].publisher,'公益社団法人 日本航空技術協会');
+  const matched = bank.questions.find(q => q.id === '2023-09:M1:Q001');
+  for (const change of [
+    record => record.questionHash = 'different',
+    record => record.sourceSha256 = 'different',
+    record => record.answerRevision = 'previous',
+    record => record.acceptedChoiceIds = ['3'],
+    record => record.references[0].pdfPage = 100000,
+    record => record.status = 'SOURCE_UNKNOWN'
+  ]) {
+    const copy = structuredClone(receivedExplanations);
+    change(copy.records.find(row => row.questionId === matched.id));
+    assert.equal(withExplanation(matched,prepareExplanations(copy)), matched);
+  }
+  const prior = {...matched, explanation:{ summary:'既存の確認済み解説' }};
+  assert.equal(withExplanation(prior,overlay),prior);
+});
+
+test('No.12-8 Blue Book verification matches bytes and rejects another edition', async () => {
+  const {verifyBlueBook} = await explanations;
+  const {createHash} = require('node:crypto');
+  const bytes = '%PDF-1.4\n%%EOF';
+  const book = { bookId: 'TEST', sha256:createHash('sha256').update(bytes).digest('hex') };
+  const registry = new Map([[book.bookId,book]]);
+  assert.equal(await verifyBlueBook(new Blob([bytes]),registry),book);
+  await assert.rejects(verifyBlueBook(new Blob([bytes+'\n']),registry),/版と一致/);
+  await assert.rejects(verifyBlueBook(new Blob(['plain']),registry),/PDF/);
 });

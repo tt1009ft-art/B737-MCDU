@@ -1,4 +1,4 @@
-import { acceptedChoiceIds, distinctQuestions } from './question-bank.mjs';
+import { acceptedChoiceIds, distinctQuestions, subjects, validOfficialPolicy } from './question-bank.mjs';
 
 export const targetScore = 70;
 export const remainingSeconds = (session, now) => Math.max(0, Math.ceil((session.deadline - now) / 1000));
@@ -53,7 +53,7 @@ export function makeExam(bank, subject, previous, now, examId, random = Math.ran
       sample[index] = next;
     }
   }
-  return { id: examId, subject: subject.id, bankVersion: bank.version, format: 'CBT-610', pointsPerQuestion: subject.points,
+  return { id: examId, subject: subject.id, bankVersion: bank.version, format: 'CBT-610', scoringVersion: 2, pointsPerQuestion: subject.points,
     repeatedSet: sample.every(q => used.has(q.questionId)), startedAt: now, deadline: now + subject.seconds * 1000,
     questions: structuredClone(shuffled(sample, random)), answers: {}, flags: [], index: 0 };
 }
@@ -65,18 +65,35 @@ export function earnsCredit(question, answer) {
   return acceptedChoiceIds(question).includes(answer);
 }
 
+export function answerResult(session, question) {
+  const answer = Object.hasOwn(session.answers, question.questionId) ? session.answers[question.questionId] : undefined;
+  const blank = answer === undefined;
+  const correct = !blank && earnsCredit(question, answer);
+  const credited = correct || (blank && session.scoringVersion !== 2 && earnsCredit(question, answer));
+  const points = session.pointsPerQuestion ?? 100 / session.questions.length;
+  return { answer, status: blank ? 'unanswered' : correct ? 'correct' : 'incorrect', points, earned: credited ? points : 0 };
+}
+
 export function scoreExam(session, now, timedOut) {
   const topics = new Map();
+  const subject = subjects.find(s => s.id === session.subject);
+  const ids = new Set(session.questions.map(q => q.questionId));
+  if (session.scoringVersion === 2 && (!subject || ids.size !== subject.count ||
+      session.questions.length !== subject.count || session.pointsPerQuestion !== subject.points ||
+      Object.keys(session.answers).some(id => !ids.has(id)))) throw new Error('試験の出題数または解答記録が一致しません。');
   let correct = 0, incorrect = 0, unanswered = 0, credited = 0;
   for (const q of session.questions) {
+    if (session.scoringVersion === 2 && (!q.officialKey?.verified || !validOfficialPolicy(q.officialKey, q.choices) ||
+        (Object.hasOwn(session.answers, q.questionId) && !q.choices.some(choice => choice.id === session.answers[q.questionId])))) {
+      throw new Error(`採点用の公式正答または選択値が無効です (${q.questionId})。`);
+    }
     const topic = topics.get(q.topic) ?? { name: q.topic, count: 0, correct: 0 };
     topic.count++;
-    const answer = session.answers[q.questionId];
-    const earns = earnsCredit(q, answer);
-    if (answer === undefined) unanswered++;
-    else if (earns) { correct++; topic.correct++; }
+    const detail = answerResult(session, q);
+    if (detail.status === 'unanswered') unanswered++;
+    else if (detail.status === 'correct') { correct++; topic.correct++; }
     else incorrect++;
-    if (earns) credited++;
+    if (detail.earned > 0) credited++;
     topics.set(q.topic, topic);
   }
   const endedAt = timedOut ? session.deadline : now;
@@ -127,7 +144,7 @@ export function updateExam(data, command, now) {
       data.screen = { name: 'confirm' };
       return true;
     case 'submit':
-      if (!active || data.screen.name !== 'confirm' || active.id !== command.id || missing(active).length) return false;
+      if (!active || data.screen.name !== 'confirm' || active.id !== command.id) return false;
       return finish(data, active, now, false);
     case 'subjects':
       if (active) return false;

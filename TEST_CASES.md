@@ -1,5 +1,9 @@
 # TEST CASES
 
+## CBT No.12-8 Ver.6.3.0
+
+`tests/cbt-examination.test.cjs` と `tests/cbt-examination-browser.test.cjs` で未解答提出、分母と得点、受験履歴、解説照合、PDF取込、オフライン復習を検証する。 [受入試験と収録範囲](docs/cbt/NO_12_8.md)
+
 ## ATA 27 Ver.6.2.0
 
 `tests/ata27.test.cjs` は油圧、操縦経路、Speedbrake、Flaps、Trim、Yaw Damper、Shakerの境界を検証する。`tests/training-systems-browser.test.cjs` はATA27の単独起動、保存移行・競合、操作とキャッシュを検証する。WebKitは `MCDU_TEST_WEBKIT=1` で有効化する。 [試験範囲と残項目](docs/ATA27_FLIGHT_CONTROL.md#受入試験)

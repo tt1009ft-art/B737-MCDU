@@ -1,5 +1,9 @@
 # B737 Integrated Avionics Simulator
 
+## Ver.6.3.0 — 学科試験の青本解説と未解答提出
+
+Training Menu 11「学科試験」の公開155問に、青本を参照する解説37件を追加しました。未解答を含めて提出でき、採点後に公式正答、配点・獲得点、解説を確認できます。航空法規は20問・40分です。 [収録範囲と試験結果](docs/cbt/NO_12_8.md)
+
 ## Ver.6.2.0 — ATA 27 Flight Control（develop-v5）
 
 Training Menuの07「Flight Control」から操縦舵面、Speedbrake、Flaps、Trim、Yaw Damper、Stall Warningの作動を確認できます。構造図と演習では、油圧経路や警報の検出元を実位置と比較できます。 [資料対応と検証範囲](docs/ATA27_FLIGHT_CONTROL.md)

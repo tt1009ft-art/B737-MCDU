@@ -1,3 +1,5 @@
+import { prepareExplanations, withExplanation } from './explanations.mjs';
+
 export const schemaVersion = 2;
 export const qualification = '一等航空整備士（飛行機）';
 export const subjects = Object.freeze([
@@ -53,8 +55,10 @@ function literalChoiceNumber(value) {
   return match ? Number(match[1] ?? match[2]) : null;
 }
 
-function policyValid(key, choices) {
+export function validOfficialPolicy(key, choices) {
+  if (!Array.isArray(choices) || choices.length < 2 || !choices.every(choice => text(choice?.id)) || !text(key?.rawCellText)) return false;
   const ids = choices.map(choice => choice.id);
+  if (new Set(ids).size !== ids.length) return false;
   const accepted = key?.acceptedChoiceIds;
   if (!Array.isArray(accepted) || new Set(accepted).size !== accepted.length || !accepted.every(id => ids.includes(id))) return false;
   switch (key.policy) {
@@ -62,7 +66,7 @@ function policyValid(key, choices) {
       if (accepted.length !== 1) return false;
       const cellNumber = literalChoiceNumber(key.rawCellText);
       const choice = choices.find(option => option.id === accepted[0]);
-      const choiceNumber = literalChoiceNumber(choice.originalNumber);
+      const choiceNumber = literalChoiceNumber(choice.originalNumber ?? choice.number ?? '');
       return cellNumber === null || choiceNumber === null || cellNumber === choiceNumber || text(key.correctionNote);
     }
     case 'ANY_OF': return accepted.length >= 2;
@@ -122,7 +126,7 @@ function checkQuestion(q, manifest, sources, context) {
         !spansValid(q.originalFigureRefs, file, section.startPage, section.endPage))) return false;
   const ids = q.originalChoices.map(c => c.id);
   if (new Set(ids).size !== ids.length || new Set(q.originalChoices.map(c => normalized(c.originalNumber))).size !== ids.length ||
-      !policyValid(key, q.originalChoices)) return false;
+      !validOfficialPolicy(key, q.originalChoices)) return false;
   return Array.isArray(q.originalImages) && q.originalImages.length === q.originalFigureRefs.length &&
     q.originalImages.every((img, i) => text(img?.alt) && img.pdfPage === q.originalFigureRefs[i].pdfPage &&
       typeof img.src === 'string' && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(img.src));
@@ -157,7 +161,7 @@ function prepare(q, sources, evidence) {
     ...q, questionId: q.id, subject: byCode.get(q.tableCode).id, prompt: q.originalText, choices, explanation,
     duplicateFingerprint: normalized(q.originalText) + '\u0000' + choices.map(c => normalized(c.text)).sort().join('\u0000'),
     references: [...evidenceIds].map(id => evidence.get(id)),
-    questionSource: questionFile.originalFilename, questionSourceUrl: questionFile.sourceUrl,
+    questionSource: questionFile.originalFilename, questionSourceUrl: questionFile.sourceUrl, questionSourceSha256: questionFile.sha256,
     answerSource: answerFile.originalFilename, answerSourceUrl: answerFile.sourceUrl
   };
 }
@@ -224,13 +228,21 @@ export async function importBank(base, json) {
   const local = await buildBank(json, 'local', base);
   const localIds = new Set(local.questions.map(q => q.id));
   return { ...base, version: `${base.version} + ${local.version}`,
-    questions: [...base.questions.filter(q => !localIds.has(q.id)), ...local.questions] };
+    questions: [...base.questions.filter(q => !localIds.has(q.id)), ...local.questions.map(q => withExplanation(q, base.explanations))] };
 }
 
 export async function loadBank() {
   const response = await fetch(new URL('release.json', root));
   if (!response.ok) throw new Error(`問題バンクを取得できません (${response.status})。`);
   const bundle = await response.json();
-  if (bundle.version !== '6.2.0') throw new Error('画面と問題バンクの版が一致しません。');
-  return buildBank(bundle);
+  if (bundle.version !== '6.3.0') throw new Error('画面と問題バンクの版が一致しません。');
+  const bank = await buildBank(bundle);
+  try {
+    const response = await fetch(new URL('explanations.json', root));
+    if (!response.ok) throw new Error('解説台帳を取得できません。');
+    const explanations = prepareExplanations(await response.json());
+    return { ...bank, explanations, questions: bank.questions.map(q => withExplanation(q, explanations)) };
+  } catch {
+    return { ...bank, explanationUnavailable: true };
+  }
 }
