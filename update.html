@@ -24,51 +24,12 @@
     <p id="status" role="status"></p>
     <a id="open" href="./?training=menu" hidden>最新版のTraining Menuを開く</a>
   </main>
+  <script src="./ui/pwa-update.js"></script>
   <script>
     const button = document.getElementById('update');
     const status = document.getElementById('status');
     const open = document.getElementById('open');
     const workers = navigator.serviceWorker;
-
-    function cacheStatus(worker) {
-      return new Promise(resolve => {
-        const channel = new MessageChannel();
-        const finish = data => {
-          clearTimeout(timer);
-          channel.port1.close();
-          resolve(data);
-        };
-        const timer = setTimeout(() => finish(null), 1500);
-        channel.port1.onmessage = event => finish(event.data);
-        try { worker.postMessage({ type: 'MCDU_CACHE_STATUS' }, [channel.port2]); }
-        catch (_) { finish(null); }
-      });
-    }
-
-    async function activateLatest(version) {
-      const registration = await workers.register('./sw.js', { updateViaCache: 'none' });
-      if (registration.active && !registration.installing && !registration.waiting) {
-        await registration.update();
-      }
-      const deadline = Date.now() + 90000;
-      let requested, checked;
-      while (Date.now() < deadline) {
-        const waiting = registration.waiting;
-        if (waiting && waiting !== requested) {
-          waiting.postMessage({ type: 'MCDU_APPLY_UPDATE' });
-          requested = waiting;
-        }
-        const controller = workers.controller;
-        if (controller && controller.state === 'activated' && controller !== checked) {
-          const report = await cacheStatus(controller);
-          if (controller === workers.controller && report?.type === 'MCDU_CACHE_STATUS' &&
-              report.version === version && report.complete === true) return;
-          checked = controller;
-        }
-        await new Promise(resolve => setTimeout(resolve, 300));
-      }
-      throw new Error('Update activation timed out');
-    }
 
     button.addEventListener('click', async () => {
       if (!workers) {
@@ -79,11 +40,7 @@
       open.hidden = true;
       status.textContent = '最新版の確認とダウンロードを行っています。';
       try {
-        const response = await fetch('./manifest.json?update=' + Date.now(), { cache: 'no-store' });
-        if (!response.ok) throw new Error('Release manifest unavailable');
-        const { version } = await response.json();
-        if (!version) throw new Error('Release version unavailable');
-        await activateLatest(version);
+        const version = await window.B737PwaUpdate.update();
         status.textContent = 'Ver.' + version + ' に更新しました。';
         open.hidden = false;
       } catch (_) {

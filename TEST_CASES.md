@@ -1,5 +1,9 @@
 # TEST CASES
 
+## 表紙のバージョン表示とワンタップ更新
+
+`tests/browser.test.cjs` で、旧版を表示した状態からの更新、最新版での再読み込み、通信エラー後の再試行、既存の更新ページからの起動を検証する。ChromiumとWebKitで、表紙右上の表示とタップ領域も確認する。
+
 ## CBT No.12-8 Ver.6.3.0
 
 `tests/cbt-examination.test.cjs` と `tests/cbt-examination-browser.test.cjs` で未解答提出、分母と得点、受験履歴、解説照合、PDF取込、オフライン復習を検証する。 [受入試験と収録範囲](docs/cbt/NO_12_8.md)

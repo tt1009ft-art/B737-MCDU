@@ -271,6 +271,24 @@
   }
 
   document.getElementById('cover-enter').onclick = event => { event.stopPropagation(); show('menu'); };
+  const coverUpdate = document.getElementById('cover-update');
+  coverUpdate.onclick = async () => {
+    coverUpdate.disabled = true;
+    coverUpdate.setAttribute('aria-busy', 'true');
+    notify('最新版を確認しています。');
+    try {
+      const version = await root.B737PwaUpdate.update();
+      if (current === 'cover') {
+        location.reload();
+        return;
+      }
+      notify('Ver.' + version + ' を取得しました。表紙から再読み込みできます。');
+    } catch (_) {
+      notify('更新を確認できませんでした。通信できる状態でもう一度お試しください。');
+    }
+    coverUpdate.disabled = false;
+    coverUpdate.removeAttribute('aria-busy');
+  };
   cover.addEventListener('click', event => {
     if (!event.target.closest('button,a') && !root.getSelection()?.toString()) show('menu');
   });
@@ -316,27 +334,9 @@
     cacheText.textContent = details;
   }
 
-  function probe(worker) {
-    return new Promise(resolve => {
-      if (!worker || typeof MessageChannel === 'undefined') { resolve(null); return; }
-      const channel = new MessageChannel();
-      let settled = false;
-      const finish = data => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        channel.port1.close();
-        resolve(data);
-      };
-      const timer = setTimeout(() => finish(null), 2000);
-      channel.port1.onmessage = event => finish(event.data);
-      try { worker.postMessage({ type: 'MCDU_CACHE_STATUS' }, [channel.port2]); }
-      catch (_) { finish(null); }
-    });
-  }
-
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     const workers = navigator.serviceWorker;
+    const { cacheStatus: probe, isComplete } = root.B737PwaUpdate;
     const expectedVersion = document.querySelector('meta[name="training-app-version"]').content;
     let registration = null, generation = 0, registrationFailed = false;
     const watched = new Set();
@@ -346,8 +346,7 @@
       const report = await probe(controller);
       // An older check must not overwrite a newer worker state.
       if (token !== generation || controller !== workers.controller) return;
-      const ready = report?.type === 'MCDU_CACHE_STATUS' &&
-        report.version === expectedVersion && report.complete === true;
+      const ready = isComplete(report, expectedVersion);
       const waiting = !!registration?.waiting;
       const installing = !!registration?.installing && registration.installing.state !== 'redundant';
       if (ready) {

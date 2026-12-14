@@ -116,9 +116,16 @@ test('a new cache precaches all script dependencies and retires only the same sc
 
   skip = false;
   const apply = { type: 'MCDU_APPLY_UPDATE' };
-  await fire('message', { data: apply, source: { url: scope } });
+  await fire('message', { data: apply, source: { url: scope + 'modules/cbt-examination/' } });
   await fire('message', { data: apply, source: { url: 'https://example.test/elsewhere/update.html' } });
-  assert.equal(skip, false, 'only the update page in this scope can request activation');
+  await fire('message', { data: apply, source: { url: 'https://other.example/simulator/' } });
+  assert.equal(skip, false, 'other routes and origins cannot request activation');
   await fire('message', { data: apply, source: { url: scope + 'update.html' } });
+  assert.equal(skip, true);
+  skip = false;
+  await fire('message', { data: apply, source: { url: scope + 'index.html' } });
+  assert.equal(skip, true);
+  skip = false;
+  await fire('message', { data: apply, source: { url: scope } });
   assert.equal(skip, true);
 });

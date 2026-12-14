@@ -6,6 +6,7 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'ui/training-launcher.js'), 'utf8');
+const updateSource = fs.readFileSync(path.join(root, 'ui/pwa-update.js'), 'utf8');
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
 // This harness exercises the shipped launcher's events and promises, without
@@ -62,7 +63,7 @@ function harness(readyState = 'loading', workerEnv = {}) {
   for (const id of ['training-cover', 'training-menu', 'training-simulator', 'launch-mcdu',
     'launch-mcdu-label', 'training-toast', 'training-diagram', 'training-cache-status',
     'training-load-status', 'training-load-message', 'training-load-retry', 'sim-screens',
-    'sim-navigation', 'cover-enter', 'training-menu-title', 'training-home', 'menu-cover',
+    'sim-navigation', 'cover-enter', 'cover-update', 'training-menu-title', 'training-home', 'menu-cover',
     'training-diagram-open', 'training-diagram-close', 'cache-label', 'offline']) element(id);
   const meta = { content: '' };
   document.readyState = readyState;
@@ -110,6 +111,7 @@ function harness(readyState = 'loading', workerEnv = {}) {
     CustomEvent: class { constructor(type, options = {}) { this.type = type; this.detail = options.detail; } },
     setTimeout: () => 1, clearTimeout() {}, console: { error: (...args) => errors.push(args.join(' ')) }
   });
+  vm.runInContext(updateSource, context, { filename: 'ui/pwa-update.js' });
   vm.runInContext(source, context, { filename: 'ui/training-launcher.js' });
 
   return {
@@ -148,10 +150,10 @@ function sameView(h, expected) {
 test('No.11 shell loads after its DOM and before ordered simulator dependencies', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const scripts = [...html.matchAll(/<script\b([^>]*)src="([^"]+)"([^>]*)>/g)];
-  assert.equal(scripts[0][2], 'ui/training-launcher.js');
-  assert.ok(html.indexOf('id="training-load-status"') < scripts[0].index);
-  assert.ok(html.indexOf('id="sim-screens"') < scripts[0].index);
-  assert.ok(scripts.length > 1);
+  assert.deepEqual(scripts.slice(0, 2).map(item => item[2]), ['ui/pwa-update.js', 'ui/training-launcher.js']);
+  assert.ok(html.indexOf('id="training-load-status"') < scripts[1].index);
+  assert.ok(html.indexOf('id="sim-screens"') < scripts[1].index);
+  assert.ok(scripts.length > 2);
   assert.ok(scripts.every(item => !/\b(?:async|defer)\b/.test(item[1] + item[3])),
     'dependencies must remain parser ordered for the DOMContentLoaded readiness gate');
   assert.ok(!scripts.some(item => item[2] === 'app.js'), 'app must not run behind the cover');
