@@ -46,8 +46,8 @@ test('eight Training Menu entries lazy load independently, restore focus and sup
   let mcduBoot=0;
   page.on('request',req=>{if(new URL(req.url()).pathname.endsWith('/app.js')&&!req.url().includes('/modules/')) mcduBoot+=1;});
   await menu(page);
-  assert.equal(await page.locator('.module-count strong').textContent(),'10');
-  assert.equal(await page.locator('[data-training-entry]').count(),8);
+  assert.equal(await page.locator('.module-count strong').textContent(),'11');
+  assert.equal(await page.locator('[data-training-entry]').count(),9);
   assert.equal(await page.locator('.training-module[aria-disabled="true"]').count(),0);
   for(const [key,id] of cards){
     const frame=await enter(page,key);
@@ -148,7 +148,7 @@ test('Module asset failure can retry without dependent MCDU and without duplicat
   assert.deepEqual(await page.evaluate(()=>['#display > *','#l button','#r button'].map(q=>document.querySelectorAll(q).length)),[14,6,6]);
 });
 
-test('Ver.5.4.0 caches all eight modules for offline direct navigation and keeps hydraulic and MCDU usable', {timeout:60000}, async t=>{
+test('Ver.6.0.0 caches all eight modules for offline direct navigation and keeps hydraulic and MCDU usable', {timeout:60000}, async t=>{
   const {page,context}=await browser(t,{offline:true});
   await menu(page);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');

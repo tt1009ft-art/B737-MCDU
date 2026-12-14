@@ -72,10 +72,19 @@ test('a new cache precaches all script dependencies and retires only the same sc
   for (const match of html.matchAll(/data-training-entry="([^"]+)"/g)) {
     const root = 'modules/' + match[1] + '/';
     assert.equal(await fire('fetch', { request: { url: scope + root + '?training=1', method: 'GET', mode: 'navigate' } }), root + 'index.html');
-    assert.ok(assets.has(scope + root + 'model.mjs'));
+    assert.ok(assets.has(scope + root + (match[1] === 'cbt-examination' ? 'app.mjs' : 'model.mjs')));
   }
   for (const path of ['entry.mjs','controller.mjs','model.mjs','session.mjs','style.css','instruments.mjs']) {
     assert.ok(assets.has(scope + 'modules/training-kit/' + path));
+  }
+  for (const modulePath of ['styles.css','app.mjs','question-bank.mjs','exam-engine.mjs','storage.mjs']) {
+    assert.ok(assets.has(scope + 'modules/cbt-examination/' + modulePath), modulePath);
+  }
+  const questionRoot = new URL('../data/examination/', 'file://' + __filename);
+  const manifest = JSON.parse(fs.readFileSync(new URL('manifest.json', questionRoot), 'utf8'));
+  for (const name of ['manifest.json','source-registry.json','topic-blueprints.json','aviation-law.json','airframe.json',
+    'electrical-equipment.json','turbine-engine.json', ...manifest.figures.map(figure => figure.path)]) {
+    assert.ok(assets.has(scope + 'data/examination/' + name), name);
   }
 
   assert.ok(cached.has('mcdu-atis-bundled:' + scope + ':2026.12.11-r1-licenses1'));

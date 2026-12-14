@@ -1,5 +1,9 @@
 # TEST CASES
 
+## CBT-001 Ver.6.0.0
+
+`tests/cbt-examination.test.cjs` は承認済み問題の抽出、重複防止、法令の扱い、締切、二重提出、採点・履歴、17計算問の独立検算を検証する。`tests/cbt-examination-browser.test.cjs` は操作、リロード、オフライン、WebKitのタッチを検証する。 [受入試験](docs/examination/ACCEPTANCE_TESTS.md)
+
 ## QSG-001 Ver.5.4.0
 
 - `tests/qsg-alignment.test.cjs` はATA29のSG図／本文境界とP7、ATA24／21／36／75、Engine、Exterior、Flight Control、Interiorおよびチェックポイントの互換性を検証する。

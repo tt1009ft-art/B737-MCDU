@@ -296,9 +296,11 @@
     else show(views[view] ? view : 'cover', { historyMode: 'none' });
   });
 
-  // A full launch always opens the cover. Returning from background preserves the current session.
+  // Restore a timed exam on reload. The other modules retain the existing cover entry.
   const directMenu = Boolean(location.search && new URLSearchParams(location.search).get('training') === 'menu');
-  show(directMenu ? 'menu' : 'cover', { historyMode: 'replace', focus: false });
+  const exam = history.state?.trainingView === 'cbt-examination' && systemEntries.get('cbt-examination');
+  if (exam && !directMenu) startSystem(exam, 'none');
+  else show(directMenu ? 'menu' : 'cover', { historyMode: 'replace', focus: false });
   if (directMenu) {
     const url = new URL(location.href);
     url.searchParams.delete('training');

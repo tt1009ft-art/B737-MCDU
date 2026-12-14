@@ -1,0 +1,150 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const {chromium,webkit,devices} = require('playwright');
+const root = process.env.MCDU_TEST_URL || 'http://localhost:3000/';
+const menuUrl = new URL('?training=menu',root).href;
+const examUrl = new URL('modules/cbt-examination/',root).href;
+const launch = {executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']};
+
+async function environment(t,{offline=false,safari=false}={}) {
+  const browser=await (safari?webkit.launch():chromium.launch(launch));
+  t.after(()=>browser.close());
+  const {defaultBrowserType,...device}=devices['iPad Mini landscape'];
+  const context=await browser.newContext({...device,serviceWorkers:offline?'allow':'block'});
+  const page=await context.newPage();
+  return {context,page};
+}
+async function fromMenu(page) {
+  await page.locator('#training-menu [data-module="cbt-examination"]').click();
+  return examFrame(page);
+}
+async function examFrame(page) {
+  await page.locator('#training-systems[data-module="cbt-examination"][data-boot-state="ready"]').waitFor();
+  return page.frameLocator('iframe[data-module="cbt-examination"]');
+}
+async function begin(frame,subject) {
+  const card=frame.locator('.subjects .card').filter({has:frame.getByRole('heading',{name:subject,exact:true})});
+  await card.getByRole('button',{name:'模擬試験を開始'}).click();
+  await frame.locator('#start-exam').click();
+  await frame.locator('#question-title').waitFor();
+}
+
+async function answer(frame,id='a') {
+  const question=frame.locator(`#content input[type="radio"][value="${id}"]`);
+  await question.check();
+  await frame.locator('.numbers button[aria-current="step"].answered').waitFor();
+}
+
+test('CBT launches without the MCDU, persists the set, confirms submission, explains all choices and allows retake', {timeout:80000}, async t=>{
+  const {page}=await environment(t);
+  const unexpected=[];page.on('pageerror',error=>unexpected.push(error.message));
+  await page.goto(menuUrl);
+  let frame=await fromMenu(page);
+  assert.equal(await page.locator('#display > *').count(),0);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mcdu-v3')),null);
+  assert.equal(await frame.locator('.subjects article,.subjects section').count(),4);
+  await begin(frame,'航空法規');
+  assert.equal(await frame.locator('.numbers button').count(),20);
+  const first=await frame.locator('#question-title').textContent();
+  assert.equal(await frame.locator('.explanation').count(),0);
+  await answer(frame,'b');
+  await frame.locator('#flag').click();
+  await frame.locator('#question-2').click();
+  await frame.locator('#question-2[aria-current]').waitFor();
+  assert.notEqual(await frame.locator('#question-title').textContent(),first);
+  await frame.locator('#confirm-exam').click();
+  assert.equal(await frame.locator('#submit-exam').isDisabled(),true);
+  await frame.getByRole('button',{name:'試験に戻る'}).click();
+  await page.reload();
+  frame=await examFrame(page);
+  await frame.locator('#question-1').click();
+  await frame.locator('#question-1[aria-current]').waitFor();
+  assert.equal(await frame.locator('#question-title').textContent(),first);
+  assert.equal(await frame.locator('input[value="b"]').isChecked(),true);
+  assert.equal(await frame.locator('#flag').getAttribute('aria-pressed'),'true');
+  const prompts=new Set();
+  for(let i=1;i<=20;i++){
+    await frame.locator('#question-'+i).click();
+    await frame.locator('#question-'+i+'[aria-current]').waitFor();
+    prompts.add(await frame.locator('#question-title').textContent());
+    await answer(frame);
+  }
+  assert.equal(prompts.size,20);
+  await frame.locator('#confirm-exam').click();
+  await frame.locator('#submit-exam').click();
+  assert.equal(await frame.locator('.score strong').textContent(),'100');
+  await frame.locator('#open-review').click();
+  await frame.locator('#review-title').waitFor();
+  assert.equal(await frame.locator('.explanation').count(),20);
+  assert.equal(await frame.locator('.choice-notes > li').count(),80);
+  await frame.locator('#finish-review').click();
+  await frame.locator('#subjects-title').waitFor();
+  assert.match(await frame.locator('.subjects .card').first().textContent(),/1回.*100点/s);
+  await frame.locator('.subjects .card').first().getByRole('button',{name:'成績'}).click();
+  assert.match(await frame.locator('#content').textContent(),/問題別正答率/);
+  await frame.getByRole('button',{name:'科目選択へ'}).click();
+  await frame.locator('.subjects .card').first().getByRole('button',{name:'復習'}).click();
+  await frame.getByRole('button',{name:'見直し登録',exact:true}).click();
+  assert.match(await frame.locator('#content').textContent(),/1問/);
+  await frame.getByRole('button',{name:'解説を表示'}).click();
+  await frame.locator('.choice-notes').waitFor();
+  await frame.getByRole('button',{name:'科目選択へ'}).click();
+  await begin(frame,'航空法規');
+  const next=new Set();
+  for(let i=1;i<=20;i++){
+    await frame.locator('#question-'+i).click();
+    await frame.locator('#question-'+i+'[aria-current]').waitFor();
+    next.add(await frame.locator('#question-title').textContent());
+  }
+  assert.ok([...next].some(prompt=>!prompts.has(prompt)));
+  await frame.locator('.topbar #training-menu').click();
+  await page.locator('#launch-mcdu').click();
+  await page.waitForFunction(()=>window.B737TrainingLauncher.ready);
+  assert.deepEqual(await page.evaluate(()=>['#display > *','#l button','#r button'].map(sel=>document.querySelectorAll(sel).length)),[14,6,6]);
+  assert.deepEqual(unexpected,[]);
+});
+
+test('CBT installed assets work offline and advancing the wall clock finalizes an incomplete session once', {timeout:60000},async t=>{
+  const {page,context}=await environment(t,{offline:true});
+  await page.goto(menuUrl);
+  await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
+  await context.setOffline(true);
+  const started=new Date('2026-12-14T03:00:00.000Z');
+  await page.clock.setFixedTime(started);
+  await page.goto(examUrl);
+  await begin(page,'電気装備品');
+  assert.equal(await page.locator('.numbers button').count(),25);
+  assert.equal(await page.locator('#clock').textContent(),'80:00');
+  await answer(page);
+  const again=await context.newPage();
+  await again.clock.setFixedTime(new Date(started.getTime()+4802000));
+  await again.goto(examUrl);
+  await again.locator('#result-title').waitFor();
+  assert.equal(await again.locator('.score strong').textContent(),'4');
+  assert.match(await again.locator('#content').textContent(),/未解答24問/);
+  await again.reload();
+  assert.equal(await again.locator('.score strong').textContent(),'4');
+  await again.locator('#open-review').click();
+  await again.locator('#review-title').waitFor();
+  assert.equal(await again.locator('.explanation').count(),25);
+  await again.locator('#finish-review').click();
+  await again.locator('#subjects-title').waitFor();
+  assert.match(await again.locator('.subjects .card').filter({hasText:'電気装備品'}).textContent(),/1回/);
+});
+
+test('CBT WebKit works by touch in iPad landscape and portrait', {skip:!process.env.MCDU_TEST_WEBKIT,timeout:50000},async t=>{
+  const {page}=await environment(t,{safari:true});
+  await page.goto(examUrl);
+  await begin(page,'タービン発動機');
+  const choice=page.locator('.choice').first();
+  await choice.tap();
+  assert.equal(await choice.locator('input').isChecked(),true);
+  await page.locator('#question-7').tap();
+  await page.locator('#question-7[aria-current]').waitFor();
+  for(const viewport of [{width:1024,height:768},{width:768,height:1024},{width:390,height:844}]){
+    await page.setViewportSize(viewport);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+    const rect=await page.locator('#question-7').boundingBox();
+    assert.ok(rect.width>=44&&rect.height>=44);
+  }
+});

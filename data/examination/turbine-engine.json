@@ -1,0 +1,1457 @@
+{
+  "version": "cbt-2026.12.14-r1",
+  "questions": [
+    {
+      "questionId": "te-001",
+      "subject": "turbine-engine",
+      "topic": "熱力学・性能",
+      "subtopic": "ブレイトンサイクル",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "図の1→2を圧縮、2→3を燃焼に相当する過程とした理想ブレイトンサイクルで、熱を加える過程はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2→3の定圧加熱"
+        },
+        {
+          "id": "b",
+          "text": "1→2の断熱圧縮"
+        },
+        {
+          "id": "c",
+          "text": "3→4の断熱膨張"
+        },
+        {
+          "id": "d",
+          "text": "4→1の定圧放熱"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "理想ブレイトンサイクルでは圧縮と膨張を等エントロピー、加熱と放熱を等圧で表す。実機燃焼器には圧力損失もある。",
+      "choiceExplanations": {
+        "a": "理想ブレイトンサイクルでは圧縮と膨張を等エントロピー、加熱と放熱を等圧で表す。実機燃焼器には圧力損失もある。",
+        "b": "理想化した圧縮機では外部から熱を加える過程ではない。",
+        "c": "理想化したタービンで仕事を取り出す過程である。",
+        "d": "熱入力の反対で、作動流体から熱を取り去る過程である。"
+      },
+      "calculation": null,
+      "figureId": "brayton",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Turbine Engine Operating Principles"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-002",
+      "subject": "turbine-engine",
+      "topic": "熱力学・性能",
+      "subtopic": "エンジンの分類",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "大きなファンが空気の一部を燃焼器の外側に流す発動機の分類はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ターボファン"
+        },
+        {
+          "id": "b",
+          "text": "ターボシャフト"
+        },
+        {
+          "id": "c",
+          "text": "純ターボジェット"
+        },
+        {
+          "id": "d",
+          "text": "往復動ピストン発動機"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "ターボファンはコアを通る流れとコアを迂回するバイパス流を持ち、機種によって両者を混合又は個別に排出する。",
+      "choiceExplanations": {
+        "a": "ターボファンはコアを通る流れとコアを迂回するバイパス流を持ち、機種によって両者を混合又は個別に排出する。",
+        "b": "主に軸出力を使用する方式を指す。",
+        "c": "一般にコアを迂回するファンのバイパス流を持たない。",
+        "d": "燃焼・仕事の取り出しの構造が異なる。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Turbofan Engines"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-003",
+      "subject": "turbine-engine",
+      "topic": "熱力学・性能",
+      "subtopic": "バイパス比",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "ファンのバイパス流が350 kg/s、コア流が70 kg/sである。バイパス比はいくらか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "5.0"
+        },
+        {
+          "id": "b",
+          "text": "0.20"
+        },
+        {
+          "id": "c",
+          "text": "0.83"
+        },
+        {
+          "id": "d",
+          "text": "6.0"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "バイパス比はバイパス質量流量をコア質量流量で割った値。総流量を分母にする比ではない。",
+      "choiceExplanations": {
+        "a": "バイパス比はバイパス質量流量をコア質量流量で割った値。総流量を分母にする比ではない。",
+        "b": "コアをバイパスで割った逆数である。",
+        "c": "バイパスを全流量で割った割合である。",
+        "d": "全流量をコア流量で割った比である。"
+      },
+      "calculation": {
+        "given": "バイパス350 kg/s、コア70 kg/s",
+        "required": "バイパス比",
+        "formula": "BPR = ṁバイパス/ṁコア",
+        "conversion": "両方ともkg/s、比は無次元",
+        "substitution": "350/70",
+        "intermediate": "350 ÷ 70 = 5",
+        "answer": "5.0"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Turbofan Engines"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-004",
+      "subject": "turbine-engine",
+      "topic": "熱力学・性能",
+      "subtopic": "圧力比",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "圧縮機入口の絶対全圧が80 kPa、出口が1,440 kPaである。圧縮機全圧比はいくらか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "18"
+        },
+        {
+          "id": "b",
+          "text": "1,360"
+        },
+        {
+          "id": "c",
+          "text": "0.056"
+        },
+        {
+          "id": "d",
+          "text": "19"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "圧縮機の全圧比は出口絶対全圧と入口絶対全圧の比。差圧と圧力比を区別する。",
+      "choiceExplanations": {
+        "a": "圧縮機の全圧比は出口絶対全圧と入口絶対全圧の比。差圧と圧力比を区別する。",
+        "b": "これは出口と入口の圧力差で、単位はkPaである。",
+        "c": "入口を出口で割った逆比である。",
+        "d": "入口と出口を合算してから入口で割った値に相当する。"
+      },
+      "calculation": {
+        "given": "入口80 kPa絶対、出口1,440 kPa絶対",
+        "required": "全圧比",
+        "formula": "πc = Pt,out / Pt,in",
+        "conversion": "同じkPa、共通単位は相殺",
+        "substitution": "1,440/80",
+        "intermediate": "1,440 ÷ 80 = 18",
+        "answer": "18"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Compressor Section"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-005",
+      "subject": "turbine-engine",
+      "topic": "熱力学・性能",
+      "subtopic": "運動量と推力",
+      "difficulty": "ADVANCED",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "単一流の理想化したエンジンで質量流量は60 kg/s、飛行速度220 m/s、噴流速度450 m/sとする。燃料質量と圧力推力を無視すると推力はいくらか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "13.8 kN"
+        },
+        {
+          "id": "b",
+          "text": "27.0 kN"
+        },
+        {
+          "id": "c",
+          "text": "13.2 kN"
+        },
+        {
+          "id": "d",
+          "text": "40.2 kN"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "圧力推力を無視した単一流では、進入と排出の運動量流束の差から推力を求める。",
+      "choiceExplanations": {
+        "a": "圧力推力を無視した単一流では、進入と排出の運動量流束の差から推力を求める。",
+        "b": "出口運動量だけであり、入ってくる運動量を差し引いていない。",
+        "c": "入口運動量だけであり、運動量の増分ではない。",
+        "d": "入口と出口の速度を加えており、差を取るべきである。"
+      },
+      "calculation": {
+        "given": "質量流量60 kg/s、入口220 m/s、出口450 m/s",
+        "required": "運動量推力",
+        "formula": "F = ṁ (Vout − Vin)",
+        "conversion": "kg/s×m/s = N",
+        "substitution": "60×(450−220)",
+        "intermediate": "60×230 = 13,800 N",
+        "answer": "13.8 kN"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engine Performance"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-006",
+      "subject": "turbine-engine",
+      "topic": "本体構造",
+      "subtopic": "燃焼器",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "図はガスタービンのコア空気が左から右へ進む単純な順序を示す。圧縮と膨張の間の燃焼器に当たる区間はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "区間C"
+        },
+        {
+          "id": "b",
+          "text": "区間A"
+        },
+        {
+          "id": "c",
+          "text": "区間B"
+        },
+        {
+          "id": "d",
+          "text": "区間D"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "図では入口A、圧縮機B、燃焼器C、タービンDの順。燃焼器で熱を与えてからタービンで仕事を取り出す。",
+      "choiceExplanations": {
+        "a": "図では入口A、圧縮機B、燃焼器C、タービンDの順。燃焼器で熱を与えてからタービンで仕事を取り出す。",
+        "b": "空気が最初に入る位置で、圧縮前の入口に相当する。",
+        "c": "燃焼前に空気を圧縮する部分に相当する。",
+        "d": "燃焼後のガスが膨張して仕事を取り出す部分に相当する。"
+      },
+      "calculation": null,
+      "figureId": "core",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Combustion Section"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-007",
+      "subject": "turbine-engine",
+      "topic": "本体構造",
+      "subtopic": "圧縮機の動翼",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "軸流圧縮機で、回転軸に連結されて空気へ機械仕事を加える部位はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "圧縮機の動翼"
+        },
+        {
+          "id": "b",
+          "text": "燃焼器ライナー"
+        },
+        {
+          "id": "c",
+          "text": "圧縮機の固定ケーシング"
+        },
+        {
+          "id": "d",
+          "text": "排気ノズル"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "圧縮機動翼は軸から受けた仕事を空気に与える。静翼はその後方で流れの向きや速度分布を整える。",
+      "choiceExplanations": {
+        "a": "圧縮機動翼は軸から受けた仕事を空気に与える。静翼はその後方で流れの向きや速度分布を整える。",
+        "b": "燃焼領域を形成・保護し空気の流れを配分する部材である。",
+        "c": "動翼を囲う固定構造であり、軸に連結して回転しない。",
+        "d": "加熱・膨張後の流れを排出する部位である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Axial-Flow Compressor"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-008",
+      "subject": "turbine-engine",
+      "topic": "本体構造",
+      "subtopic": "圧縮機の静翼",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "軸流圧縮機の段間にある静翼の代表的な役割はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "流れを減速・整流し、次段へ適切な方向で案内する"
+        },
+        {
+          "id": "b",
+          "text": "軸から回転仕事を受けて主に流れへ仕事を加える"
+        },
+        {
+          "id": "c",
+          "text": "燃料を燃焼器の外で着火させる"
+        },
+        {
+          "id": "d",
+          "text": "燃焼後の出力を直接車輪へ伝える"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "静翼は流れの旋回成分や速度を調整し、ディフューザーとして速度エネルギーの一部を圧力へ変換する。",
+      "choiceExplanations": {
+        "a": "静翼は流れの旋回成分や速度を調整し、ディフューザーとして速度エネルギーの一部を圧力へ変換する。",
+        "b": "回転軸から仕事を受けるのは動翼である。",
+        "c": "静翼は燃焼装置ではない。",
+        "d": "固定翼に機械出力伝達の役割はない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Axial-Flow Compressor"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-009",
+      "subject": "turbine-engine",
+      "topic": "本体構造",
+      "subtopic": "遠心圧縮機",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "遠心圧縮機で、インペラー出口の高速流を減速し、静圧を上げる部品はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ディフューザー"
+        },
+        {
+          "id": "b",
+          "text": "点火プラグ"
+        },
+        {
+          "id": "c",
+          "text": "タービン動翼"
+        },
+        {
+          "id": "d",
+          "text": "排気コーン"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "インペラーが空気にエネルギーを与え、ディフューザーが流速を下げて静圧回復を行う。",
+      "choiceExplanations": {
+        "a": "インペラーが空気にエネルギーを与え、ディフューザーが流速を下げて静圧回復を行う。",
+        "b": "燃焼開始に用いる電気部品であり、圧力回復を行わない。",
+        "c": "燃焼後のガスから仕事を受け取る部品である。",
+        "d": "圧縮機出口の静圧回復を担当する部品ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Centrifugal-Flow Compressor"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-010",
+      "subject": "turbine-engine",
+      "topic": "本体構造",
+      "subtopic": "タービン段",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "ガスタービンのタービンがコア圧縮機を駆動できる理由はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "高温ガスの膨張から軸仕事を取り出せるため"
+        },
+        {
+          "id": "b",
+          "text": "タービンが電池の電気だけで連続回転するため"
+        },
+        {
+          "id": "c",
+          "text": "外気圧の上昇だけで軸トルクが生じるため"
+        },
+        {
+          "id": "d",
+          "text": "燃料を燃焼器まで運ぶ配管が機械的に軸を回すため"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "燃焼後のガスがタービンを通過するとエンタルピーの一部が軸仕事に変換される。これにより圧縮機などを駆動できる。",
+      "choiceExplanations": {
+        "a": "燃焼後のガスがタービンを通過するとエンタルピーの一部が軸仕事に変換される。これにより圧縮機などを駆動できる。",
+        "b": "始動系と、定常のガス流による仕事の取り出しは別である。",
+        "c": "仕事を取り出すには流れのエネルギーと翼を介した力が必要である。",
+        "d": "燃料供給管に軸仕事を伝える役割はない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Turbine Section"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-011",
+      "subject": "turbine-engine",
+      "topic": "本体構造",
+      "subtopic": "タービン冷却",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "高温部の中空ブレードを内部から冷却する代表的な手段はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "圧縮機側から取り出した比較的低温の空気を内部通路に流す"
+        },
+        {
+          "id": "b",
+          "text": "ブレードの内部で燃料を燃やして冷却する"
+        },
+        {
+          "id": "c",
+          "text": "燃焼器直後の最高温ガスだけをそのまま内部に送り込む"
+        },
+        {
+          "id": "d",
+          "text": "冷却はすべて客室から戻る空気に依存する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "冷却空気を内部に通し、構成によっては表面の小孔から放出してフィルム冷却にも用いる。",
+      "choiceExplanations": {
+        "a": "冷却空気を内部に通し、構成によっては表面の小孔から放出してフィルム冷却にも用いる。",
+        "b": "燃焼を追加すると熱負荷が増大する。",
+        "c": "冷却源には冷却対象より低温の媒体が必要である。",
+        "d": "通常のタービン冷却は発動機内の空気系統による。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Turbine Section"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-012",
+      "subject": "turbine-engine",
+      "topic": "本体構造",
+      "subtopic": "二軸式",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "二軸ガスタービンの高圧系と低圧系について適切な説明はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "別々の同軸軸系を持ち、それぞれ異なる回転速度で運転できる"
+        },
+        {
+          "id": "b",
+          "text": "二つの軸は必ず同一回転数に固定される"
+        },
+        {
+          "id": "c",
+          "text": "高圧軸は燃焼器ライナーだけを回す"
+        },
+        {
+          "id": "d",
+          "text": "二軸式では低圧タービンが存在しない"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "同心の軸で各圧縮機と対応するタービンを結ぶ。互いに剛結されないため各系統が適した回転速度で回れる。",
+      "choiceExplanations": {
+        "a": "同心の軸で各圧縮機と対応するタービンを結ぶ。互いに剛結されないため各系統が適した回転速度で回れる。",
+        "b": "別軸にする理由の一つは回転数を独立させることにある。",
+        "c": "燃焼器ライナーは固定部で、軸系の構成要素ではない。",
+        "d": "低圧系を駆動するタービン段が使われる構成が一般的である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Compressor Section"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-013",
+      "subject": "turbine-engine",
+      "topic": "本体構造",
+      "subtopic": "燃焼用空気",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "燃焼器ライナーで二次空気や希釈空気を導入する目的として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "燃焼状態を整え、タービン入口の温度分布などを調整する"
+        },
+        {
+          "id": "b",
+          "text": "燃焼器出口の温度を必ずさらに上げる"
+        },
+        {
+          "id": "c",
+          "text": "二次空気の全量を燃料に置き換える"
+        },
+        {
+          "id": "d",
+          "text": "圧縮機を機械的に固定して回らなくする"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "燃焼に必要な一次領域のほか、後段で混合・冷却する空気によって温度を制限・均一化する。",
+      "choiceExplanations": {
+        "a": "燃焼に必要な一次領域のほか、後段で混合・冷却する空気によって温度を制限・均一化する。",
+        "b": "希釈空気は一般に出口温度を下げ、分布の調整にも使う。",
+        "c": "空気には燃焼・希釈・冷却などの役割がある。",
+        "d": "燃焼器内の空気分配は軸の固定機構ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Combustion Section"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-014",
+      "subject": "turbine-engine",
+      "topic": "本体構造",
+      "subtopic": "排気ノズル",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "亜音速の流れを通す収縮ノズルについて、単純な条件で期待される効果はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "流れを加速し、圧力エネルギーを速度へ変換する"
+        },
+        {
+          "id": "b",
+          "text": "亜音速流を必ず減速する"
+        },
+        {
+          "id": "c",
+          "text": "燃焼器と同じく熱を加えることが必須である"
+        },
+        {
+          "id": "d",
+          "text": "排気速度はノズル形状に無関係である"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "収縮ノズルは亜音速流を加速する。流量や喉部でのチョークは圧力比など別の条件にも依存する。",
+      "choiceExplanations": {
+        "a": "収縮ノズルは亜音速流を加速する。流量や喉部でのチョークは圧力比など別の条件にも依存する。",
+        "b": "単純な収縮では亜音速流は加速方向となる。",
+        "c": "排気の加速にノズル内の燃焼は必須でない。",
+        "d": "ノズル断面の変化は流れの速度・圧力に影響する。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第3章 Engine Induction and Exhaust Systems / Turbine Engine Exhaust Nozzles"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-015",
+      "subject": "turbine-engine",
+      "topic": "制御・始動",
+      "subtopic": "FADEC",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "FADECの代表的な役割を選べ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "センサー入力と指令に基づき燃料流量などをデジタルで制御する"
+        },
+        {
+          "id": "b",
+          "text": "航空機の降着装置の唯一の動力を供給する"
+        },
+        {
+          "id": "c",
+          "text": "燃料を発動機の外で常時燃焼させる"
+        },
+        {
+          "id": "d",
+          "text": "すべてのセンサーを使用せず常に最大燃料を流す"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "全権限デジタル制御は発動機の状態と運転要求を読み、機種の制御則に従って燃料や関連アクチュエータを制御する。",
+      "choiceExplanations": {
+        "a": "全権限デジタル制御は発動機の状態と運転要求を読み、機種の制御則に従って燃料や関連アクチュエータを制御する。",
+        "b": "脚作動系の動力源としてFADEC自体は使わない。",
+        "c": "燃料の供給制御と燃焼の場所は異なる。",
+        "d": "入力状態に基づく制御と保護がFADECの役割に含まれる。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第2章 Engine Fuel & Fuel Metering Systems / Full Authority Digital Engine Controls"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-016",
+      "subject": "turbine-engine",
+      "topic": "制御・始動",
+      "subtopic": "スターター",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "空気式スターターが始動時に担う働きはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "圧縮空気のエネルギーで発動機の軸系を所定の回転へ加速する"
+        },
+        {
+          "id": "b",
+          "text": "停止した圧縮機のまま連続運転を始める"
+        },
+        {
+          "id": "c",
+          "text": "加圧燃料を点火プラグの代わりに加熱する"
+        },
+        {
+          "id": "d",
+          "text": "外部電源を用いる間は熱状態を監視できない"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "空気タービンが補機ギヤ等を介して軸を駆動し、燃料投入・点火前に空気流を確立する。",
+      "choiceExplanations": {
+        "a": "空気タービンが補機ギヤ等を介して軸を駆動し、燃料投入・点火前に空気流を確立する。",
+        "b": "燃焼・加速の前に十分な回転と空気流が必要である。",
+        "c": "スターターの機能は回転を与えることであり、点火とは別である。",
+        "d": "始動動力源によって計器での温度監視が無用になるわけではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第5章 Engine Starting Systems / Air Turbine Starters"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-017",
+      "subject": "turbine-engine",
+      "topic": "制御・始動",
+      "subtopic": "ホットスタート",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "始動中の排気温度が適用上限を超える異常を一般に何と呼ぶか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ホットスタート"
+        },
+        {
+          "id": "b",
+          "text": "ハングスタートだけ"
+        },
+        {
+          "id": "c",
+          "text": "正常なライトオフ"
+        },
+        {
+          "id": "d",
+          "text": "正常なスターターカットアウト"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "始動時に燃料と空気の関係などにより温度が過度に上昇し、始動温度限界を超える状態である。",
+      "choiceExplanations": {
+        "a": "始動時に燃料と空気の関係などにより温度が過度に上昇し、始動温度限界を超える状態である。",
+        "b": "ハングスタートは回転が所定の自立・アイドル域に達せず停滞することを指す。温度超過が定義ではない。",
+        "c": "ライトオフは燃焼が成立することで、温度上限超過を意味しない。",
+        "d": "スターターの切離しは正常シーケンスの一部である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第1章 Unsatisfactory Turbine Engine Starts / Hot Start"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-018",
+      "subject": "turbine-engine",
+      "topic": "制御・始動",
+      "subtopic": "ハングスタート",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "燃焼は成立したが、回転がアイドルまで増加せず中間の回転で停滞している始動異常を選べ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ハングスタート"
+        },
+        {
+          "id": "b",
+          "text": "ライトオフなし"
+        },
+        {
+          "id": "c",
+          "text": "正常なアイドル到達"
+        },
+        {
+          "id": "d",
+          "text": "ホットスタートとしか呼ばない"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "着火後の加速が不足し、自立回転や指定アイドル域まで達しない状態である。",
+      "choiceExplanations": {
+        "a": "着火後の加速が不足し、自立回転や指定アイドル域まで達しない状態である。",
+        "b": "設問では燃焼が既に成立している。",
+        "c": "回転がアイドルまで達していないため正常とはいえない。",
+        "d": "回転の停滞が特徴。温度超過は別に監視する。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第1章 Unsatisfactory Turbine Engine Starts / False or Hung Start"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-019",
+      "subject": "turbine-engine",
+      "topic": "制御・始動",
+      "subtopic": "点火系",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "タービン発動機の始動用点火装置について適切な説明はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "エキサイターが点火に必要な高エネルギーをイグナイターに供給する"
+        },
+        {
+          "id": "b",
+          "text": "火花は燃焼室の外側の機体表面だけで生じる"
+        },
+        {
+          "id": "c",
+          "text": "自立回転後は全運転条件で常に連続点火が必須になる"
+        },
+        {
+          "id": "d",
+          "text": "スターターに機械トルクを供給するのが点火装置の主目的である"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "始動時など、燃焼器内で着火させるため高エネルギーの放電を用いる。連続点火の適用条件は機種による。",
+      "choiceExplanations": {
+        "a": "始動時など、燃焼器内で着火させるため高エネルギーの放電を用いる。連続点火の適用条件は機種による。",
+        "b": "イグナイターは燃焼器内に着火を与える。",
+        "c": "燃焼は連続的に維持される。継続点火の条件は装備・運用による。",
+        "d": "機械トルクを与えるスターターとは異なる機能である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第4章 Turbine Engine Ignition Systems"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-020",
+      "subject": "turbine-engine",
+      "topic": "運転・保護",
+      "subtopic": "コンプレッサーストール",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "圧縮機の翼列で局所的に失速が発生する主な現象はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "翼周りの流れが剥離し、圧力の上昇・流量特性が悪化する"
+        },
+        {
+          "id": "b",
+          "text": "翼列の流れが常に均一になり圧力比が必ず上がる"
+        },
+        {
+          "id": "c",
+          "text": "燃料タンクの容量が上限を超える"
+        },
+        {
+          "id": "d",
+          "text": "タービン軸が必ず破断している"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "翼列の失速は局所的な剥離に関係する。圧縮機全体の流れの大きな不安定変動はサージとして区別する。",
+      "choiceExplanations": {
+        "a": "翼列の失速は局所的な剥離に関係する。圧縮機全体の流れの大きな不安定変動はサージとして区別する。",
+        "b": "剥離によって有効な圧力上昇は低下し得る。",
+        "c": "燃料残量の変化は翼列での失速の定義ではない。",
+        "d": "流れの状態の問題であり、軸破断を前提としない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Turbine Engine Operating Principles / Compressor Stall"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-021",
+      "subject": "turbine-engine",
+      "topic": "運転・保護",
+      "subtopic": "空気抽出と可変機構",
+      "difficulty": "ADVANCED",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "低回転時などに圧縮機の安定運転範囲を広げるために用いられる装置はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "抽気弁や可変静翼"
+        },
+        {
+          "id": "b",
+          "text": "発動機外板の塗色だけ"
+        },
+        {
+          "id": "c",
+          "text": "燃料を常に最大量で送る固定弁"
+        },
+        {
+          "id": "d",
+          "text": "計器に表示する文字の大きさ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "抽気や翼角の調整によって段間の流量配分や翼への流入条件を変え、サージ余裕を確保する。",
+      "choiceExplanations": {
+        "a": "抽気や翼角の調整によって段間の流量配分や翼への流入条件を変え、サージ余裕を確保する。",
+        "b": "塗色は段間の空気力学的な整合を制御しない。",
+        "c": "圧縮機を安定運転範囲に保つための調整機構とは異なる。",
+        "d": "計器表示は観測手段で、流路を変えない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第1章 Gas Turbine Engines / Variable Stator Vanes and Bleed Air"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-022",
+      "subject": "turbine-engine",
+      "topic": "運転・保護",
+      "subtopic": "排気温度",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "EGTの指示を、エンジンの回転速度の代わりに直接利用できない理由はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "EGTはガス温度であり回転速度とは独立した物理量だから"
+        },
+        {
+          "id": "b",
+          "text": "温度と回転速度は常に同じ単位だから"
+        },
+        {
+          "id": "c",
+          "text": "EGTは常に燃料圧力を示すから"
+        },
+        {
+          "id": "d",
+          "text": "回転速度はすべてEGTセンサーが発生させるから"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "熱電対等の温度検出と、回転センサーによる回転計測は別の入力。両方を見て運転状態を判断する。",
+      "choiceExplanations": {
+        "a": "熱電対等の温度検出と、回転センサーによる回転計測は別の入力。両方を見て運転状態を判断する。",
+        "b": "温度の単位と回転速度の単位は異なる。",
+        "c": "温度指示であり、燃料圧の値を示すものではない。",
+        "d": "センサーは観測し、回転を作る動力源ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第10章 Turbine Engine Instruments"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-023",
+      "subject": "turbine-engine",
+      "topic": "運転・保護",
+      "subtopic": "リバーサー",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "ターボファンのカスケード式推力逆転装置が減速に寄与する仕組みはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ファン排気の一部を前向きに転向し、機体に後向きの反力を生じさせる"
+        },
+        {
+          "id": "b",
+          "text": "エンジン軸を逆回転させる"
+        },
+        {
+          "id": "c",
+          "text": "ファンを外して航空機重量を減らす"
+        },
+        {
+          "id": "d",
+          "text": "ノーズギアの操舵だけを変える"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "空気を前方成分のある向きへ転向すると反力が後向きになる。機種ごとに作動条件と制限がある。",
+      "choiceExplanations": {
+        "a": "空気を前方成分のある向きへ転向すると反力が後向きになる。機種ごとに作動条件と制限がある。",
+        "b": "カスケード式は流れを転向する方式で、通常の軸回転方向を変えない。",
+        "c": "搭載装置の作動でありファンの取り外しは行わない。",
+        "d": "主目的は推力方向の変更で、操舵機能ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第3章 Engine Induction and Exhaust Systems / Thrust Reversers"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-024",
+      "subject": "turbine-engine",
+      "topic": "燃料・潤滑",
+      "subtopic": "型式の燃料",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "タービン燃料の実機適用を判断する際、基本的に優先するものはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "適用機種の承認された燃料仕様と運用資料"
+        },
+        {
+          "id": "b",
+          "text": "色の見た目が似ている燃料ならすべて使用できる"
+        },
+        {
+          "id": "c",
+          "text": "発熱量の高い任意の燃料を使う"
+        },
+        {
+          "id": "d",
+          "text": "自動車燃料とタービン燃料は常に互換である"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "同じ石油系燃料でも性状・添加剤・温度制限などが異なる。適合する規格は機種の承認資料に従って確認する。",
+      "choiceExplanations": {
+        "a": "同じ石油系燃料でも性状・添加剤・温度制限などが異なる。適合する規格は機種の承認資料に従って確認する。",
+        "b": "外観で承認仕様への適合を判断できない。",
+        "c": "低温特性や燃料系との適合性も必要である。",
+        "d": "用途・規格・適合性を満たす必要がある。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第2章 Engine Fuel & Fuel Metering Systems / Turbine Engine Fuels"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-025",
+      "subject": "turbine-engine",
+      "topic": "燃料・潤滑",
+      "subtopic": "ドライサンプ",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "タービン発動機のドライサンプ潤滑系におけるスカベンジポンプの役割はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "軸受部などから油を回収し、タンク側へ戻す"
+        },
+        {
+          "id": "b",
+          "text": "外気を燃焼器に送る"
+        },
+        {
+          "id": "c",
+          "text": "オイルタンクからの圧送だけを行う"
+        },
+        {
+          "id": "d",
+          "text": "油量をスクリーン上に表示する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "圧力ポンプが給油し、回収側のポンプが油を溜まりにくくして戻す。回収油は構成に応じ冷却や脱気を受ける。",
+      "choiceExplanations": {
+        "a": "圧力ポンプが給油し、回収側のポンプが油を溜まりにくくして戻す。回収油は構成に応じ冷却や脱気を受ける。",
+        "b": "空気供給は圧縮機等の役割である。",
+        "c": "タンクから潤滑箇所への圧送はプレッシャーポンプの主な役割である。",
+        "d": "表示器・センサーとポンプの機能は別である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第6章 Turbine Engine Lubrication Systems / Scavenge Pumps"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-026",
+      "subject": "turbine-engine",
+      "topic": "燃料・潤滑",
+      "subtopic": "磁気プラグ",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "潤滑系の磁気チップ検出器を設ける目的として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "油中の強磁性金属片を捕集・検出し摩耗の手掛かりを得る"
+        },
+        {
+          "id": "b",
+          "text": "どの材質の粒子も必ず同じ感度で検出する"
+        },
+        {
+          "id": "c",
+          "text": "燃料の流量だけを測る"
+        },
+        {
+          "id": "d",
+          "text": "すべての摩耗を未然に停止させる"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "磁気を使って鉄系の破片等を集める。検出の解釈には部品材質、量、傾向、適用整備資料を考慮する。",
+      "choiceExplanations": {
+        "a": "磁気を使って鉄系の破片等を集める。検出の解釈には部品材質、量、傾向、適用整備資料を考慮する。",
+        "b": "通常の磁気検出は非磁性材や粒径に対して制約がある。",
+        "c": "オイル中金属の検出器であり燃料流量計ではない。",
+        "d": "摩耗の兆候を観察する装置で、機械的な摩耗そのものを止めるものではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第6章 Turbine Engine Lubrication Systems / Magnetic Chip Detectors"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-027",
+      "subject": "turbine-engine",
+      "topic": "点検・故障",
+      "subtopic": "内視鏡点検",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "タービン発動機でボアスコープを使用する主な目的はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大規模な分解を要せず、アクセス可能な内部表面を観察する"
+        },
+        {
+          "id": "b",
+          "text": "機体重量を直接量る"
+        },
+        {
+          "id": "c",
+          "text": "外から見えない全箇所の深部欠陥を必ず検出する"
+        },
+        {
+          "id": "d",
+          "text": "圧縮機の回転速度を一定に保つ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "点検口などから内部が見える範囲を観察し、侵食、異物損傷、亀裂様の兆候などの評価に役立てる。",
+      "choiceExplanations": {
+        "a": "点検口などから内部が見える範囲を観察し、侵食、異物損傷、亀裂様の兆候などの評価に役立てる。",
+        "b": "光学的な内部観察と重量測定は別である。",
+        "c": "視野と方法の制約がある。必要に応じ別の検査を行う。",
+        "d": "ボアスコープは観察器具で速度制御を行わない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第10章 Turbine Engine Maintenance / Borescope Inspection"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "te-028",
+      "subject": "turbine-engine",
+      "topic": "点検・故障",
+      "subtopic": "運転傾向",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "EGTや燃料流量の経時変化から性能劣化を調べるとき、一般に重要な比較方法はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "周囲条件・出力設定の差を考慮し、比較可能な条件で傾向を評価する"
+        },
+        {
+          "id": "b",
+          "text": "周囲条件の違う一地点の値だけで必ず故障部位を決める"
+        },
+        {
+          "id": "c",
+          "text": "センサーの有効性を無視して全値を同等に扱う"
+        },
+        {
+          "id": "d",
+          "text": "燃料流量の比較に単位をそろえる必要はない"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "同じエンジンでも温度・高度・出力などで読みが変わる。条件をそろえるか適切に補正して経時変化を評価する。",
+      "choiceExplanations": {
+        "a": "同じエンジンでも温度・高度・出力などで読みが変わる。条件をそろえるか適切に補正して経時変化を評価する。",
+        "b": "条件差や測定誤差の影響を切り分けられない。",
+        "c": "故障した検出系は見かけ上の性能変化を作り得る。",
+        "d": "比較には単位や基準条件をそろえる必要がある。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-powerplant",
+          "locator": "第8章 Turbine Engine Condition Monitoring Programs"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    }
+  ]
+}

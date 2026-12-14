@@ -62,7 +62,7 @@ test('ATA29 C01 C03 C07 C08 C11 D07 isolated training entry, schematic, reload a
   page.on('request', req => { if (new URL(req.url()).pathname.endsWith('/app.js') && !req.url().includes('/modules/')) mcduRequests.push(req.url()); });
   await page.goto(url);
   await page.locator('#cover-enter').click();
-  assert.equal(await page.locator('.module-count strong').textContent(), '10');
+  assert.equal(await page.locator('.module-count strong').textContent(), '11');
   assert.equal(await page.locator('.training-module[aria-disabled="true"]').count(), 0);
   const frame = await card(page);
   assert.deepEqual(mcduRequests, []);

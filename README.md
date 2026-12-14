@@ -1,5 +1,9 @@
 # B737 Integrated Avionics Simulator
 
+## Ver.6.0.0 — CBT Examination（develop-v5）
+
+Training Menuに、一等航空整備士（飛行機）向けの「学科試験」を追加しました。4科目の模擬試験、解答・解説、復習、端末内の成績履歴を利用できます。初期バンクは出典付きの独自問題109問です。 [機能と収録範囲](docs/examination/CBT-001.md) · [受入試験](docs/examination/ACCEPTANCE_TESTS.md)
+
 ## Ver.5.4.0 — QSG-001 System Training（develop-v5）
 
 Training MenuからFlight ControlとInteriorを起動できます。ATA29の詳細系統図とP5／P7を追加・更新し、Electrical、Pneumatic、Air Conditioning、Engine Air、Engine、Exteriorにも資料に基づく更新を適用しました。[実装・検証記録](docs/QSG_001_VERIFICATION.md)

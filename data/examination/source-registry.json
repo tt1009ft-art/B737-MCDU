@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "egov-air-act",
+      "title": "航空法（昭和27年法律第231号）",
+      "publisher": "e-Gov 法令検索",
+      "kind": "LAW",
+      "url": "https://laws.e-gov.go.jp/law/327AC0000000231",
+      "revision": "2025-12-01施行版",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "id": "egov-air-rule",
+      "title": "航空法施行規則（昭和27年運輸省令第56号）",
+      "publisher": "e-Gov 法令検索",
+      "kind": "LAW",
+      "url": "https://laws.e-gov.go.jp/law/327M50000800056",
+      "revision": "2026-10-01施行版",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "id": "mlit-scope",
+      "title": "航空整備士学科試験 出題範囲（飛行機）",
+      "publisher": "国土交通省航空局",
+      "kind": "OTHER",
+      "url": "https://www.mlit.go.jp/koku/content/001761083.pdf",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "id": "mlit-example",
+      "title": "航空従事者技能証明学科試験例題集 一等航空整備士（飛行機）",
+      "publisher": "国土交通省航空局",
+      "kind": "OTHER",
+      "url": "https://www.mlit.go.jp/koku/content/001761105.pdf",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "id": "faa-general",
+      "title": "Aviation Maintenance Technician Handbook–General · FAA-H-8083-30B",
+      "publisher": "FAA",
+      "kind": "TECHNICAL",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/amtg_handbook.pdf",
+      "revision": "2023",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "id": "faa-airframe",
+      "title": "Aviation Maintenance Technician Handbook–Airframe · FAA-H-8083-31B",
+      "publisher": "FAA",
+      "kind": "TECHNICAL",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf",
+      "revision": "2023",
+      "checkedOn": "2026-12-14"
+    },
+    {
+      "id": "faa-powerplant",
+      "title": "Aviation Maintenance Technician Handbook–Powerplant · FAA-H-8083-32B",
+      "publisher": "FAA",
+      "kind": "TECHNICAL",
+      "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/amt_powerplant_handbook.pdf",
+      "revision": "2023",
+      "checkedOn": "2026-12-14"
+    }
+  ]
+}

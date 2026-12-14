@@ -6,7 +6,7 @@ const { enterSimulator } = require('./helpers/launcher.cjs');
 const url = process.env.MCDU_TEST_URL || 'http://localhost:3000/';
 const availableModules = [
   'Hydraulic Power', 'Electric Power', 'Pneumatic Power',
-  'MCDU', 'Exterior', 'Interior', 'Flight Control', 'Air Conditioning', 'Engine Bleed Air', 'Engine'
+  'MCDU', 'Exterior', 'Interior', 'Flight Control', 'Air Conditioning', 'Engine Bleed Air', 'Engine', 'CBT EXAMINATION'
 ];
 
 async function session(t, device = devices['iPad Mini'], offline = false) {
@@ -38,7 +38,7 @@ async function waitForMcduMenu(page) {
   await page.waitForFunction(() => document.getElementById('display').textContent.includes('MENU'));
 }
 
-test('No.11 cover, ten learning modules and one-time MCDU initialization',
+test('No.11 cover, eleven learning modules and one-time MCDU initialization',
   { timeout: 45000 }, async t => {
     const { page } = await session(t);
     await page.goto(url);
@@ -52,7 +52,7 @@ test('No.11 cover, ten learning modules and one-time MCDU initialization',
     assert.equal(await page.locator('#training-cover').isVisible(), false);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'training-menu-title');
     const cards = page.locator('#training-menu .training-module, #launch-mcdu');
-    assert.equal(await cards.count(), 10);
+    assert.equal(await cards.count(), 11);
     const labels = await cards.allTextContents();
     for (const name of availableModules) assert.ok(labels.some(label => label.includes(name)), name);
     assert.equal(await page.locator('#training-menu .training-module[aria-disabled="true"]').count(), 0);
@@ -143,7 +143,7 @@ test('No.11 caching from the cover supports an offline cold launch through menu 
     await page.locator('#training-home').click();
     await page.locator('#training-menu').waitFor({ state: 'visible' });
     await noOverflow(page);
-    assert.equal(await page.locator('#training-menu .training-module, #launch-mcdu').count(), 10);
+    assert.equal(await page.locator('#training-menu .training-module, #launch-mcdu').count(), 11);
   });
 
 test('No.11 LAUNCH-06/11/12 slow dependency, early menu, Back/Forward and deferred boot',

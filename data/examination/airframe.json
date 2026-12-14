@@ -1,0 +1,1414 @@
+{
+  "version": "cbt-2026.12.14-r1",
+  "questions": [
+    {
+      "questionId": "af-001",
+      "subject": "airframe",
+      "topic": "空気力学",
+      "subtopic": "四つの力",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "図は水平直線飛行中の航空機を示す。Aの矢印に相当する空気力はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "揚力"
+        },
+        {
+          "id": "b",
+          "text": "重量"
+        },
+        {
+          "id": "c",
+          "text": "抗力"
+        },
+        {
+          "id": "d",
+          "text": "推力"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Aは相対風に垂直で上向きの矢印。通常の水平直線飛行の図では、下向きの重量に釣り合う揚力を表す。",
+      "choiceExplanations": {
+        "a": "Aは相対風に垂直で上向きの矢印。通常の水平直線飛行の図では、下向きの重量に釣り合う揚力を表す。",
+        "b": "図の重量は機体に働く下向きのBである。",
+        "c": "抗力は相対風方向に沿って後方へ働くDである。",
+        "d": "推力は飛行方向への力で、図のCに相当する。"
+      },
+      "calculation": null,
+      "figureId": "aircraft-forces",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第5章 Physics for Aviation / Aerodynamics"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-002",
+      "subject": "airframe",
+      "topic": "空気力学",
+      "subtopic": "失速",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "同じ翼形と形状について、失速の直接的な主因として最も適切なものはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "迎角が臨界迎角を超えること"
+        },
+        {
+          "id": "b",
+          "text": "ある一定の地上速度を下回ること"
+        },
+        {
+          "id": "c",
+          "text": "一定の指定高度を下回ること"
+        },
+        {
+          "id": "d",
+          "text": "翼の揚力が完全にゼロになること"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "臨界迎角を超えると翼上面で大規模な流れの剥離が生じ、揚力係数は最大値から低下する。失速速度は荷重倍数や機体重量で変化する。",
+      "choiceExplanations": {
+        "a": "臨界迎角を超えると翼上面で大規模な流れの剥離が生じ、揚力係数は最大値から低下する。失速速度は荷重倍数や機体重量で変化する。",
+        "b": "向かい風や追い風で地上速度が変わっても、臨界迎角は地上速度から決まらない。",
+        "c": "臨界迎角には翼の空力条件が関わる。高度そのものをしきい値にはしない。",
+        "d": "失速後も揚力が直ちにゼロになるわけではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第5章 Physics for Aviation / Aerodynamics"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-003",
+      "subject": "airframe",
+      "topic": "空気力学",
+      "subtopic": "横安定",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "翼に正の上反角をつける主な効果として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "横滑りを伴う擾乱に対し、横の静安定に寄与する"
+        },
+        {
+          "id": "b",
+          "text": "垂直尾翼による方向静安定の代わりになる"
+        },
+        {
+          "id": "c",
+          "text": "水平尾翼の代わりに縦の安定だけを作る"
+        },
+        {
+          "id": "d",
+          "text": "すべての動的不安定を取り除く"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "横滑りがあると左右の翼で有効迎角に差が生じ、上反角による復元方向のローリングモーメントが生まれる。",
+      "choiceExplanations": {
+        "a": "横滑りがあると左右の翼で有効迎角に差が生じ、上反角による復元方向のローリングモーメントが生まれる。",
+        "b": "方向安定は主にヨー軸の性質で、上反角の主効果はロール軸に現れる。",
+        "c": "縦安定はピッチ軸の性質である。",
+        "d": "静的な復元傾向だけで時間応答の安定性は決まらない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第2章 Aerodynamics, Aircraft Assembly, & Rigging / Stability"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-004",
+      "subject": "airframe",
+      "topic": "空気力学",
+      "subtopic": "昇降舵",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "通常の尾翼構成で、ピッチ姿勢の操縦に主として使う舵面はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "昇降舵"
+        },
+        {
+          "id": "b",
+          "text": "方向舵"
+        },
+        {
+          "id": "c",
+          "text": "補助翼"
+        },
+        {
+          "id": "d",
+          "text": "通常の固定スラット"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "昇降舵は尾部の空気力を変え、機体の横軸回りにピッチングモーメントを生じさせる。",
+      "choiceExplanations": {
+        "a": "昇降舵は尾部の空気力を変え、機体の横軸回りにピッチングモーメントを生じさせる。",
+        "b": "方向舵は主に垂直軸まわりのヨーを変える。",
+        "c": "補助翼は主に縦軸まわりのロールを変える。",
+        "d": "前縁装置は主として高揚力と失速特性のための装置である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第2章 Aerodynamics, Aircraft Assembly, & Rigging / Flight Control Surfaces"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-005",
+      "subject": "airframe",
+      "topic": "空気力学",
+      "subtopic": "誘導抗力",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "同じ機体が水平飛行で同じ揚力を発生しているとき、低速側で誘導抗力が増える理由はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "必要な揚力係数と迎角が増し、翼端渦に伴うダウンウォッシュの影響が大きくなる"
+        },
+        {
+          "id": "b",
+          "text": "低速で形状抵抗だけが急増する"
+        },
+        {
+          "id": "c",
+          "text": "低速で必ず空気密度が上がる"
+        },
+        {
+          "id": "d",
+          "text": "低速では翼端渦が消える"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "低速では動圧が小さいため同じ揚力に大きな揚力係数が要る。翼端渦・ダウンウォッシュによって揚力の合力が後傾する。",
+      "choiceExplanations": {
+        "a": "低速では動圧が小さいため同じ揚力に大きな揚力係数が要る。翼端渦・ダウンウォッシュによって揚力の合力が後傾する。",
+        "b": "形状抵抗は寄生抗力の一部で、誘導抗力の説明ではない。",
+        "c": "速度を変えただけで密度が必ず上がるとはいえない。",
+        "d": "誘導抗力は揚力に伴い、翼端渦の存在と関係する。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第5章 Physics for Aviation / Aerodynamics"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-006",
+      "subject": "airframe",
+      "topic": "空気力学",
+      "subtopic": "マッハ数",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "真対気速度が720 km/h、現地の音速が320 m/sで一定とする。マッハ数はいくらか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "0.625"
+        },
+        {
+          "id": "b",
+          "text": "0.444"
+        },
+        {
+          "id": "c",
+          "text": "1.60"
+        },
+        {
+          "id": "d",
+          "text": "2.25"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "マッハ数は流れの速度と現地音速の比。速度を同じ単位にそろえて割る。",
+      "choiceExplanations": {
+        "a": "マッハ数は流れの速度と現地音速の比。速度を同じ単位にそろえて割る。",
+        "b": "720と320を単位換算せずに使い、さらに比の向きを逆にしている。",
+        "c": "音速を機体速度で割った逆数である。",
+        "d": "720 km/hを720 m/sと扱った誤りである。"
+      },
+      "calculation": {
+        "given": "真対気速度720 km/h、音速320 m/s",
+        "required": "マッハ数",
+        "formula": "M = V/a",
+        "conversion": "720 km/h ÷ 3.6 = 200 m/s",
+        "substitution": "M = 200/320",
+        "intermediate": "200 ÷ 320 = 5 ÷ 8",
+        "answer": "0.625"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第5章 Physics for Aviation / Aerodynamics"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-007",
+      "subject": "airframe",
+      "topic": "構造・材料",
+      "subtopic": "セミモノコック",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "図のようなセミモノコック胴体で、荷重の分担について正しい説明はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "外板と補強部材が荷重を分担する"
+        },
+        {
+          "id": "b",
+          "text": "外板の役割は塗装の支持に限られる"
+        },
+        {
+          "id": "c",
+          "text": "補強部材は外板と接続しない"
+        },
+        {
+          "id": "d",
+          "text": "すべての荷重を内装だけで受ける"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "外板は荷重を受け持つ構造要素であり、ストリンガー・フレーム等とともに形状と剛性を保つ。",
+      "choiceExplanations": {
+        "a": "外板は荷重を受け持つ構造要素であり、ストリンガー・フレーム等とともに形状と剛性を保つ。",
+        "b": "応力外皮構造の外板は荷重を伝える。",
+        "c": "荷重を伝えるため両者は構造的に結合される。",
+        "d": "内装と主構造を混同している。"
+      },
+      "calculation": null,
+      "figureId": "structure",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第1章 Aircraft Structures / Semimonocoque"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-008",
+      "subject": "airframe",
+      "topic": "構造・材料",
+      "subtopic": "翼桁",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "一般的な翼構造における主桁の役割として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "翼に作用する曲げ荷重などを伝える主要部材となる"
+        },
+        {
+          "id": "b",
+          "text": "客室の換気量を直接制御する"
+        },
+        {
+          "id": "c",
+          "text": "燃料中の水だけを分離する"
+        },
+        {
+          "id": "d",
+          "text": "空力荷重を全く受けず翼の塗色だけを決める"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "主桁は翼幅方向に延び、翼の荷重を支持する。桁ウェブはせん断、フランジ・翼上下面は曲げに伴う引張・圧縮を分担する。",
+      "choiceExplanations": {
+        "a": "主桁は翼幅方向に延び、翼の荷重を支持する。桁ウェブはせん断、フランジ・翼上下面は曲げに伴う引張・圧縮を分担する。",
+        "b": "換気は空調系統の役割で、主桁の構造機能ではない。",
+        "c": "水分離は燃料処理の機能である。",
+        "d": "主要構造部材として荷重を担う。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第1章 Aircraft Structures / Wings"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-009",
+      "subject": "airframe",
+      "topic": "構造・材料",
+      "subtopic": "リベット",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "板をラップ継手で重ね、板を互いに面内で反対方向へ引く。理想化した継手でリベット軸に主として生じる荷重はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "せん断"
+        },
+        {
+          "id": "b",
+          "text": "軸方向の荷重だけ"
+        },
+        {
+          "id": "c",
+          "text": "熱荷重だけ"
+        },
+        {
+          "id": "d",
+          "text": "荷重が常にゼロ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "接合板が重ね面に沿ってずれようとするため、リベット軸を横切る方向のせん断が生じる。",
+      "choiceExplanations": {
+        "a": "接合板が重ね面に沿ってずれようとするため、リベット軸を横切る方向のせん断が生じる。",
+        "b": "設問の面内荷重はリベット軸にほぼ垂直に作用する。",
+        "c": "温度変化を与えておらず、問題の荷重は機械的な引張による。",
+        "d": "力の伝達にリベットが関与する。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第3章 Aircraft Metal Structural Repair / Riveted Joints"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-010",
+      "subject": "airframe",
+      "topic": "構造・材料",
+      "subtopic": "複合材サンドイッチ",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "サンドイッチ構造の軽量なコアの主な役割はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "面材を離して支え、横せん断を伝達する"
+        },
+        {
+          "id": "b",
+          "text": "表裏の面材を取り除いても同じ曲げ剛性を作る"
+        },
+        {
+          "id": "c",
+          "text": "面材を接触させて断面高さを減らす"
+        },
+        {
+          "id": "d",
+          "text": "金属腐食を必ず防ぐ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "面材間隔を大きくすると曲げ剛性が高くなる。コアは面材を保持し、面材間の横せん断を受け持つ。",
+      "choiceExplanations": {
+        "a": "面材間隔を大きくすると曲げ剛性が高くなる。コアは面材を保持し、面材間の横せん断を受け持つ。",
+        "b": "面材が曲げに伴う引張・圧縮を負担するため構成全体が必要である。",
+        "c": "面材を離すことが高い曲げ剛性を得る仕組みである。",
+        "d": "含水や異材接触など施工・環境上の管理は別に必要である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第7章 Advanced Composite Materials / Sandwich Construction"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-011",
+      "subject": "airframe",
+      "topic": "構造・材料",
+      "subtopic": "腐食",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "アルミニウム部品とより貴な金属の締結部で、電解質が存在すると進みやすくなる腐食はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "異種金属接触腐食"
+        },
+        {
+          "id": "b",
+          "text": "電解質がないことによる静電気だけ"
+        },
+        {
+          "id": "c",
+          "text": "引張疲労だけ"
+        },
+        {
+          "id": "d",
+          "text": "紫外線劣化だけ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "異種金属の電位差と導電性の液体により電気化学反応の回路が成立し、一般に卑な側の金属の腐食が促進される。",
+      "choiceExplanations": {
+        "a": "異種金属の電位差と導電性の液体により電気化学反応の回路が成立し、一般に卑な側の金属の腐食が促進される。",
+        "b": "電位差に加え、電解質を介したイオンの移動が接触腐食に関係する。",
+        "c": "繰返し荷重に起因する疲労とは起点が異なる。",
+        "d": "紫外線による高分子材の劣化は設問の腐食機構ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第8章 Cleaning & Corrosion Control / Dissimilar Metal Corrosion"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-012",
+      "subject": "airframe",
+      "topic": "構造・材料",
+      "subtopic": "非破壊検査",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "非多孔質金属の表面に開口する微細なき裂を調べる方法として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "浸透探傷"
+        },
+        {
+          "id": "b",
+          "text": "外から見えない深部き裂を浸透探傷だけで検出する"
+        },
+        {
+          "id": "c",
+          "text": "秤量だけで微細き裂の位置を特定する"
+        },
+        {
+          "id": "d",
+          "text": "表面塗装を残したまま必ず浸透探傷できる"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "液体が表面の開口欠陥に入り、現像剤が液を引き出すことで指示を形成する。",
+      "choiceExplanations": {
+        "a": "液体が表面の開口欠陥に入り、現像剤が液を引き出すことで指示を形成する。",
+        "b": "表面に達しない欠陥には浸透液が入らない。",
+        "c": "質量測定だけでは局所の表面欠陥を特定できない。",
+        "d": "塗膜などが開口を覆うと浸透を妨げる。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第10章 Aviation Maintenance & Inspection / Liquid Penetrant Inspection"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-013",
+      "subject": "airframe",
+      "topic": "機械・油圧",
+      "subtopic": "パスカルの原理",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "図の装置で、理想液体・同じ高さを仮定する。小ピストンに加えた圧力の増分は大ピストンにどう伝わるか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "同じ圧力増分が伝わる"
+        },
+        {
+          "id": "b",
+          "text": "面積比に比例して圧力そのものが増える"
+        },
+        {
+          "id": "c",
+          "text": "容器内を伝わらない"
+        },
+        {
+          "id": "d",
+          "text": "面積比の二乗で圧力が弱まる"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "閉じた液体に加えた圧力は各部に等しく伝わる。大ピストンの力が大きいのは同じ圧力がより大きい面積に作用するためである。",
+      "choiceExplanations": {
+        "a": "閉じた液体に加えた圧力は各部に等しく伝わる。大ピストンの力が大きいのは同じ圧力がより大きい面積に作用するためである。",
+        "b": "面積に比例して増えるのは力である。",
+        "c": "静止流体中にも圧力増分は伝わる。",
+        "d": "静的な圧力の伝達は面積比の二乗に依存しない。"
+      },
+      "calculation": null,
+      "figureId": "hydraulic-cylinder",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第12章 Aircraft Hydraulic Systems / Pascal’s Law"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-014",
+      "subject": "airframe",
+      "topic": "機械・油圧",
+      "subtopic": "ピストン力",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "理想油圧シリンダーに5 MPaの圧力差があり、受圧面積が12 cm²である。発生力はいくらか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "6.0 kN"
+        },
+        {
+          "id": "b",
+          "text": "0.60 kN"
+        },
+        {
+          "id": "c",
+          "text": "60 kN"
+        },
+        {
+          "id": "d",
+          "text": "417 kN"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "圧力差に受圧面積を掛ける。Paとm²を用いると力の単位がNになる。",
+      "choiceExplanations": {
+        "a": "圧力差に受圧面積を掛ける。Paとm²を用いると力の単位がNになる。",
+        "b": "面積又は最終単位の換算で10分の1にしている。",
+        "c": "面積のcm²からm²への換算が一桁大きい。",
+        "d": "圧力を面積で割っており、力の関係式と異なる。"
+      },
+      "calculation": {
+        "given": "圧力差5 MPa、受圧面積12 cm²",
+        "required": "ピストン力",
+        "formula": "F = Δp A",
+        "conversion": "5 MPa = 5,000,000 Pa、12 cm² = 0.0012 m²",
+        "substitution": "F = 5,000,000 × 0.0012",
+        "intermediate": "6,000 N ÷ 1,000",
+        "answer": "6.0 kN"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第12章 Aircraft Hydraulic Systems / Pascal’s Law"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-015",
+      "subject": "airframe",
+      "topic": "機械・油圧",
+      "subtopic": "蓄圧器",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "油圧アキュムレーターに圧縮性のガスを封入する主な理由はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "圧力エネルギーの蓄積や圧力脈動の緩和のため"
+        },
+        {
+          "id": "b",
+          "text": "大気圧に開放して圧力を常にゼロにするため"
+        },
+        {
+          "id": "c",
+          "text": "作動液の粒子を濾過するため"
+        },
+        {
+          "id": "d",
+          "text": "油圧ポンプを永久に不要にするため"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "ガスが圧縮されてエネルギーを蓄え、膨張すると作動液を押し出す。ポンプ変動の吸収にも使える。",
+      "choiceExplanations": {
+        "a": "ガスが圧縮されてエネルギーを蓄え、膨張すると作動液を押し出す。ポンプ変動の吸収にも使える。",
+        "b": "蓄圧器は圧力を蓄える装置であって開放タンクとは異なる。",
+        "c": "濾過はフィルターの機能である。",
+        "d": "蓄えられる供給量は有限で、通常はポンプ等の供給源が必要である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第12章 Aircraft Hydraulic Systems / Accumulators"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-016",
+      "subject": "airframe",
+      "topic": "機械・油圧",
+      "subtopic": "チェックバルブ",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "油圧回路で流れの逆流を防ぐ基本部品はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "チェックバルブ"
+        },
+        {
+          "id": "b",
+          "text": "リザーバー"
+        },
+        {
+          "id": "c",
+          "text": "圧力ゲージ"
+        },
+        {
+          "id": "d",
+          "text": "温度伝送器"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "チェックバルブは圧力差に応じて一方向の流れを許し、逆方向では閉じる。",
+      "choiceExplanations": {
+        "a": "チェックバルブは圧力差に応じて一方向の流れを許し、逆方向では閉じる。",
+        "b": "作動液の貯蔵を行う。方向を選ぶ弁機構とは異なる。",
+        "c": "圧力を表示する計器である。",
+        "d": "温度信号を送るためのセンサーである。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第12章 Aircraft Hydraulic Systems / Check Valves"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-017",
+      "subject": "airframe",
+      "topic": "機械・油圧",
+      "subtopic": "歯車列",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "図の二つの外歯歯車のうち、15歯の駆動側が900 rpmで回る。45歯の従動側の回転速度と向きはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "300 rpm、駆動側と逆向き"
+        },
+        {
+          "id": "b",
+          "text": "300 rpm、駆動側と同じ向き"
+        },
+        {
+          "id": "c",
+          "text": "2,700 rpm、駆動側と逆向き"
+        },
+        {
+          "id": "d",
+          "text": "900 rpm、駆動側と同じ向き"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "かみ合う歯の線速度は同じで、回転速度は歯数に反比例する。外歯どうしの直接かみ合いは反対方向となる。",
+      "choiceExplanations": {
+        "a": "かみ合う歯の線速度は同じで、回転速度は歯数に反比例する。外歯どうしの直接かみ合いは反対方向となる。",
+        "b": "減速比は合うが、外歯どうしは反対方向に回る。",
+        "c": "歯数比を逆に用いた。大歯車は回転が遅い。",
+        "d": "同じになるのはかみ合い点の線速度で、回転数ではない。"
+      },
+      "calculation": {
+        "given": "駆動15歯で900 rpm、従動45歯",
+        "required": "従動側の回転数と方向",
+        "formula": "n₁z₁ = n₂z₂",
+        "conversion": "両回転数をrpmのまま計算",
+        "substitution": "n₂ = 900 × 15 ÷ 45",
+        "intermediate": "歯数比は1対3、外歯が直接かみ合う",
+        "answer": "300 rpm、反対方向"
+      },
+      "figureId": "gears",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第5章 Physics for Aviation / Simple Machines"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-018",
+      "subject": "airframe",
+      "topic": "脚・ブレーキ",
+      "subtopic": "アンチスキッド",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空機のアンチスキッド装置が滑走路上で車輪の滑り過大を検出した場合、正常な制御の概略はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "該当車輪のブレーキ圧を一時的に下げる"
+        },
+        {
+          "id": "b",
+          "text": "該当車輪を直ちに完全ロックする"
+        },
+        {
+          "id": "c",
+          "text": "全輪のタイヤ圧を自動的に下げる"
+        },
+        {
+          "id": "d",
+          "text": "脚の格納を指令する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "ブレーキ力を緩めることで車輪の再加速を許し、ロックを防ぎながら再び制動力を調整する。",
+      "choiceExplanations": {
+        "a": "ブレーキ力を緩めることで車輪の再加速を許し、ロックを防ぎながら再び制動力を調整する。",
+        "b": "ロック防止と逆の動作である。",
+        "c": "アンチスキッドはブレーキ圧等を制御し、タイヤ内圧を制御しない。",
+        "d": "制動系の滑り制御と脚格納は別機能である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第13章 Aircraft Landing Gear Systems / Antiskid Systems"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-019",
+      "subject": "airframe",
+      "topic": "脚・ブレーキ",
+      "subtopic": "オレオ緩衝",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "オレオ式緩衝支柱で着陸衝撃を緩和する組み合わせはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ガスの圧縮によるばね作用と、液体の絞りによる減衰"
+        },
+        {
+          "id": "b",
+          "text": "液体の大きな圧縮だけによるばね作用"
+        },
+        {
+          "id": "c",
+          "text": "車輪速度を上げることで衝撃を吸収する"
+        },
+        {
+          "id": "d",
+          "text": "ガスを大気へ毎回放出することで緩衝する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "圧縮ガスが弾性を担い、液体が計量オリフィスを移動する抵抗がエネルギーを散逸させる。",
+      "choiceExplanations": {
+        "a": "圧縮ガスが弾性を担い、液体が計量オリフィスを移動する抵抗がエネルギーを散逸させる。",
+        "b": "使用する作動液はガスに比べ圧縮性が低い。",
+        "c": "着陸荷重の支柱内での緩和とは異なる。",
+        "d": "通常の圧縮と伸張は封入ガスを使う。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第13章 Aircraft Landing Gear Systems / Shock Struts"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-020",
+      "subject": "airframe",
+      "topic": "脚・ブレーキ",
+      "subtopic": "脚の位置検出",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "脚が降下中のとき、脚レバーのDOWN位置だけから「降下ロック済み」と判断できるか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "判断できない。降下ロック状態を別の検出で確認する"
+        },
+        {
+          "id": "b",
+          "text": "判断できる。レバーとロックは必ず同時に変わる"
+        },
+        {
+          "id": "c",
+          "text": "判断できる。速度計が動いていればロックされる"
+        },
+        {
+          "id": "d",
+          "text": "判断できる。油圧が高ければ脚位置は常にDOWNである"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "レバー位置は指令を示す。機械的なロックとその検出は別であり、途中の故障や未到達を区別する必要がある。",
+      "choiceExplanations": {
+        "a": "レバー位置は指令を示す。機械的なロックとその検出は別であり、途中の故障や未到達を区別する必要がある。",
+        "b": "作動時間や機構故障があるため両者は同時とは限らない。",
+        "c": "速度指示は脚ロックの状態検出ではない。",
+        "d": "供給圧の有無から個別位置やロック状態を断定できない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第13章 Aircraft Landing Gear Systems / Gear Position Indicators"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-021",
+      "subject": "airframe",
+      "topic": "空調・防護",
+      "subtopic": "与圧",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "客室供給流量がほぼ一定の与圧系で、Outflow Valveを閉じる方向に動かすと、他条件が同じ間は客室圧力にどの傾向が生じるか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "排出が減り、客室圧力が上昇する傾向"
+        },
+        {
+          "id": "b",
+          "text": "排出が増え、客室圧が上がる"
+        },
+        {
+          "id": "c",
+          "text": "客室圧が必ず外気圧まで下がる"
+        },
+        {
+          "id": "d",
+          "text": "排出を変更しても客室圧には影響しない"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "一定供給に対し排出が減ると客室内の空気質量が増え、室容積と温度がほぼ一定なら圧力が上がる。",
+      "choiceExplanations": {
+        "a": "一定供給に対し排出が減ると客室内の空気質量が増え、室容積と温度がほぼ一定なら圧力が上がる。",
+        "b": "弁の閉方向は通常、排出を減らす。",
+        "c": "供給が継続しており、閉方向で直ちに外気圧にはならない。",
+        "d": "与圧制御の基本は供給と排出のバランスである。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第16章 Cabin Environmental Control Systems / Pressurization"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-022",
+      "subject": "airframe",
+      "topic": "空調・防護",
+      "subtopic": "負差圧",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "負差圧リリーフバルブの目的に最も近い説明はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "外気圧の方が客室圧より大きいとき、過大な負差圧を軽減する"
+        },
+        {
+          "id": "b",
+          "text": "客室圧が外気圧より十分高い限り常に閉じて与圧指令を出す"
+        },
+        {
+          "id": "c",
+          "text": "客室温度だけを調整する"
+        },
+        {
+          "id": "d",
+          "text": "差圧の符号と無関係に常時加圧する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "胴体に対する逆方向の差圧荷重を制限するため、条件に応じ外気を取り入れて差圧を小さくする。",
+      "choiceExplanations": {
+        "a": "胴体に対する逆方向の差圧荷重を制限するため、条件に応じ外気を取り入れて差圧を小さくする。",
+        "b": "負差圧保護は与圧スケジュールの指令機能ではない。",
+        "c": "温度制御の弁・ミックス機構とは役割が異なる。",
+        "d": "負差圧の保護は圧力関係に基づき作動する。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第16章 Cabin Environmental Control Systems / Pressure Relief Valves"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-023",
+      "subject": "airframe",
+      "topic": "空調・防護",
+      "subtopic": "防氷と除氷",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "防氷と除氷の違いについて最も適切な説明はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "防氷は着氷を予防し、除氷は形成された氷の除去を目的とする"
+        },
+        {
+          "id": "b",
+          "text": "防氷も除氷も必ず同じタイミングで使用する"
+        },
+        {
+          "id": "c",
+          "text": "防氷は付着氷の除去だけをいう"
+        },
+        {
+          "id": "d",
+          "text": "除氷は燃料温度を測ることをいう"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "空気中の過冷却水滴による着氷に対し、運用目的で予防と既存氷の除去を区別する。",
+      "choiceExplanations": {
+        "a": "空気中の過冷却水滴による着氷に対し、運用目的で予防と既存氷の除去を区別する。",
+        "b": "作動時期・方式は装置と機種で異なる。",
+        "c": "予防する機能を指す。",
+        "d": "温度計測とは別の目的である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第15章 Ice & Rain Protection / Anti-icing and Deicing"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-024",
+      "subject": "airframe",
+      "topic": "重量・重心",
+      "subtopic": "重心計算",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "250 kgの機器が基準面から2.0 m、150 kgの荷が同じ基準から6.0 mに置かれている。二つだけの合成重心位置はどこか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "3.50 m"
+        },
+        {
+          "id": "b",
+          "text": "4.00 m"
+        },
+        {
+          "id": "c",
+          "text": "4.50 m"
+        },
+        {
+          "id": "d",
+          "text": "1.75 m"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "同じ基準面からのモーメント合計を質量の合計で割る。重い側に重心が近い。",
+      "choiceExplanations": {
+        "a": "同じ基準面からのモーメント合計を質量の合計で割る。重い側に重心が近い。",
+        "b": "位置の単純平均であり、重量が異なるため成立しない。",
+        "c": "質量配分の向きを入れ替えた計算に相当する。",
+        "d": "総モーメント又は総質量に不要な係数を掛けている。"
+      },
+      "calculation": {
+        "given": "250 kg × 2.0 m、150 kg × 6.0 m",
+        "required": "基準面からの合成重心",
+        "formula": "x = Σ(mx)/Σm",
+        "conversion": "全入力はkgとm、重力加速度は相殺",
+        "substitution": "x = (250×2.0 +150×6.0)/(250+150)",
+        "intermediate": "1,400 kg·m ÷ 400 kg",
+        "answer": "3.50 m"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第6章 Aircraft Weight & Balance / Weight, Arm and Moment"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-025",
+      "subject": "airframe",
+      "topic": "重量・重心",
+      "subtopic": "重心移動",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "合計重量を変えずに機内の荷物を機首側へ移した。他の条件が一定なら、重心はどの方向に動くか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "機首側"
+        },
+        {
+          "id": "b",
+          "text": "尾部側"
+        },
+        {
+          "id": "c",
+          "text": "全く動かない"
+        },
+        {
+          "id": "d",
+          "text": "鉛直方向の指定位置へ必ず動く"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "荷物の位置を機首側に移すと、機体全体の基準面まわりの質量モーメントも機首側に変化する。",
+      "choiceExplanations": {
+        "a": "荷物の位置を機首側に移すと、機体全体の基準面まわりの質量モーメントも機首側に変化する。",
+        "b": "総重量一定なら荷の移動方向に重心が移る。",
+        "c": "総重量が同じでもモーメントが変化する。",
+        "d": "設問で与えられた位置変化は前後方向である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第6章 Aircraft Weight & Balance / Shifting Weight"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-026",
+      "subject": "airframe",
+      "topic": "空調・防護",
+      "subtopic": "酸素系統",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "化学式酸素発生器を使用する客室設備について、作動後の一般的な特徴はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "化学反応によって酸素を発生し、容器が高温になることがある"
+        },
+        {
+          "id": "b",
+          "text": "外部の空気を圧縮するだけで酸素を分離する"
+        },
+        {
+          "id": "c",
+          "text": "作動中も放熱を全く考慮しなくてよい"
+        },
+        {
+          "id": "d",
+          "text": "化学反応はなく、常に高圧酸素ボンベの開栓だけで作動する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "酸素は化学反応により放出され、発熱を伴う。容器を扱う際の冷却・隔離等は適用手順で確認する。",
+      "choiceExplanations": {
+        "a": "酸素は化学反応により放出され、発熱を伴う。容器を扱う際の冷却・隔離等は適用手順で確認する。",
+        "b": "これは化学式発生器の原理ではない。",
+        "c": "反応に伴う熱は取扱い上の注意点である。",
+        "d": "高圧気体の貯蔵方式と化学式を混同している。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第16章 Cabin Environmental Control Systems / Oxygen Systems"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "af-027",
+      "subject": "airframe",
+      "topic": "構造・材料",
+      "subtopic": "機体座標",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "胴体の縦方向に沿う位置を基準面から示すとき、一般的に用いる名称はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fuselage Station"
+        },
+        {
+          "id": "b",
+          "text": "Buttock Line"
+        },
+        {
+          "id": "c",
+          "text": "Water Line"
+        },
+        {
+          "id": "d",
+          "text": "バンク角"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "Stationはメーカーが指定した基準から前後位置を示す。左右や高さは別の座標で扱う。",
+      "choiceExplanations": {
+        "a": "Stationはメーカーが指定した基準から前後位置を示す。左右や高さは別の座標で扱う。",
+        "b": "一般に機体中心線からの横方向位置を示す。",
+        "c": "一般に水平方向の基準面からの高さを示す。",
+        "d": "機体の姿勢を示す角度で、構造の座標ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第1章 Aircraft Structures / Location Numbering Systems"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    }
+  ]
+}

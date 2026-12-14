@@ -1,5 +1,11 @@
 # 変更履歴
 
+## Ver.6.0.0 — CBT Examination
+
+- 独立した学科試験教材を追加。4科目、Deadline方式の試験、採点、全問解説、分野別復習、端末内の履歴を実装。
+- 独自問題109問、説明用図9点、公開過去問2期190問の分類・解答索引を追加。
+- Service WorkerのCacheを6.0.0に更新し、試験と問題バンクをオフラインで利用可能にした。 [仕様・資料の確認範囲](docs/examination/CBT-001.md)
+
 ## Ver.5.4.0 — QSG-001 System Training
 
 - Flight ControlとInteriorをTraining Menuに追加し、10教材を起動可能にした。ATA29の7件を含め、各系統で101演習を選択できる。
