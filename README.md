@@ -1,8 +1,8 @@
 # B737 Integrated Avionics Simulator
 
-## Ver.6.1.0 — CBT Official Past Examination（develop-v5）
+## Ver.6.1.1 — CBT Official Past Examination（develop-v5）
 
-Training Menuの学科試験では、一等航空整備士（飛行機）向けの公式過去問・公式解答・青本根拠を照合した問題を使用します。初回の候補は8期760問で、青本資料の確認が必要なため公開バンクの承認済み問題は0問です。航空法規は20問・40分です。従来の受験履歴も端末で閲覧できます。 [実装・資料と移行記録](docs/cbt/RELEASE.md) · [受入試験](docs/cbt/ACCEPTANCE_TESTS.md)
+Training Menuの学科試験では、原本と公式正答を確認した承認済みの問題を使用します。青本で根拠を照合済みの解説を採点後に表示します。初回の公開候補は8期760問で、公開バンクの承認済み問題は0問です。航空法規は20問・40分です。 [出題と解説のルール](docs/cbt/RELEASE.md) · [受入試験](docs/cbt/ACCEPTANCE_TESTS.md)
 
 ## Ver.5.4.0 — QSG-001 System Training（develop-v5）
 

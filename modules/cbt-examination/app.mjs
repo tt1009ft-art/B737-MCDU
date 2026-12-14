@@ -109,7 +109,7 @@ function listFor(subject, settings = bank) {
 }
 
 function subjectSelection() {
-  const header = title('一等航空整備士（飛行機）', '科目選択', '公式過去問・公式解答・指定された青本の照合が完了した問題を出題します。');
+  const header = title('一等航空整備士（飛行機）', '科目選択', '原本と公式正答を照合した問題を出題します。青本で確認できた解説は採点後に表示します。');
   const grid = element('div', undefined, 'subjects');
   for (const subject of subjects) {
     const history = data.history.filter(result => result.subject === subject.id);
@@ -118,10 +118,12 @@ function subjectSelection() {
     const ready = distinctQuestions(questions).length;
     const candidates = baseBank.candidateCounts[subject.id] ?? 0;
     const published = baseBank.questions.filter(q => q.subject === subject.id).length;
+    const explained = questions.filter(q => q.explanation).length;
     const card = element('section', undefined, 'card');
     card.append(element('h2', subject.name), element('p', `${subject.count}問　·　${subject.seconds / 60}分`, 'subject-format'),
       terms([['収録候補', `${candidates}問`], ['保留（公開資料）', `${Math.max(0, candidates - published)}問`],
-        ['承認済み', `${questions.length}問（重複除外後 ${ready}問）`], ['受験回数', history.length ? `${history.length}回` : '未受験'],
+        ['承認済み', `${questions.length}問（重複除外後 ${ready}問）`], ['青本で解説を照合', `${explained}問`],
+        ['受験回数', history.length ? `${history.length}回` : '未受験'],
         ['前回', points(summary.last)], ['最高', points(summary.best)], ['直近5回平均', points(summary.five)]]),
       actionRow(button('模擬試験を開始', () => { setup = subject; render(); main.querySelector('h1').focus(); }, { className: 'primary', disabled: ready < subject.count }),
         button('復習', () => { practice = { subject, mode: 'incorrect', topic: '', index: 0, show: false }; render(); main.querySelector('h1').focus(); }),
@@ -151,9 +153,7 @@ function subjectSelection() {
   if (data.privateBank && data.privateBank.schemaVersion !== 2) {
     info.append(element('p', '旧取込バンクは端末に保持しています。新しい受験と復習にはCBT-610方式のバンクが必要です。', 'muted'));
   }
-  const evidenceStatus = baseBank.evidenceStatus === 'SOURCE_MISSING'
-    ? element('p', '公開問題バンクは青本の参照資料待ちです。', 'muted') : null;
-  return [header, ...(evidenceStatus ? [evidenceStatus] : []), grid, info];
+  return [header, grid, info];
 }
 
 function setupScreen(subject) {
@@ -292,29 +292,36 @@ function explanation(q, answer, number) {
   if (drawing) card.append(drawing);
   const fullCredit = q.officialKey?.policy === 'ALL_CANDIDATES_CREDIT' ? '全員に加点' : accepted.map(choice).join(' / ');
   card.append(terms([...(number ? [['あなたの解答', choice(answer)]] : []),
-    [q.officialKey ? '公式正答' : '正答', fullCredit]]), element('p', q.explanation.summary ?? q.explanation, 'explain-text'));
+    [q.officialKey ? '公式正答' : '正答', fullCredit]]));
+  const details = q.officialKey ? q.explanation : null;
+  if (q.officialKey && !details) card.append(element('p', '青本で解説を未確認', 'muted'));
+  else card.append(element('p', details?.summary ?? q.explanation, 'explain-text'));
   const answers = element('ul', undefined, 'choice-notes');
   const truth = { TRUE: '記述は正しい', FALSE: '記述は誤り', CONDITIONAL: '条件による' };
   for (const c of q.choices) {
     const row = element('li'); row.dataset.correct = String(accepted.includes(c.id));
-    const detail = q.officialKey ? q.explanation.choices.find(item => item.choiceId === c.id) : null;
-    row.append(element('strong', `${accepted.includes(c.id) ? '正答 · ' : ''}${choice(c.id)}`),
-      element('p', detail ? [truth[detail.statementTruth], detail.reasoning].filter(Boolean).join(' · ') : q.choiceExplanations[c.id]));
+    const detail = details?.choices.find(item => item.choiceId === c.id);
+    const reasoning = q.officialKey
+      ? detail && [truth[detail.statementTruth], detail.reasoning].filter(Boolean).join(' · ')
+      : q.choiceExplanations?.[c.id];
+    row.append(element('strong', `${accepted.includes(c.id) ? '正答 · ' : ''}${choice(c.id)}`));
+    if (reasoning) row.append(element('p', reasoning));
     answers.append(row);
   }
   card.append(answers);
   if (q.officialKey) {
     const key = q.officialKey;
     if (key.correctionNote) card.append(element('p', key.correctionNote));
-    if (q.explanation.calculation) card.append(element('h3', '計算過程'), element('p', q.explanation.calculation, 'explain-text'));
-    for (const statement of q.explanation.statementExplanations ?? []) {
+    if (details?.calculation) card.append(element('h3', '計算過程'), element('p', details.calculation, 'explain-text'));
+    for (const statement of details?.statementExplanations ?? []) {
       card.append(terms([[statement.originalStatementLabel, `${truth[statement.truth] ?? statement.truth} · ${statement.reasoning}`]]));
     }
     card.append(terms([
       ['問題出典', `${q.examPeriodRaw}期 ${q.rawTableCode} 原本問${q.originalQuestionNumber} · ${q.questionSource} PDF p.${[...new Set(q.sourceSpans.map(span => span.pdfPage))].join(', ')}`],
       ['採点出典', `${q.answerSource} · ${key.sourceRevision} · PDF p.${key.answerPdfPage} ${key.answerTableCode}列 問${key.answerRowNumber}行`],
       ...(q.validation.legalAsOf ? [['法令の適用確認日', q.validation.legalAsOf]] : [])
-    ]), element('h3', '青本根拠'));
+    ]));
+    if (details) card.append(element('h3', '青本根拠'));
     for (const ref of q.references) {
       card.append(terms([[ref.bookTitle, `${ref.edition} · ${ref.chapter} ${ref.section} · ${ref.printedPage === null ? '' : '印刷 p.' + ref.printedPage + ' / '}PDF p.${ref.pdfPage}${ref.figureOrTable ? ' · ' + ref.figureOrTable : ''}`]]),
         element('p', `${ref.claim} · ${ref.evidenceSummary}`));
@@ -402,7 +409,7 @@ function practiceScreen(options) {
     }
     const step = delta => { options.index+=delta; options.show=false; render(); };
     card.append(actionRow(button('‹ 前',()=>step(-1),{disabled:options.index<=0}),
-      button('解説を表示',()=>{options.show=true;render();},{className:'primary',disabled:options.show}),
+      button(q.explanation ? '解説を表示' : '公式正答を表示',()=>{options.show=true;render();},{className:'primary',disabled:options.show}),
       button('次 ›',()=>step(1),{disabled:options.index>=matches.length-1})));
   } else card.append(element('p','該当する問題はありません。','muted'));
   return [header,card,...(q&&options.show?[explanation(q)]:[]),actionRow(button('科目選択へ',()=>{practice=null;render();document.getElementById('subjects-title').focus();}))];

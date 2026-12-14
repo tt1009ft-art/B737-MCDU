@@ -1,6 +1,8 @@
 # Boeing 737-800 Training Simulator
 # v6.1.0 — CBT Official Past Examination Database & Evidence Verification
 
+> Ver.6.1.1の利用者指定により、青本による解説の照合状態と出題可否の関係を改訂しました。現行条件は [出題と青本による解説照合](RELEASE.md#出題と青本による解説照合) に記載しています。
+
 | 項目 | 内容 |
 |---|---|
 | Specification ID | CBT-610 |

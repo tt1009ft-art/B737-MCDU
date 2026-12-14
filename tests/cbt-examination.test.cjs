@@ -24,7 +24,7 @@ test('CBT-610 public release excludes all legacy and unapproved items', async ()
   assert.equal(rules.questionId('2017-11', 'M1', 10), '2017-11:M1:Q010');
 });
 
-test('CBT-610 gate verifies the source period, qualification, answer row, evidence, law and permissions', async () => {
+test('CBT-610 gate verifies the source period, qualification, answer row, law and permissions', async () => {
   const [rules] = await scripts;
   const make = () => officialFixture({ choicesCount: 6 });
   const base = make();
@@ -42,15 +42,11 @@ test('CBT-610 gate verifies the source period, qualification, answer row, eviden
     p => p.questions[0].officialKey.acceptedChoiceIds = ['c'],
     p => p.questions[0].officialKey.verified = false,
     p => p.questions[0].validation.authorizedForLocalUse = false,
-    p => p.questions[0].validation.evidenceVerified = false,
     p => p.questions[0].validation.legalStatus = 'HISTORICAL_ONLY',
-    p => p.questions[0].validation.holdReasons = ['HOLD'],
-    p => p.questions[0].explanation.choices.pop(),
-    p => p.questions[0].explanation.evidenceIds = ['missing'],
-    p => p.evidence[0].printedPage = '12',
-    p => p.evidence[0].pdfPage = 3,
-    p => p.evidence[0].reviewStatus = 'IMPORTED',
-    p => p.sources.at(-1).kind = 'GENERAL',
+    p => p.questions[0].validation.holdReasons = ['HOLD_ORIGINAL_REVIEW'],
+    p => p.questions[0].validation.holdReasons = ['HOLD_ANSWER_CONFLICT'],
+    p => p.questions[0].validation.reviewStatus = 'HOLD',
+    p => p.questions[0].validation.originalVerified = false,
     p => p.questions[0].sourceSpans = [{ sourceId: p.questions[0].questionSourceId, pdfPage: 99 }],
     p => p.questions[0].originalText += 'changed'
   ]) {
@@ -61,6 +57,62 @@ test('CBT-610 gate verifies the source period, qualification, answer row, eviden
   const missing = make();
   missing.approvedManifest.shift();
   assert.equal((await rules.buildBank(missing, 'local')).questions.length, 98);
+});
+
+test('CBT-610 uses a confirmed answer when an explanation is missing, unreviewed or unsupported', async () => {
+  const [rules, engine] = await scripts;
+  const make = () => officialFixture({ choicesCount: 6 });
+  const verified = await rules.buildBank(make(), 'local');
+  assert.equal(verified.questions[0].references.length, 1);
+  assert.equal(verified.questions[0].explanation.choices.length, 6);
+  for (const change of [
+    p => { p.questions[0].explanation = null; delete p.questions[0].validation.evidenceVerified; },
+    p => { delete p.questions[0].explanation; },
+    p => p.questions[0].validation.evidenceVerified = false,
+    p => p.questions[0].validation.explanationVerified = false,
+    p => p.questions[0].validation.holdReasons = ['HOLD_EVIDENCE_MISSING', 'HOLD_EXPLANATION_REVIEW'],
+    p => p.questions[0].validation.holdReasons = ['HOLD_EXPLANATION_CONFLICT'],
+    p => p.questions[0].explanation.choices.pop(),
+    p => p.questions[0].explanation.choices[0].isOfficiallyAccepted = false,
+    p => p.questions[0].explanation.evidenceIds = ['missing'],
+    p => p.evidence[0].printedPage = '12',
+    p => p.evidence[0].pdfPage = 3,
+    p => p.evidence[0].reviewStatus = 'IMPORTED',
+    p => p.sources.at(-1).kind = 'GENERAL'
+  ]) {
+    const candidate = make();
+    change(candidate);
+    const bank = await rules.buildBank(candidate, 'local');
+    const question = bank.questions[0];
+    assert.equal(question.explanation, null);
+    assert.deepEqual(question.references, []);
+    assert.deepEqual(rules.acceptedChoiceIds(question), ['a']);
+    assert.equal(engine.earnsCredit(question, 'a'), true);
+    assert.equal(engine.earnsCredit(question, 'c'), false);
+  }
+});
+
+test('CBT-610 approved answer-only releases can fill an exam and preserve the official answer after reload', async () => {
+  const [rules, engine] = await scripts;
+  const fixture = officialFixture({ publicUse: true });
+  delete fixture.evidence;
+  fixture.sources = fixture.sources.filter(source => source.kind !== 'BLUEBOOK');
+  for (const q of fixture.questions) {
+    delete q.explanation;
+    q.validation.evidenceVerified = false;
+    q.validation.explanationVerified = false;
+  }
+  const bank = await rules.buildBank(fixture);
+  const session = engine.makeExam(bank, rules.subjects[1], null, start, 'one');
+  assert.equal(session.questions.length, 25);
+  assert.ok(session.questions.every(q => q.explanation === null && q.references.length === 0));
+  const restored = structuredClone(session);
+  restored.answers[restored.questions[0].id] = 'a';
+  assert.equal(engine.scoreExam(restored, start + 1, false).score, 4);
+  fixture.questions[0].officialKey.acceptedChoiceIds = ['c'];
+  await assert.rejects(rules.buildBank(fixture), /出題条件/);
+  fixture.questions[0].officialKey.correctionNote = 'TEST official correction from 1 to 3';
+  assert.deepEqual(rules.acceptedChoiceIds((await rules.buildBank(fixture)).questions[0]), ['c']);
 });
 
 test('CBT-610 samples distinct original IDs and groups with fixed choices and can change membership', async () => {

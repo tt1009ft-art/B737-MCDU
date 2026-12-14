@@ -247,3 +247,43 @@ test('CBT migration completes an old saved attempt offline and keeps it in histo
   await electrical.getByRole('button',{name:'成績'}).click();
   await page.getByRole('button',{name:/旧方式 6\.0\.0/}).waitFor();
 });
+
+test('CBT scores an explanation-pending bank offline and shows the official source in results and practice', {timeout:60000},async t=>{
+  const {page,context}=await environment(t,{offline:true});
+  const fixture=officialFixture();
+  delete fixture.evidence;
+  fixture.sources=fixture.sources.filter(source=>source.kind!=='BLUEBOOK');
+  for (const q of fixture.questions) {
+    q.validation.explanationVerified=false;
+    q.validation.evidenceVerified=false;
+    q.explanation.summary='TEST UNVERIFIED TEXT';
+    q.choiceExplanations={a:'TEST LEGACY DRAFT'};
+  }
+  await page.goto(menuUrl);
+  await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
+  await context.setOffline(true);
+  const started=new Date('2026-12-14T03:00:00.000Z');
+  await page.clock.setFixedTime(started);
+  await page.goto(examUrl);
+  await importFixture(page,fixture);
+  const airframe=page.locator('.subjects .card').filter({hasText:'機体'});
+  assert.match(await airframe.textContent(),/青本で解説を照合0問/);
+  await begin(page,'機体');
+  await answer(page);
+  await page.clock.setFixedTime(new Date(started.getTime()+4800000));
+  await page.locator('#result-title').waitFor();
+  assert.equal(await page.locator('.score strong').textContent(),'4');
+  await page.locator('#open-review').click();
+  await page.locator('#review-title').waitFor();
+  const details=page.locator('.explanation').first();
+  assert.match(await details.textContent(),/公式正答（1） TEST-CHOICE 0/);
+  assert.match(await details.textContent(),/青本で解説を未確認/);
+  assert.match(await details.textContent(),/採点出典TEST-answer.pdf.*M3列 問/);
+  assert.doesNotMatch(await details.textContent(),/TEST UNVERIFIED TEXT|TEST LEGACY DRAFT|TEST BOOK/);
+  await page.locator('#finish-review').click();
+  await airframe.getByRole('button',{name:'復習',exact:true}).click();
+  await page.getByRole('button',{name:'分野別',exact:true}).click();
+  await page.getByRole('button',{name:'公式正答を表示',exact:true}).click();
+  await page.getByText('青本で解説を未確認',{exact:true}).waitFor();
+  assert.match(await page.locator('.explanation').textContent(),/公式正答.*採点出典/s);
+});

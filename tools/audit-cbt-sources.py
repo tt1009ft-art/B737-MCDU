@@ -163,10 +163,10 @@ def audit_period(period, paths):
             item.update(id=f"{iso}:{code}:Q{n:03}", tableCode=code, answerPdfPage=page_number,
                         answerCell=cell, answerTextExtractorsAgree=bool(cell and cell["policy"] == "SINGLE"),
                         answerExtractionAgrees=bool(agreed),
-                        holdReasons=["HOLD_ORIGINAL_REVIEW", "HOLD_ANSWER_REVIEW", "HOLD_EVIDENCE_MISSING",
-                                     "HOLD_PERMISSION_UNVERIFIED"])
+                        holdReasons=["HOLD_ORIGINAL_REVIEW", "HOLD_ANSWER_REVIEW", "HOLD_PERMISSION_UNVERIFIED"],
+                        explanationReviewStatus="PENDING")
             report["candidates"].append(item)
-    report["status"] = "HOLD_EVIDENCE_MISSING" if report["candidates"] else "EXCLUDED_WRONG_QUALIFICATION"
+    report["status"] = "REVIEW_REQUIRED" if report["candidates"] else "EXCLUDED_WRONG_QUALIFICATION"
     report["answerRevision"] = revision
     report["answerTableStatus"] = "TEXT_GRID_READ" if cells else "IMAGE_REQUIRES_REVIEW"
     report["answerNotesForReview"] = [row.strip() for row in answer_page.get_text().splitlines()

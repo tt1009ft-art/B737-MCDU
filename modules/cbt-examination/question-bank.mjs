@@ -7,6 +7,7 @@ export const subjects = Object.freeze([
   { id: 'turbine-engine', name: 'タービン発動機', tableCode: 'M16', subjectCode: '17', count: 25, seconds: 4800, points: 4 }
 ]);
 const root = new URL('../../data/cbt/', import.meta.url);
+const explanationHolds = new Set(['HOLD_EVIDENCE_MISSING', 'HOLD_EXPLANATION_REVIEW', 'HOLD_EXPLANATION_CONFLICT']);
 const byCode = new Map(subjects.map(subject => [subject.tableCode, subject]));
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const hash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
@@ -47,11 +48,23 @@ export function acceptedChoiceIds(q) {
   return key.acceptedChoiceIds;
 }
 
-function policyValid(key, ids) {
+function literalChoiceNumber(value) {
+  const match = /^\(([0-9]+)\)$|^([0-9]+)\.?$/.exec(normalized(value));
+  return match ? Number(match[1] ?? match[2]) : null;
+}
+
+function policyValid(key, choices) {
+  const ids = choices.map(choice => choice.id);
   const accepted = key?.acceptedChoiceIds;
   if (!Array.isArray(accepted) || new Set(accepted).size !== accepted.length || !accepted.every(id => ids.includes(id))) return false;
   switch (key.policy) {
-    case 'SINGLE': return accepted.length === 1;
+    case 'SINGLE': {
+      if (accepted.length !== 1) return false;
+      const cellNumber = literalChoiceNumber(key.rawCellText);
+      const choice = choices.find(option => option.id === accepted[0]);
+      const choiceNumber = literalChoiceNumber(choice.originalNumber);
+      return cellNumber === null || choiceNumber === null || cellNumber === choiceNumber || text(key.correctionNote);
+    }
     case 'ANY_OF': return accepted.length >= 2;
     case 'ALL_CHOICES_ACCEPTED': return accepted.length === ids.length && typeof key.creditUnanswered === 'boolean' && text(key.correctionNote);
     case 'ALL_CANDIDATES_CREDIT': return accepted.length === 0 && text(key.correctionNote) && key.creditUnanswered === true;
@@ -73,13 +86,12 @@ function hasEvidence(ids, evidence) {
   return Array.isArray(ids) && ids.length > 0 && ids.every(id => evidence.has(id));
 }
 
-function checkQuestion(q, manifest, sources, evidence, context) {
+function checkQuestion(q, manifest, sources, context) {
   const subject = byCode.get(q.tableCode);
   const file = sources.get(q.questionSourceId);
   const key = q.officialKey;
   const answer = sources.get(key?.answerSourceId);
   const approval = q.validation;
-  const explanation = q.explanation;
   if (!subject || q.subjectCode !== subject.subjectCode || normalizeTableCode(q.rawTableCode) !== q.tableCode ||
       q.qualification !== qualification || !month(q.examPeriodISO) || !text(q.examPeriodRaw) ||
       !within(q.originalQuestionNumber, 1, subject.count) ||
@@ -95,8 +107,9 @@ function checkQuestion(q, manifest, sources, evidence, context) {
       key.answerTableCode !== q.tableCode || key.answerRowNumber !== q.originalQuestionNumber || key.verified !== true ||
       !within(key.answerPdfPage, 1, answer.pdfPages) || !answer.answerTables?.some(table =>
         table?.pdfPage === key.answerPdfPage && Array.isArray(table.tableCodes) && table.tableCodes.includes(q.tableCode)) || !text(key.rawCellText)) return false;
-  if (!approval || approval.reviewStatus !== 'APPROVED' || !Array.isArray(approval.holdReasons) || approval.holdReasons.length ||
-      !['qualificationVerified','originalVerified','answerVerified','evidenceVerified','explanationVerified'].every(field => approval[field] === true) ||
+  if (!approval || approval.reviewStatus !== 'APPROVED' || !Array.isArray(approval.holdReasons) ||
+      approval.holdReasons.some(reason => !explanationHolds.has(reason)) ||
+      !['qualificationVerified','originalVerified','answerVerified'].every(field => approval[field] === true) ||
       !text(approval.reviewer) || !Number.isFinite(Date.parse(approval.verifiedAt)) ||
       (subject.tableCode === 'M1' ? approval.legalStatus !== 'CURRENT_VERIFIED' || !text(approval.legalAsOf) :
         !['CURRENT_VERIFIED','NOT_APPLICABLE'].includes(approval.legalStatus)) ||
@@ -109,25 +122,37 @@ function checkQuestion(q, manifest, sources, evidence, context) {
         !spansValid(q.originalFigureRefs, file, section.startPage, section.endPage))) return false;
   const ids = q.originalChoices.map(c => c.id);
   if (new Set(ids).size !== ids.length || new Set(q.originalChoices.map(c => normalized(c.originalNumber))).size !== ids.length ||
-      !policyValid(key, ids) || !text(explanation?.summary) || !hasEvidence(explanation.evidenceIds, evidence) ||
-      !Array.isArray(explanation.choices) || explanation.choices.length !== ids.length || !ids.every(id => explanation.choices.some(item =>
-        item?.choiceId === id && text(item.reasoning) && hasEvidence(item.evidenceIds, evidence) &&
-        ['TRUE','FALSE','CONDITIONAL','NOT_APPLICABLE'].includes(item.statementTruth) &&
-        item.isOfficiallyAccepted === key.acceptedChoiceIds.includes(id)))) return false;
-  if (explanation.statementExplanations !== undefined && (!Array.isArray(explanation.statementExplanations) ||
-      !explanation.statementExplanations.every(item => text(item?.originalStatementLabel) && text(item.truth) &&
-        text(item.reasoning) && hasEvidence(item.evidenceIds, evidence)))) return false;
+      !policyValid(key, q.originalChoices)) return false;
   return Array.isArray(q.originalImages) && q.originalImages.length === q.originalFigureRefs.length &&
     q.originalImages.every((img, i) => text(img?.alt) && img.pdfPage === q.originalFigureRefs[i].pdfPage &&
       typeof img.src === 'string' && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(img.src));
 }
 
+function reviewedExplanation(q, evidence) {
+  const { validation, explanation, officialKey } = q;
+  if (validation.evidenceVerified !== true || validation.explanationVerified !== true ||
+      validation.holdReasons.some(reason => explanationHolds.has(reason))) return null;
+  const ids = q.originalChoices.map(choice => choice.id);
+  if (!text(explanation?.summary) || !hasEvidence(explanation.evidenceIds, evidence) ||
+      !Array.isArray(explanation.choices) || explanation.choices.length !== ids.length || !ids.every(id => explanation.choices.some(item =>
+        item?.choiceId === id && text(item.reasoning) && hasEvidence(item.evidenceIds, evidence) &&
+        ['TRUE','FALSE','CONDITIONAL','NOT_APPLICABLE'].includes(item.statementTruth) &&
+        item.isOfficiallyAccepted === officialKey.acceptedChoiceIds.includes(id)))) return null;
+  if (explanation.statementExplanations !== undefined && (!Array.isArray(explanation.statementExplanations) ||
+      !explanation.statementExplanations.every(item => text(item?.originalStatementLabel) && text(item.truth) &&
+        text(item.reasoning) && hasEvidence(item.evidenceIds, evidence)))) return null;
+  return explanation;
+}
+
 function prepare(q, sources, evidence) {
-  const evidenceIds = new Set([...q.explanation.evidenceIds, ...q.explanation.choices.flatMap(item => item.evidenceIds),
-    ...(q.explanation.statementExplanations ?? []).flatMap(item => item.evidenceIds)]);
+  const explanation = reviewedExplanation(q, evidence);
+  const evidenceIds = explanation ? new Set([
+    ...explanation.evidenceIds, ...explanation.choices.flatMap(item => item.evidenceIds),
+    ...(explanation.statementExplanations ?? []).flatMap(item => item.evidenceIds)
+  ]) : [];
   const choices = q.originalChoices.map(choice => ({ id: choice.id, number: choice.originalNumber, text: choice.originalText }));
   return {
-    ...q, questionId: q.id, subject: byCode.get(q.tableCode).id, prompt: q.originalText, choices,
+    ...q, questionId: q.id, subject: byCode.get(q.tableCode).id, prompt: q.originalText, choices, explanation,
     duplicateFingerprint: normalized(q.originalText) + '\u0000' + choices.map(c => normalized(c.text)).sort().join('\u0000'),
     references: [...evidenceIds].map(id => evidence.get(id)),
     questionSource: sources.get(q.questionSourceId).originalFilename,
@@ -150,15 +175,16 @@ export async function buildBank(bundle, context = 'public', baseline = null) {
       throw new Error(`出典台帳が無効です (${id})。`);
     }
   }
-  const evidence = new Map([...index(bundle.evidence, 'evidenceId')].filter(([, item]) => evidenceValid(item, sources, context)));
+  const evidenceRows = bundle.evidence ?? [];
+  const evidence = new Map([...index(evidenceRows, 'evidenceId')].filter(([, item]) => evidenceValid(item, sources, context)));
   const candidates = index(bundle.questions, 'id');
-  if (context === 'public' && (candidates.size !== manifest.size || evidence.size !== bundle.evidence.length ||
+  if (context === 'public' && (candidates.size !== manifest.size || evidence.size !== evidenceRows.length ||
       [...sources.values()].some(source => !permitted(source, context)))) {
     throw new Error('公開バンクには承認済みの問題だけを収録できます。');
   }
   const questions = await Promise.all([...manifest].map(async id => {
     const q = candidates.get(id);
-    if (!q || !checkQuestion(q, manifest, sources, evidence, context)) throw new Error(`出題条件を確認できません (${id})。`);
+    if (!q || !checkQuestion(q, manifest, sources, context)) throw new Error(`出題条件を確認できません (${id})。`);
     const raw = new TextEncoder().encode(JSON.stringify([q.originalText, q.originalChoices.map(c => [c.originalNumber, c.originalText])]));
     const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', raw));
     const digest = [...bytes].map(value => value.toString(16).padStart(2, '0')).join('');
@@ -166,7 +192,7 @@ export async function buildBank(bundle, context = 'public', baseline = null) {
     return prepare(q, sources, evidence);
   }));
   return { version: bundle.version, questions, sources, evidence, candidateCounts: bundle.candidateCounts ?? {},
-    blueprints: bundle.blueprints ?? {}, evidenceStatus: bundle.evidenceStatus ?? 'AVAILABLE' };
+    blueprints: bundle.blueprints ?? {} };
 }
 
 export function distinctQuestions(questions) {
@@ -203,6 +229,6 @@ export async function loadBank() {
   const response = await fetch(new URL('release.json', root));
   if (!response.ok) throw new Error(`問題バンクを取得できません (${response.status})。`);
   const bundle = await response.json();
-  if (bundle.version !== '6.1.0') throw new Error('画面と問題バンクの版が一致しません。');
+  if (bundle.version !== '6.1.1') throw new Error('画面と問題バンクの版が一致しません。');
   return buildBank(bundle);
 }
