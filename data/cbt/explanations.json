@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 2,
   "books": [
     {
       "bookId": "BB01",
@@ -1365,6 +1365,869 @@
           "section": "4-5 ATCトランスポンダ",
           "printedPage": 110,
           "pdfPage": 116
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M1:Q003",
+      "questionHash": "be9a2c9ad60c3e78d80b47d07c0aa93bd9cf1236537c5d2252cd01a79d9e51fd",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "5"
+      ],
+      "status": "VERIFIED",
+      "summary": "航空保安施設は航空保安無線施設・航空灯火・昼間障害標識に区分される。管制塔自体はこの定義の施設に含まれない。",
+      "choiceNotes": {
+        "1": "正。航空灯火は施行規則第1条の分類。",
+        "2": "正。VORは航空保安無線施設。",
+        "3": "正。ILSは航空保安無線施設。",
+        "4": "正。DMEは航空保安無線施設。",
+        "5": "誤。管制塔はこの規定の航空保安施設の分類に含まれない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "5-3 航空保安施設／5-3-1 航空保安無線施設の種類（法第2条第4項、規則第1条・第97条）",
+          "printedPage": 131,
+          "pdfPage": 144
+        },
+        {
+          "bookId": "BB11",
+          "section": "5-3 航空保安施設／5-3-1 航空保安無線施設の種類（法第2条第4項、規則第1条・第97条）",
+          "printedPage": 132,
+          "pdfPage": 145
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M1:Q005",
+      "questionHash": "e6286516ae0becdb65b165156e4c202356511e196622fad22b9ed66fb622887f",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "法第8条によるまっ消登録には、滅失・所定の解体、2カ月以上存否不明、登録要件を満たさなくなる場合がある。外国籍の人が所有者となる場合は登録要件を満たさない。",
+      "choiceNotes": {
+        "1": "誤。保管のための解体は除外。",
+        "2": "誤。改造のための解体は除外。",
+        "3": "正。日本国籍を有しない人が所有する航空機は法第4条により登録できない。",
+        "4": "誤。存否不明は2カ月以上。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "2-1-3 登録の要件（法第4条）",
+          "printedPage": 31,
+          "pdfPage": 44
+        },
+        {
+          "bookId": "BB11",
+          "section": "2-1-4 e. まっ消登録（法第8条）",
+          "printedPage": 37,
+          "pdfPage": 50
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M1:Q009",
+      "questionHash": "0b9ce1235f85f5ffd3059c8f0c63607f2dc92d37d9c3aef810f027bab9cd6389",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "耐空証明書の返納事由は、証明の有効期間経過、新たな耐空証明を受けた場合の旧証明書、証明の効力喪失等であり、修理改造検査の期間中であること自体は返納事由ではない。",
+      "choiceNotes": {
+        "1": "正。期間経過した証明書は返納する。",
+        "2": "正。新たな耐空証明交付時の旧証明書を返納する。",
+        "3": "正。証明が効力を失った場合は返納する。",
+        "4": "誤。修理改造検査中というだけではこの返納事由に当たらない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "3-2-12 耐空証明書の再交付、返納（規則第16条の3）",
+          "printedPage": 55,
+          "pdfPage": 68
+        },
+        {
+          "bookId": "BB11",
+          "section": "3-2-12 耐空証明書の再交付、返納（規則第16条の3）",
+          "printedPage": 56,
+          "pdfPage": 69
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M1:Q014",
+      "questionHash": "066f1c65130403703bebd99afd07730125fb95c264f62769ff382c33a8395b9f",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "法第19条第2項の確認の基準は法第10条第4項第1号、すなわち航空機及び装備品等の安全性を確保するための強度・構造・性能についての基準である。",
+      "choiceNotes": {
+        "1": "正。法第10条第4項第1号への適合確認。",
+        "2": "誤。使用者の業務規程がこの法定確認基準ではない。",
+        "3": "誤。所有者が定めた安全管理規程がこの基準ではない。",
+        "4": "誤。製造者の整備規程が法第19条第2項の確認基準そのものではない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "1-4-3 航空法施行規則附属書",
+          "printedPage": 13,
+          "pdfPage": 26
+        },
+        {
+          "bookId": "BB11",
+          "section": "3-10 整備又は改造の確認（法第19条第2項）",
+          "printedPage": 84,
+          "pdfPage": 97
+        },
+        {
+          "bookId": "BB11",
+          "section": "3-10 整備又は改造の確認（法第19条第2項）",
+          "printedPage": 85,
+          "pdfPage": 98
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M1:Q015",
+      "questionHash": "8e1d081ec138a517a314c6ff989819ba43ee16316e38409720e7cfd6ea648e97",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "航空整備士の技能証明の限定は、法第25条に基づく航空機の種類・等級・型式である。発動機の等級は航空機の等級と別個の限定として規定されていない。",
+      "choiceNotes": {
+        "1": "正。航空機の種類について限定する。",
+        "2": "正。航空機の等級について限定できる。",
+        "3": "正。航空機の型式について限定できる。",
+        "4": "誤。航空整備士の限定として発動機の等級は列挙されない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "4-1-1 技能証明の限定（法第25条・規則第53条）",
+          "printedPage": 113,
+          "pdfPage": 126
+        },
+        {
+          "bookId": "BB11",
+          "section": "4-1-1 技能証明の限定（法第25条・規則第53条）",
+          "printedPage": 114,
+          "pdfPage": 127
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M1:Q019",
+      "questionHash": "e8eddf4f7d418a8854c0e332b14ffb2023b9ba4cb5212f287fe6e2854934af6b",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "夜間の航行・停留時の灯火は法第64条等で定められる。夜間使用される空港に停留する場合、照明施設がなければ右舷灯・左舷灯・尾灯を点灯する。",
+      "choiceNotes": {
+        "1": "誤。設問のように昼夜を問わず4種類を点灯するという規定ではない。",
+        "2": "誤。牽引車の灯火で航空機自体が照明される場合が例外条件。牽引車の衝突防止灯だけでは同条件を満たすとは限らない。",
+        "3": "誤。尾灯も含む。",
+        "4": "正。夜間停留時に照明施設がない場合は右舷灯・左舷灯・尾灯による表示を行う。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB11",
+          "section": "6-8 航空機の灯火（法第64条、規則第154条・第157条）",
+          "printedPage": 162,
+          "pdfPage": 175
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q005",
+      "questionHash": "39fffbae267c5530315ccb4e8e96e9def0cc4b4e8f7d22401152ec697113cf5d",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "静止状態で問題に圧力推力・燃料流量が与えられていないため、各流路の運動量による推力を加える。",
+      "choiceNotes": {
+        "1": "誤。ファン流のみの推力に近い。",
+        "2": "誤。コア流のみの推力に近い。",
+        "3": "正。コアとファン両方の推力の和は約13,727 lb。",
+        "4": "誤。計算値に最も近くない。",
+        "5": "誤。計算値に最も近くない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "5-1-1 推力と馬力 a. 総スラスト",
+          "printedPage": 38,
+          "pdfPage": 53
+        },
+        {
+          "bookId": "BB07",
+          "section": "5-1-1 推力と馬力 a. 総スラスト",
+          "printedPage": 39,
+          "pdfPage": 54
+        }
+      ],
+      "calculation": "F=(150×1700+170×1100)/32.2=442000/32.2=13726.71 lb。最も近い13,700 lb（3）。"
+    },
+    {
+      "questionId": "2023-09:M16:Q006",
+      "questionHash": "0afff5a325ba11b91a08b0d176bfbc02ec6b506abae2fec6f81debc0abac8f55",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "EPRはコンプレッサ入口全圧に対するタービン出口全圧の比であり、静圧の比ではない。",
+      "choiceNotes": {
+        "1": "誤。EPR＝タービン出口全圧／コンプレッサ入口全圧。",
+        "2": "正。IEPRはファン流の寄与も含めて評価する。",
+        "3": "正。高バイパス比エンジンではファン回転数N1を推力設定パラメータとするものがある。",
+        "4": "正。ターボプロップでは軸出力に関係するトルクの指示値を用いる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "5-2 推力・軸出力設定のパラメータ",
+          "printedPage": 48,
+          "pdfPage": 63
+        },
+        {
+          "bookId": "BB07",
+          "section": "5-2 推力・軸出力設定のパラメータ",
+          "printedPage": 49,
+          "pdfPage": 64
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q007",
+      "questionHash": "a03780cfbee411a2d1350e0ddba2c955b32c80f7af5cf149f78035a07102860b",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しい記述はDのみ。密度は理想気体の関係ρ=P/(RT)に従い、気温上昇や気圧低下は一般に吸入空気質量流量を減らして出力を低下させる。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。大気温度上昇で空気密度が低下し、一定回転条件での推力は減少する。",
+        "B": "誤。気圧が低下すれば、他条件一定では密度と出力が減少する。",
+        "C": "誤。通常の高度上昇による推力変化では気圧低下の影響が温度低下による増加効果より大きい。",
+        "D": "正。水蒸気分圧により単位体積当たりの乾燥空気量が変化する。タービンでの影響は小さい。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "5-3-1 大気状態の影響／5-3-3 飛行高度の影響",
+          "printedPage": 50,
+          "pdfPage": 65
+        },
+        {
+          "bookId": "BB07",
+          "section": "5-3-1 大気状態の影響／5-3-3 飛行高度の影響",
+          "printedPage": 51,
+          "pdfPage": 66
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q008",
+      "questionHash": "b01dfa7b66a851a7df480bea7e43fd844956fb2e4b2b02b65fd8d39706e1690e",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "減格離陸推力（Reduced Take-off Rating）の主目的はエンジン寿命の延長。ReratingとDeratingは型式証明上の定格と運用上の推力選択を区別する。",
+      "choiceNotes": {
+        "1": "誤。主目的はエンジン寿命延長である。",
+        "2": "誤。状況に応じた低い離陸推力の使用はDerating。",
+        "3": "誤。低い定格で型式証明を取得する方式はRerating。",
+        "4": "正。航空機側の推力設定系統にDERATE I、II等のレベルが設けられる場合がある。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "5-7 リデュースト・テイクオフ・レーティング",
+          "printedPage": 69,
+          "pdfPage": 84
+        },
+        {
+          "bookId": "BB07",
+          "section": "5-7 リデュースト・テイクオフ・レーティング",
+          "printedPage": 70,
+          "pdfPage": 85
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q009",
+      "questionHash": "b2070f6806f17716033df9d5e58ea6e865b6d0776b86e13aed9fd29de89eccdf",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しい記述はB・C。ホット・セクションは高温燃焼ガスにさらされる燃焼室・タービン・排気ノズル。ガス・ジェネレータはフリー・タービンを駆動するガス流を発生する部分である。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。コンプレッサはコールド・セクションに属する。",
+        "B": "正。フリー・タービンは高温ガスによって駆動されるホット・セクション。",
+        "C": "正。圧縮機と燃焼室はガス・ジェネレータを構成する。",
+        "D": "誤。パワー・タービンはガス・ジェネレータが発生したガス流により駆動される側である。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-2 構造上の用語と構造区分 a. ガス・ジェネレータ／c. ホット・セクションとコールド・セクション",
+          "printedPage": 76,
+          "pdfPage": 91
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-1-2 構造上の用語と構造区分 a. ガス・ジェネレータ／c. ホット・セクションとコールド・セクション",
+          "printedPage": 77,
+          "pdfPage": 92
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q010",
+      "questionHash": "f303eb1dbe0c02d250a680f291a276098a3105568290b40c95b3c8ebe72fbe04",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しい記述はAのみ。亜音速インレットは流れを整え、ディフューザにより流速を下げて静圧を上昇させ、圧力損失を抑えてエンジンへ送る。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。乱れの少ない均一な流れを供給する。",
+        "B": "誤。エンジン入口で高めるのは静圧であり、動圧ではない。",
+        "C": "誤。亜音速ディフューザはエンジンが受け入れられる速度まで減速させる。",
+        "D": "誤。インレット・ディストーションは不均一な流れを指し、ストールの原因となる。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "6-2-1 エア・インレットの概要／6-2-2 エア・インレット・ダクト",
+          "printedPage": 93,
+          "pdfPage": 108
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-2-1 エア・インレットの概要／6-2-2 エア・インレット・ダクト",
+          "printedPage": 94,
+          "pdfPage": 109
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q011",
+      "questionHash": "5861ae2f40f5d0c50f13661324569b4d63c20fa52aac20b7c9906d3c895409c8",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "スナバーのないファン・ブレードはスナバーによる流れの損失を減らすことができる。スウェプト形状は衝撃波による損失とトーン・ノイズの低減に寄与する。",
+      "choiceNotes": {
+        "1": "正。チタニウム合金や複合材料のファン・ブレードが実用化されている。",
+        "2": "誤。スナバーが流れを妨げるので、スナバーをなくすことで空力的な損失を減らす。",
+        "3": "正。スウェプト形状によってトーン・ノイズが減少する。",
+        "4": "正。衝撃波による損失を減らし、空気量を増加させる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "6-3-1 ファン",
+          "printedPage": 98,
+          "pdfPage": 113
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-3-1 ファン",
+          "printedPage": 99,
+          "pdfPage": 114
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q012",
+      "questionHash": "f09511292fe096c4e96c75ef4734e29c28e9bebdd39f3a53294188f95add5ffe",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しい記述はA・C。燃焼室へ入る空気の全量を燃焼に使うのではなく、一次空気を燃焼に、残りを冷却・希釈に用いる。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。燃焼領域の最適空燃比は14〜18対1。",
+        "B": "誤。燃焼領域の温度は本書の例では約2,000℃。後段で冷却・希釈する。",
+        "C": "正。燃焼領域と混合・冷却領域に区分される。",
+        "D": "誤。ケロシンの理論空燃比約15対1は重量比であり容積比ではない。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "6-4-2 燃焼室の作動原理",
+          "printedPage": 120,
+          "pdfPage": 135
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-4-4 燃焼室の構成 b. 燃焼室ライナ",
+          "printedPage": 124,
+          "pdfPage": 139
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q013",
+      "questionHash": "6e40d9c4d5ea2cc79cf193fdfe340d50e0298f868db7bb9b63963fc0ce8b7668",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しい記述はB・C。ラジアル・タービンは径方向内向きの流れを軸方向排気に変える。軸流タービンのノズル・ガイド・ベーンでは燃焼ガスを膨張・加速する。反動度は段全体の膨張に対して動翼が受け持つ膨張の割合である。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。ノズル・ガイド・ベーンは圧力・熱エネルギーを速度エネルギーへ変換する方向に働く。",
+        "B": "正。円周上のノズルからホイール中央方向へガスを噴射し、中央から軸方向へ排気する。",
+        "C": "正。本書では寿命・軸方向排気速度の短所から主に補助動力タービン・エンジンに使用すると説明する。",
+        "D": "誤。反動度はノズルではなく動翼が受け持つ膨張の比率。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "6-5-1 タービンの種類と特徴",
+          "printedPage": 124,
+          "pdfPage": 139
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-5-1 タービンの種類と特徴",
+          "printedPage": 125,
+          "pdfPage": 140
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-5-2 タービンの作動原理",
+          "printedPage": 126,
+          "pdfPage": 141
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-5-2 タービンの作動原理",
+          "printedPage": 127,
+          "pdfPage": 142
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q014",
+      "questionHash": "670deb8fc33f3fee27b84adad143bfd37028635831e9c323471f17e3d4c27fe2",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "平衡3相交流では、Y結線とΔ結線で線間電圧・相電圧および線電流・相電流の関係が異なる。A〜Dはすべて正しい。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。Y結線では線間電圧＝√3×相電圧。",
+        "B": "正。Y結線では各線が各相と直列につながり、線電流＝相電流。",
+        "C": "正。Δ結線では各相の両端が線端子なので線間電圧＝相電圧。",
+        "D": "正。Δ結線では線電流＝√3×相電流、したがって相電流＝線電流/√3。"
+      },
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "6-9-1 発電機のY結線とΔ結線／6-9-2 負荷のY結線とΔ結線",
+          "printedPage": 88,
+          "pdfPage": 96
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-9-1 発電機のY結線とΔ結線／6-9-2 負荷のY結線とΔ結線",
+          "printedPage": 89,
+          "pdfPage": 97
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-9-1 発電機のY結線とΔ結線／6-9-2 負荷のY結線とΔ結線",
+          "printedPage": 90,
+          "pdfPage": 98
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q018",
+      "questionHash": "6b8c3be4950206b4b67cd19aa8cb67454c5dd81597b8180fb43f67d73ad3945c",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "PARTIAL",
+      "summary": "公式正答は（3）。青本からA・B・Dを確認した。Cの変圧整流器の並列運転制御については、この範囲に均等負荷制御回路を必要とするという記載を確認できないため、個別の根拠は未確認として残す。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。400Hz採用で磁気部品の鉄心や銅線量を抑え小型軽量化する。",
+        "B": "正。並列発電機の有効出力は駆動側、無効出力は励磁側を制御して均等にする。",
+        "C": "出典不明。変圧整流器による28V DCの生成は確認済みだが、並列時に均等負荷制御回路が必須という記述は未確認。",
+        "D": "正。本書に過・低電圧、過・低励磁、差電流、接地事故、不平衡電流の各保護が説明されている。"
+      },
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "1-3 交流電源方式",
+          "printedPage": 12,
+          "pdfPage": 18
+        },
+        {
+          "bookId": "BB10",
+          "section": "1-3-2 交流発電機の並列運転",
+          "printedPage": 18,
+          "pdfPage": 24
+        },
+        {
+          "bookId": "BB10",
+          "section": "1-3-2 交流発電機の並列運転",
+          "printedPage": 19,
+          "pdfPage": 25
+        },
+        {
+          "bookId": "BB10",
+          "section": "1-3-2 交流発電機の並列運転",
+          "printedPage": 20,
+          "pdfPage": 26
+        },
+        {
+          "bookId": "BB10",
+          "section": "1-3-3 保護回路／1-3-5 交流電源方式機の直流電源系統",
+          "printedPage": 21,
+          "pdfPage": 27
+        },
+        {
+          "bookId": "BB10",
+          "section": "1-3-3 保護回路／1-3-5 交流電源方式機の直流電源系統",
+          "printedPage": 22,
+          "pdfPage": 28
+        },
+        {
+          "bookId": "BB10",
+          "section": "1-3-3 保護回路／1-3-5 交流電源方式機の直流電源系統",
+          "printedPage": 24,
+          "pdfPage": 30
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q020",
+      "questionHash": "e8577087143cc3ad2cf6ac8c43ef0b428cffa3047cfa2b7c032f623504c75f9b",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "PARTIAL",
+      "summary": "公式正答は（2）。青本にはモードA/C機に対する距離・方位の監視と、モードC機の高度取得、モードC/S機に対するTA/RAが記載される。モードAのみの場合のTA発生条件をこの範囲では明示確認できないので、（2）の解説は出典不明として残す。",
+      "choiceNotes": {
+        "1": "正。周囲のATCトランスポンダを質問・応答により監視し、TAまたはRAを提供する。",
+        "2": "出典不明。モードAのみの機体は距離・方位の監視対象になり得るが、TA/RAの全条件について追加確認が必要。",
+        "3": "正。指向性アンテナにより相手機方位を測定する。",
+        "4": "正。高度報告可能な相手機の応答に含まれる高度情報を使用する。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "4-7 衝突防止装置／4-7-2 TCAS IIの機能",
+          "printedPage": 119,
+          "pdfPage": 125
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-7 衝突防止装置／4-7-2 TCAS IIの機能",
+          "printedPage": 120,
+          "pdfPage": 126
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-7 衝突防止装置／4-7-2 TCAS IIの機能",
+          "printedPage": 121,
+          "pdfPage": 127
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-7 衝突防止装置／4-7-2 TCAS IIの機能",
+          "printedPage": 122,
+          "pdfPage": 128
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q003",
+      "questionHash": "9007c8fc124e5bd5e0f45fd4092af46ce9184e238eb5969f965870fd5f18a216",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "A〜Dの4記述が成立する。チオコール系とシリコーン系は同じシーラントでも、使用環境と接着対象に応じて使い分ける。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。チオコール系は耐燃料性に優れ、燃料タンクのシールに使用される。",
+        "B": "正。チオコール系は金属への密着性に優れる。シリコーン系は金属への接着性が相対的に劣る。",
+        "C": "正。シリコーン系は耐候性・耐熱性が良い。",
+        "D": "正。シリコーン系の短所として鉱油による大きな膨潤が挙げられる。"
+      },
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "4-4 シーラント／4-4-1／4-4-2",
+          "printedPage": 141,
+          "pdfPage": 150
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q004",
+      "questionHash": "7f9b7a802eee932c571e7010910baab4c99df909ba71666554d6857d77e7117c",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しい記述はC・Dの2つ。後退翼は25％翼弦点を結ぶ基準軸で定義される。翼端方向の流れや構造変形、燃料搭載位置が重要である。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。判定基準は前縁そのものではなく、25％翼弦点を結んだ基準軸である。",
+        "B": "誤。翼端側へ流れる気流によって境界層が厚くなり、翼端失速が起こりやすくなる。",
+        "C": "正。翼内燃料の搭載量の変化によって重心が大きく移動するという短所がある。",
+        "D": "正。揚力による翼の変形は翼端の迎え角を減らすねじり下げの傾向を持つ。"
+      },
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "3-1 翼と各部の名称 d. 後退翼",
+          "printedPage": 41,
+          "pdfPage": 52
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q006",
+      "questionHash": "239110b81183a8545cf37b0ef679031a88c8ece5a2b3a2f08031332739530c3b",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しい記述はBのみ。方向の静安定と動安定を区別し、Dorsal FinとVentral Finの取付位置を覚える。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。外乱に対して機首を元の方向へ戻そうとする性質は方向の静安定である。",
+        "B": "正。垂直尾翼の復元モーメントにより横滑り角を減らす安定作用を風見安定という。",
+        "C": "誤。垂直尾翼の付け根前縁を延長するものはDorsal Fin。",
+        "D": "誤。胴体下面に設けるものはVentral Fin。"
+      },
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "4-4 方向安定",
+          "printedPage": 70,
+          "pdfPage": 81
+        },
+        {
+          "bookId": "BB01",
+          "section": "4-4 方向安定",
+          "printedPage": 71,
+          "pdfPage": 82
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q014",
+      "questionHash": "415bb7bbb69f04c3323ae31432ba8d464123c424185d72f1057270013e408ac9",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "人工感覚装置は操舵力を軽減する装置ではなく、動力操縦によって失われる操舵感覚を人工的に与え、過大な操縦を防ぐための装置である。",
+      "choiceNotes": {
+        "1": "正。油圧アクチュエータを用いる動力操縦装置では人工感覚を与える。",
+        "2": "正。フィール・コンピュータは対気速度等に応じてフィール・アクチュエータの圧力を調整する。",
+        "3": "正。過大な操縦を防ぐのが目的である。",
+        "4": "誤。操舵力を単に軽くする装置ではない。速度増加時には必要な操舵力を重くする。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "3-3-4 人工感覚装置（Artificial Feel System）",
+          "printedPage": 143,
+          "pdfPage": 153
+        },
+        {
+          "bookId": "BB02",
+          "section": "3-3-4 人工感覚装置（Artificial Feel System）",
+          "printedPage": 144,
+          "pdfPage": 154
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q017",
+      "questionHash": "623c3e01fdf6a5561d3c45803a980a9bd4e4c5039ec273f018065812512fa153",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "冷媒はエバポレータで蒸発するときに客室空気から吸熱し、コンデンサでは外気へ放熱して凝縮する。したがって（4）が誤り。",
+      "choiceNotes": {
+        "1": "正。本書の説明対象はフロンを冷媒とする方式。",
+        "2": "正。圧縮機、コンデンサ、レシーバ、膨張バルブ、エバポレータが基本構成。",
+        "3": "正。レシーバは液状冷媒を貯蔵し、冷却負荷が大きくても膨張バルブに必要な液を供給する。",
+        "4": "誤。客室空気からの吸熱はエバポレータで行う。コンデンサは放熱側。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB03",
+          "section": "4-5-3 ベーパ・サイクル冷却装置（フロン式）",
+          "printedPage": 125,
+          "pdfPage": 138
+        },
+        {
+          "bookId": "BB03",
+          "section": "4-5-3 ベーパ・サイクル冷却装置（フロン式）",
+          "printedPage": 126,
+          "pdfPage": 139
+        },
+        {
+          "bookId": "BB03",
+          "section": "4-5-3 ベーパ・サイクル冷却装置（フロン式）",
+          "printedPage": 127,
+          "pdfPage": 140
+        },
+        {
+          "bookId": "BB03",
+          "section": "4-5-3 ベーパ・サイクル冷却装置（フロン式）",
+          "printedPage": 128,
+          "pdfPage": 141
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q021",
+      "questionHash": "4a194d691a1790036f3dfff3a25c8100935687a781bbc6b408340e00ccdfe8f9",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "疲れ限度とは、S-N曲線で繰返し回数が実質的に無限大となっても破壊しない最大の応力をいう。特定の有限回数での強度とは区別する。",
+      "choiceNotes": {
+        "1": "正。腐食環境・高温の場合を除き、応力繰返し速度の影響は実用上小さい。",
+        "2": "正。S-N曲線（ウェーラ曲線）は応力と破断までの繰返し数の関係を表す。",
+        "3": "誤。破断したときの回数と応力の組そのものが疲れ限度ではない。有限回数に対する強度は時間強度。",
+        "4": "正。同一材料の試験結果にも疲れ限度・時間強度のばらつきが生じる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "2-4-1 材料の疲れとS-N曲線、疲れ限度",
+          "printedPage": 35,
+          "pdfPage": 44
+        },
+        {
+          "bookId": "BB04",
+          "section": "2-4-1 材料の疲れとS-N曲線、疲れ限度",
+          "printedPage": 36,
+          "pdfPage": 45
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q022",
+      "questionHash": "bbedd569e29f76428f1753de73925ed07cea70c2aaeb7100702366618cd2e431",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しい記述はA・B。チタニウム合金は高い比強度と耐熱性を備える一方、熱膨張係数および熱伝導率は小さい。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。密度に対する引張強さ（比強度）が鋼より大きい。",
+        "B": "正。500℃近くまで実用上有効な強さを保持する。",
+        "C": "誤。熱膨張係数はオーステナイト系ステンレス鋼より小さい。",
+        "D": "誤。熱伝導率は金属の中では小さい方である。"
+      },
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "3-12-3 チタニウム合金の一般的性質",
+          "printedPage": 103,
+          "pdfPage": 112
+        },
+        {
+          "bookId": "BB04",
+          "section": "3-12-3 チタニウム合金の一般的性質",
+          "printedPage": 104,
+          "pdfPage": 113
         }
       ]
     }

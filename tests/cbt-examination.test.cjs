@@ -234,9 +234,11 @@ test('No.12-8 overlay keeps the original choices and official key untouched', as
   const overlay = prepareExplanations(receivedExplanations);
   const applied = bank.questions.map(q => withExplanation(q,overlay));
   const counts = status => rules.subjects.map(s => applied.filter(q => q.subject === s.id && q.explanation?.status === status).length);
-  assert.deepEqual(counts('VERIFIED'), [16,3,8,7]);
-  assert.deepEqual(counts('PARTIAL'), [1,0,2,0]);
-  assert.equal(applied.filter(q => !q.explanation).length,118);
+  assert.equal(overlay.revision,2);
+  assert.equal(overlay.records.size,62);
+  assert.deepEqual(counts('VERIFIED'), [22,10,9,16]);
+  assert.deepEqual(counts('PARTIAL'), [1,0,4,0]);
+  assert.equal(applied.filter(q => !q.explanation).length,93);
   for (const [i,q] of applied.entries()) {
     assert.equal(q.prompt, bank.questions[i].prompt);
     assert.deepEqual(q.choices, bank.questions[i].choices);
@@ -246,6 +248,16 @@ test('No.12-8 overlay keeps the original choices and official key untouched', as
   assert.match(partial.explanation.statementExplanations[0].reasoning,/出典不明/);
   assert.ok(partial.references.length > 1);
   assert.equal(partial.references[0].publisher,'公益社団法人 日本航空技術協会');
+  const acPower = applied.find(q => q.id === '2023-09:M30:Q018');
+  assert.equal(acPower.explanation.status,'PARTIAL');
+  assert.match(acPower.explanation.statementExplanations.find(item => item.originalStatementLabel === 'C').reasoning,/出典不明/);
+  const tcas = applied.find(q => q.id === '2023-09:M30:Q020');
+  assert.equal(tcas.explanation.status,'PARTIAL');
+  assert.match(tcas.explanation.choices.find(choice => choice.choiceId === '2').reasoning,/出典不明/);
+  assert.deepEqual(rules.acceptedChoiceIds(tcas),['2']);
+  const staticThrust = applied.find(q => q.id === '2023-09:M16:Q005');
+  assert.match(staticThrust.explanation.calculation,/13726\.71 lb/);
+  assert.equal(staticThrust.explanation.sourceRevision,2);
   const matched = bank.questions.find(q => q.id === '2023-09:M1:Q001');
   for (const change of [
     record => record.questionHash = 'different',

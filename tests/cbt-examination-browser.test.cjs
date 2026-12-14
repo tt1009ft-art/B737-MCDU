@@ -159,6 +159,8 @@ test('No.12-8 public explanations and manual all-blank submission work offline o
   await page.waitForFunction(()=>navigator.serviceWorker.controller && document.querySelector('#training-cache-status').dataset.ready==='true');
   disconnected=true;
   const frame=await fromMenu(page);
+  const law=frame.locator('.subjects .card').filter({has:frame.getByRole('heading',{name:'航空法規',exact:true})});
+  assert.match(await law.textContent(),/青本で解説を照合22問.*解説を部分確認1問/s);
   await begin(frame,'航空法規');
   assert.equal(await frame.locator('.explanation').count(),0);
   await frame.locator('#confirm-exam').tap();
@@ -171,7 +173,7 @@ test('No.12-8 public explanations and manual all-blank submission work offline o
   assert.match(await frame.locator('#content').textContent(),/不正解0問.*未解答20問/s);
   await frame.locator('#open-review').tap();
   await frame.locator('#review-filter').selectOption('verified');
-  assert.ok(await frame.locator('.explanation').count()>0);
+  assert.ok(await frame.locator('.explanation').count()>=19);
   assert.match(await frame.locator('.explanation').first().textContent(),/獲得点0点.*公式正答.*新航空法規解説.*印刷 p\.\d+.*PDF p\.\d+/s);
   assert.equal(await frame.getByRole('button',{name:/青本を開く/}).count(),0);
   await frame.locator('#review-filter').selectOption('unanswered');
