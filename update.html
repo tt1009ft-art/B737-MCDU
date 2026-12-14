@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081b2a">
+  <title>B737-800 Training Simulator 更新</title>
+  <style>
+    body { margin: 0; background: #081b2a; color: #eff5f8; font: 1rem/1.65 system-ui, sans-serif; }
+    main { max-width: 34rem; margin: 8vh auto; padding: 0 1.25rem; }
+    h1 { font-size: 1.6rem; line-height: 1.28; }
+    button, a { display: inline-block; padding: .65rem 1rem; border: 0; border-radius: .35rem;
+      background: #a7e4ec; color: #081b2a; font: inherit; font-weight: 650; }
+    button:disabled { opacity: .65; }
+    [hidden] { display: none; }
+    :focus-visible { outline: 3px solid white; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>B737-800 Training Simulatorを更新</h1>
+    <p>インターネットに接続して実行してください。訓練中の画面は保存してから閉じてください。保存済みの設定や受験履歴はそのまま利用できます。</p>
+    <button type="button" id="update">最新版に更新</button>
+    <p id="status" role="status"></p>
+    <a id="open" href="./?training=menu" hidden>最新版のTraining Menuを開く</a>
+  </main>
+  <script>
+    const button = document.getElementById('update');
+    const status = document.getElementById('status');
+    const open = document.getElementById('open');
+    const workers = navigator.serviceWorker;
+
+    function cacheStatus(worker) {
+      return new Promise(resolve => {
+        const channel = new MessageChannel();
+        const finish = data => {
+          clearTimeout(timer);
+          channel.port1.close();
+          resolve(data);
+        };
+        const timer = setTimeout(() => finish(null), 1500);
+        channel.port1.onmessage = event => finish(event.data);
+        try { worker.postMessage({ type: 'MCDU_CACHE_STATUS' }, [channel.port2]); }
+        catch (_) { finish(null); }
+      });
+    }
+
+    async function activateLatest(version) {
+      const registration = await workers.register('./sw.js', { updateViaCache: 'none' });
+      if (registration.active && !registration.installing && !registration.waiting) {
+        await registration.update();
+      }
+      const deadline = Date.now() + 90000;
+      let requested, checked;
+      while (Date.now() < deadline) {
+        const waiting = registration.waiting;
+        if (waiting && waiting !== requested) {
+          waiting.postMessage({ type: 'MCDU_APPLY_UPDATE' });
+          requested = waiting;
+        }
+        const controller = workers.controller;
+        if (controller && controller.state === 'activated' && controller !== checked) {
+          const report = await cacheStatus(controller);
+          if (controller === workers.controller && report?.type === 'MCDU_CACHE_STATUS' &&
+              report.version === version && report.complete === true) return;
+          checked = controller;
+        }
+        await new Promise(resolve => setTimeout(resolve, 300));
+      }
+      throw new Error('Update activation timed out');
+    }
+
+    button.addEventListener('click', async () => {
+      if (!workers) {
+        status.textContent = 'このブラウザーではPWAを更新できません。Safariの通常タブでこのページを開いてください。';
+        return;
+      }
+      button.disabled = true;
+      open.hidden = true;
+      status.textContent = '最新版の確認とダウンロードを行っています。';
+      try {
+        const response = await fetch('./manifest.json?update=' + Date.now(), { cache: 'no-store' });
+        if (!response.ok) throw new Error('Release manifest unavailable');
+        const { version } = await response.json();
+        if (!version) throw new Error('Release version unavailable');
+        await activateLatest(version);
+        status.textContent = 'Ver.' + version + ' に更新しました。';
+        open.hidden = false;
+      } catch (_) {
+        status.textContent = '更新を確認できませんでした。通信が安定してから、もう一度お試しください。';
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # B737 Integrated Avionics Simulator
 
+## Ver.6.1.2 — PWAの更新（develop-v5）
+
+旧版が表示される場合は、インターネットに接続し、[更新ページ](update.html)で「最新版に更新」を押してください。更新完了後にTraining Menuを開けます。ホーム画面から起動したVer.5.1.0 RC5では、新版の取得後にアプリを開き直すと切り替わります。保存済みの設定や受験履歴は引き継がれます。
+
 ## Ver.6.1.1 — CBT Official Past Examination（develop-v5）
 
 Training Menuの学科試験では、原本と公式正答を確認した承認済みの問題を使用します。青本で根拠を照合済みの解説を採点後に表示します。初回の公開候補は8期760問で、公開バンクの承認済み問題は0問です。航空法規は20問・40分です。 [出題と解説のルール](docs/cbt/RELEASE.md) · [受入試験](docs/cbt/ACCEPTANCE_TESTS.md)

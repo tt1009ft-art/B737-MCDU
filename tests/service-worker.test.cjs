@@ -16,8 +16,9 @@ test('a new cache precaches all script dependencies and retires only the same sc
   const listeners = {};
   let skip = false;
   let claim = false;
+  let failAtisInstall = false;
   const self = {
-    registration: { scope },
+    registration: { scope, active: {} },
     clients: { claim: async () => { claim = true; } },
     skipWaiting: async () => { skip = true; },
     addEventListener: (name, callback) => { listeners[name] = callback; }
@@ -29,6 +30,7 @@ test('a new cache precaches all script dependencies and retires only the same sc
         delete: async url => legacy.delete(url)
       } : {
         addAll: async requests => {
+          if (failAtisInstall && name.startsWith('mcdu-atis-bundled:')) throw new Error('ATIS download failed');
           for (const entry of requests) {
             const file = new URL(entry.url).pathname.split('/simulator/')[1];
             assert.ok(fs.existsSync(new URL('../' + file, 'file://' + __filename)));
@@ -94,4 +96,28 @@ test('a new cache precaches all script dependencies and retires only the same sc
   assert.equal(status.complete, false, 'missing resource is not offline-ready');
   const check=await fire('fetch',{request:{url:scope+'data/atis/manifest.json?check=1',method:'GET'}});
   assert.equal(check.status,503);
+
+  const rc5 = namespace + '5.1.0-rc5';
+  cached.add(rc5);
+  failAtisInstall = true;
+  await assert.rejects(fire('install'), /ATIS download failed/);
+  assert.equal(skip, false, 'do not activate when the new bundle is incomplete');
+  assert.ok(cached.has(rc5));
+  failAtisInstall = false;
+  self.registration.active = null;
+  await fire('install');
+  assert.equal(skip, false, 'a retired cache alone does not identify a running RC5 installation');
+  self.registration.active = {};
+  await fire('install');
+  assert.equal(skip, true, 'a complete upgrade from RC5 can activate while the old page is open');
+  await fire('activate');
+  assert.equal(cached.has(rc5), false);
+
+  skip = false;
+  const apply = { type: 'MCDU_APPLY_UPDATE' };
+  await fire('message', { data: apply, source: { url: scope } });
+  await fire('message', { data: apply, source: { url: 'https://example.test/elsewhere/update.html' } });
+  assert.equal(skip, false, 'only the update page in this scope can request activation');
+  await fire('message', { data: apply, source: { url: scope + 'update.html' } });
+  assert.equal(skip, true);
 });
