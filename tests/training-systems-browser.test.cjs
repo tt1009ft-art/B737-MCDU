@@ -148,7 +148,7 @@ test('Module asset failure can retry without dependent MCDU and without duplicat
   assert.deepEqual(await page.evaluate(()=>['#display > *','#l button','#r button'].map(q=>document.querySelectorAll(q).length)),[14,6,6]);
 });
 
-test('Ver.6.1.0 caches all eight modules for offline direct navigation and keeps hydraulic and MCDU usable', {timeout:60000}, async t=>{
+test('Training PWA caches all eight modules for offline direct navigation and keeps hydraulic and MCDU usable', {timeout:60000}, async t=>{
   const {page,context}=await browser(t,{offline:true});
   await menu(page);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
@@ -157,6 +157,11 @@ test('Ver.6.1.0 caches all eight modules for offline direct navigation and keeps
     await page.goto(moduleUrl(id,true));
     await page.locator('#tab-schematic').click();
     assert.ok(await page.locator('#diagram svg rect').count()>=8,id);
+    if (id==='flight-control') {
+      await page.locator('#tab-structure').click();
+      await page.locator('#surface-map [data-spoiler="2"]').click();
+      assert.match(await page.locator('#surface-detail').textContent(),/Flight Spoiler/);
+    }
   }
   await page.locator('#training-return').click();
   await page.locator('[data-module="hydraulic-power"]').click();
@@ -217,6 +222,7 @@ test('QSG Flight Control and Interior operate from independent panel controls', 
   await set(flight,{aileron:60});
   await flight.locator('#step1000').click();
   await flight.locator('meter[aria-label="AILERON"][value="60"]').waitFor({state:'visible'});
+  await flight.getByRole('button',{name:'FLT CONTROL A GUARD OPEN',exact:true}).click();
   await flight.getByRole('button',{name:'FLT CONTROL A OFF',exact:true}).click();
   assert.match(await output(flight,'supplies'),/^未成立 \/ 成立/);
   await flight.locator('#training-return').click();
@@ -228,4 +234,116 @@ test('QSG Flight Control and Interior operate from independent panel controls', 
   await cabin.getByRole('button',{name:'ATTENDANT ON',exact:true}).click();
   assert.equal(await cabin.locator('[data-window="actual"]').getAttribute('data-active'),'true');
   assert.equal(await cabin.locator('[data-window="charging"]').getAttribute('data-active'),'false');
+});
+
+test('ATA27 migrates a v2 save and protects a newer checkpoint during a stale tab reset', {timeout:50000}, async t=>{
+  const {page,context}=await browser(t);
+  const key='b737.training.ata27.v1';
+  const legacy=JSON.stringify({schemaVersion:1,contentVersion:2,tab:'panel',node:0,completed:['F27-02'],
+    scenario:null,exercise:null,free:{time:1250,revision:3,fields:{aileron:25},
+      memory:{actual:[25,0,0],te:0,le:0,spoiler:[0,0,0],touchMs:0,autoSpeedbrake:false,alternateExtended:false},
+      held:{shaker1:true},journal:[]}});
+  await page.addInitScript(({key,legacy})=>{
+    if (localStorage.getItem(key)===null) localStorage.setItem(key,legacy);
+    if (localStorage.getItem('mcdu-v3')===null) localStorage.setItem('mcdu-v3','unrelated data');
+  },{key,legacy});
+  const direct=moduleUrl('flight-control');
+  await page.goto(direct);
+  await page.locator('meter[aria-label="AILERON"][value="25"]').waitFor();
+  assert.equal(await page.locator('[data-control="shaker1"]').first().getAttribute('aria-pressed'),'false');
+  assert.match(await page.locator('#exercise-progress').textContent(),/1 \/ 11/);
+  const second=await context.newPage();
+  await second.goto(direct);
+  await second.locator('meter[aria-label="AILERON"][value="25"]').waitFor();
+  const persisted=async (tab,predicate)=>tab.waitForFunction(async ({key,predicate})=>{
+    const value=await new Promise((resolve,reject)=>{
+      const open=indexedDB.open('b737.training.ata27',1);
+      open.onerror=()=>reject(open.error);
+      open.onsuccess=()=>{
+        const db=open.result;
+        const req=db.transaction('checkpoints','readonly').objectStore('checkpoints').get(key);
+        req.onerror=()=>{db.close();reject(req.error);};
+        req.onsuccess=()=>{db.close();resolve(JSON.parse(req.result));};
+      };
+    });
+    return predicate==='OFF' ? value.free.fields.fltA==='OFF' : value.free.time===0 && value.completed.length===0;
+  },{key,predicate});
+  await page.getByRole('button',{name:'FLT CONTROL A GUARD OPEN',exact:true}).click();
+  await page.getByRole('button',{name:'FLT CONTROL A OFF',exact:true}).click();
+  await persisted(page,'OFF');
+  await second.locator('#tab-references').click();
+  await second.locator('#checkpoint').filter({hasText:'別画面の保存を保護中'}).waitFor();
+  await second.locator('#reset-module').click();
+  await second.locator('#reset-accept').click();
+  await second.locator('#checkpoint').filter({hasText:'別画面の保存を保護中'}).waitFor();
+  await persisted(page,'OFF');
+  await second.locator('#tab-references').click();
+  await second.locator('#reload-module').click();
+  await second.locator('#panel').waitFor();
+  assert.match(await output(second,'supplies'),/^未成立 \/ 成立/);
+  await second.locator('#tab-references').click();
+  await second.locator('#reset-module').click();
+  await second.locator('#reset-accept').click();
+  await persisted(second,'RESET');
+  assert.deepEqual(await second.evaluate(key=>[localStorage.getItem(key),localStorage.getItem('mcdu-v3')],key),
+    [legacy,'unrelated data']);
+});
+
+test('ATA27 WebKit respects flap gates and restores the LE latch after pointer cancellation', {
+  skip:!process.env.MCDU_TEST_WEBKIT,timeout:45000
+}, async t=>{
+  const {page}=await browser(t,{web:true,mobile:true});
+  await page.goto(moduleUrl('flight-control',true));
+  await page.locator('#tab-panel').tap();
+  const flap=page.getByRole('button',{name:'FLAP LEVER 2',exact:true});
+  await flap.tap();
+  assert.equal(await flap.getAttribute('aria-pressed'),'false');
+  await page.getByRole('button',{name:'FLAP LEVER LIFT LIFT',exact:true}).tap();
+  await flap.tap();
+  assert.equal(await flap.getAttribute('aria-pressed'),'true');
+
+  await set(page,{hydB:0,standby:3000});
+  await set(page,{leValve:true});
+  await page.getByRole('button',{name:'ALTERNATE FLAPS GUARD OPEN',exact:true}).tap();
+  await page.getByRole('button',{name:'ALTERNATE FLAPS ARM',exact:true}).tap();
+  const down=page.locator('[data-face-control="down"]');
+  await down.scrollIntoViewIfNeeded();
+  const rect=await down.boundingBox();
+  await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
+  await page.mouse.down();
+  await page.locator('#step1000').evaluate(el=>el.click());
+  await down.dispatchEvent('pointercancel');
+  await page.mouse.up();
+  const te=page.getByRole('meter',{name:'TE FLAP',exact:true});
+  const le=page.getByRole('meter',{name:'LE FLAP',exact:true});
+  const teBefore=Number(await te.getAttribute('value'));
+  const leBefore=Number(await le.getAttribute('value'));
+  assert.ok(teBefore>0 && leBefore>0);
+  await page.locator('#tab-references').tap();
+  await page.locator('#reload-module').tap();
+  await page.locator('#references').waitFor();
+  await page.locator('#tab-panel').tap();
+  assert.equal(Number(await te.getAttribute('value')),teBefore);
+  assert.equal(Number(await le.getAttribute('value')),leBefore);
+  await page.locator('#step1000').tap();
+  assert.equal(Number(await te.getAttribute('value')),teBefore);
+  assert.ok(Number(await le.getAttribute('value'))>leBefore);
+});
+
+test('ATA27 can score ground Shaker observation after releasing the switch and changing tabs', {timeout:20000},async t=>{
+  const {page}=await browser(t);
+  await page.goto(moduleUrl('flight-control',true));
+  await page.locator('#tab-exercise').click();
+  await page.locator('#scenario-select').selectOption('A24');
+  await page.locator('#scenario-start').click();
+  await page.locator('#tab-panel').click();
+  const shaker=page.locator('[data-control="shaker1"]');
+  await shaker.focus();
+  await page.keyboard.down('Space');
+  assert.match(await output(page,'stall'),/成立 \/ 未成立/);
+  await page.keyboard.up('Space');
+  assert.match(await output(page,'stall'),/未成立 \/ 未成立/);
+  await page.locator('#tab-exercise').click();
+  await page.locator('#scenario-check').click();
+  assert.match(await page.locator('#exercise-result').textContent(),/観察条件を確認しました/);
 });

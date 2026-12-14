@@ -231,6 +231,6 @@ export async function loadBank() {
   const response = await fetch(new URL('release.json', root));
   if (!response.ok) throw new Error(`問題バンクを取得できません (${response.status})。`);
   const bundle = await response.json();
-  if (bundle.version !== '6.1.3') throw new Error('画面と問題バンクの版が一致しません。');
+  if (bundle.version !== '6.2.0') throw new Error('画面と問題バンクの版が一致しません。');
   return buildBank(bundle);
 }

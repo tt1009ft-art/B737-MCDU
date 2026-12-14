@@ -201,13 +201,14 @@ test('QSG Flight Control F27-01–04: alternate actuation, no LE retract, and au
   const s=model.create({alt:true,hydB:0,standby:3000,leValve:true,skew:true});
   const exercise=model.exercises.find(item=>item.id==='F27-03');
   model.advance(s,32000);
-  assert.equal(s.memory.le,100);
+  assert.equal(s.memory.le,0, 'ARM alone commands the pump; DOWN starts the LE relay');
   assert.equal(exercise.check(s),false);
   model.act(s,'down');model.advance(s,35000);model.act(s,'down',false);
   assert.equal(s.memory.le,100);
   assert.ok(s.memory.te>0);
   model.act(s,'up');model.advance(s,35000);model.act(s,'up',false);
   assert.equal(s.memory.te,0);assert.equal(s.memory.le,100);
+  assert.equal(s.memory.slat,100);
   assert.equal(exercise.check(s),true);
   model.apply(s,{speedbrake:'ARMED',ra:10,ground:false,wheel:59});model.advance(s,20);
   assert.equal(s.memory.autoSpeedbrake,false);

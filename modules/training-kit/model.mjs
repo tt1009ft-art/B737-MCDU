@@ -78,6 +78,7 @@ export function defineModel(spec) {
       candidate.fields && candidate.memory)) return false;
     return [...fields].every(([id, f]) => validInput(f, candidate.fields[id])) &&
       shape(candidate.memory, spec.memory()) &&
+      (spec.validateState?.(candidate) ?? true) &&
       candidate.journal.every(e => e && Number.isFinite(e.time) && typeof e.label === 'string');
   }
   return { ...spec, create, apply, act, advance, validState, actions };

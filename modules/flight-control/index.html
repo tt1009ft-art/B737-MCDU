@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#101b22">
   <title>Flight Control · 737 Training</title>
   <link rel="stylesheet" href="../training-kit/style.css">
+  <link rel="stylesheet" href="./ata27.css">
   <script type="module" src="../training-kit/entry.mjs"></script>
 </head>
 <body data-module="flight-control">
@@ -18,11 +19,12 @@
   <nav class="tabs" role="tablist" aria-label="Flight Control">
     <button role="tab" type="button" id="tab-overview" aria-controls="overview" aria-selected="true">学習</button>
     <button role="tab" type="button" id="tab-panel" aria-controls="panel" aria-selected="false" tabindex="-1">パネル</button>
-    <button role="tab" type="button" id="tab-schematic" aria-controls="schematic" aria-selected="false" tabindex="-1">系統・構成</button>
+    <button role="tab" type="button" id="tab-schematic" aria-controls="schematic" aria-selected="false" tabindex="-1">系統図</button>
+    <button role="tab" type="button" id="tab-structure" aria-controls="structure" aria-selected="false" tabindex="-1">構造図</button>
     <button role="tab" type="button" id="tab-exercise" aria-controls="exercise" aria-selected="false" tabindex="-1">演習</button>
     <button role="tab" type="button" id="tab-references" aria-controls="references" aria-selected="false" tabindex="-1">根拠</button>
   </nav>
-  <section id="overview" role="tabpanel" aria-labelledby="tab-overview"><div class="card"><div class="card-head"><h2>エンジン内部の空気</h2></div><div class="content"><p id="lesson-intro"></p><div class="lesson-list" id="lesson-list"></div></div></div></section>
+  <section id="overview" role="tabpanel" aria-labelledby="tab-overview"><div class="card"><div class="card-head"><h2>飛行操縦システム</h2></div><div class="content"><p id="lesson-intro"></p><div class="lesson-list" id="lesson-list"></div></div></div></section>
   <section id="panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
     <div class="kit-grid">
       <div class="stack" id="panel-controls"></div>
@@ -37,11 +39,25 @@
     </div>
   </section>
   <section id="schematic" role="tabpanel" aria-labelledby="tab-schematic" hidden>
-    <article class="card"><div class="card-head"><h2>系統・構成図</h2></div>
+    <article class="card"><div class="card-head"><h2>系統図</h2></div>
       <div class="flow-toolbar"><label for="observe">観測点</label><select id="observe"></select><button type="button" id="zoom" aria-pressed="false">拡大</button></div>
       <div id="diagram" class="diagram-scroll kit-diagram"></div>
       <div class="observation"><h3 id="observation-name"></h3><p id="observation-description"></p><output id="observation-value"></output><p class="evidence" id="observation-ref"></p></div>
     </article>
+  </section>
+  <section id="structure" role="tabpanel" aria-labelledby="tab-structure" hidden>
+    <article class="card"><div class="card-head"><h2>翼・尾翼の舵面配置</h2></div><div class="content">
+      <label><input type="checkbox" id="surface-quiz"> 経路の表示を隠して選ぶ</label>
+      <button type="button" id="surface-reset">選択を解除</button>
+      <svg class="ata27-plan" viewBox="0 0 760 280" role="img" aria-label="上から見た主翼と尾翼の模式図">
+        <path class="ata27-plan-shape" d="M380 12Q365 15 363 53L360 104 45 152 55 175 360 158 366 223 285 244 289 258 374 247 380 273 386 247 471 258 475 244 394 223 400 158 705 175 715 152 400 104 397 53Q395 15 380 12Z"/>
+        <path class="ata27-plan-feature" data-structure-zone="LEFT WING" d="M62 163L348 132 351 154 64 173Z"/>
+        <path class="ata27-plan-feature" data-structure-zone="RIGHT WING" d="M698 163L412 132 409 154 696 173Z"/>
+        <path class="ata27-plan-feature" data-structure-zone="CENTERLINE / TAIL" d="M290 248L370 232 390 232 470 248 467 256 386 243 380 270 374 243 293 256Z"/>
+      </svg>
+      <div class="ata27-structure" id="surface-map"></div><output class="ata27-detail" id="surface-detail"></output>
+      <p class="evidence">ATA27 C06・C07・C15・C16 · SG 27-61 D2-10、27-62 D2-26 · 構造学習用の模式配置</p>
+    </div></article>
   </section>
   <section id="exercise" role="tabpanel" aria-labelledby="tab-exercise" hidden>
     <article class="card exercise-layout"><div class="card-head"><h2>演習</h2><span id="exercise-count"></span></div>
@@ -57,12 +73,13 @@
       <p id="source-notes"></p><h3>DOCUMENTED</h3><p>提供仕様書が出典を示す作動・構成。各観測点に参照を表示します。</p>
       <h3>SIMULATED</h3><p>起動条件、仮想時刻、外部信号の教材入力、連続応答、操作パネルと系統図、演習の採点。</p>
       <h3>UNVERIFIED</h3><p>実機の公差・全機番のEffectivity・原図と同寸の外観・同時故障の全順序。詳細は観測点の注記を参照。</p>
-      <button type="button" id="reset-module">このモジュールを初期化</button>
+      <button type="button" id="reload-module">保存データを再読込</button>
+      <button type="button" id="reset-module">RESET ATA 27</button>
     </div></article>
   </section>
   <dialog id="reset-confirm"><p>このモジュールの自由学習・演習・進捗を初期化しますか？</p><form method="dialog"><button type="submit">戻る</button><button type="submit" id="reset-accept">初期化</button></form></dialog>
   <p id="module-failure" role="status" hidden>教材を初期化できませんでした。</p>
-  <footer>自主学習専用。実機の運航・整備判断には使用しないでください。<span>Ver.6.0.1</span></footer>
+  <footer>自主学習専用。実機の運航・整備判断には使用しないでください。<span>Ver.6.2.0</span></footer>
 </main>
 </body>
 </html>

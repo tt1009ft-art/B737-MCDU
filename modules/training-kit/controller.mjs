@@ -35,6 +35,10 @@ export async function mount(model) {
   const releaseHandlers = new Set();
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const state = () => store.state;
+  const redrawStructure = model.mountStructure?.({
+    state,
+    update: () => { store.save(); render(); }
+  });
 
   function makeCard(title) {
     const article = make('article', null, { class: 'card' });
@@ -131,6 +135,7 @@ export async function mount(model) {
   $('panel-controls').prepend(faceHost);
   const drawPanelDeck=mountPanelDeck(model.id,faceHost,{
     act,
+    state,
     release:callback=>releaseHandlers.add(callback),
     set(field,value) {
       const changes=typeof field==='string'?{[field]:value}:field;
@@ -221,7 +226,7 @@ export async function mount(model) {
         Home: 0, End: tabs.length - 1 }[event.key];
       if (target === undefined) return;
       event.preventDefault();
-      setTab(tabIds[target], true);
+      setTab(tabs[target].getAttribute('aria-controls'), true);
     };
   });
 
@@ -239,6 +244,7 @@ export async function mount(model) {
     }
     for (const [f, el] of actionNodes) if (f.held) el.setAttribute('aria-pressed', String(Boolean(s.held[f.id])));
     if (store.data.tab === 'schematic') updateDiagram(s, d);
+    if (store.data.tab === 'structure') redrawStructure?.(s,d);
     const exercise = model.exercises.find(item => item.id === store.data.scenario);
     $('exercise-name').textContent = exercise ? exercise.id + ' · ' + exercise.name : '自由学習';
     $('exercise-task').textContent = exercise ? exercise.task : '演習を選ぶと専用の初期条件を読み込みます。';
@@ -280,6 +286,11 @@ export async function mount(model) {
     if (Number.isInteger(ms) && ms >= 1 && ms <= 1800000) step(ms);
   };
   $('reset-module').onclick = () => $('reset-confirm').showModal();
+  if ($('reload-module')) $('reload-module').onclick = async () => {
+    suspend();
+    await store.save();
+    location.reload();
+  };
   $('reset-accept').onclick = () => {
     suspend();
     store.reset();

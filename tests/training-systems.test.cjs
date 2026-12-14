@@ -30,7 +30,7 @@ test('eight standalone models expose distinct storage and valid presets for ever
     }
   }
   assert.equal(keys.size, 8);
-  assert.equal(count, 94);
+  assert.equal(count, 102);
 });
 
 test('ATA24 E01–E06 GPU direct service, AC selection, RTL and AC/DC separation', async () => {

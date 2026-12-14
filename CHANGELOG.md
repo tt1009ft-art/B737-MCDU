@@ -1,5 +1,11 @@
 # 変更履歴
 
+## Ver.6.2.0 — ATA 27 Flight Control
+
+- Training Menu 07のFlight Controlを拡張し、一次操縦、SpoilerとSpeedbrake、Normal／Alternate Flaps、Trim、Yaw Damper、Stall Warningを個別に観察できるようにしました。
+- 操作パネル、左右TE Flap指針、舵面の構造・系統図、11件の演習を追加・更新しました。指令と実位置、センサー入力、警報を個別表示します。
+- 旧ATA27の端末内データを専用IndexedDBへ移行し、複数タブから同じ保存を上書きする競合を保護します。PWAのキャッシュを更新しました。 [資料対応と検証範囲](docs/ATA27_FLIGHT_CONTROL.md)
+
 ## Ver.6.1.3 — 学科試験4科目の出題開始
 
 - 国土交通省の令和5年7月・9月期の過去問から、原本・公式正答・公開条件を確認した155問を公開。航空法規は現行法令との照合を経た23問を収録し、20問・40分で実施します。他3科目は各25問・80分です。

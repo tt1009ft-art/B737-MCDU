@@ -233,25 +233,167 @@ function bleed(host,commands) {
 }
 
 function flightControl(host,commands) {
-  const p5=section(host,'P5 · FLIGHT CONTROL','QSG F27-01／02／03 · SG 27-51 D6-02');
-  const controls=['A','B'].map(side=>buttons(p5,'FLT CONTROL '+side,'flt'+side,['STBY RUD','OFF','ON'],commands));
-  const arm=buttons(p5,'ALTERNATE FLAPS','alt',[['OFF',false],['ARM',true]],commands);
-  momentary(p5,'UP','up',commands,true);momentary(p5,'DOWN','down',commands,true);
-  const actual=section(host,'CONTROL SURFACES · ACTUAL','QSG F27-04／06 · 教材指示率');
-  const lever=buttons(actual,'SPEEDBRAKE LEVER','speedbrake',['DOWN','ARMED','UP'],commands);
+  const binary = (panel,label,field) => buttons(panel,label,field,[['OFF',false],['ON',true]],commands);
+  function guarded(panel,label,field,options,guard,normal) {
+    const drawGuard = buttons(panel,label+' GUARD',guard,[['CLOSED',false],['OPEN',true]],{
+      set:(_,open)=>commands.set(open ? {[guard]:true} : {[guard]:false,[field]:normal})
+    });
+    const drawControl = buttons(panel,label,field,options,{
+      set:(name,value)=>{ if (commands.state().fields[guard]===true) commands.set(name,value); }
+    });
+    return s=>{ drawGuard(s); drawControl(s); };
+  }
+  const p5=section(host,'P5 FORWARD · FLIGHT CONTROL','ATA27 P01〜P03 · SG 27-09 F0-06');
+  const pair=create('div',null,'ata27-pair');
+  const left=create('div'),right=create('div');
+  pair.append(left,right);p5.append(pair);
+  const p5Controls=[];
+  for (const side of ['A','B']) {
+    const column = side==='A' ? left : right;
+    p5Controls.push(guarded(column,'FLT CONTROL '+side,'flt'+side,['STBY RUD','OFF','ON'],'guard'+side,'ON'));
+  }
+  const low=[...windows(left,[[['lowA','A LOW PRESSURE']]]),...windows(right,[[['lowB','B LOW PRESSURE']]])];
+  for (const side of ['A','B']) {
+    const column = side==='A' ? left : right;
+    p5Controls.push(guarded(column,'SPOILER '+side,'spoiler'+side,[['OFF',false],['ON',true]],'spoilerGuard'+side,true));
+  }
+  const lower=create('div',null,'ata27-pair');
+  const leftLower=create('div'),rightLower=create('div');
+  lower.append(leftLower,rightLower);
+  p5.append(lower);
+  const lamps = [...low,...windows(leftLower,[[['yaw','YAW DAMPER']]]),
+    ...windows(rightLower,[[['standbyQty','LOW QUANTITY'],['standbyLow','LOW PRESSURE'],['standbyRudder','STBY RUD ON']]])];
+  p5Controls.push(binary(leftLower,'YAW DAMPER','yaw'));
+  p5Controls.push(guarded(rightLower,'ALTERNATE FLAPS','alt',[['OFF',false],['ARM',true]],'altGuard',false));
+  p5Controls.push(binary(rightLower,'ALTERNATE UP DETENT','upDetent'));
+  momentary(rightLower,'Alternate DOWN','down',commands,true);
+  lamps.push(...windows(rightLower,[[['feel','FEEL DIFF PRESS'],['speedTrim','SPEED TRIM FAIL']],
+    [['machTrim','MACH TRIM FAIL'],['autoSlatFail','AUTO SLAT FAIL']]]));
+
+  const p10=section(host,'P10 · CONTROL STAND','ATA27 P04〜P06 · SG 27-62 D2-16／27-51 D6-07');
+  const stand=create('div',null,'ata27-stand');
+  const speedColumn=create('div'),flapColumn=create('div');
+  stand.append(speedColumn,flapColumn);p10.append(stand);
+  const lever=buttons(speedColumn,'SPEED BRAKE LEVER','speedbrake',['DOWN','ARMED','FLIGHT DETENT','UP'],commands);
+  const brakePosition=create('output',null,'ata27-detail');speedColumn.append(brakePosition);
+  const holds=buttons(flapColumn,'FLAP LEVER LIFT','flapGate',[['SET',false],['LIFT',true]],commands);
+  const detents=create('fieldset',null,'panel-selector');
+  detents.append(create('legend','FLAP LEVER'));
+  const gates=[1,15];
+  const handles=[0,1,2,5,10,15,25,30,40].map(value=>{
+    const button=create('button',String(value));
+    button.type='button';button.dataset.faceControl='te';
+    button.setAttribute('aria-label','FLAP LEVER '+value);
+    button.onclick=()=>{
+      const {fields:f}=commands.state();
+      const prior=f.te===null?null:f.te*.4;
+      const crosses=prior===null||gates.some(gate=>(prior<=gate&&value>gate)||(prior>=gate&&value<gate));
+      if (crosses&&f.flapGate!==true) return;
+      commands.set({te:value*2.5,flapGate:false,detent:true});
+    };
+    detents.append(button);
+    return [button,value];
+  });
+  flapColumn.append(detents);
+  const trimWheels=buttons(p10,'STAB TRIM Wheel','handTrim',['DOWN','NONE','UP'],commands);
+  const trimSel=['trimA','trimB'].map((field,i)=>buttons(p10,'MAIN TRIM SWITCH '+(i+1),field,['DOWN','NONE','UP'],commands));
+  trimSel.push(buttons(p10,'MAIN ELECT','mainCutout',['NORMAL','CUTOUT'],commands));
+  trimSel.push(buttons(p10,'AUTOPILOT','apCutout',['NORMAL','CUTOUT'],commands));
+  const stab=create('output',null,'ata27-detail');p10.append(stab);
+
+  const p8=section(host,'P8 · TRIM','ATA27 P07〜P09 · SG D1-11／D3-08');
+  const override=guarded(p8,'STAB TRIM OVERRIDE','override',[['NORM',false],['OVERRIDE',true]],'overrideGuard',false);
+  for (const [label,id] of [['AILERON TRIM L 前','ailTrimLeftA'],['AILERON TRIM L 後','ailTrimLeftB'],
+    ['AILERON TRIM R 前','ailTrimRightA'],['AILERON TRIM R 後','ailTrimRightB'],
+    ['RUDDER TRIM L','rudTrimLeft'],['RUDDER TRIM R','rudTrimRight']]) momentary(p8,label,id,commands,true);
+  for (const [label,side] of [['L','Left'],['R','Right']]) {
+    momentary(p8,'AILERON TRIM '+label+' 両方', 'ailTrim'+side, {
+      ...commands,
+      act: (id,pressed) => {
+        commands.act(id+'A',pressed);
+        commands.act(id+'B',pressed);
+      }
+    },true);
+  }
+  const rudderIndicator=create('output',null,'ata27-detail');p8.append(rudderIndicator);
+
+  const p1=section(host,'P1 / P3 · FORWARD','ATA27 P13 · SG D2-28／D2-29');
+  const forward=windows(p1,[[['armed','SPEED BRAKE ARMED','green'],['doNotArm','SPEED BRAKE DO NOT ARM'],['extended','SPEEDBRAKES EXTENDED']],
+    [['masterCaution','MASTER CAUTION'],['fltControl','FLT CONT'],null]]);
+  momentary(p1,'MASTER CAUTION RESET','cautionReset',commands);
+  momentary(p1,'RECALL','recall',commands);
+  momentary(p1,'LIGHT TEST','lampTest',commands,true);
+  const p2=section(host,'P2 · FLAP POSITION','ATA27 P10〜P14 · SG F7-25');
+  const highLift=windows(p2,[[['leTransit','LE FLAPS TRANSIT'],['leExtended','LE FLAPS EXT','green']]]);
+  const needles=create('output',null,'ata27-needles');
+  const dial=document.createElementNS(svgNs,'svg');
+  dial.setAttribute('viewBox','0 0 112 112');
+  dial.setAttribute('role','img');
+  dial.setAttribute('aria-label','TE Flap Position 左右二針');
+  dial.classList.add('ata27-dial');
+  const face=document.createElementNS(svgNs,'circle');
+  face.setAttribute('cx','56');face.setAttribute('cy','56');face.setAttribute('r','51');
+  face.setAttribute('fill','#11161a');face.setAttribute('stroke','#aab3b8');dial.append(face);
+  for (const n of [0,5,15,25,40]) {
+    const tick=document.createElementNS(svgNs,'text');
+    const rad=(-125+n*6.25)*Math.PI/180;
+    tick.setAttribute('x',56+37*Math.sin(rad));tick.setAttribute('y',59-37*Math.cos(rad));
+    tick.setAttribute('text-anchor','middle');tick.setAttribute('fill','#edf2ed');
+    tick.setAttribute('font-size','9');tick.textContent=n;dial.append(tick);
+  }
+  const hands=['#eff3f4','#84d6e9'].map((color,i)=>{
+    const line=document.createElementNS(svgNs,'line');
+    line.setAttribute('x1','56');line.setAttribute('y1','60');line.setAttribute('x2','56');line.setAttribute('y2',i?'21':'16');
+    line.setAttribute('stroke',color);line.setAttribute('stroke-width',i?'2':'3');dial.append(line);
+    return line;
+  });
+  p2.append(dial,needles);
+  const sys=binary(p2,'MFD SYS','sys');
+  const du=create('output',null,'ata27-detail');p2.append(du);
+  const aft=section(host,'P5 AFT · LE DEVICES / STALL WARNING','ATA27 P10／P11 · SG F7-25／F8-17');
+  const devices=['LE FLAP 1','LE FLAP 2','LE FLAP 3','LE FLAP 4',
+    'SLAT 1','SLAT 2','SLAT 3','SLAT 4','SLAT 5','SLAT 6','SLAT 7','SLAT 8'].map(name=>{
+    const value=create('output',null,'ata27-detail');aft.append(value);return [name,value];
+  });
+  momentary(aft,'LE DEVICES TEST','leTest',commands,true);
+  momentary(aft,'STALL WARNING TEST NO.1','shaker1',commands,true);
+  momentary(aft,'STALL WARNING TEST NO.2','shaker2',commands,true);
+  const shakers=create('output',null,'ata27-detail');aft.append(shakers);
+  const actual=section(host,'CONTROL SURFACES · ACTUAL','ATA27 C01〜C18 · 教材指示率');
   const grid=create('div',null,'surface-positions');actual.append(grid);
-  const surfaces=['AILERON','ELEVATOR','RUDDER','LE FLAP／SLAT','TE FLAP','SPOILER A','SPOILER B','GND SPOILER'].map((label,i)=>{
+  const surfaces=['AILERON','ELEVATOR','RUDDER','LE FLAP','TE FLAP','SPOILER A','SPOILER B','GND SPOILER'].map((label,i)=>{
     const meter=create('meter');meter.min=i<3?-100:0;meter.max=100;meter.setAttribute('aria-label',label);
     const value=create('output');const cell=create('div');cell.append(create('b',label),meter,value);grid.append(cell);
     return [meter,value];
   });
-  return s=>{
-    controls.forEach(draw=>draw(s));arm(s);lever(s);
+  const scaled=v=>v===null?'—':Number(v.toFixed(2))+'°';
+  return (s,d)=>{
+    p5Controls.forEach(draw=>draw(s));lever(s);holds(s);trimWheels(s);trimSel.forEach(draw=>draw(s));override(s);sys(s);
+    handles.forEach(([el,value])=>el.setAttribute('aria-pressed',String(s.fields.te!==null&&s.fields.te*.4===value)));
+    for (const list of [lamps,forward,highLift]) displayWindows(list,id=>d.lamps[id]);
     const {actual,le,te,spoiler}=s.memory;
     [...actual,le,te,...spoiler].forEach((v,i)=>{
       surfaces[i][0].value=v;
       surfaces[i][1].textContent=Math.round(v)+'%';
     });
+    brakePosition.textContent='Lever 実位置 '+(d.speed.handle??'入力不足')+' · '+scaled(d.speed.lever);
+    stab.textContent='STAB TRIM '+s.memory.stab.toFixed(2)+' unit · '+d.primaryState.trim.drive;
+    rudderIndicator.textContent='RUDDER TRIM '+(s.fields.rudTrimDisplay===true?s.memory.rudTrim.toFixed(2)+' unit':'OFF FLAG');
+    const indicated=[d.high.te.indicatedLeft,d.high.te.indicatedRight];
+    hands.forEach((line,i)=>{
+      const n=indicated[i];
+      line.setAttribute('visibility',s.fields.duPower===true&&n!==null?'visible':'hidden');
+      if(n!==null)line.setAttribute('transform','rotate('+(-125+Math.max(0,Math.min(40,n))*6.25)+' 56 56)');
+    });
+    needles.textContent=s.fields.duPower===true?'L '+scaled(indicated[0])+' · R '+scaled(indicated[1]):'—';
+    du.textContent=s.fields.sys&&s.fields.duPower===true?'FLT SPLR #4 '+scaled(d.speed.observedSpoilers?.[4]??null)+' / #9 '+scaled(d.speed.observedSpoilers?.[9]??null)+' · '+d.primary:'';
+    devices.forEach(([name,value],i)=>{
+      const stage=i<4?d.flapStage:d.slatStage;
+      const mismatch=i<4?i<s.fields.flapsMismatch:i-4<s.fields.slatsMismatch;
+      const sensed=s.fields.leSensor==='STUCK EXT'?'EXT':s.fields.leSensor==='STUCK RETRACT'?'RETRACT':mismatch?'TRANSIT':stage;
+      value.textContent=name+' · '+(s.fields.lampPower!==true?'—':d.high.le.test?'TEST':!d.high.le.sensorAvailable?'無効':sensed);
+    });
+    shakers.textContent='CAPT '+(d.stallState.shaker[0]===true?'SHAKER':'—')+' · F/O '+(d.stallState.shaker[1]===true?'SHAKER':'—');
   };
 }
 

@@ -1,5 +1,9 @@
 # B737 Integrated Avionics Simulator
 
+## Ver.6.2.0 — ATA 27 Flight Control（develop-v5）
+
+Training Menuの07「Flight Control」から操縦舵面、Speedbrake、Flaps、Trim、Yaw Damper、Stall Warningの作動を確認できます。構造図と演習では、油圧経路や警報の検出元を実位置と比較できます。 [資料対応と検証範囲](docs/ATA27_FLIGHT_CONTROL.md)
+
 ## Ver.6.1.3 — 学科試験4科目の出題開始（develop-v5）
 
 Training Menuの「学科試験」から4科目を受験できます。国土交通省の令和5年7月・9月期の過去問155問を収録しています。航空法規は20問・40分、機体・電気装備品・タービン発動機は各25問・80分です。 [収録範囲と出典](docs/cbt/RELEASE.md#ver613公開バンク)

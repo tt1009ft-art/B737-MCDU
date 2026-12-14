@@ -1,5 +1,9 @@
 # TEST CASES
 
+## ATA 27 Ver.6.2.0
+
+`tests/ata27.test.cjs` は油圧、操縦経路、Speedbrake、Flaps、Trim、Yaw Damper、Shakerの境界を検証する。`tests/training-systems-browser.test.cjs` はATA27の単独起動、保存移行・競合、操作とキャッシュを検証する。WebKitは `MCDU_TEST_WEBKIT=1` で有効化する。 [試験範囲と残項目](docs/ATA27_FLIGHT_CONTROL.md#受入試験)
+
 ## CBT-610 Ver.6.1.0
 
 公式出典照合、出題可否、原本番号と選択肢順、特例採点、旧データ保持、公開PWAの試験結果は [受入試験](docs/cbt/ACCEPTANCE_TESTS.md) を参照。
