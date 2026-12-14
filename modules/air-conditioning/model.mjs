@@ -13,6 +13,16 @@ const cpctest=s=> {
 const lowFan=(f,side)=>f.equipPower===true && f[side+'Thermal']===true && (f[side+'Select']==='ALTN'?f[side+'Backup']:f[side+'Norm'])===true;
 const hotPack=(f,n)=>or(compare(f['compressor'+n],x=>x>=390),compare(f['turbine'+n],x=>x>=210),compare(f['discharge'+n],x=>x>=250));
 const zones=['Cockpit','Fwd','Aft'];
+const temperatureInputs={temperatureSource:'SG',s128:true,s1153:true,standby1:false,standby2:false,
+  condenser1:null,condenser2:null,antiIce1:null,antiIce2:null};
+
+function standbyValve(f, actual, n) {
+  if (f['standby'+n]!==true) return {request:null,cause:'PRIMARY'};
+  const condenser=f['condenser'+n],antiIce=f['antiIce'+n];
+  if (actual===false) return {request:0,cause:'供給なし'};
+  if (actual!==true||condenser===null||antiIce===null) return {request:null,cause:'不明'};
+  return {request:Math.max(condenser,antiIce),cause:condenser===antiIce?'両要求':condenser>antiIce?'CONDENSER ΔP':'STANDBY ANTI-ICE'};
+}
 const stand=()=>({ pack:[false,false], zone:[false,false,false], warning:false,hornCut:false,fanAlert:[0,0],onDC:[0,0],
   takeoff:0,ground:0,phase:'GROUND', altitude:0,diff:0, outflow:100,active:1,alternate:false,offSched:false,
   field:0,cruise:false,wasAir:false,closeHold:0,heater:false,heatingTrip:false,overwingTrip:false,thermalFuse:false,
@@ -69,6 +79,7 @@ const supply={duct1:42,duct2:42,pack1:'AUTO',pack2:'AUTO',bleed1:true,bleed2:tru
 export const model=defineModel({
   database: { name:'training.ata21.v1', store:'sessions', record:'active' },
   id:'air-conditioning',key:'b737.training.ata21.v1',
+  legacyDefaults:{fields:temperatureInputs},
   intro:'Packから客室へ供給される空気、機器冷却、Cabin Pressureの別々の経路を確認します。P5の教材面板と他ATAのローカル入力から正常、異常、代替制御を比較できます。',
   references:'ATA21/36/75 第1〜7冊のATA 21。SG 21 p.20–245。Modelは従来Ram AirとCabin Warningの教材プロファイル。SRADA、機番別Panel、正確なCPCスケジュール、OVHT/BITEの全コードや同時故障優先は未確認。',
   groups:[
@@ -97,6 +108,8 @@ export const model=defineModel({
       sw('cockpitFail','Flight Compartment Trim故障'),sw('passFail','Passenger Trim故障'),num('doorTemp','Door Heater (°F)',65,0,350),
       num('overwingTemp','Overwing Heater (°F)',65,0,350),num('liningTemp','Lining Trim (°F)',65,0,350),sw('muffler','Muffler Crack'),
       sw('satcom','E6 SATCOM Cooling Fan Fault'),push('ventReset','Vent / Fuse 訓練Reset')),
+    group('Pack Standby · Temperature Control',...[1,2].flatMap(n=>[sw('standby'+n,`Pack ${n} Standby Control`),
+      num('condenser'+n,'Condenser ΔP 側弁要求 (%)',null,0,100),num('antiIce'+n,'Standby Anti-Ice 弁要求 (%)',null,0,100)])),
     group('Equipment / Smoke / CPC Faults',sw('equipPower','115 V AC Fan給電',true),sw('equipHigh','Equipment High Flow要求'),
       sw('supplyNorm','SUPPLY NORM 正常',true),sw('exhaustNorm','EXHAUST NORM 正常',true),sw('supplyBackup','SUPPLY ALTN 正常',true),sw('exhaustBackup','EXHAUST ALTN 正常',true),
       sw('supplyThermal','SUPPLY Thermal Switch正常',true),sw('exhaustThermal','EXHAUST Thermal Switch正常',true),
@@ -106,6 +119,7 @@ export const model=defineModel({
       sw('outflowFault','Outflow Valve閉固着'),num('cabinAlt','Cabin Alt Fixture (ft)',null,-1000,45000),
       num('diff','Cabin差圧 Fixture (psid)',null,-3,14),num('cabinRate','Cabin rate Fixture (slfpm)',null,-4000,4000),
       num('cargoDiff','Cargo / Passenger 差圧 (psid)',0,-3,5),sel('warnings','Cabin Warning Profile','JA315J以降',['JA315J以降','JA306J–314J']),
+      sw('s128','S128 有効',true),sw('s1153','S1153 有効',true),sel('temperatureSource','全Zone OFF 比較','SG',['SG','AOM']),
       push('biteCurrent','BITE PRESS/TEST'),push('bitePrev','BITE PREV FLT'),push('biteVerify','BITE VERIFY'))
   ],
   memory:stand,
@@ -164,7 +178,7 @@ export const model=defineModel({
     m.diff=pressureAt(m.altitude)-pressureAt(f.alt??0);
     if(m.phase==='GROUND') {m.altitude=f.alt??0;m.diff=0;m.field=f.alt??0;}
     const altitude=f.cabinAlt??m.altitude;
-    if(altitude>=10000) m.warning=true;
+    if(altitude>=10000 && (f.s128===true || f.warnings==='JA315J以降' && f.s1153===true)) m.warning=true;
     else {m.warning=false;m.hornCut=false;}
     if(Math.abs(f.cargoDiff)>=1) m.blowout=true;
     if(f.doorTemp>=95)m.heatingTrip=true;else if(f.doorTemp<=50)m.heatingTrip=false;
@@ -182,9 +196,10 @@ export const model=defineModel({
     ['fans','EQUIP COOLING · SUPPLY / EXHAUST'],['valve','OEV / Smoke'],['groundHorn','Ground Crew Horn'],['cpc','CABIN PRESS'],
     ['flight','FLT ALT / LAND ALT'],['outflow','Outflow Valve'],['cabin','Cabin Alt / ΔP'],['phase','Cabin Phase'],['sched','OFF SCHED DESCENT'],
     ['warning','CABIN ALTITUDE / Horn'],['relief','Relief / Blowout Panel'],['heater','Door Heater / Muffler'],
-    ['p7','MASTER CAUTION'],['bite','BITE']].map(([id,name])=>({id,name})),
+    ['p7','MASTER CAUTION'],['temperatureGuide','全Zone OFF · 温度資料差'],['cpcHold','R645 · 解除まで'],['standbyPack','Standby Mix Valve Demand'],['bite','BITE']].map(([id,name])=>({id,name})),
   snapshot(s) {
     const d=read(s),f=s.fields,m=s.memory;
+    const mixValve=[1,2].map(n=>standbyValve(f,d.actual[n-1],n));
     const tempSources={'CONT CAB DUCT':f.CockpitDuct,'FWD DUCT':f.FwdDuct,'AFT DUCT':f.AftDuct,'FWD CAB':f.FwdActual,'AFT CAB':f.AftActual,'L PACK':f.discharge1,'R PACK':f.discharge2};
     return {...d,packs:d.flow.map(v=>r(v,'ppm')).join(' / '),packLamp:[1,2].map(n=>lamps(d.lighting&&(m.pack[n-1]||
       f['primary'+n]&&f['backup'+n]||Boolean(s.held.recall)&&(f['primary'+n]||f['backup'+n])))).join(' / '),
@@ -201,6 +216,10 @@ export const model=defineModel({
       relief:[d.effectiveDiff>=8.95?'POSITIVE OPEN':d.effectiveDiff<=-1?'NEGATIVE OPEN':'CLOSED',m.blowout?'Blowout RELEASE':'Panel intact'].join(' · '),
       heater:(f.air&&d.actual.some(Boolean)&&m.heater&&!m.heatingTrip?'HEAT':'DOOR OFF')+' · '+(m.thermalFuse?'Fuse open':m.overwingTrip?'Overwing stop':'Standby')+' · '+(f.muffler?'騒音上昇':''),
       p7:[d.p7Air?'AIR COND':null,d.p7Overhead?'OVERHEAD':null].filter(Boolean).join(' / ')||'消灯',
+      temperatureGuide:zones.every(z=>f[z+'Off']===true) ? f.temperatureSource==='AOM' ?
+        'AOM · L 75°F / R 65°F 指示例' : 'SG 21 p.80–81 · 75°F Demand' : '—',
+      cpcHold:r(m.closeHold/1000,'s'),
+      standbyPack:mixValve.map(v=>`${v.cause} · ${r(v.request,'%')}`).join(' ｜ '),mixValve,
       bite:(m.biteMode==='PREV FLT'?m.flights.length+' 件':m.biteMode)+' · '+(f.satcom?'E6 SDU/HPA BITE':'') };
   },
   nodes:[

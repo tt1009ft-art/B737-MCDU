@@ -62,8 +62,8 @@ test('ATA29 C01 C03 C07 C08 C11 D07 isolated training entry, schematic, reload a
   page.on('request', req => { if (new URL(req.url()).pathname.endsWith('/app.js') && !req.url().includes('/modules/')) mcduRequests.push(req.url()); });
   await page.goto(url);
   await page.locator('#cover-enter').click();
-  assert.equal(await page.locator('.module-count strong').textContent(), '08');
-  assert.equal(await page.locator('.training-module[aria-disabled="true"]').count(), 2);
+  assert.equal(await page.locator('.module-count strong').textContent(), '10');
+  assert.equal(await page.locator('.training-module[aria-disabled="true"]').count(), 0);
   const frame = await card(page);
   assert.deepEqual(mcduRequests, []);
   assert.equal(await page.locator('#training-simulator-entry').count(), 0);
@@ -294,4 +294,62 @@ test('ATA29 C01 C08 E4 PTU qualification, hydraulic isolation and hold in the br
   await tab(frame, 'exercise');
   await frame.locator('#assess').click();
   assert.equal(await frame.locator('#exercise-task').textContent(), '演習完了');
+});
+
+test('QSG panels map right ENG 2, P7 reset preserves the cause, and PTU observes a 490/500 ms boundary', { timeout: 50000 }, async t => {
+  const { page } = await open(t);
+  await page.goto(moduleUrl);
+  const axis = await page.locator('.pump-face').evaluate(panel => {
+    const origin = panel.getBoundingClientRect();
+    return [...panel.querySelectorAll('.pump-lever')].map(el => {
+      const switchRect = el.getBoundingClientRect();
+      return Math.round((switchRect.left + switchRect.width / 2 - origin.left) / origin.width * 550);
+    });
+  });
+  assert.deepEqual(axis, [106,196,354,442]);
+  const panel=page.locator('.pump-face');
+  const registration=await panel.evaluate(el=>{
+    const plate=el.getBoundingClientRect();
+    const box=child=>{
+      const r=child.getBoundingClientRect();
+      return [(r.x-plate.x)*550/plate.width,(r.y-plate.y)*323/plate.height,r.width*550/plate.width,r.height*323/plate.height].map(Math.round);
+    };
+    const levers=[...el.querySelectorAll('.pump-lever')].map(box);
+    const detents=[...el.querySelectorAll('.pump-detent')].map(box);
+    const overlaps=([x,y,w,h],[lx,ly,lw,lh])=>x<lx+lw&&lx<x+w&&y<ly+lh&&ly<y+h;
+    return { lamps:Object.fromEntries([...el.querySelectorAll('.pump-lamp')].map(child=>[child.dataset.light,box(child)])),
+      labelsOverlap:detents.some(label=>levers.some(lever=>overlaps(label,lever))) };
+  });
+  assert.deepEqual(registration.lamps,{eng1Low:[55,123,94,46],elec2Hot:[154,75,94,46],elec2Low:[154,123,94,46],
+    elec1Hot:[303,75,94,46],elec1Low:[303,123,94,46],eng2Low:[402,123,94,46]});
+  assert.equal(registration.labelsOverlap,false);
+  await tab(page,'training');
+  await inputs(page,{eng2Psi:1000});
+  await tab(page,'deck');
+  await page.locator('[data-switch="sys"]').click();
+  assert.equal(await page.locator('#psi-b').textContent(),'3000');
+  assert.deepEqual(await page.locator('.pump-lamp.lit').evaluateAll(lamps=>lamps.map(el=>el.dataset.light)),['eng2Low']);
+  await page.locator('[data-light="eng2Low"]').click();
+  assert.match(await page.locator('#pump-inspection').textContent(),/ENG 2.*1000 psi/);
+  await page.locator('[data-ack]').first().click();
+  assert.equal(await page.locator('[data-light="master"].lit').count(),0);
+  assert.equal(await page.locator('[data-light="hyd"].lit').count(),0);
+  assert.equal(await page.locator('[data-light="eng2Low"].lit').count(),1);
+  const recall=page.locator('[data-recall]').first();
+  await recall.focus();await page.keyboard.down('Space');
+  assert.equal(await page.locator('[data-light="test"].lit').count(),10);
+  await page.keyboard.up('Space');
+  assert.equal(await page.locator('[data-light="hyd"].lit').count(),1);
+  await page.locator('#pause').click();
+  await tab(page,'training');
+  await inputs(page,{air:true,teUp:false});
+  await tab(page,'flow');
+  await page.locator('#hyd-plate').selectOption('ptu');
+  await page.locator('#hyd-detail').getByRole('button',{name:'R353 / R625'}).click();
+  await page.locator('#flow-step-ms').fill('490');
+  await page.locator('#flow-step-apply').click();
+  assert.match(await page.locator('#hyd-detail-reading').textContent(),/490 ms.*Hold 未成立/);
+  await page.locator('#flow-step-ms').fill('10');
+  await page.locator('#flow-step-apply').click();
+  assert.match(await page.locator('#hyd-detail-reading').textContent(),/500 ms.*Hold 成立/);
 });

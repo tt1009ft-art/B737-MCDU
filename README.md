@@ -1,5 +1,9 @@
 # B737 Integrated Avionics Simulator
 
+## Ver.5.4.0 — QSG-001 System Training（develop-v5）
+
+Training MenuからFlight ControlとInteriorを起動できます。ATA29の詳細系統図とP5／P7を追加・更新し、Electrical、Pneumatic、Air Conditioning、Engine Air、Engine、Exteriorにも資料に基づく更新を適用しました。[実装・検証記録](docs/QSG_001_VERIFICATION.md)
+
 ## Ver.5.3.0 — System Training（develop-v5）
 
 Training Menuに6つの学習モジュールを追加しました。Electric Power、Pneumatic Power、Exterior、Air Conditioning、Engine Bleed Air、Engineを各カードから起動できます。 [実装仕様・PDF対応表](docs/TRAINING_SYSTEMS_5_3_0.md)

@@ -83,10 +83,13 @@ export function mountInstruments(id, host) {
     meters('CABIN ALT','×1000 FT',30,6,[['ALT',(s,d)=>d.effectiveCab/1000]]);
     meters('DIFF PRESS','PSID',10,5,[['ΔP',(s,d)=>d.effectiveDiff]]);
     meters('OUTFLOW','%',100,5,[['VALVE',s=>s.memory.outflow]]);
-    const lights=annunciators(host,[['PACK L / R','packLamp'],['AUTO FAIL','cpcAutoFail'],['ALTN','cpcAlternate','green'],
+    const lights=annunciators(host,[['L PACK','packL'],['R PACK','packR'],['L RAM DOOR FULL OPEN','ramL','blue'],
+      ['R RAM DOOR FULL OPEN','ramR','blue'],['ZONE TEMP','zone'],['AUTO FAIL','cpcAutoFail'],['ALTN','cpcAlternate','green'],
       ['MANUAL','cpcManual','green'],['OFF SCHED DESCENT','sched'],['MASTER CAUTION','caution']]);
     readings.push((s,d)=>lights(s,{
       ...d,
+      packL:d.packLamp.split(' / ')[0],packR:d.packLamp.split(' / ')[1],
+      ramL:d.ram.split(' / ')[0],ramR:d.ram.split(' / ')[1],
       cpcAutoFail:d.lighting&&d.cpc.startsWith('AUTO FAIL')?'点灯':'消灯',
       cpcAlternate:d.lighting&&d.alternate?'点灯':'消灯',
       cpcManual:d.lighting&&d.cpc==='MANUAL'?'点灯':'消灯',

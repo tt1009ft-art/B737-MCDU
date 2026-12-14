@@ -28,7 +28,9 @@
     const cards = document.querySelectorAll('#training-menu .training-module, #launch-mcdu');
     const future = [...cards].filter(card => card.getAttribute('aria-disabled') === 'true').length;
     document.querySelector('.module-count strong').textContent = String(cards.length - future).padStart(2, '0');
-    document.querySelector('.module-count span').replaceChildren('ACTIVE MODULES', document.createElement('br'), String(future).padStart(2, '0') + ' COMING SOON');
+    const caption = document.querySelector('.module-count span');
+    caption.textContent = 'ACTIVE MODULES';
+    if (future) caption.append(document.createElement('br'), String(future).padStart(2, '0') + ' COMING SOON');
   }
   let hydraulicFrame = null;
   let hydraulicTimer;

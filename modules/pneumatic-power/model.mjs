@@ -1,4 +1,4 @@
-import { defineModel, group, sel, sw, num, push, and, or, not, compare, clamp, observation as o, exercise as e, status, reading } from '../training-kit/model.mjs';
+import { defineModel, group, sel, sw, num, push, and, or, not, compare, clamp, timer, observation as o, exercise as e, status, reading } from '../training-kit/model.mjs';
 
 const lamps = condition => condition === null ? '不明' : condition ? '点灯' : '消灯';
 const valve = (value,fault) => fault === 'OPEN' ? true : fault === 'CLOSED' ? false : value;
@@ -17,8 +17,11 @@ function build(s) {
   const cmdIso = f.isolation === 'OPEN' ? true : f.isolation === 'CLOSE' ? false :
     or(compare(f.packL, x=>x==='OFF'),compare(f.packR, x=>x==='OFF'),not(f.bleed1),not(f.bleed2));
   const iso = valve(f.ac === true ? cmdIso : m.iso,f.isoFault);
-  const apuCommand=and(f.apuBleed,f.apuSource,not(f.apuFire),compare(f.altitude,z=>z<=17000));
-  const apu = valve(apuCommand, f.apuFault);
+  const altitudeAllowed=compare(f.altitude,z=>z<18000);
+  const apuCommand=and(f.apuBleed,not(f.apuFire),not(f.apuCooldown),compare(f.apuRpm,rpm=>rpm>=95),f.apuAltSource==='ADIRU' ? altitudeAllowed :
+    f.apuAltSource==='P2' ? compare(f.altitude,z=>z<(f.apuDescending ? 19000 : 21000)) : null);
+  const operatingLimit=compare(f.altitude,z=>z<=(f.apuGen ? 10000 : 17000));
+  const apu = valve(and(apuCommand,f.apuSource), f.apuFault);
   const sides=[1,2].map((n,i)=>{
     const temp=f['outTemp'+n], low=f['low'+n], high=f['high'+n];
     const hasEngine=f['available'+n];
@@ -44,36 +47,43 @@ function build(s) {
     return computed===null?null:computed*(ownLeak?.25:oppositeLeak?.70:1);
   });
   const dual=and(f.ac,apu,or(f.bleed1,and(f.bleed2,iso)));
-  const wing=[and(f.detectorAC,or(f.detectorL,Boolean(s.held.test))),and(f.detectorAC,or(f.detectorR,Boolean(s.held.test)))];
-  return {sides,cmdIso,iso,apu,apuCommand,dual,wing,ducts,incoming,groundPressure,apuPressure};
+  const test=and(f.detectorAC,Boolean(s.held.test),m.testMs>=5000);
+  const logicalWing=[and(f.detectorAC,f.detectorL),and(f.detectorAC,f.detectorR)];
+  const wing=logicalWing.map(v=>or(v,test));
+  return {sides,cmdIso,iso,apu,apuCommand,dual,wing,logicalWing,test,ducts,incoming,groundPressure,apuPressure,operatingLimit};
 }
 export const model=defineModel({
   database: { name:'training.ata36.v1', store:'sessions', record:'active' },
   id:'pneumatic-power',key:'b737.training.ata36.v1',
+  legacyDefaults:{fields:{apuAltSource:'ADIRU',apuDescending:false,apuGen:false,apuRpm:95,apuCooldown:false},memory:{testMs:0}},
   intro:'エンジン・APU・地上空気の供給をP5-10から切り替えます。BAR、PRSOV、Isolation Valve、左・右Ductを選び、操作、実位置、圧力、警報を見比べます。',
   references:'ATA21/36/75 第1〜7冊のATA 36を採用。SG 36 p.11–74。110 psiの等号、温度センサーの公差、OVHT TESTの実回路は未確認。機体モデルのDuct損失と漏れは定性的な教材値です。',
   groups:[
     group('P5-10 · Air Conditioning / Bleed Air',sw('recircL','L RECIRC FAN AUTO',true), sw('recircR','R RECIRC FAN AUTO',true),
       sel('packL','L PACK','OFF',pack),sel('isolation','ISOLATION VALVE','AUTO',['CLOSE','AUTO','OPEN']),sel('packR','R PACK','OFF',pack),
-      push('test','OVHT TEST（模擬検出）',true),push('reset','TRIP RESET'),sw('bleed1','1 BLEED'),sw('apuBleed','APU BLEED'),sw('bleed2','2 BLEED')),
+      {...push('test','OVHT TEST',true),transient:true},push('reset','TRIP RESET'),sw('bleed1','1 BLEED'),sw('apuBleed','APU BLEED'),sw('bleed2','2 BLEED')),
     engine(1),engine(2),
     group('他ATA入力・Duct故障',sw('air','PSEU Air'),num('altitude','高度 (ft)',0,-1000,45000),sw('ac','AC Indicator / Isolation 給電',true),
       sw('apuSource','APU供給有'),num('apuPressure','APU供給 (psig)',40,0,80),sw('apuFire','APU Fire'),
+      sel('apuAltSource','BAV 高度信号','ADIRU',['ADIRU','P2']),sw('apuDescending','P2 高度下降'),sw('apuGen','APU GEN 併用（運用範囲）'),
+      num('apuRpm','APU RPM (%)',95,0,110),sw('apuCooldown','APU Cool Down'),
       sel('apuFault','APU Bleed Valve固着','NORMAL',failures),sw('groundSupply','地上Pneumatic接続'),
       num('groundPressure','Ground source (psig)',35,0,80),sel('isoFault','Isolation Valve固着','NORMAL',failures),
       sw('packActualL','L FCSOV実位置（境界入力）'),sw('packActualR','R FCSOV実位置（境界入力）'),
       sw('leakL','L Duct 漏れ'),sw('leakR','R Duct 漏れ'),sw('detectorAC','ATA26 Detector AC',true),
       sw('detectorL','L Detector反応'),sw('detectorR','R Detector反応'),sw('txL','L Transmitter 28 V・信号',true),sw('txR','R Transmitter 28 V・信号',true))
   ],
-  memory:()=>({bar:[false,false],trip:[false,false],iso:true}),
+  memory:()=>({bar:[false,false],trip:[false,false],iso:true,testMs:0}),
   act(s,id) {
+    if(id==='test') s.memory.testMs=0;
     if(id==='reset') for(const n of [1,2]) {
       const f=s.fields;
       if(f['inlet'+n]!==null && f['outTemp'+n]!==null && f['inlet'+n]<220 && f['outTemp'+n]<=490) s.memory.trip[n-1]=false;
     }
   },
-  step(s) {
+  step(s,dt) {
     const {fields:f,memory:m}=s;
+    m.testMs=timer(m.testMs,f.detectorAC===true&&Boolean(s.held.test),dt,5000);
     for(const n of [1,2]) {
       if(f['inlet'+n]>=220||f['outTemp'+n]>490) m.trip[n-1]=true;
     }
@@ -85,7 +95,7 @@ export const model=defineModel({
     ['ductL','DUCT PRESS · L'],['ductR','DUCT PRESS · R'],['stages','抽気Stage · 1 / 2'],['bars','BAR 指令 / Solenoid'],
     ['isolation','ISOLATION 指令・実位置'],['act','PRSOV / APU 実位置'],['pcv','Precooler / 450°F制限'],
     ['dualBleed','DUAL BLEED'],['tripL','BLEED TRIP OFF · L'],['tripR','BLEED TRIP OFF · R'],['wingL','WING-BODY OVERHEAT · L'],
-    ['wingR','WING-BODY OVERHEAT · R'],['caution','MASTER CAUTION / AIR COND']
+    ['wingR','WING-BODY OVERHEAT · R'],['caution','MASTER CAUTION / AIR COND'],['testDisplay','ATA26 OVHT TEST'],['apuLimit','APU 運用範囲とBAV']
   ].map(([id,name])=>({id,name})),
   snapshot(s) {
     const d=build(s), f=s.fields;
@@ -94,7 +104,9 @@ export const model=defineModel({
       isolation:pos(d.cmdIso)+' / '+pos(d.iso),act:[...d.sides.map(x=>x.bleed),d.apu].map(pos).join(' / '),
       pcv:d.sides.map(x=>reading(x.precooler===null?null:100*x.precooler,'%')+' · '+reading(x.limiting===null?null:100*x.limiting,'%')).join(' / '),
       dualBleed:lamps(d.dual),tripL:lamps(and(f.ac,s.memory.trip[0])),tripR:lamps(and(f.ac,s.memory.trip[1])),
-      wingL:lamps(d.wing[0]),wingR:lamps(d.wing[1]),caution:lamps(or(and(f.ac,...[or(...s.memory.trip)]),...d.wing)) };
+      wingL:lamps(d.wing[0]),wingR:lamps(d.wing[1]),caution:lamps(or(and(f.ac,...[or(...s.memory.trip)]),...d.wing)),
+      testDisplay:`${s.memory.testMs} ms · ${lamps(d.test)}`,
+      apuLimit:`SG36／APU単独17,000 ft・併用10,000 ft ${status(d.operatingLimit)} ｜ SG49 ${f.apuAltSource ?? '不明'} ${pos(d.apuCommand)}` };
   },
   nodes:[
     o('5th Check / 9th Stage','5thは逆止、9thはHigh Stage Valve。9th下流32、PRSOV下流42 psigは異なる検出点。','SG 36 p.13–29',(s,d)=>d.stages),

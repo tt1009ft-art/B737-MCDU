@@ -5,7 +5,7 @@ const { chromium, webkit, devices } = require('playwright');
 const url = process.env.MCDU_TEST_URL || 'http://localhost:3000/';
 const cards = new Map([
   ['electric-power','electric-power'],['pneumatic-power','pneumatic-power'],['exterior','structure-general'],
-  ['air-conditioning','air-conditioning'],['engine-air','engine-air'],['engine','engine']
+  ['interior','interior'],['flight-control','flight-control'],['air-conditioning','air-conditioning'],['engine-air','engine-air'],['engine','engine']
 ]);
 const moduleUrl = (id, directory=false) => new URL('modules/'+id+'/'+(directory?'':'index.html'),url).href;
 async function browser(t, { offline=false, web=false, mobile=false }={}) {
@@ -39,16 +39,16 @@ async function set(frame, values) {
 const output=(frame,id)=>frame.locator('[data-reading="'+id+'"]').textContent();
 const press=(frame,id)=>frame.locator('[data-control="'+id+'"]').click();
 
-test('six Training Menu entries lazy load independently, restore focus and support Back/Forward', {timeout:60000}, async t=>{
+test('eight Training Menu entries lazy load independently, restore focus and support Back/Forward', {timeout:60000}, async t=>{
   const {page}=await browser(t);
   const errors=[];
   page.on('pageerror',err=>errors.push(err.message));
   let mcduBoot=0;
   page.on('request',req=>{if(new URL(req.url()).pathname.endsWith('/app.js')&&!req.url().includes('/modules/')) mcduBoot+=1;});
   await menu(page);
-  assert.equal(await page.locator('.module-count strong').textContent(),'08');
-  assert.equal(await page.locator('[data-training-entry]').count(),6);
-  assert.equal(await page.locator('.training-module[aria-disabled="true"]').count(),2);
+  assert.equal(await page.locator('.module-count strong').textContent(),'10');
+  assert.equal(await page.locator('[data-training-entry]').count(),8);
+  assert.equal(await page.locator('.training-module[aria-disabled="true"]').count(),0);
   for(const [key,id] of cards){
     const frame=await enter(page,key);
     await frame.locator('#module-title').waitFor({state:'visible'});
@@ -65,7 +65,7 @@ test('six Training Menu entries lazy load independently, restore focus and suppo
   await page.locator('#training-systems[data-module="engine"]').waitFor({state:'visible'});
   await page.evaluate(()=>history.forward());
   await page.locator('#training-menu').waitFor({state:'visible'});
-  assert.equal(await page.locator('#systems-frames iframe').count(),6);
+  assert.equal(await page.locator('#systems-frames iframe').count(),8);
   assert.deepEqual(errors,[]);
 });
 
@@ -84,6 +84,9 @@ test('ATA24 panel, AC path, exercise scoring and IndexedDB after reload', {timeo
   assert.equal(await output(frame,'epc'),'OPEN / OPEN');
   await press(frame,'gpuOn');
   assert.equal(await output(frame,'sources'),'GPU / GPU');
+  await frame.getByRole('button',{name:'AC METER GRD PWR',exact:true}).click();
+  assert.equal(await frame.locator('[data-meter="acV"]').textContent(),'115');
+  assert.equal(await frame.locator('[data-meter="acAmp"]').textContent(),'');
   await frame.locator('#tab-exercise').click();
   await frame.locator('#scenario-check').click();
   assert.match(await frame.locator('#exercise-result').textContent(),/確認しました/);
@@ -145,7 +148,7 @@ test('Module asset failure can retry without dependent MCDU and without duplicat
   assert.deepEqual(await page.evaluate(()=>['#display > *','#l button','#r button'].map(q=>document.querySelectorAll(q).length)),[14,6,6]);
 });
 
-test('Ver.5.3.0 caches all six modules for offline direct navigation and keeps hydraulic and MCDU usable', {timeout:60000}, async t=>{
+test('Ver.5.4.0 caches all eight modules for offline direct navigation and keeps hydraulic and MCDU usable', {timeout:60000}, async t=>{
   const {page,context}=await browser(t,{offline:true});
   await menu(page);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
@@ -170,7 +173,7 @@ test('WebKit ATA21, ATA36 and ATA75 use independent documents, inputs and indica
     await menu(page);
     const pneu=await enter(page,'pneumatic-power');
     await pneu.locator('#tab-panel').click();
-    await set(pneu,{isolation:'CLOSE'});
+    await pneu.getByRole('button',{name:'ISOLATION VALVE CLOSE',exact:true}).click();
     assert.equal(await output(pneu,'isolation'),'CLOSED / CLOSED');
     await pneu.locator('#training-return').click();
     const air=await enter(page,'engine-air');
@@ -183,3 +186,46 @@ test('WebKit ATA21, ATA36 and ATA75 use independent documents, inputs and indica
     await set(cabin,{cpcMode:'MAN'});
     assert.equal(await cabin.locator('[data-instrument-light="cpcManual"][data-color="green"]').getAttribute('data-active'),'true');
   });
+
+test('QSG Exterior live door faceplate, P7 and narrow pane access stay in sync', {timeout:50000}, async t=>{
+  const {page}=await browser(t);
+  await menu(page);
+  const frame=await enter(page,'exterior');
+  await frame.locator('#tab-panel').click();
+  await set(frame,{door:'AFT CARGO'});
+  await press(frame,'forward');
+  assert.equal(await frame.locator('[data-window="AFT CARGO"]').getAttribute('data-active'),'true');
+  assert.equal(await frame.locator('.plate-windows [data-window][data-active="true"]').count(),2);
+  await frame.getByRole('button',{name:'MASTER CAUTION · L',exact:true}).click();
+  assert.equal(await frame.locator('[data-window="AFT CARGO"]').getAttribute('data-active'),'true');
+  assert.equal(await frame.locator('[data-window="p7Doors"]').getAttribute('data-active'),'false');
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await frame.locator('[data-window]').count(),28);
+  await frame.getByRole('button',{name:'L FWD ON',exact:true}).click();
+  assert.equal(await frame.locator('[data-window="LFwdOn"]').getAttribute('data-active'),'true');
+  assert.equal(await frame.locator('[data-window="RForwardOn"]').getAttribute('data-active'),'false');
+  assert.equal(await frame.locator('body').evaluate(el=>el.scrollWidth<=el.ownerDocument.defaultView.innerWidth+1),true);
+  await frame.locator('#tab-schematic').click();
+  assert.match(await frame.locator('#diagram svg').textContent(),/117 FT 5 IN/);
+});
+
+test('QSG Flight Control and Interior operate from independent panel controls', {timeout:50000}, async t=>{
+  const {page}=await browser(t);
+  await menu(page);
+  const flight=await enter(page,'flight-control');
+  await flight.locator('#tab-panel').click();
+  await set(flight,{aileron:60});
+  await flight.locator('#step1000').click();
+  await flight.locator('meter[aria-label="AILERON"][value="60"]').waitFor({state:'visible'});
+  await flight.getByRole('button',{name:'FLT CONTROL A OFF',exact:true}).click();
+  assert.match(await output(flight,'supplies'),/^未成立 \/ 成立/);
+  await flight.locator('#training-return').click();
+  const cabin=await enter(page,'interior');
+  await cabin.locator('#tab-panel').click();
+  await cabin.getByRole('button',{name:'CABIN PROFILE INT',exact:true}).click();
+  assert.match(await output(cabin,'seats'),/INT 144/);
+  await cabin.getByRole('button',{name:'P5 OFF',exact:true}).click();
+  await cabin.getByRole('button',{name:'ATTENDANT ON',exact:true}).click();
+  assert.equal(await cabin.locator('[data-window="actual"]').getAttribute('data-active'),'true');
+  assert.equal(await cabin.locator('[data-window="charging"]').getAttribute('data-active'),'false');
+});

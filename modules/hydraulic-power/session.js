@@ -92,6 +92,11 @@
   function decode(text) {
     if (text == null) return initial();
     const value = JSON.parse(text);
+    if (value?.schemaVersion === 1) for (const entry of [value.free, value.exercise]) {
+      const inputs = entry?.state?.inputs;
+      if (!inputs || typeof inputs !== 'object' || Array.isArray(inputs)) continue;
+      for (const key of ['boundary', 'rfSource']) if (!Object.hasOwn(inputs, key)) inputs[key] = model.defaults[key];
+    }
     function validCheckpoint(entry, steps) {
       if (!entry || !validShape(entry.state, model.init()) || ![1, 2, 5].includes(entry.speed) ||
           typeof entry.paused !== 'boolean' || !Number.isInteger(entry.step) || entry.step < 0 || entry.step > steps) return false;

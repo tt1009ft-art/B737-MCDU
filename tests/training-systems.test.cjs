@@ -1,13 +1,13 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const slugs = ['electric-power','pneumatic-power','structure-general','air-conditioning','engine-air','engine'];
+const slugs = ['electric-power','pneumatic-power','structure-general','air-conditioning','engine-air','engine','flight-control','interior'];
 const load = id => import('../modules/' + id + '/model.mjs').then(x => x.model);
 const flow = (model,state) => model.snapshot(state);
 const set = (model, state, values) => assert.equal(model.apply(state, values), true);
 const doIt = (model, state, id, pressed = true) => assert.equal(model.act(state, id, pressed), true);
 const tick = (model, state, ms) => model.advance(state, ms);
 
-test('six standalone models expose distinct storage and valid presets for every lesson', async () => {
+test('eight standalone models expose distinct storage and valid presets for every lesson', async () => {
   const keys = new Set();
   let count = 0;
   for (const id of slugs) {
@@ -29,8 +29,8 @@ test('six standalone models expose distinct storage and valid presets for every 
       assert.ok(model.nodes[target]);
     }
   }
-  assert.equal(keys.size, 6);
-  assert.equal(count, 88);
+  assert.equal(keys.size, 8);
+  assert.equal(count, 94);
 });
 
 test('ATA24 E01–E06 GPU direct service, AC selection, RTL and AC/DC separation', async () => {
@@ -155,7 +155,7 @@ test('Engine E04–E10 starter, independent power, Wet/Hot, fuel filter and alte
   const s=a.create({e1start:'GRD',e1duct:true,e1airSource:'APU',e1n2:14.9});
   let d=flow(a,s);assert.equal(d.starter,true);assert.equal(d.a,'TRANSFER');
   set(a,s,{e1n2:15});assert.equal(flow(a,s).a,'ALTERNATOR');
-  set(a,s,{e1n2:24.9,e1lever:'IDLE'});assert.equal(flow(a,s).fuel,false);
+  set(a,s,{e1n2:24.9,e1lever:'IDLE'});assert.equal(flow(a,s).fuel,true);assert.match(flow(a,s).starterDisplay,/参照 25%/);
   set(a,s,{e1n2:25});assert.equal(flow(a,s).fuel,true);
   set(a,s,{e1n2:55});assert.equal(flow(a,s).mode.startsWith('AUTO'),true);assert.equal(flow(a,s).startValve,false);
   set(a,s,{e1svSense:'OPEN'});assert.equal(flow(a,s).startAnn,'点滅');tick(a,s,10000);

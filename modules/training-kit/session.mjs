@@ -45,7 +45,7 @@ export async function indexedCheckpoint(provider, { name, store, record }) {
 
 export async function openSession(model, storage, indexed = () => indexedDB) {
   const key = model.key ?? 'b737.training.' + model.id + '.v1';
-  const fresh = () => ({ schemaVersion: 1, contentVersion: 1, free: model.create(), exercise: null,
+  const fresh = () => ({ schemaVersion: 1, contentVersion: 2, free: model.create(), exercise: null,
     scenario: null, completed: [], tab: model.initialTab ?? 'overview', node: 0 });
   let session = fresh();
   let previous = null;
@@ -66,7 +66,20 @@ export async function openSession(model, storage, indexed = () => indexedDB) {
     if (previous !== null) {
       const saved = JSON.parse(previous);
       const known = id => model.exercises.some(e => e.id === id);
-      if (saved?.schemaVersion !== 1 || saved.contentVersion !== 1 || !model.validState(saved.free) ||
+      if (saved?.schemaVersion === 1 && saved.contentVersion === 1) {
+        for (const state of [saved.free, saved.exercise]) {
+          if (!state) continue;
+          for (const key of ['fields', 'memory']) {
+            const group = state[key];
+            if (!group || typeof group !== 'object' || Array.isArray(group)) continue;
+            for (const [name, value] of Object.entries(model.legacyDefaults?.[key] ?? {})) {
+              if (!Object.hasOwn(group, name)) group[name] = structuredClone(value);
+            }
+          }
+        }
+        saved.contentVersion = 2;
+      }
+      if (saved?.schemaVersion !== 1 || saved.contentVersion !== 2 || !model.validState(saved.free) ||
           !tabIds.includes(saved.tab) || !Number.isInteger(saved.node) || saved.node < 0 || saved.node >= model.nodes.length ||
           !Array.isArray(saved.completed) || !saved.completed.every(known) ||
           (saved.scenario !== null && (!known(saved.scenario) || !model.validState(saved.exercise)))) {

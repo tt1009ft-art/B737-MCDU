@@ -71,3 +71,7 @@ ADIRS and ISDU share Simulation Clock with FMC, CDS and FDAU. ADIRU power/proces
 ## Ver.5.3.0の独立教材
 
 Launcherはモデルの所有権を各専用Documentへ渡す。`modules/training-kit` は時計、観察図、入力、復元の共通処理を持つ。モデルは相手ATAから受ける状態をローカルの訓練入力として扱い、MCDU実行状態や別ATAのDBを参照しない。ATA24／21／36／75とEngineはIndexedDB、Exteriorは専用localStorageを使用。 [モジュールと資料対応](TRAINING_SYSTEMS_5_3_0.md)
+
+## Ver.5.4.0の独立教材
+
+Flight ControlとInteriorを既存Launcherのルートと共通コントローラーへ接続する。`panel-decks.mjs` はモデルの指令・実状態・有効性を表示し、操作を同じモデルに戻す。ATA29の `plates.js` はSnapshotの給電・流体・機械軸・信号から系統図を描画する。既存教材の保存キーに対し、保存読込時にモデルが定義した追加項目の初期値を補う。キャッシュは5.4.0。 [資料・試験範囲](QSG_001_VERIFICATION.md)

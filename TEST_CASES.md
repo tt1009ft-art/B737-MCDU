@@ -1,5 +1,11 @@
 # TEST CASES
 
+## QSG-001 Ver.5.4.0
+
+- `tests/qsg-alignment.test.cjs` はATA29のSG図／本文境界とP7、ATA24／21／36／75、Engine、Exterior、Flight Control、Interiorおよびチェックポイントの互換性を検証する。
+- `tests/hydraulic-power-browser.test.cjs` と `tests/training-systems-browser.test.cjs` は登録座標とP5／P7、面板操作、受入試験中の表示、Launcher・オフライン起動を検証する。WebKitの試験は `MCDU_TEST_WEBKIT=1` で有効化する。
+- 要件別の実行範囲と未実施項目は [QSG-001 検証記録](docs/QSG_001_VERIFICATION.md) と [ATA29 受入結果 CSV](docs/QSG_001_VERIFICATION.csv) を参照。
+
 ## SIMULATED — 回帰テスト
 
 ```sh

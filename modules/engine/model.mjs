@@ -9,12 +9,14 @@ const pos=x=>x===null?'不明':x?'OPEN':'CLOSED';
 const fix=(command,fault)=>fault==='OPEN'?true:fault==='CLOSED'?false:command;
 const side=n=>'e'+n;
 const sd=n=> (id)=>side(n)+id;
+const eauState=()=>({display:false,heldMs:0,verifyMs:0,latched:[]});
 const engineFields=n=>{
   const id=sd(n);
   return [
     group('P5／P10 · ENGINE '+n,sel(id('start'),'START SWITCH','AUTO',startModes),sel(id('lever'),'START LEVER','CUTOFF',['CUTOFF','IDLE']),
       sel(id('ign'),'IGNITION SELECT','IGN L',['IGN L','IGN R','BOTH']),num(id('forward'),'Forward Thrust (%)',0,0,100),
-      sw(id('reverse'),'REVERSE Lever Lift'),sw(id('fire'),'Fire Handle UP'),push(id('eauReset'),'EAU FAULT RESET',true),push(id('eecReset'),'EEC 訓練Reset')),
+      sw(id('reverse'),'REVERSE Lever Lift'),sw(id('fire'),'Fire Handle UP'),push(id('eauFaults'),'EAU FAULTS',true),
+      push(id('eauReset'),'EAU FAULT RESET',true),push(id('eecReset'),'EEC 訓練Reset')),
     group('ENGINE '+n+' · EEC・供給・測定',sel(id('airSource'),'始動空気の出所','NONE',['NONE','APU','GROUND','OPPOSITE']),
       sw(id('duct'),'Start Duct Pressure有'),sw(id('fuel'),'Fuel source有',true),sw(id('eec'),'EEC Switch ON',true),
       sw(id('altA'),'Alternator A品質',true),sw(id('altB'),'Alternator B品質',true),sw(id('channelA'),'EEC A正常',true),sw(id('channelB'),'EEC B正常',true),
@@ -63,7 +65,10 @@ function engine(s,n) {
   const sensed=fix(startValve,v('svSense'));
   const airSupply=v('duct')===true&&v('airSource')!=='NONE';
   const starter=startValve&&airSupply;
-  const approach=f.air===true&&(v('icing')===true||(f.alt<15500&&(f.gear===true||f.flap>=15)));
+  const aom=f.sourceProfile==='AOM';
+  const cutout=aom?56:55;
+  const approach=f.air===true&&(v('icing')===true||(compare(f.alt,z=>z<(aom?19000:15500))===true&&
+    (f.gear===true||f.flap>=15)));
   const idleN2=f.air===true?(approach?74:72):(f.tatF>=125?66:58);
   const autoIgnition=f.deu===true&&n2>=20&&v('burner')!==null&&v('burner')<=175&&
     (v('forward')>=50||f.air===true)&&(v('icing')===true||(f.alt<=18000&&f.flap>0));
@@ -72,7 +77,7 @@ function engine(s,n) {
   const canIgnite=idle&&eec&&!m.abort&&!v('fire');
   const spark=[canIgnite&&poweredTransfer&&(both||chosen&&v('ign')!=='IGN R'),
     canIgnite&&f.acStandby===true&&(both||chosen&&v('ign')!=='IGN L')];
-  const hpCmd=idle&&n2>=25&&eec&&!m.abort&&!v('fire');
+  const hpCmd=idle&&eec&&!m.abort&&!v('fire');
   const hp=fix(hpCmd,v('hpFault'));
   const spar=fix(idle&&!v('fire'),v('spar'));
   const fuel=v('fuel')===true&&spar&&hp;
@@ -83,18 +88,22 @@ function engine(s,n) {
   const supply=Boolean(hyd)&&v('shutoff')&&v('fuse');
   const half=m.sleeve.map((x,i)=>v(i?'positionR':'positionL')??x);
   const feedback=v('lvdtA')||v('lvdtB')?half.map(x=>clamp(x+(v('lvdtB')?(v('lvdtBias')??0)/(v('lvdtA')?2:1):0),0,100)):[null,null];
-  const rev=feedback.includes(null)?'—':feedback.every(x=>x>=90)?'GREEN':feedback.some(x=>x>=10&&x<=90)?'AMBER':'OFF';
-  const interlock=feedback.every(x=>x!==null&&x>=60);
+  const rev=aom?(v('revStatus')==='DEPLOYED'?'GREEN':v('revStatus')==='TRANSIT'?'AMBER':v('revStatus')==='STOWED'?'OFF':'—'):
+    feedback.includes(null)?'—':feedback.every(x=>x>=90)?'GREEN':feedback.some(x=>x>=10&&x<=90)?'AMBER':'OFF';
+  const interlock=feedback.every(x=>x!==null&&(aom?x>60:x>=60));
   const oil=v('oilP')??(v('oilValve')?clamp(n2*.65,0,85):0);
+  const oilAlert=v('oilTx')===true&&n2>10&&compare(v('oilRed'),limit=>aom?oil<=limit:oil<limit)===true;
   const highN1=f.n1Red!==null&&n1>f.n1Red, highN2=f.n2Red!==null&&n2>f.n2Red;
   const schedules=airCommands({running:n2>0,n1,n2,n1Red:f.n1Red,n2Red:f.n2Red,phase:v('airPhase'),cn2:v('cn2'),hpt:v('hpt'),lpt:v('lpt'),
     rapid:v('rapid'),reverse:feedback.some(x=>x!==null&&x>=10),icing:v('icing')});
-  return {m,n1,n2,egt,mode,a,b,eec,idle,idleN2,approach,leverSource,valveCommand,startValve,sensed,starter,airSupply,
+  return {m,n1,n2,egt,mode,a,b,eec,idle,idleN2,approach,cutout,oilAlert,leverSource,valveCommand,startValve,sensed,starter,airSupply,
     spark,hpCmd,hp,spar,fuel,reversePermission,revRequest,hyd,supply,half,feedback,rev,interlock,oil,highN1,highN2,schedules};
 }
 export const model=defineModel({
   database: { name:'b737-training-engine', store:'sessions', record:'session' },
   initialTab:'panel', id:'engine',key:'b737.training.engine.v1',
+  legacyDefaults:{fields:{sourceProfile:'SG',e1revStatus:'UNKNOWN',e2revStatus:'UNKNOWN',e1startDone:false,e2startDone:false},
+    memory:{takeoffWindow:false,takeoffWindowDone:false,takeoffWindowMs:0,eau:[eauState(),eauState()]}},
   intro:'左右のCFM56-7Bを独立に操作し、構造、空気始動、制御、点火、油、表示、Thrust Reverserを追います。Engine 1/2、ReverserのHalf、EEC A/Bは別の単位です。',
   references:'ATA70–80全7冊の各参照台帳。ATA70は見出し。ATA71–80とStructure General 08のCowl識別を参照し、機関・構造の荷重経路と観測点を掲載。動力・回転・温度の時間応答は訓練用、型式別EECマップ、実機限界・整備判定は未確認。',
   groups:[
@@ -108,20 +117,26 @@ export const model=defineModel({
       num('tatF','TAT (°F)',65,-70,160),num('gs','Ground Speed (kt)',0,0,400),num('airspeed','Airspeed (kt)',0,0,450),
       num('n1Red','N1 Red Line Fixture (%)',105,80,120),num('n2Red','N2 Red Line Fixture (%)',105,80,120)),
     group('構成識別・Cowling',sel('structure','構成選択','FAN CASE',['FAN CASE','MOUNTS','BEARING','ROTORS','AGB','FAN COWL','T/R COWL','DRAINS']),
-      sel('cowl','教材Fan Cowl状態','LATCHED',['LATCHED','UNLATCHED','OPEN SUPPORTED']),sel('takeoff','Takeoff Display Fixture','NONE',['NONE','TAKEOFF']))
+      sel('cowl','教材Fan Cowl状態','LATCHED',['LATCHED','UNLATCHED','OPEN SUPPORTED']),sel('takeoff','Takeoff Display Fixture','NONE',['NONE','TAKEOFF']),
+      sel('sourceProfile','始動・REVの採用資料','SG',['SG','AOM']),
+      ...[1,2].flatMap(n=>[sel('e'+n+'revStatus',`ENG ${n} · AOM Reverser状態`,'UNKNOWN',['UNKNOWN','STOWED','TRANSIT','DEPLOYED']),
+        sw('e'+n+'startDone',`ENG ${n} · AOM Start Sequence終了`) ]))
   ],
-  memory:()=>({engines:[startMemory(),startMemory()],bothRan:false,flightLeg:false, controlMs:0, controlQualified:false, fuelUsed:[0,0]}),
+  memory:()=>({engines:[startMemory(),startMemory()],bothRan:false,flightLeg:false, controlMs:0, controlQualified:false, fuelUsed:[0,0],
+    takeoffWindow:false,takeoffWindowDone:false,takeoffWindowMs:0,eau:[eauState(),eauState()]}),
   act(s,id) {
     if(id==='fuelReset') s.memory.fuelUsed=[0,0];
     for(const n of [1,2]) {
       const field=sd(n),m=s.memory.engines[n-1];
-      const d=engine(s,n);
+      const d=engine(s,n),eau=s.memory.eau[n-1];
+      if(id===field('eauFaults')&&s.held[id])eau.heldMs=0;
       if(id===field('eecReset')&&s.fields[field('lever')]==='CUTOFF') {m.abort='';m.wetMs=0;}
       if(id===field('eauReset')) {
         if(s.held[id]) m.sinceReset=0;
         else if(m.sinceReset>2000&&m.halfValid!==false) {
           if(d.revRequest&&d.half.every(p=>p>=90)&&s.fields[field('positionFault')]===false&&s.fields[field('lockVolt')]) m.deployFault=false;
           if(d.half.every(p=>p<=0)&&m.locked) {m.restow=false;m.stowFault=false;}
+          if(!m.deployFault&&!m.stowFault&&!m.restow) {eau.latched=[];eau.verifyMs=30000;}
         }
       }
     }
@@ -137,7 +152,7 @@ export const model=defineModel({
         if (m.startHold) {m.phase='MOTOR';m.burned=false;m.wetMs=0;}
       }
       let d=engine(s,n);
-      if(m.mode==='GRD'&&d.n2>=55&&f.deu===true) {m.mode='AUTO';m.startHold=false;d=engine(s,n);}
+      if(m.mode==='GRD'&&d.n2>=d.cutout&&f.deu===true) {m.mode='AUTO';m.startHold=false;d=engine(s,n);}
       if(v('lever')==='CUTOFF') {
         if(m.abort) {m.abort='';m.wetMs=0;}
         if(!d.starter) m.burned=false;
@@ -159,7 +174,7 @@ export const model=defineModel({
         m.n1=changeToward(m.n1, m.burned?25+(v('forward')??0)*.8:d.starter?7:0,dt*.003);
         m.egt=changeToward(m.egt,m.burned?470+(v('forward')??0)*3.5:20,dt*.10);
       }
-      if(m.burned&&d.n2>=55) m.phase='RUN';
+      if(m.burned&&d.n2>=d.cutout) m.phase='RUN';
       if(!m.burned&&!d.starter&&!m.abort) m.phase='OFF';
       m.valveFlash=timer(m.valveFlash,d.sensed&&m.mode!=='GRD',dt,10000);
       m.softMs=timer(m.softMs,v('pt')===false&&v('eec')===true,dt,15000);
@@ -189,10 +204,18 @@ export const model=defineModel({
         }
       }
       m.reverseFaultMs=timer(m.reverseFaultMs,m.deployFault||m.stowFault,dt,13000);
+      const eau=s.memory.eau[n-1];
+      if(s.held[id('eauFaults')]) {
+        eau.heldMs=Math.min(1001,eau.heldMs+dt);
+        if(eau.heldMs>1000)eau.display=true;
+      }
+      if(m.deployFault&&!eau.latched.includes('DEPLOY'))eau.latched.push('DEPLOY');
+      if(m.stowFault&&!eau.latched.includes('STOW'))eau.latched.push('STOW');
+      eau.verifyMs=Math.max(0,eau.verifyMs-dt);
       m.lvdtMs=timer(m.lvdtMs,Math.abs(v('lvdtBias')??0)>=12||(!v('lvdtA')&&!v('lvdtB')),dt,5000);
       m.oilQtyMs=timer(m.oilQtyMs,v('oilTx')===true&&v('oilQty')!==null&&v('oilQty')<=18.8,dt,35000);
       m.oilClogMs=timer(m.oilClogMs,v('scavenge')===true,dt,10000);
-      m.oilLowMs=timer(m.oilLowMs,v('oilTx')===true&&d.n2>10&&d.oil<v('oilRed'),dt,10000);
+      m.oilLowMs=timer(m.oilLowMs,d.oilAlert,dt,10000);
       if(f.takeoff==='TAKEOFF'&&!m.armedTakeoff) {m.armedTakeoff=true;m.takeoffMs=0;}
       if(m.armedTakeoff) m.takeoffMs=timer(m.takeoffMs,true,dt,300000);
       if(d.egt>v('egtLimit')) m.elapsedEgt+=dt;
@@ -203,6 +226,16 @@ export const model=defineModel({
       if(s.held[id('eauReset')]) m.sinceReset+=dt;
     }
     const sides=[1,2].map(n=>engine(s,n));
+    if(f.air===false&&f.gs!==null&&f.gs<80) {
+      s.memory.takeoffWindow=false;s.memory.takeoffWindowDone=false;s.memory.takeoffWindowMs=0;
+    }
+    if(f.air===false&&f.gs>=80&&!s.memory.takeoffWindowDone)s.memory.takeoffWindow=true;
+    if(s.memory.takeoffWindow) {
+      s.memory.takeoffWindowMs+=dt;
+      if(s.memory.takeoffWindowMs>=30000||f.raValid===true&&f.ra>=400) {
+        s.memory.takeoffWindow=false;s.memory.takeoffWindowDone=true;
+      }
+    }
     s.memory.controlMs=timer(s.memory.controlMs,f.air===false&&f.gs!==null&&f.gs<=30,dt,30000);
     if(f.air===true) s.memory.controlQualified=false;
     if(s.memory.controlMs>=30000) s.memory.controlQualified=true;
@@ -215,7 +248,8 @@ export const model=defineModel({
     ['ignition','IGN L / IGN R'],['fuelDisplay','Spar / HPSOV · Feed'],['startFault','Start ABORT'],['idleDisplay','Idle schedule'],
     ['filter','FILTER BYPASS'],['reverse','REV'],['reverser','REVERSER'],['tr','T/R · Hydraulic / Sleeve L / R'],['interlockDisplay','Reverse Interlock'],
     ['oilDisplay','Oil PRESS / TEMP / QTY'],['oilAlert','Oil warnings'],['air','Engine Air Command'],['control','ENGINE CONTROL'],
-    ['avm','AVM'],['exceed','Exceedance / Fuel'],['p7','MASTER CAUTION / ENG']].map(([id,name])=>({id,name})),
+    ['avm','AVM'],['exceed','Exceedance / Fuel'],['p7','MASTER CAUTION / ENG'],['engineFail','ENG FAIL'],['oilColor','OIL PRESS 数字'],
+    ['eauDisplay','EAU STOW / DEPLOY Faults']].map(([id,name])=>({id,name})),
   snapshot(s) {
     const f=s.fields,n=f.side==='2'?2:1,d=engine(s,n),m=d.m,v=k=>f[sd(n)(k)];
     function primary(x,i) {
@@ -225,12 +259,17 @@ export const model=defineModel({
     const positions=[1,2].map(k=>engine(s,k));
     const noDispatch=v('noDispatch')||(!v('ccdl')&&!(v('altA')&&v('altB')))||(!v('altA')&&(!v('channelB')||!v('altB')))||m.lvdtMs>=5000;
     const engControl=f.deu===true&&noDispatch&&f.air===false&&f.gs!==null&&f.gs<80&&s.memory.controlQualified;
-    const engFail=s.memory.bothRan&&d.idle&&d.n2<d.idleN2;
+    const aom=f.sourceProfile==='AOM',eau=s.memory.eau[n-1];
+    const engFail=f.deu===true&&d.idle&&!v('fire')&&(v('speed')||d.eec)&&
+      (aom?v('startDone')===true&&d.n2<50:s.memory.bothRan&&d.n2<d.idleN2);
     const filter=v('fuelDP')>=11.5||m.filterMs>=90000;
     return {...d,positions,engine1:primary(positions[0],0),engine2:primary(positions[1],1),
       modeDisplay:d.mode+' · '+pos(d.valveCommand)+' / '+pos(d.startValve)+' / '+pos(d.sensed),
-      startAnn:!f.deu||!d.sensed?'消灯':d.mode!=='GRD'&&m.valveFlash<10000?'点滅':'点灯',
-      starterDisplay:(d.starter?'ROTATION':'STOP')+' · '+(d.airSupply?v('airSource'):'NO SUPPLY'),
+      startAnn:!f.deu||!d.sensed?'消灯':d.mode!=='GRD'&&m.valveFlash<10000&&!(aom&&s.memory.takeoffWindow)?'点滅':'点灯',
+      engineFail:lamp(engFail),oilColor:f.deu&&v('oilTx')?compare(v('oilRed'),limit=>d.oil<=limit)?'RED':'NORMAL':'—',
+      eauDisplay:eau.display?`${eau.latched.join(' / ')||'NO RECORDED FAULT'}${eau.verifyMs?` · VERIFY ${eau.verifyMs} ms`:''}`:'—',
+      starterDisplay:(d.starter?'ROTATION':'STOP')+' · '+(d.airSupply?v('airSource'):'NO SUPPLY')+` · ${f.sourceProfile} ${d.cutout}% N2`+
+        (d.starter&&d.n2<25?' · 燃料投入の参照 25% N2':''),
       eecDisplay:[d.a||blank,d.b||blank,m.active].join(' / ')+' · '+d.leverSource,
       alts:m.alternate==='HARD ALTN'?'点灯':m.softMs>=15000?'点灯':'消灯',
       ignition:d.spark.map(x=>x?'SPARK':'OFF').join(' / '),fuelDisplay:pos(d.spar)+' / '+pos(d.hp)+' · '+(d.fuel?'FEED':'NO FEED'),
@@ -241,7 +280,7 @@ export const model=defineModel({
       interlockDisplay:d.interlock?'解除':'保持',
       oilDisplay:v('oilTx')&&f.deu?[r(d.oil,'psi'),r(v('oilTemp'),'°C'),r(v('oilQty'),'%')].join(' / '):blank,
       oilAlert:[m.oilQtyMs>=35000?'OIL QTY LO':null,v('scavenge')?'OIL FILTER BYPASS '+(m.oilClogMs<10000?'FLASH':'STEADY'):null,
-        d.n2>10&&d.oil<v('oilRed')?'LOW OIL PRESSURE '+(m.oilLowMs<10000?'FLASH':'STEADY'):null,v('supplyPop')?'SUPPLY POP OUT':null].filter(Boolean).join(' · ')||blank,
+        d.oilAlert?'LOW OIL PRESSURE '+(m.oilLowMs<10000?'FLASH':'STEADY'):null,v('supplyPop')?'SUPPLY POP OUT':null].filter(Boolean).join(' · ')||blank,
       air:hptaccMode(d.schedules[0])+' · VSV '+r(d.schedules[2],'%')+' · TBV '+r(d.schedules[4],'%'),
       control:lamp(engControl),
       avm:f.ac2&&f.deu?r(v('vibration'),'')+' · Peak '+r(m.peakVib,''):blank,

@@ -57,12 +57,19 @@
       return '<span class="lamp"' + attrs + '>' + body + '</span>';
     };
 
-    $('pumps').innerHTML = model.PUMPS.slice(0, 4).map((id, index) => {
-      const name = ['ENG 1', 'ELEC 2', 'ELEC 1', 'ENG 2'][index];
-      const overheat = id.startsWith('elec') ? light('OVERHEAT', id + 'Hot') : '<span></span>';
-      return '<div class="pump-column">' + overheat + light('LOW PRESSURE', id + 'Low') + '<strong>' + name + '</strong>' +
-        '<button class="lever pump-lever" type="button" data-switch="' + id + '" data-name="' + name + '"><span class="off">OFF</span><i></i><span class="on">ON</span></button></div>';
-    }).join('') + '<div class="pump-label"><b>A</b><span>HYD PUMPS</span><b>B</b></div>';
+    // ATA29 8-02 registration in normalized figure units.
+    const pumpGeometry = [['eng1', 'ENG 1', 106, 102], ['elec2', 'ELEC 2', 196, 201],
+      ['elec1', 'ELEC 1', 354, 350], ['eng2', 'ENG 2', 442, 449]];
+    const at = (x, y) => `left:${x / 550 * 100}%;top:${y / 323 * 100}%`;
+    const pumpLamp = (id, label, x, y) => `<button type="button" class="lamp pump-lamp" style="${at(x, y)}" ` +
+      `data-light="${id}" data-caption="${label}" aria-label="${id} ${label}">${label}</button>`;
+    $('pumps').innerHTML = '<div class="pump-face">' + pumpGeometry.map(([id, name, pivot, lampX]) =>
+      (id.startsWith('elec') ? pumpLamp(id + 'Hot', 'OVERHEAT', lampX, 98) : '') +
+      pumpLamp(id + 'Low', 'LOW PRESSURE', lampX, 146) + `<strong class="pump-name" style="${at(lampX, 188)}">${name}</strong>` +
+      `<button class="lever pump-lever" type="button" style="${at(pivot, 249)}" data-switch="${id}" data-name="${name}"><i></i></button>`).join('') +
+      [148, 394].map(x => `<span class="pump-detent" style="${at(x, 221)}">OFF</span>` +
+        `<span class="pump-detent" style="${at(x, 290)}">ON</span>`).join('') +
+      '<div class="pump-label"><b>A</b><span>HYD PUMPS</span><b>B</b></div></div>';
 
     function guard(id, label, buttons) {
       return '<div class="guard-unit"><button type="button" class="guard" data-switch="' + id + '" data-name="' + label + '"><span aria-hidden="true"></span></button><div class="guard-positions">' + buttons + '</div></div>';
@@ -84,8 +91,9 @@
 
     function cautionSide(side, labels) {
       return '<div class="caution-side ' + side + '"><button type="button" class="caution-reset" data-light="master" data-caption="MASTER CAUTION" data-ack aria-label="MASTER CAUTION ' +
-        side + ' reset">MASTER<br>CAUTION<small>PUSH TO RESET</small></button><div class="caution-grid">' +
-        labels.map(label => light(label, label === 'HYD' ? 'hyd' : label === 'FLT CONT' ? 'flt' : '')).join('') + '</div></div>';
+        side + ' reset">MASTER<br>CAUTION<small>PUSH TO RESET</small></button><button type="button" class="caution-grid" data-recall aria-label="' +
+        side + ' System Annunciator Recall">' + labels.map(label => light(label,
+          label === 'HYD' ? 'hyd' : label === 'FLT CONT' ? 'flt' : 'test')).join('') + '</button></div>';
     }
     $('caution').innerHTML = cautionSide('left', ['FLT CONT', 'ELEC', 'IRS', 'APU', 'FUEL', 'OVHT/DET']) +
       cautionSide('right', ['ANTI-ICE', 'ENG', 'HYD', 'OVERHEAD', 'DOORS', 'AIR COND']);
@@ -94,6 +102,7 @@
     const switches = [...document.querySelectorAll('[data-switch]')];
     const down = $('down');
     let held = false;
+    let recalling = false;
     function setLight(el, value) {
       el.classList.toggle('lit', value === true);
       el.classList.toggle('unknown', value == null);
@@ -145,16 +154,20 @@
       observed = id;
       render();
     });
+    const updatePlates = window.HydraulicPlates.mount(document);
+    $('hyd-plate').onchange = render;
     $('observe').onchange = event => { observed = event.target.value; render(); };
     $('show-return').onchange = render;
     $('zoom').onclick = event => {
       const zoomed = $('diagram').classList.toggle('zoomed');
+      $('hyd-detail').classList.toggle('zoomed', zoomed);
       event.target.setAttribute('aria-pressed', String(zoomed));
       event.target.textContent = zoomed ? '全体' : '拡大';
     };
 
     const groups = [
       ['機体・接点', {
+        boundary: '低圧・PTUの採用境界', rfSource: 'RFの採用資料',
         air: 'PSEU Air', noseGround: 'Nose Gear Ground', wheel: 'AACU Main Wheel (kt)', groundSpeed: 'Ground Speed (kt)',
         leftN2: '左エンジン N2 (%)', gear: 'Gear Lever', leftGearUp: '左 MLG Up', rightGearUp: '右 MLG Up',
         teUp: 'FCU S1051 · TE FLAPS UP', teLever: 'TE Lever', tePosition: 'TE 実位置入力 (%)', postLandingTaxi: 'Landing 後 Taxi',
@@ -292,9 +305,18 @@
         storageStatus].filter(Boolean).join(' / ');
       $('pause').textContent = point.paused ? '再開' : '一時停止';
       $('pause').setAttribute('aria-pressed', String(point.paused));
+      $('flow-step-apply').disabled = !point.paused;
       $('speed').value = point.speed;
-      if (tab === 'deck') displayDeck(s, model.snapshot(s));
-      if (tab === 'flow') diagram.update(s, model.snapshot(s), observed, $('show-return').checked);
+      if (tab === 'deck') displayDeck(s, model.snapshot(s, { recall: recalling }));
+      if (tab === 'flow') {
+        const overview = $('hyd-plate').value === 'overview';
+        const d = model.snapshot(s);
+        $('diagram').hidden = !overview;
+        $('overview-inspection').hidden = !overview;
+        $('hyd-detail').classList.toggle('hide-return', !$('show-return').checked);
+        diagram.update(s, d, observed, $('show-return').checked);
+        updatePlates(s, d);
+      }
       if (tab === 'exercise') exerciseView();
     }
 
@@ -318,14 +340,19 @@
       lastTick = now;
       const point = current();
       if (!active || document.hidden || point.paused || delta < 1) return;
-      const previous = point.state;
-      point.state = model.advance(previous, delta * point.speed);
-      for (const [key, name] of [['k3', 'K3'], ['ffmTrip', 'FFM Trip'], ['ptuLatched', 'R353 Hold']]) {
-        if (previous.memory[key] !== point.state.memory[key]) record(name + ' · ' + (point.state.memory[key] ? 'ON' : 'OFF'));
-      }
+      advanceClock(delta * point.speed);
       if (now - lastSave >= 1000) {
         persist();
         lastSave = now;
+      }
+    }
+
+    function advanceClock(ms) {
+      const point = current();
+      const previous = point.state;
+      point.state = model.advance(previous, ms);
+      for (const [key, name] of [['k3', 'K3'], ['ffmTrip', 'FFM Trip'], ['ptuLatched', 'R353 Hold']]) {
+        if (previous.memory[key] !== point.state.memory[key]) record(name + ' · ' + (point.state.memory[key] ? 'ON' : 'OFF'));
       }
     }
 
@@ -362,14 +389,52 @@
       render();
     }
 
-    for (const el of switches) el.onclick = () => {
+    for (const el of switches) {
+      el.onkeydown = event => {
+        if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+      };
+      el.onclick = () => {
       const id = el.dataset.switch;
       const raw = el.dataset.value;
       const prior = current().state.switches[id];
       const value = raw === undefined ? !prior : raw === 'true' ? true : raw === 'false' ? false : raw;
       command({ type: 'switch', id, value }, (el.dataset.name || el.getAttribute('aria-label') || el.textContent).trim() + ' · ' + value);
+      };
+    }
+    for (const el of document.querySelectorAll('.pump-lamp')) el.onclick = () => {
+      const id = el.dataset.light;
+      const pump = id.slice(0, -3);
+      const s = current().state;
+      const d = model.snapshot(s);
+      const outlet = [d.a.edp, d.a.electric, d.b.electric, d.b.edp].find(item => item.id === pump);
+      const name = pumpGeometry.find(([key]) => key === pump)[1];
+      $('pump-inspection').textContent = `${name} · ${el.dataset.caption} ${panelText(d.lamps[id])} · ` +
+        `Switch ${s.switches[pump] ? 'ON' : 'OFF'} · 出口 ${outlet.psi ?? '不明'} psi · SG D4-08／D4-09／D4-13`;
     };
     for (const el of document.querySelectorAll('[data-ack]')) el.onclick = () => command({ type: 'ack' }, 'MASTER CAUTION 確認');
+    function endRecall(restore) {
+      if (!recalling) return;
+      recalling = false;
+      if (restore) command({ type: 'recall' }, 'System Annunciator RECALL');
+      else render();
+    }
+    for (const el of document.querySelectorAll('[data-recall]')) {
+      const begin = () => { recalling = true; render(); };
+      el.onpointerdown = event => {
+        if (event.button !== 0) return;
+        el.setPointerCapture(event.pointerId);
+        begin();
+      };
+      el.onpointerup = () => endRecall(true);
+      el.onpointercancel = el.onlostpointercapture = el.onblur = () => endRecall(false);
+      el.onkeydown = event => {
+        if (!['Enter', ' '].includes(event.key)) return;
+        event.preventDefault();
+        if (!event.repeat) begin();
+      };
+      el.onkeyup = event => { if (['Enter', ' '].includes(event.key)) endRecall(true); };
+      el.onclick = event => { if (event.detail === 0 && !recalling) command({ type: 'recall' }, 'System Annunciator RECALL'); };
+    }
 
     function holdDown() {
       if (held || down.disabled) return;
@@ -411,6 +476,7 @@
 
     function selectTab(name) {
       releaseDown();
+      endRecall(false);
       tab = name;
       for (const el of tabs) {
         const shown = el.getAttribute('aria-controls') === name;
@@ -441,6 +507,14 @@
     $('speed').onchange = event => {
       tick(performance.now());
       current().speed = Number(event.target.value);
+      persist();
+      render();
+    };
+    $('flow-step').onsubmit = event => {
+      event.preventDefault();
+      const ms = $('flow-step-ms').valueAsNumber;
+      if (!active || !current().paused || !Number.isInteger(ms) || ms < 1 || ms > 10000) return;
+      advanceClock(ms);
       persist();
       render();
     };
@@ -517,6 +591,7 @@
         if (event.data.type === 'deactivate') {
           active = false;
           releaseDown();
+          endRecall(false);
           persist();
         }
         if (event.data.type === 'activate') {
@@ -531,6 +606,7 @@
       lastTick = performance.now();
       if (document.hidden) {
         releaseDown();
+        endRecall(false);
         persist();
       }
     });

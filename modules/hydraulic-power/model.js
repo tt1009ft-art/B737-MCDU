@@ -15,6 +15,7 @@
   const defaults = {
     air: false, noseGround: true, wheel: 0, groundSpeed: 0, teUp: true, teLever: 'UP', tePosition: 0,
     gear: 'DOWN', leftGearUp: false, rightGearUp: false, leftN2: 60, postLandingTaxi: false,
+    boundary: 'SG FIGURE', rfSource: 'SG',
     engine1: true, engine2: true, fire1: false, fire2: false, bleed1: true, bleed2: true, apuBleed: false,
     ac1: true, ac2: true, dc1: true, dc2: true, battery: true, lamps: true, deu1: true, deu2: true, duPower: true,
     ptuStartCb: true, ptuHoldCb: true, standbyPumpCb: true, rudderCb: true, flapsCb: true,
@@ -63,6 +64,8 @@
     return refill + (full - refill) * (percent - 76) / 24;
   };
   const lamp = (powered, requested, test) => and(powered, or(requested, test));
+  const hydIds = ['eng1Low', 'eng2Low', 'elec1Low', 'elec2Low', 'elec1Hot', 'elec2Hot'];
+  const fltIds = ['fltALow', 'fltBLow', 'standbyQty', 'standbyLow', 'standbyRudOn'];
 
   function init() {
     const state = {
@@ -124,10 +127,12 @@
     const a = mainSystem(state, 'a');
     const b = mainSystem(state, 'b');
     const fltOn = s.fltA === 'ON' || s.fltB === 'ON';
-    const flightLow = { a: known(a.branch, psi => psi < 1300), b: known(b.branch, psi => psi < 1300) };
+    const inclusive = i.boundary === 'SG TEXT';
+    const flightLow = { a: known(a.branch, psi => inclusive ? psi <= 1300 : psi < 1300),
+      b: known(b.branch, psi => inclusive ? psi <= 1300 : psi < 1300) };
     const manual = s.fltA === 'STBY RUD' || s.fltB === 'STBY RUD';
-    const automatic = and(fltOn, !s.alt, not(i.teUp), or(i.air, known(i.wheel, speed => speed > 60)), or(flightLow.a, flightLow.b));
-    const ffmEligible = and(i.ffmValid, known(i.ffmPsi, pressure => Math.abs(pressure) > 3600));
+    const automatic = and(fltOn, !s.alt, not(i.teUp), or(i.air, known(i.wheel, speed => inclusive ? speed >= 60 : speed > 60)), or(flightLow.a, flightLow.b));
+    const ffmEligible = and(i.ffmValid, known(i.ffmPsi, pressure => inclusive ? Math.abs(pressure) >= 3600 : Math.abs(pressure) > 3600));
     const ffm = and(fltOn, m.ffmTrip);
     const rudderRequest = or(manual, automatic, ffm);
     const standbyRequest = or(rudderRequest, s.alt);
@@ -152,9 +157,10 @@
     const ptuDomain = and(i.air, not(i.teUp), !m.k3);
     const ptuStart = and(i.dc1, i.ptuStartCb);
     const ptuHold = and(i.dc1, i.ptuHoldCb);
-    const s855Low = known(b.edp.psi, pressure => pressure < 2350);
-    const ptuEligible = and(ptuDomain, ptuStart, s855Low);
-    const ptuCommand = and(ptuDomain, m.ptuLatched, or(ptuStart, ptuHold));
+    const ptuPower = or(ptuStart, ptuHold);
+    const s855Low = known(b.edp.psi, pressure => inclusive ? pressure <= 2350 : pressure < 2350);
+    const ptuEligible = and(ptuDomain, ptuPower, s855Low);
+    const ptuCommand = and(ptuDomain, m.ptuLatched, ptuPower);
     const ptuActual = valve(ptuCommand, f.ptuValve);
     const ptuDriven = and(ptuActual, available(a.psi));
     const ptuFluid = m.gallons.b > 1e-8;
@@ -173,7 +179,7 @@
     let d = compute(state);
     if (d.ffmEligible !== true) m.ffmMs = 0;
     if (d.ptu.eligible !== true) m.ptuMs = 0;
-    if (d.ptuDomain === false || (d.ptu.holdPower === false && d.ptu.eligible === false)) m.ptuLatched = false;
+    if (d.ptuDomain === false || or(d.ptu.startPower, d.ptu.holdPower) === false) m.ptuLatched = false;
     for (const side of SIDES) {
       const edp = d[side].edp;
       if (edp.shutoff === false || f[edp.id + 'Loss'] || d[side].electric.psi <= 1600) m.edpResidual[edp.id] = 0;
@@ -226,16 +232,16 @@
     return signals;
   }
 
-  function snapshot(state) {
+  function snapshot(state, { recall = false } = {}) {
     const d = compute(state);
     const { inputs: i, switches: s, memory: m } = state;
     const signals = reasons(state, d);
     const lamps = Object.fromEntries(Object.entries(signals).map(([id, request]) =>
       [id, lamp(id === 'standbyQty' ? and(i.lamps, i.dc2) : i.lamps, request, i.dimTest)]));
-    const hydIds = ['eng1Low', 'eng2Low', 'elec1Low', 'elec2Low', 'elec1Hot', 'elec2Hot'];
-    const fltIds = ['fltALow', 'fltBLow', 'standbyQty', 'standbyLow', 'standbyRudOn'];
-    const p7 = { hyd: or(...hydIds.map(id => lamps[id])), flt: or(...fltIds.map(id => lamps[id])),
-      master: or(...Object.entries(lamps).filter(([id]) => !m.acknowledged.includes(id)).map(([, value]) => value)) };
+    const pending = id => lamp(i.lamps, !m.acknowledged.includes(id) && signals[id], i.dimTest);
+    const p7 = { hyd: lamp(i.lamps, or(...hydIds.map(pending)), recall),
+      flt: lamp(i.lamps, or(...fltIds.map(pending)), recall),
+      master: or(...Object.keys(lamps).map(pending)), test: and(i.lamps, or(recall, i.dimTest)) };
     const noEngines = and(not(i.engine1), not(i.engine2));
     const rf = and(not(i.air), or(i.teUp, noEngines));
     const aomRf = and(not(i.air), or(noEngines, and(i.postLandingTaxi, i.teUp)));
@@ -246,8 +252,10 @@
       const { psi, quantity } = d[side];
       const pressValue = choose(and(i[side + 'PressureValid'], deu, known(psi, value => value >= 0 && value <= 4000)), psi, null);
       const qtyValue = choose(and(i[side + 'QuantityValid'], or(i.deu1, i.deu2)), quantity, null);
-      return { psi: pressValue, quantity: qtyValue, rf: and(qtyValue !== null, quantity <= 76, rf),
-        aomRf: and(qtyValue !== null, quantity < 76, aomRf) };
+      const sgRefill = and(qtyValue !== null, quantity <= 76, rf);
+      const aomRefill = and(qtyValue !== null, quantity < 76, aomRf);
+      return { psi: pressValue, quantity: qtyValue, rf: i.rfSource === 'AOM' ? aomRefill : sgRefill,
+        sgRf: sgRefill, aomRf: aomRefill };
     }
     const altGear = and(i.air, known(i.gear, gear => gear !== 'DOWN'),
       or(not(i.leftGearUp), not(i.rightGearUp)), known(i.leftN2, n2 => n2 < 50), available(d.b.psi));
@@ -370,6 +378,7 @@
   }
 
   const enums = {
+    boundary: ['SG FIGURE', 'SG TEXT'], rfSource: ['SG', 'AOM'],
     gear: ['DOWN', 'OFF', 'UP'], teLever: ['UP', 'OTHER'], steering: ['NORM', 'ALT'],
     eng1Switch: ['NORMAL', 'LOW', 'NORMAL_PRESSURE'], elec2Switch: ['NORMAL', 'LOW', 'NORMAL_PRESSURE'],
     elec1Switch: ['NORMAL', 'LOW', 'NORMAL_PRESSURE'], eng2Switch: ['NORMAL', 'LOW', 'NORMAL_PRESSURE'],
@@ -400,7 +409,10 @@
     const guard = { fltA: 'guardA', fltB: 'guardB', alt: 'guardAlt' }[id];
     if (guard && !s[guard]) return false;
     const protectedControl = { guardA: 'fltA', guardB: 'fltB', guardAlt: 'alt' }[id];
-    if (protectedControl && value === false && s[protectedControl] !== switchDefaults[protectedControl]) return false;
+    if (protectedControl && value === false) {
+      s[protectedControl] = switchDefaults[protectedControl];
+      if (id === 'guardAlt') s.position = 'OFF';
+    }
     if (id === 'position' && !s.alt && value !== 'OFF') return false;
     s[id] = value;
     if (id === 'alt' && !value) s.position = 'OFF';
@@ -459,6 +471,9 @@
         break;
       case 'ack':
         m.acknowledged = Object.entries(reasons(next, compute(next))).filter(([, value]) => value === true).map(([id]) => id);
+        break;
+      case 'recall':
+        m.acknowledged = [];
         break;
       default:
         return state;

@@ -13,7 +13,10 @@ export const observation = (name, detail, reference, read, classification = 'DOC
 export const route = (...segments) => segments;
 export const status = value => value === null ? '不明' : value ? '成立' : '未成立';
 export const reading = (value, unit) => Number.isFinite(value) ? Number(value.toFixed(2)) + ' ' + unit : '—';
-export const changeToward = (value, target, maxChange) => value + clamp(target - value, -maxChange, maxChange);
+export function changeToward(value, target, maxChange) {
+  const remaining = target - value;
+  return Math.abs(remaining) <= maxChange + 1e-9 ? target : value + Math.sign(remaining) * maxChange;
+}
 export function timer(previous, condition, dt, limit = Infinity) {
   return condition === true ? Math.min(limit, previous + dt) : 0;
 }
@@ -52,7 +55,7 @@ export function defineModel(spec) {
     spec.act?.(state, id, pressed);
     spec.step(state, 0);
     state.revision += 1;
-    record(state, action.label + (action.held && !pressed ? ' 解放' : ''));
+    if (!action.transient) record(state, action.label + (action.held && !pressed ? ' 解放' : ''));
     return true;
   }
   function advance(state, ms) {

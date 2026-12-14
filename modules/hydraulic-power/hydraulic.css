@@ -71,25 +71,18 @@ h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.04em; line-height: 
   box-shadow: inset 0 0 0 3px #17212a57, 0 3px 8px #080e11a0;
   font-family: "Arial Narrow", "Aptos Narrow", Arial, sans-serif;
 }
-.pump-panel { aspect-ratio: 1251 / 737; min-height: 164px; }
-.pump-panel::before {
+.pump-panel { overflow: auto; padding: 0; }
+.pump-face { position: relative; min-width: 530px; aspect-ratio: 550 / 323; text-align: center; }
+.pump-face::before {
   content: ""; position: absolute; top: 54%; bottom: 12%; left: 50%;
   border-left: 1px solid #b4bcbc80;
 }
-.pump-column {
-  position: absolute; inset-block: 0; width: 16.5%; min-width: 44px;
-  transform: translateX(-50%); text-align: center;
-}
-.pump-column:nth-child(1) { left: 19%; }
-.pump-column:nth-child(2) { left: 36%; }
-.pump-column:nth-child(3) { left: 64%; }
-.pump-column:nth-child(4) { left: 81%; }
-.pump-column > :is(.lamp, strong, button) { position: absolute; inset-inline: 0; transform: translateY(-50%); }
-.pump-column .lamp:first-child { top: 30%; }
-.pump-column .lamp:nth-child(2) { top: 45%; }
-.pump-column strong { top: 57%; white-space: nowrap; font-size: clamp(.62rem, 2.1vw, .91rem); }
-.pump-column button { top: 75%; min-height: 44px; }
-.pump-column .lever::before, .pump-column .lever i { left: 50%; }
+.pump-face > :is(.pump-lamp, .pump-name, .pump-lever, .pump-detent) { position: absolute; transform: translate(-50%, -50%); }
+.pump-face .pump-lamp { width: calc(94 / 550 * 100%); height: calc(46 / 323 * 100%); min-height: 0; }
+.pump-face .pump-name { white-space: nowrap; font-size: clamp(.61rem, 2.1vw, .96rem); }
+.pump-face .pump-lever { width: calc(48 / 550 * 100%); min-width: 44px; min-height: 44px; }
+.pump-detent { font-size: .7rem; font-weight: 700; pointer-events: none; }
+.pump-lever::before, .pump-lever i { left: 50%; }
 .pump-label {
   position: absolute; inset-inline: 9%; bottom: 5%; display: flex; justify-content: space-around;
   font-size: .7rem; font-weight: 700; letter-spacing: .08em;
@@ -114,14 +107,12 @@ h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.04em; line-height: 
   background: linear-gradient(130deg, #dee0d4, #778486 60%, #414d53); border: 1px solid #18232b; box-shadow: 0 1px 3px #0d161b;
 }
 .lever[aria-pressed="true"] i { top: calc(50% + 7px); transform: translate(-50%, -35%) rotate(15deg); }
-.lever .on, .lever[aria-pressed="true"] .off { opacity: .62; }
-.lever[aria-pressed="true"] .on { opacity: 1; }
 .caution-panel, .caution-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
 .caution-side { grid-template-columns: minmax(44px, .65fr) minmax(0, 1.35fr); align-items: center; gap: .22rem; }
 .caution-side.right { grid-template-columns: minmax(0, 1.35fr) minmax(44px, .65fr); }
 .caution-side.right .caution-reset { grid-column: 2; grid-row: 1; }
 .caution-side.right .caution-grid { grid-column: 1; grid-row: 1; }
-.caution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+.caution-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 0; background: transparent; }
 .caution-grid .lamp { min-height: 19px; font-size: clamp(.38rem, 1.3vw, .61rem); }
 .caution-reset {
   line-height: 1.18; padding: .1rem; font-size: clamp(.49rem, 1.4vw, .7rem); font-weight: 800; min-height: 51px;
@@ -210,6 +201,13 @@ details form { padding-bottom: .65rem; }
 .diagram-scroll svg .shaft.energized { stroke: #ffd37d; }
 .diagram-scroll svg .signal { stroke: #697b97; stroke-dasharray: 2 4; }
 .diagram-scroll svg .signal.energized { stroke: #adbeeb; }
+.legend .supply, .diagram-scroll svg .supply { stroke-dasharray: 1 4; stroke-linecap: round; border-bottom-style: dotted; }
+.legend .air, .diagram-scroll svg .air { stroke-dasharray: 9 2 2 2; border-bottom-style: dashed; }
+.diagram-scroll svg .supply.energized, .diagram-scroll svg .air.energized { stroke: #95e8ab; }
+.diagram-scroll svg .unknown { opacity: .45; }
+.diagram-scroll.hide-return svg .return { visibility: hidden; }
+#hyd-detail svg { min-width: 620px; }
+#hyd-detail .footnote { position: sticky; left: 0; margin: 0; padding: .65rem .85rem; background: #12232c; }
 .diagram-scroll svg g { cursor: pointer; }
 .diagram-scroll svg g rect { fill: #1d303b; stroke: #7a9ba6; }
 .diagram-scroll svg g text { font: 600 12.5px ui-monospace, monospace; fill: #eef6f4; pointer-events: none; }

@@ -1,0 +1,35 @@
+id,execution_status,test_evidence,tested_scope
+V08-01,PARTIAL,Hydraulic C01/C04,独立起動と重複操作を試験。Enter連打と6灯の同時確認は未実施。
+V08-02,PARTIAL,Hydraulic QSG browser,550換算の4支点・6灯の矩形と操作マークの重なりを確認。全銘板・枠の重ね合わせは未実施。
+V08-03,PARTIAL,Hydraulic C09/P04,キーボードとタッチ操作を試験。4レバー全件の反復は未実施。
+V08-04,PASS,Hydraulic QSG browser,右端ENG 2だけ点灯。B PRESSは3000 psi。
+V08-05,PASS,Hydraulic B01/B02 and QSG,ガード入力抑止、A選択とPump/Rudder、LEの分離。
+V08-06,PARTIAL,Hydraulic B02/C05,Momentary復帰、休止とK3保持を試験。指定系列全体は未実施。
+V08-07,PARTIAL,Hydraulic C09 and QSG browser,分離された右端検出域と説明を確認。拡大後の全操作およびフォーカス順は未実施。
+V09-01,PASS,Hydraulic A05/A11,A EDPの出口と左REV入口をA合流から分離。
+V09-02,PARTIAL,Hydraulic B06/B07 and QSG,S855 2300 psiと0.50秒、LE経路分離。単一ケースでの全観測は未実施。
+V09-03,PASS,Hydraulic A11 and E5,EDP枝の吸込喪失、EMDP保持、共通漏れで残量喪失。
+V09-04,PARTIAL,Hydraulic A12/B08,Bの主供給喪失とPTU吸込の独立を試験。指定系列での全観測は未実施。
+V09-05,PASS,Hydraulic A04/A05,残圧、A Cart出口、ポンプ吐出・回転の分離。
+V09-06,PARTIAL,Hydraulic A11/A12 and live plates,Air喪失時のHead Pressure保持。全図の色なし判別は未実施。
+V10-01,PASS,Hydraulic B01/B02/E2,ARM時Pump、DOWN後にK3保持、ARM OFFで解除。
+V10-02,PASS,Hydraulic B02/B05,AC XFR 2喪失、指令・回転・圧力灯の分離。
+V10-03,PASS,Hydraulic B02,指令と固着・実位置、FLT CONT低圧灯の抑止。
+V10-04,PASS,Hydraulic B03,Wheel 59/61 kt、Ground Speed固定、TE Up。
+V10-05,PARTIAL,Hydraulic B04 and QSG,連続条件、5秒境界と保持を試験。解除後に再投入する指定系列は未実施。
+V10-06,PASS,Hydraulic B06/B07/B08 and QSG browser,490/500 ms、回復時の保持、TE Up解除とLE独立。
+V10-07,PARTIAL,Hydraulic B07/B08,A圧喪失と保持・吐出の分離、Fluid移送0。復圧段階は未実施。
+V10-08,PASS,QSG alignment,片側CB断で他方が有効、両CB断でPTU不作動。
+V11-01,PARTIAL,Hydraulic A09/A10/D08/C09,SYS二押下とINBOARD経路。全系列のsimTime記録は未実施。
+V11-02,PARTIAL,Hydraulic A09/A10/D01,RFと各値のBlank、他側維持。値0を使う同一系列は未実施。
+V11-03,PASS,Hydraulic A06,1300/1600 psiのヒステリシスと中間の保持。
+V11-04,PASS,Hydraulic A08/E6,Case DrainとMotor独立、両方が復帰するまで点灯。
+V11-05,PASS,QSG alignment and Hydraulic QSG browser,MC/HYDの解除、元灯の保持、新原因による再点灯。
+V11-06,PARTIAL,QSG alignment and Hydraulic QSG browser,Recall押下中の試験と解放後のHYDを確認。左FLT CONTのみの指定系列は未実施。
+V11-07,PASS,Hydraulic B09–B12,条件付きB系統供給とGear OFF/UPの格納指令の分離。
+V11-08,PASS,Hydraulic B09–B12,22→20→22%とNORM→ALT後の復帰。
+V11-09,PARTIAL,Hydraulic B09–B12,左右切替の分離と保持。指定150/100 psiの同時ケースは未実施。
+V12-01,PASS,QSG alignment,60 ktと1300 psiちょうどをFigure/Textで比較。
+V12-02,PASS,QSG alignment,3600 psiちょうどの保持をFigure/Textで比較。
+V12-03,PASS,QSG alignment,2350 psiちょうどのPTU起動をFigure/Textで比較。
+V12-04,PASS,QSG alignment,76%ちょうどでSGにRF、AOMでは消灯。

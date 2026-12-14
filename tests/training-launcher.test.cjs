@@ -38,7 +38,7 @@ async function waitForMcduMenu(page) {
   await page.waitForFunction(() => document.getElementById('display').textContent.includes('MENU'));
 }
 
-test('No.11 cover, ten learning modules, two future modules and one-time MCDU initialization',
+test('No.11 cover, ten learning modules and one-time MCDU initialization',
   { timeout: 45000 }, async t => {
     const { page } = await session(t);
     await page.goto(url);
@@ -55,16 +55,7 @@ test('No.11 cover, ten learning modules, two future modules and one-time MCDU in
     assert.equal(await cards.count(), 10);
     const labels = await cards.allTextContents();
     for (const name of availableModules) assert.ok(labels.some(label => label.includes(name)), name);
-    // aria-disabled communicates unavailable learning content; the explanatory toast stays clickable.
-    const locked = page.locator('#training-menu .training-module[aria-disabled="true"]');
-    assert.equal(await locked.count(), 2);
-    for (let i = 0; i < 2; i++) {
-      await locked.nth(i).click({ force: true });
-      await page.waitForFunction(() => /実装|準備|今後|COMING SOON/i.test(document.getElementById('training-toast').textContent));
-      assert.equal(await page.locator('#training-menu').isVisible(), true);
-      assert.equal(await page.locator('#training-simulator').isVisible(), false);
-      await notInitialized(page);
-    }
+    assert.equal(await page.locator('#training-menu .training-module[aria-disabled="true"]').count(), 0);
     await page.locator('#training-diagram-open').click();
     await page.locator('#training-diagram').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#training-diagram').evaluate(element => element.matches(':modal')), true);

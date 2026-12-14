@@ -1,5 +1,7 @@
 # ATA 29 検証表
 
+第8～12冊に対するVer.5.4.0の試験結果は [QSG-001 検証記録](QSG_001_VERIFICATION.md) と [受入結果 CSV](QSG_001_VERIFICATION.csv) を参照。
+
 対象は develop-v5 の Ver.5.2.0。第7冊の受入条件を自動試験の確認範囲に対応付ける。PASSは表に記載した範囲。日本時間 2026-12-12、Linux上のNode.js v24.22.3、Chromium、Playwright WebKit。実装コミットは `2893772bb6236c57c23f290df61d40fe1be9536b`。Chromiumは156.0.8078.79。端末サイズはエミュレーション。
 
 | 受入ID | 自動試験の入力と観測対象 | 結果 |

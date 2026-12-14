@@ -9,6 +9,7 @@
   <script defer src="model.js"></script>
   <script defer src="session.js"></script>
   <script defer src="schematic.js"></script>
+  <script defer src="plates.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -34,7 +35,7 @@
     <section id="deck" role="tabpanel" aria-labelledby="tab-deck">
       <div class="deck-grid">
         <div class="deck-stack">
-          <article class="card"><div class="card-head"><h2>Hydraulic Pumps</h2><span>P5</span></div><div class="face pump-panel" id="pumps"></div></article>
+          <article class="card"><div class="card-head"><h2>Hydraulic Pumps</h2><span>P5</span></div><div class="face pump-panel" id="pumps"></div><p class="footnote" id="pump-inspection" aria-live="polite">狭い画面では面板を横にスクロールできます。灯を選ぶと根拠を表示します。</p></article>
           <article class="card"><div class="card-head"><h2>Master Caution</h2><span>P7</span></div><div class="face caution-panel" id="caution"></div><p class="footnote" id="caution-detail"></p></article>
           <article class="card"><div class="card-head"><h2>Engine Display Control</h2><span>P2</span></div><div class="face mfd-panel">
             <div class="p2-column"><div class="p2-dial"><strong>N1 SET</strong><span>AUTO</span><b><i></i></b><span>2　　1　　BOTH</span></div>
@@ -53,10 +54,12 @@
     </section>
     <section id="flow" role="tabpanel" aria-labelledby="tab-flow" hidden>
       <div class="card flow-card">
-        <div class="card-head flow-head"><h2>油圧系統図</h2><div><label><input id="show-return" type="checkbox" checked> 戻り配管</label><button id="zoom" type="button" aria-pressed="false">拡大</button></div></div>
-        <div class="legend" aria-label="系統図の凡例"><span><i class="pressure"></i>加圧・吸込み</span><span><i class="return"></i>リターン・Case Drain</span><span><i class="shaft"></i>共通軸</span><span><i class="signal"></i>制御・空気</span></div>
+        <div class="card-head flow-head"><h2>油圧系統図</h2><div><select id="hyd-plate" aria-label="油圧図の選択"><option value="overview">全体図</option></select><label><input id="show-return" type="checkbox" checked> 戻り配管</label><button id="zoom" type="button" aria-pressed="false">拡大</button></div></div>
+        <div class="legend" aria-label="系統図の凡例"><span><i class="pressure"></i>油圧</span><span><i class="supply"></i>吸込み</span><span><i class="return"></i>戻り・Case Drain</span><span><i class="shaft"></i>軸</span><span><i class="signal"></i>電気信号</span><span><i class="air"></i>空気圧</span></div>
         <div class="diagram-scroll" id="diagram"></div>
-        <div class="inspection"><label for="observe">観測点</label><select id="observe"></select><dl id="observation"></dl></div>
+        <div class="diagram-scroll" id="hyd-detail" hidden><p class="footnote" id="hyd-detail-reading" aria-live="polite"></p></div>
+        <div class="inspection" id="overview-inspection"><label for="observe">観測点</label><select id="observe"></select><dl id="observation"></dl></div>
+        <form id="flow-step" class="inspection"><label>停止中の送り幅 (ms) <input id="flow-step-ms" type="number" min="1" max="10000" step="1" value="10" required></label><button id="flow-step-apply" type="submit">時計を送る</button></form>
       </div>
       <div class="card"><div class="card-head"><h2>供給先</h2><span>教材計測</span></div><div id="supply-table" class="measurements"></div></div>
     </section>
@@ -86,16 +89,16 @@
         <h3>DOCUMENTED</h3><p>SG 29-10 D2-02／F2-10、29-22 F3-09／F3-10／F3-12、29-25 F3-17、29-30 D4-04／D4-07～D4-13。ポンプ・チェックバルブ・左右の供給経路、待機系の要求、PTUの保持、給電下の指示に対応します。補助資料は AOM 9.10、13.10、13.20 です。</p>
         <h3>SIMULATED</h3><p>通常圧の初期値、残圧の減衰、漏れ・温度・高需要・Aeration の教材モデル、Caution 確認操作、継続判定の時計、入力源と保存は教材用です。地上 EMDP の対応 Tank 1,675 lb は AOM の作動条件として表示します。</p>
         <h3>UNVERIFIED</h3><ul>
-          <li>U01・U03 — 低圧自動／FFM／PTU の閾値ちょうど。教材は &gt;60 kt、&lt;1,300 psi、&gt;3,600 psiで5秒、&lt;2,350 psiで0.50秒を使用。</li>
+          <li>U01・U03 — 低圧自動／FFM／PTU の閾値ちょうど。SG FIGUREは厳密不等号、SG TEXTは等号を含めて比較。実機の接点公差は未確認。</li>
           <li>U02 — RF の 76% および地上条件の資料差。SG 教材式と AOM 照合値を観測できます。</li>
           <li>U04 — 転送弁 50% N2、NWS 21%、T/R 125 psi ちょうどの挙動。</li>
           <li>U05・U07 — 漏れ終点・過渡特性、Motor 過熱復帰の 185–215°F の記載差。教材復帰は 185°F。</li>
-          <li>U06・U08 — 全給電喪失後の再点灯順、P7 Recall、機番別の構成、面板寸法・色・Guard の立体形状。</li>
+          <li>U06・U08 — 全給電喪失後の再点灯順、P7 Recallの適用機番、面板寸法・色・Guard の立体形状。</li>
         </ul>
       </div></div>
     </section>
     <p id="notice" class="notice" role="status" hidden></p>
-    <footer>自主学習専用。実機の運航・整備判断には使用しないでください。<span>Ver.5.2.0</span></footer>
+    <footer>自主学習専用。実機の運航・整備判断には使用しないでください。<span>Ver.5.4.0</span></footer>
   </main>
 </body>
 </html>

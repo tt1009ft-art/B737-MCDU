@@ -169,7 +169,7 @@ test('ATA29 B06 B07 B08 PTU timing, abort, hold and isolation across mechanical 
   assert.equal(snapshot(qty(s, 'b', 0)).ptu.psi, 0);
   const only = snapshot(advance(input(fixture, { eng2Psi: 0, ac1: false }), 500));
   assert.deepEqual([only.ptu.fluidTransferGal, only.users.autoslats.psi, only.users.normalBrake.available, only.users.te.available], [0, 3000, false, false]);
-  assert.equal(snapshot(advance(input(fixture, { ptuStartCb: false }), 1000)).ptu.command, false);
+  assert.equal(snapshot(advance(input(fixture, { ptuStartCb: false }), 1000)).ptu.command, true);
 });
 
 test('ATA29 B09–B12 C12 alternate gear and steering, differential shuttles and unknown conditions', () => {
@@ -208,11 +208,11 @@ test('ATA29 D05 P05 low-demand recovery, P7 reason-specific acknowledgement and 
   assert.deepEqual([d.lamps.elec2Low, d.lamps.fltALow], [false, false]);
   s = input(qty(s, 'standby', 48), { elec2FluidF: 225 });
   s = dispatch(s, { type: 'ack' });
-  assert.deepEqual([snapshot(s).p7.master, snapshot(s).p7.hyd, snapshot(s).p7.flt], [false, true, true]);
+  assert.deepEqual([snapshot(s).p7.master, snapshot(s).p7.hyd, snapshot(s).p7.flt], [false, false, false]);
   s = input(s, { elec2FluidF: 185 });
-  assert.deepEqual([snapshot(s).p7.hyd, snapshot(s).p7.flt], [true, true]); // ENG 1 remains stopped.
+  assert.deepEqual([snapshot(s).p7.hyd, snapshot(s).p7.flt], [false, false]); // Acknowledged causes remain active at P5.
   s = input(s, { engine1: true });
-  assert.deepEqual([snapshot(s).p7.hyd, snapshot(s).p7.flt], [false, true]);
+  assert.deepEqual([snapshot(s).p7.hyd, snapshot(s).p7.flt], [false, false]);
   s = fault(s, { elec2Trip: true });
   s = dispatch(s, { type: 'clear-faults' });
   assert.equal(snapshot(s).a.electric.trip, true);

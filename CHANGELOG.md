@@ -1,5 +1,12 @@
 # 変更履歴
 
+## Ver.5.4.0 — QSG-001 System Training
+
+- Flight ControlとInteriorをTraining Menuに追加し、10教材を起動可能にした。ATA29の7件を含め、各系統で101演習を選択できる。
+- ATA29に5つの詳細系統図を追加。P5とP7、PTUの給電・遅延、警報の解除とRecall、SG本文／図とAOMの比較を更新。
+- ATA24、ATA21／36／75、Engine、Exteriorの面板、故障、検出、表示を増補資料に沿って更新。
+- Service WorkerのCacheを5.4.0に更新し、既存の教材チェックポイントを互換移行。[実装・検証記録](docs/QSG_001_VERIFICATION.md)
+
 ## Ver.5.3.0 — System Training
 
 - Electric Power、Pneumatic Power、Exterior、Air Conditioning、Engine Bleed Air、Engineの6モジュールを追加。

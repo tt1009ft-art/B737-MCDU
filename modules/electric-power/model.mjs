@@ -16,6 +16,8 @@ const rule = [
 ];
 const sample = (f, src) => ({ volts:f[src+'V'], hz:f[src+'Hz'], diff:f[src+'Diff'], amps:f[src+'Amp'], imbalance:f[src+'Imb'] });
 const rotor = (f,m,n) => f['run'+n] === true && f['fire'+n] === false && !m.disconnected[n-1] && f['gcu'+n] === true;
+const phaseSense = ['ACTUAL','LOST','UNKNOWN'];
+const indicatedPhase = (input,actual) => input==='ACTUAL' ? actual : input==='LOST' ? false : null;
 function sourceAvailable(s, source) {
   const { fields:f, memory:m } = s;
   if (source === 'GPU') return f.gpu === true && f.ef === true && f.gpuQuality === true && f.bpcu === true;
@@ -33,7 +35,7 @@ function intent(s) {
   const onlyIdg = dedicated.filter(Boolean).length === 1 && !central;
   const tie = [0,1].map(i => {
     if (m.lock[i]) return false;
-    if (central) return !dedicated[i] && m.selected[i] === central;
+    if (central) return !dedicated[i] && (m.selected[i] === central || central === 'APU' && m.selected[i] === '');
     return !!(onlyIdg && f.transfer === true);
   });
   return { EPC:central === 'GPU', APB:central === 'APU', GCB1:dedicated[0], GCB2:dedicated[1], BTB1:tie[0], BTB2:tie[1] };
@@ -59,13 +61,13 @@ function electric(s) {
   const tru = [ac[0] && f.tru1 === true, ac[1] && f.tru2 === true, (r622 ? ac[0] : ac[1]) && f.tru3 === true];
   const dc = [tru[0] || (r9 && (tru[1] || tru[2])), tru[1] || tru[2] || (r9 && tru[0])];
   const bat = f.batteryAvailable === true;
-  const normal = f.stby === 'AUTO' && f.bat === true && ac[0] && dc[0];
+  const normal = f.stby === 'AUTO' && ac[0] && dc[0];
   const alternate = f.stby === 'BAT' || (f.stby === 'AUTO' && f.bat === true && !normal);
   const inverter = alternate && bat && f.inverter === true;
   const batteryBus = m.k === 'K2' ? tru[2] : m.k === 'K1' && bat;
   const acStandby = normal || inverter;
   const dcStandby = normal || (alternate && bat);
-  const direct = f.air === false && m.service && sourceAvailable(s,'GPU');
+  const direct = f.air === false && m.service && !ac.every(Boolean) && sourceAvailable(s,'GPU');
   const groundBus = ac.map(v => v || direct);
   const config = f.air === true && bus.includes('APU') && ac.every((v,i) => !v || bus[i] === 'APU');
   const shed = bus.map((src,i) => m.shed[src] || ((m.stages[src] ?? 0) >= (i === 1 ? 1 : 2)) || (src === 'APU' && f.apuShed === true));
@@ -76,7 +78,33 @@ function electric(s) {
   const blockCharge = f.fuelPanel === true || f.apuStart === true || f.stby === 'BAT' ||
     (f.stby === 'AUTO' && f.bat === true && !dc[0] && !ac[0]) || f.batHot === true;
   return { command,actual,feedback,bus,ac,r9,r622,tru,dc,bat,normal,alternate,inverter,batteryBus,acStandby,dcStandby,
+    hotBattery:bat,switchedHot:bat&&f.bat===true,
     direct,groundBus,config,galley,seats,trWarning,blockCharge };
+}
+
+function cautionCauses(s,d) {
+  const {fields:f,memory:m}=s;
+  return {
+    standby:m.lowStandby>=2000,
+    rectifier:d.trWarning,
+    discharge:m.dischargeLatch>0&&!f.apuStart,
+    control:f.air===false&&(!f.spcu||!f.charger||(d.alternate&&!d.inverter)||Object.values(d.feedback).includes(null))
+  };
+}
+
+function metering(s,d) {
+  const {fields:f,memory:m}=s;
+  const selected={'GEN1':'IDG1','GEN2':'IDG2','APU GEN':'APU'}[f.acMeter];
+  let ac={};
+  if (selected&&sourceAvailable(s,selected)) ac=sample(f,selected);
+  if (selected==='APU'&&f.apuStart&&f.apuRpm<95) ac={volts:0};
+  if ((f.acMeter==='GRD PWR'&&sourceAvailable(s,'GPU'))||(f.acMeter==='INV'&&d.inverter)) ac={volts:115,hz:400};
+  if (f.acMeter==='STBY PWR'&&d.acStandby) ac={volts:f.standbyV??115,hz:400};
+  const dcSupply={'STBY PWR':d.dcStandby,BAT:d.bat,'BAT BUS':d.batteryBus,TR1:d.tru[0],TR2:d.tru[1],TR3:d.tru[2]};
+  const voltage={'STBY PWR':f.standbyDcV??(d.normal?27.5:f.batV),BAT:f.batV,'BAT BUS':m.k==='K1'?f.batV:27.5,TR3:f.tru3V??27.5};
+  return { acHz:ac.hz??null,acAmp:ac.amps??null,acV:ac.volts??null,
+    dcAmp:f.dcMeter==='BAT'&&d.bat?(m.charge&&d.groundBus[0]&&!d.blockCharge?50:-f.batAmp):null,
+    dcV:f.dcMeter==='AUX BAT'&&f.profile==='INT'?f.auxBatV:dcSupply[f.dcMeter]?(voltage[f.dcMeter]??27.5):null };
 }
 
 const meters = [['sources','AC Transfer Bus 1 / 2'],['gcb','GCB 1 / 2'],['btb','BTB 1 / 2'],['epc','EPC / APB'],['meter','AC / DC Meter'],
@@ -85,17 +113,18 @@ const meters = [['sources','AC Transfer Bus 1 / 2'],['gcb','GCB 1 / 2'],['btb','
   ['source1','SOURCE OFF · 1'],['source2','SOURCE OFF · 2'],['transfer1','TRANSFER BUS OFF · 1'],['transfer2','TRANSFER BUS OFF · 2'],
   ['apuOffBus','APU GEN OFF BUS'],['drive1','DRIVE · 1'],['drive2','DRIVE · 2'],['elec','P5-13 ELEC'],['tru','TR UNIT'],
   ['stdWarning','STANDBY PWR OFF'],['discharge','BAT DISCHARGE'],['charger','Charger · CHARGER / BATTERY'],
-  ['loads','Galley/Main · IFE/PASS SEAT'],['p7','MASTER CAUTION / ELEC'],['protection','Protection / BITE']];
+  ['loads','Galley/Main · IFE/PASS SEAT'],['p7','MASTER CAUTION / ELEC'],['sense','Phase C Sense'],['groundButton','P13 Ground Service'],['protection','Protection / BITE']];
 
 export const model = defineModel({
   database: { name:'training.ata24', store:'sessions', record:'active' },
   id:'electric-power', key:'b737.training.ata24.v1', quantum:5,
+  legacyDefaults:{memory:{apuTakeoff:false,acknowledged:[]},fields:{sense1:'ACTUAL',sense2:'ACTUAL',lamp1:true,lamp2:true,auxBatV:null}},
   intro:'電源の利用可否、選択、Breakerの実位置、Busへの到達を追います。地上・無給電から始まり、P5、P13、P19の教材入力で機内給電と地上サービスを比較できます。',
   references:'ATA24 実装仕様書 全7冊 Rev.1.0。各冊のD0～D7・F参照台帳に対応。公称周波数・電圧、電源経路と確認済みの保護条件を使用。U01～U12に残る接点の全組合せ、負荷遮断の段間時刻、充電の温度曲線は教材値または判定保留です。',
   groups:[
     group('P5-13 · Meters / Battery / Galley', sel('profile','機体構成','STANDARD',['STANDARD','INT']),
-      sel('dcMeter','DC Meter','STBY PWR',['STBY PWR','BAT','BAT BUS','TR1','TR2','TR3','TEST']),
-      sel('acMeter','AC Meter','STBY PWR',['STBY PWR','GRD PWR','GEN1','GEN2','APU GEN','INV','TEST']),
+      sel('dcMeter','DC Meter','STBY PWR',['STBY PWR','BAT BUS','BAT','AUX BAT','TR1','TR2','TR3','TEST']),
+      sel('acMeter','AC Meter','STBY PWR',['STBY PWR','GRD PWR','GEN1','APU GEN','GEN2','INV','TEST']),
       sw('batGuard','BAT Guard 開',true), sw('bat','BAT'), sw('cab','CAB/UTIL',true), sw('ife','IFE/PASS SEAT',true)),
     group('P5-5 · Generator Drive / Standby', sw('stbyGuard','STANDBY POWER Guard 開'),
       sel('stby','STANDBY POWER','AUTO',['AUTO','OFF','BAT']), sw('driveGuard1','DRIVE 1 Guard 開'), push('disconnect1','DRIVE 1 DISCONNECT'),
@@ -106,6 +135,9 @@ export const model = defineModel({
       push('apu2On','APU GEN 2 ON'),push('apu2Off','APU GEN 2 OFF'),push('gen2On','GEN 2 ON'),push('gen2Off','GEN 2 OFF')),
     group('P19 · External Power / P13 · Ground Service', sw('gpu','GPU 接続・Feeder給電'),sw('ef','E–F Interlock',true),
       sw('gpuQuality','GPU BPCU許容',true),sw('gpuOverload','GPU 過電流Fixture'),push('groundService','GROUND SERVICE'),sw('fuelPanel','Fueling Station Door Open')),
+    group('P7 · Annunciation / Sense',push('cautionReset','MASTER CAUTION RESET'),push('cautionRecall','ELEC System Recall',true),
+      sel('sense1','Transfer 1 Phase C Sense','ACTUAL',phaseSense),sel('sense2','Transfer 2 Phase C Sense','ACTUAL',phaseSense),
+      sw('lamp1','表示回路 1 有効',true),sw('lamp2','表示回路 2 有効',true)),
     group('機体・ATA境界の訓練入力',sw('air','PSEU Air'),sw('run1','Engine 1・AGB回転'),sw('run2','Engine 2・AGB回転'),
       sw('idle1','Start Lever 1 IDLE'),sw('idle2','Start Lever 2 IDLE'),sw('fire1','Fire 1 PULL'),sw('fire2','Fire 2 PULL'),
       sw('rtl1','DEU 1 Ready to Load'),sw('rtl2','DEU 2 Ready to Load'),num('apuRpm','APU rpm (%)',0,0,110),
@@ -121,19 +153,22 @@ export const model = defineModel({
       num('tru3V','TRU 3 検出電圧 (V) · 空欄はモデル',null,0,45),sw('inverter','Static Inverter 正常',true),sw('spcu','SPCU 正常',true),
       num('standbyV','AC Standby 電圧 · 空欄はモデル',null,0,170),num('standbyDcV','DC Standby 電圧 · 空欄はモデル',null,0,40),
       sw('batteryAvailable','Main Battery 使用可',true),num('batV','Battery (V)',24,0,35),num('batAmp','放電電流 (A)',0,0,250),
+      num('auxBatV','INT AUX Battery Fixture (V)',null,0,35),
       sw('batHot','Battery過熱'),sw('charger','Charger正常',true),sw('chargeFinish','充電完了Fixture'),sw('apuShed','APU Load Shed Command'))
   ],
   meters:meters.map(([id,name])=>({id,name})),
   memory:()=>({ selected:['',''],central:'', trip:{APU:false,IDG1:false,IDG2:false}, tripReason:{APU:'',IDG1:'',IDG2:''},
     lock:[false,false], disconnected:[false,false], thermal:[false,false], service:false, quality:[0,0],
     timings:Object.fromEntries(['IDG1','IDG2','APU'].map(src=>[src,Object.fromEntries(rule.map(([n])=>[n,0]))])),
-    k:'',kHigh:0,kLow:0, configMs:0,configShed:false, lastCab:true, lastAir:false, autoTried:false,
+    k:'',kHigh:0,kLow:0, configMs:0,configShed:false, lastCab:true, lastAir:false, autoTried:false, apuTakeoff:false, acknowledged:[],
     shed:{APU:false,IDG1:false,IDG2:false,GPU:false}, ifeShed:[false,false],
     stages:{APU:0,IDG1:0,IDG2:0,GPU:0}, sourceLoad:{APU:0,IDG1:0,IDG2:0},
     charge:false, chargerOff:0, chargeMs:0, discharge:[0,0,0], dischargeLatch:0, recovery:0, lowStandby:0, latest:'' }),
   act(s,id) {
     const {fields:f,memory:m}=s;
     const d=electric(s);
+    if (id==='cautionReset') m.acknowledged=Object.entries(cautionCauses(s,d)).filter(([,value])=>value).map(([name])=>name);
+    if (id==='cautionRecall'&&!s.held.cautionRecall) m.acknowledged=[];
     function request(source,i) {
       const relevant = i == null ? ids : ['GCB'+(i+1),'BTB'+(i+1)];
       if (relevant.some(k=>d.feedback[k] === null || f[k+'Fault'] === 'STUCK CLOSED')) {
@@ -144,14 +179,13 @@ export const model = defineModel({
       if (source === 'GPU') { m.central=source; m.selected=[source,source]; }
       else if (source === 'APU') {
         if (!quality(f,source) || f.EPCFault==='STUCK CLOSED') {m.latest='APB投入保留';return;}
-        const other = 1-i;
-        if (!d.command['GCB'+(other+1)]) m.selected=[source,source];
-        else m.selected[i]=source;
+        m.selected=m.selected.map(x=>x==='GPU'?'':x);
+        m.selected[i]=source;
         m.central=source;
       } else {
         if (!quality(f,source) || !(f['rtl'+(i+1)] || m.quality[i]>=20000)) {m.latest='RTL／連続品質不足';return;}
         m.selected[i]=source;
-        if (!m.selected.includes(m.central)) m.central='';
+        if (m.central==='APU' ? m.selected.every(x=>x.startsWith('IDG')) : !m.selected.includes(m.central)) m.central='';
       }
       m.latest='Open確認 → Close → Bus評価';
     }
@@ -191,6 +225,7 @@ export const model = defineModel({
   },
   step(s,dt) {
     const {fields:f,memory:m}=s;
+    if (f.profile!=='INT' && f.dcMeter==='AUX BAT') f.dcMeter='BAT';
     if (f.stbyGuard!==true && f.stby!=='AUTO') f.stby='AUTO';
     if (f.batGuard!==true) f.bat=true;
     if (f.transferGuard!==true) f.transfer=true;
@@ -215,8 +250,11 @@ export const model = defineModel({
       }
       if (src.startsWith('IDG') && f['diode'+src[3]]>=5) {m.trip[src]=true;m.tripReason[src]='diode';}
     }
-    if (f.air===false) m.autoTried=false;
-    if(f.air===true && m.lastAir===false && m.selected.every(src=>src==='APU') && m.central==='APU' && !sourceAvailable(s,'APU') && !m.autoTried) {
+    if (f.air===false) { m.autoTried=false; m.apuTakeoff=false; }
+    if (f.air===true && m.lastAir===false) {
+      m.apuTakeoff=m.central==='APU' && m.selected.every(src=>src==='APU'||src==='') && m.selected.includes('APU');
+    }
+    if(f.air===true && m.apuTakeoff && m.central==='APU' && !sourceAvailable(s,'APU') && !m.autoTried) {
       m.autoTried=true;
       m.central='';
       m.selected=[1,2].map(n=>sourceAvailable(s,'IDG'+n) && quality(f,'IDG'+n) && f['BTB'+n+'Fault']==='NORMAL'?'IDG'+n:'');
@@ -263,31 +301,39 @@ export const model = defineModel({
     }
     if(m.charge && d.groundBus[0] && !d.blockCharge) m.chargeMs=Math.min(4500000,m.chargeMs+dt);
     if(d.blockCharge || f.chargeFinish===true || m.chargeMs>=4500000) m.charge=false;
+    const causes=cautionCauses(s,d);
+    m.acknowledged=m.acknowledged.filter(name=>causes[name]);
   },
   snapshot(s) {
     const {fields:f,memory:m}=s;
     const d=electric(s);
     const supply=src=>src?(src==='CONFLICT'?'競合':src):'無給電';
-    const meterAC={ 'STBY PWR':d.acStandby, 'GRD PWR':sourceAvailable(s,'GPU'), 'GEN1':sourceAvailable(s,'IDG1'),
-      'GEN2':sourceAvailable(s,'IDG2'), 'APU GEN':sourceAvailable(s,'APU'), 'INV':d.inverter };
-    const meterDC={'STBY PWR':d.dcStandby,BAT:d.bat,'BAT BUS':d.batteryBus,TR1:d.tru[0],TR2:d.tru[1],TR3:d.tru[2]};
-    const source1=Boolean(m.selected[0]) && d.bus[0]!==m.selected[0], source2=Boolean(m.selected[1]) && d.bus[1]!==m.selected[1];
+    const meterWindows=metering(s,d);
+    const annunciatorPower=d.dc.map((bus,i)=>(bus||d.batteryBus) && f['lamp'+(i+1)]===true);
+    const sense=d.ac.map((ac,i)=>indicatedPhase(f['sense'+(i+1)],ac));
+    const sourceDemand=m.selected.map((selected,i)=>!selected||d.bus[i]!==selected);
+    const source1=annunciatorPower[0] && sourceDemand[0];
+    const source2=annunciatorPower[1] && sourceDemand[1];
     const stdWarning=m.lowStandby>=2000;
     const discharge=m.dischargeLatch>0;
     const drive=n=>lamp(f['run'+n]===true && ((f['driveP'+n]!==null&&f['driveP'+n]<165) || m.disconnected[n-1] || m.tripReason['IDG'+n].startsWith('uf')));
     const elec=f.air===false&&(!f.spcu || !f.charger || (d.alternate && !d.inverter) || Object.values(d.feedback).includes(null));
-    return { ...d, sources:d.bus.map(supply).join(' / '),
+    return { ...d, sources:d.bus.map(supply).join(' / '), selection:m.selected.slice(), sourceDemand, annunciatorPower,
       gcb:[d.actual.GCB1,d.actual.GCB2].map(openClose).join(' / '), btb:[d.actual.BTB1,d.actual.BTB2].map(openClose).join(' / '),
       epc:[d.actual.EPC,d.actual.APB].map(openClose).join(' / '), ground:d.groundBus.map(eps).join(' / ')+' · DC '+(d.dc[0]?'DC BUS 1':d.direct?'HOT BAT BUS':blank),
-      meter:(meterAC[f.acMeter]?'115 V 400 Hz':blank)+' · '+(meterDC[f.dcMeter]?(f.dcMeter==='BAT'?f.batV:27.5)+' V':blank),
+      meterWindows,meter:[r(meterWindows.acV,'V'),r(meterWindows.acHz,'Hz'),r(meterWindows.dcV,'V')].join(' · '),
       rectifier:d.tru.map(eps).join(' / '), dc:d.dc.map(eps).join(' / ')+' · '+[d.r9,d.r622].map(openClose).join(' / '),
       battery:eps(d.batteryBus)+' · '+(m.k||'両方 OPEN'), standby:[eps(d.acStandby),eps(d.dcStandby),d.normal?'NORMAL':d.alternate?'ALTERNATE':'OFF'].join(' / '),
-      groundAvailable:lamp(sourceAvailable(s,'GPU')), source1:lamp(source1),source2:lamp(source2), transfer1:lamp(!d.ac[0]),transfer2:lamp(!d.ac[1]),
+      groundAvailable:lamp(sourceAvailable(s,'GPU')), source1:lamp(source1),source2:lamp(source2),
+      transfer1:lamp(annunciatorPower[0]&&sense[0]===false),transfer2:lamp(annunciatorPower[1]&&sense[1]===false),
       apuOffBus:lamp(sourceAvailable(s,'APU')&&!d.actual.APB), drive1:drive(1),drive2:drive(2), elec:lamp(elec),
       tru:lamp(d.trWarning),stdWarning:lamp(stdWarning),discharge:lamp(discharge),
       charger: !d.groundBus[0]?'入力なし':f.charger===false?'CHARGER OFF / BATTERY ON':f.batHot?'CHARGER ON / BATTERY OFF':m.charge?'CHARGE · 50 A':'TR · 27.5 V',
       loads:d.galley.map(eps).join(' / ')+' · '+d.seats.map(eps).join(' / '),
-      p7:lamp(elec||stdWarning||d.trWarning||(discharge&&!f.apuStart)),
+      p7:lamp(annunciatorPower.some(Boolean)&&(Boolean(s.held.cautionRecall)||
+        Object.entries(cautionCauses(s,d)).some(([name,value])=>value&&!m.acknowledged.includes(name)))),
+      sense:sense.map((value,i)=>`${i+1}: actual ${eps(d.ac[i])} / sense ${value===null?'不明':eps(value)} / 表示 ${eps(annunciatorPower[i])}`).join(' ｜ '),
+      groundButton:lamp(d.direct),
       protection:[...Object.entries(m.stages).filter(([,v])=>v).map(([k,v])=>k+' LOAD SHED '+v), ...Object.entries(m.tripReason).filter(([,v])=>v).map(([k,v])=>k+' '+v), f.apuDiode?'APU MAINT':'',m.latest].filter(Boolean).join(' · ')||blank };
   },
   nodes:[
@@ -309,7 +355,7 @@ export const model = defineModel({
     e('E02','P13 Direct Service',{gpu:true},'P13を押し、GROUND SERVICEとEPCを比較。',(s,d)=>d.direct&&!d.actual.EPC),
     e('E03','APUとIDGの分割',{apuRpm:95,run1:true,rtl1:true},'APU GENの後にGEN 1を投入。',(s,d)=>d.bus[0]==='IDG1'&&d.bus[1]==='APU'),
     e('E04','RTLと連続20秒',{run1:true},'RTLなしで品質正常を20秒保持しGEN 1 ON。',(s,d)=>d.actual.GCB1&&s.memory.quality[0]>=20000),
-    e('E05','Auto Close',{apuRpm:95,run1:true,run2:true},'APU両側を確立。AirとAPU RTL喪失を同じ入力グループで適用。',(s,d)=>s.memory.autoTried&&d.actual.GCB1&&d.actual.GCB2),
+    e('E05','Auto Close',{apuRpm:95,run1:true,run2:true},'APUからの給電を確立してAirへ変更。その後にAPU RTLを失わせ、左右GCBの一度限りの自動投入を観測。',(s,d)=>s.memory.autoTried&&d.actual.GCB1&&d.actual.GCB2),
     e('E06','BUS TRANSFER OFF',{run2:true,rtl2:true,air:true},'GEN 2投入後、Guardを開いてBUS TRANSFER OFF。',(s,d)=>d.bus[1]==='IDG2'&&!d.ac[0]&&!d.r9),
     e('E07','Standby Battery',{bat:true},'STANDBY AUTOで通常源を失った場合を確認。K1を確認するため0.10秒送る。',(s,d)=>d.alternate&&d.acStandby&&d.batteryBus),
     e('E08','INT構成',{bat:true},'INTを選び、Battery Alternateと装備の差を確認。',(s,d)=>s.fields.profile==='INT'&&d.alternate),

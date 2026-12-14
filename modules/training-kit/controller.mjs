@@ -1,5 +1,6 @@
 import { openSession, tabIds } from './session.mjs';
 import { mountInstruments } from './instruments.mjs';
+import { mountPanelDeck } from './panel-decks.mjs';
 
 const $ = id => document.getElementById(id);
 const make = (tag, text, attributes = {}) => {
@@ -126,6 +127,20 @@ export async function mount(model) {
   const instrumentHost = make('div', null, { class: 'instrument-bank' });
   meters.before(instrumentHost);
   const drawInstruments = mountInstruments(model.id, instrumentHost);
+  const faceHost=make('div', null, {class:'panel-decks'});
+  $('panel-controls').prepend(faceHost);
+  const drawPanelDeck=mountPanelDeck(model.id,faceHost,{
+    act,
+    release:callback=>releaseHandlers.add(callback),
+    set(field,value) {
+      const changes=typeof field==='string'?{[field]:value}:field;
+      tick();
+      if(!model.apply(state(),changes))return;
+      for(const [f,el] of fieldNodes) if(Object.hasOwn(changes,f.id))el.value=state().fields[f.id]??'';
+      store.save();
+      render();
+    }
+  });
   for (const { id, name } of model.meters) {
     const row = make('div', null, { class: 'measurement' });
     const value = make('dd', '', { 'data-reading': id });
@@ -216,7 +231,7 @@ export async function mount(model) {
     $('clock').textContent = timeLabel(s.time);
     $('pause').textContent = paused ? '開始／再開' : '一時停止';
     $('checkpoint').textContent = [store.data.scenario || '自由学習', store.status].filter(Boolean).join(' · ');
-    if (store.data.tab === 'panel') drawInstruments(s, d);
+    if (store.data.tab === 'panel') { drawInstruments(s, d); drawPanelDeck(s,d); }
     for (const [id, value] of measurements) {
       const content = d[id] ?? '—';
       if (value.textContent !== String(content)) value.textContent = content;
@@ -312,13 +327,14 @@ function diagram(model, store, render) {
   const svg = svgEl('svg', { role:'group', 'aria-label':'系統・構成図' });
   const top = model.airframe ? 200 : 14;
   svg.setAttribute('viewBox', '0 0 810 ' + (top + 80 * maxRows));
+  let outline, winglets, airframeTitle;
+  const sideView='M65 102Q97 78 166 77H627L681 32H707L692 82L744 91L755 98L711 105L685 112H479L414 165H372L394 113H175Q103 116 65 102Z';
+  const topView='M62 101Q120 86 189 91H635L691 63H725L709 98L756 104L709 110L725 144H691L635 117H189Q120 124 62 101Z M337 92L478 32H507L447 95M337 115L478 175H507L447 112';
   if (model.airframe) {
-    const outline = svgEl('path', { class: 'section-fill',
-      d:'M65 102Q97 78 166 77H627L681 32H707L692 82L744 91L755 98L711 105L685 112H479L414 165H372L394 113H175Q103 116 65 102Z' });
-    svg.append(outline);
-    const title = svgEl('text', { x:405, y:26, 'text-anchor':'middle' });
-    title.textContent = 'B737-800 · 機体左側の模式図';
-    svg.append(title);
+    outline = svgEl('path', { class:'section-fill', d:sideView });
+    winglets = svgEl('path', {class:'section-fill', 'data-winglet':'', d:'M372 165L365 144L374 147L392 165Z'});
+    airframeTitle = svgEl('text', { x:405, y:26, 'text-anchor':'middle' });
+    svg.append(outline,winglets,airframeTitle);
     for (const [label, index, x, y] of [['座標',1,92,105],['胴体',8,228,98],['翼',12,401,148],['Engine / Pylon',9,492,118],['Door',3,570,98],['尾翼',10,683,63]]) {
       const region = svgEl('g', { transform:'translate('+x+' '+y+')', role:'button', tabindex:'0', 'aria-label':label });
       region.append(svgEl('circle', { cx:0,cy:0,r:9,class:'hotspot' }));
@@ -368,6 +384,19 @@ function diagram(model, store, render) {
     picker.value = i;
     for (const [j,element] of items.entries()) element.setAttribute('aria-pressed', String(i === j));
     for (const [element,predicate] of wires) element.classList.toggle('live', predicate?.(s,d) === true);
+    if (outline) {
+      const plan=['TOP','BOTTOM'].includes(s.fields.view);
+      const section=s.fields.view==='SECTION';
+      const right=s.fields.view==='RIGHT';
+      outline.setAttribute('d',section?'M455 98A50 50 0 1 0 355 98A50 50 0 1 0 455 98Z M357 101H453 M373 120H437':plan?topView:sideView);
+      const transform=right?'translate(810) scale(-1 1)':'';
+      outline.setAttribute('transform',transform);
+      winglets.setAttribute('transform',transform);
+      winglets.setAttribute('visibility',s.fields.shape==='737-800W'&&!section?'visible':'hidden');
+      winglets.setAttribute('d',plan?'M478 32L483 24H507V32Z M478 175L483 183H507V175Z':'M372 165L365 144L374 147L392 165Z');
+      airframeTitle.textContent=`${s.fields.shape} · ${s.fields.view} · ${d.wingspan} · 模式図`;
+      for(const point of svg.querySelectorAll('g:has(.hotspot)')) point.setAttribute('visibility',plan||section||right?'hidden':'visible');
+    }
     $('observation-name').textContent = node.name;
     $('observation-description').textContent = node.detail;
     $('observation-value').textContent = node.read?.(s,d) ?? '';
