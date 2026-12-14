@@ -148,7 +148,7 @@ test('Module asset failure can retry without dependent MCDU and without duplicat
   assert.deepEqual(await page.evaluate(()=>['#display > *','#l button','#r button'].map(q=>document.querySelectorAll(q).length)),[14,6,6]);
 });
 
-test('Ver.6.0.1 caches all eight modules for offline direct navigation and keeps hydraulic and MCDU usable', {timeout:60000}, async t=>{
+test('Ver.6.1.0 caches all eight modules for offline direct navigation and keeps hydraulic and MCDU usable', {timeout:60000}, async t=>{
   const {page,context}=await browser(t,{offline:true});
   await menu(page);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');

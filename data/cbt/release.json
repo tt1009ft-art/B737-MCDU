@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "version": "6.1.0",
+  "evidenceStatus": "SOURCE_MISSING",
+  "candidateCounts": {
+    "aviation-law": 160,
+    "airframe": 200,
+    "electrical-equipment": 200,
+    "turbine-engine": 200
+  },
+  "approvedManifest": [],
+  "sources": [],
+  "evidence": [],
+  "questions": [],
+  "blueprints": {}
+}

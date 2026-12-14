@@ -1,0 +1,723 @@
+{
+  "release": "6.1.0",
+  "bluebookStatus": "SOURCE_MISSING",
+  "periods": [
+    {
+      "period": "H29,7",
+      "isoMonth": "2017-07",
+      "sources": [
+        {
+          "sourceId": "2017-07:QUESTION_PDF:d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+          "originalFilename": "H29,7.pdf",
+          "fileSize": 912367,
+          "pdfPages": 26,
+          "revisionLabel": "受領版",
+          "kind": "QUESTION_PDF",
+          "sha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+          "publicationPermission": "UNVERIFIED"
+        },
+        {
+          "sourceId": "2017-07:ANSWER_PDF:f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+          "originalFilename": "H29,7 Anser.pdf",
+          "fileSize": 54719,
+          "pdfPages": 2,
+          "revisionLabel": "受領版",
+          "kind": "ANSWER_PDF",
+          "sha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+          "publicationPermission": "UNVERIFIED"
+        }
+      ],
+      "sections": [
+        {
+          "rawTableCode": "M1",
+          "tableCode": "M1",
+          "subjectCode": "04",
+          "pages": [
+            1,
+            4
+          ],
+          "questionLabels": 20,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M3",
+          "tableCode": "M3",
+          "subjectCode": "09",
+          "pages": [
+            5,
+            12
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M16",
+          "tableCode": "M16",
+          "subjectCode": "17",
+          "pages": [
+            13,
+            19
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M30",
+          "tableCode": "M30",
+          "subjectCode": "10",
+          "pages": [
+            20,
+            26
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        }
+      ],
+      "answerTableStatus": "TEXT_GRID_READ",
+      "status": "HOLD_EVIDENCE_MISSING",
+      "candidates": 95,
+      "answerCellsMatchedByTwoTextExtractors": 95,
+      "answerCellsReadFromImage": 0,
+      "fullyVerifiedOriginals": 0,
+      "bluebookVerified": 0,
+      "approved": 0,
+      "published": 0
+    },
+    {
+      "period": "H29,11",
+      "isoMonth": "2017-11",
+      "sources": [
+        {
+          "sourceId": "2017-11:QUESTION_PDF:9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+          "originalFilename": "H29,11.pdf",
+          "fileSize": 691145,
+          "pdfPages": 26,
+          "revisionLabel": "受領版",
+          "kind": "QUESTION_PDF",
+          "sha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+          "publicationPermission": "UNVERIFIED"
+        },
+        {
+          "sourceId": "2017-11:ANSWER_PDF:b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+          "originalFilename": "H29,11 Anser.pdf",
+          "fileSize": 51881,
+          "pdfPages": 2,
+          "revisionLabel": "受領版",
+          "kind": "ANSWER_PDF",
+          "sha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+          "publicationPermission": "UNVERIFIED"
+        }
+      ],
+      "sections": [
+        {
+          "rawTableCode": "M01",
+          "tableCode": "M1",
+          "subjectCode": "04",
+          "pages": [
+            1,
+            4
+          ],
+          "questionLabels": 20,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M3",
+          "tableCode": "M3",
+          "subjectCode": "09",
+          "pages": [
+            5,
+            12
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M16",
+          "tableCode": "M16",
+          "subjectCode": "17",
+          "pages": [
+            13,
+            18
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M30",
+          "tableCode": "M30",
+          "subjectCode": "10",
+          "pages": [
+            19,
+            26
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        }
+      ],
+      "answerTableStatus": "TEXT_GRID_READ",
+      "status": "HOLD_EVIDENCE_MISSING",
+      "candidates": 95,
+      "answerCellsMatchedByTwoTextExtractors": 95,
+      "answerCellsReadFromImage": 0,
+      "fullyVerifiedOriginals": 0,
+      "bluebookVerified": 0,
+      "approved": 0,
+      "published": 0
+    },
+    {
+      "period": "H30,3",
+      "isoMonth": "2018-03",
+      "sources": [
+        {
+          "sourceId": "2018-03:QUESTION_PDF:90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+          "originalFilename": "H30,3.pdf",
+          "fileSize": 1065478,
+          "pdfPages": 26,
+          "revisionLabel": "受領版",
+          "kind": "QUESTION_PDF",
+          "sha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+          "publicationPermission": "UNVERIFIED"
+        },
+        {
+          "sourceId": "2018-03:ANSWER_PDF:65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+          "originalFilename": "H30,3 Anser.pdf",
+          "fileSize": 54803,
+          "pdfPages": 2,
+          "revisionLabel": "受領版",
+          "kind": "ANSWER_PDF",
+          "sha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+          "publicationPermission": "UNVERIFIED"
+        }
+      ],
+      "sections": [
+        {
+          "rawTableCode": "M1",
+          "tableCode": "M1",
+          "subjectCode": "04",
+          "pages": [
+            1,
+            4
+          ],
+          "questionLabels": 20,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M3",
+          "tableCode": "M3",
+          "subjectCode": "09",
+          "pages": [
+            5,
+            12
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M16",
+          "tableCode": "M16",
+          "subjectCode": "17",
+          "pages": [
+            13,
+            18
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M30",
+          "tableCode": "M30",
+          "subjectCode": "10",
+          "pages": [
+            19,
+            26
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        }
+      ],
+      "answerTableStatus": "TEXT_GRID_READ",
+      "status": "HOLD_EVIDENCE_MISSING",
+      "candidates": 95,
+      "answerCellsMatchedByTwoTextExtractors": 95,
+      "answerCellsReadFromImage": 0,
+      "fullyVerifiedOriginals": 0,
+      "bluebookVerified": 0,
+      "approved": 0,
+      "published": 0
+    },
+    {
+      "period": "H30,7",
+      "isoMonth": "2018-07",
+      "sources": [
+        {
+          "sourceId": "2018-07:QUESTION_PDF:5a474f5126c8263a005d0a1aca899c9397f2afa6d05c47db6313d693fc3d69a8",
+          "originalFilename": "H30,7.pdf",
+          "fileSize": 950029,
+          "pdfPages": 24,
+          "revisionLabel": "受領版",
+          "kind": "QUESTION_PDF",
+          "sha256": "5a474f5126c8263a005d0a1aca899c9397f2afa6d05c47db6313d693fc3d69a8",
+          "publicationPermission": "UNVERIFIED"
+        },
+        {
+          "sourceId": "2018-07:ANSWER_PDF:90eb86bf729b1a29a790a7daf55f388609acdb255a541afe9867d92c313936a3",
+          "originalFilename": "H30,7 Anser.pdf",
+          "fileSize": 53087,
+          "pdfPages": 2,
+          "revisionLabel": "受領版",
+          "kind": "ANSWER_PDF",
+          "sha256": "90eb86bf729b1a29a790a7daf55f388609acdb255a541afe9867d92c313936a3",
+          "publicationPermission": "UNVERIFIED"
+        }
+      ],
+      "sections": [
+        {
+          "rawTableCode": "M2",
+          "pages": [
+            1,
+            4
+          ],
+          "status": "EXCLUDED_WRONG_QUALIFICATION"
+        },
+        {
+          "rawTableCode": "M4",
+          "pages": [
+            5,
+            10
+          ],
+          "status": "EXCLUDED_WRONG_QUALIFICATION"
+        },
+        {
+          "rawTableCode": "M17",
+          "pages": [
+            11,
+            17
+          ],
+          "status": "EXCLUDED_WRONG_QUALIFICATION"
+        },
+        {
+          "rawTableCode": "M31",
+          "pages": [
+            18,
+            24
+          ],
+          "status": "EXCLUDED_WRONG_QUALIFICATION"
+        }
+      ],
+      "answerTableStatus": "TEXT_GRID_READ",
+      "status": "EXCLUDED_WRONG_QUALIFICATION",
+      "candidates": 0,
+      "answerCellsMatchedByTwoTextExtractors": 0,
+      "answerCellsReadFromImage": 0,
+      "fullyVerifiedOriginals": 0,
+      "bluebookVerified": 0,
+      "approved": 0,
+      "published": 0
+    },
+    {
+      "period": "H30,11",
+      "isoMonth": "2018-11",
+      "sources": [
+        {
+          "sourceId": "2018-11:QUESTION_PDF:ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+          "originalFilename": "H30,11.pdf",
+          "fileSize": 755486,
+          "pdfPages": 26,
+          "revisionLabel": "受領版",
+          "kind": "QUESTION_PDF",
+          "sha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+          "publicationPermission": "UNVERIFIED"
+        },
+        {
+          "sourceId": "2018-11:ANSWER_PDF:3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+          "originalFilename": "H30,11 Anser.pdf",
+          "fileSize": 56188,
+          "pdfPages": 2,
+          "revisionLabel": "受領版",
+          "kind": "ANSWER_PDF",
+          "sha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+          "publicationPermission": "UNVERIFIED"
+        }
+      ],
+      "sections": [
+        {
+          "rawTableCode": "M1",
+          "tableCode": "M1",
+          "subjectCode": "04",
+          "pages": [
+            1,
+            4
+          ],
+          "questionLabels": 20,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M3",
+          "tableCode": "M3",
+          "subjectCode": "09",
+          "pages": [
+            5,
+            12
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M16",
+          "tableCode": "M16",
+          "subjectCode": "17",
+          "pages": [
+            13,
+            18
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M30",
+          "tableCode": "M30",
+          "subjectCode": "10",
+          "pages": [
+            19,
+            26
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        }
+      ],
+      "answerTableStatus": "TEXT_GRID_READ",
+      "status": "HOLD_EVIDENCE_MISSING",
+      "candidates": 95,
+      "answerCellsMatchedByTwoTextExtractors": 95,
+      "answerCellsReadFromImage": 0,
+      "fullyVerifiedOriginals": 0,
+      "bluebookVerified": 0,
+      "approved": 0,
+      "published": 0
+    },
+    {
+      "period": "H31,3",
+      "isoMonth": "2019-03",
+      "sources": [
+        {
+          "sourceId": "2019-03:QUESTION_PDF:15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+          "originalFilename": "H31,3.pdf",
+          "fileSize": 883278,
+          "pdfPages": 26,
+          "revisionLabel": "受領版",
+          "kind": "QUESTION_PDF",
+          "sha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+          "publicationPermission": "UNVERIFIED"
+        },
+        {
+          "sourceId": "2019-03:ANSWER_PDF:5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+          "originalFilename": "H31,3 Anser.pdf",
+          "fileSize": 55365,
+          "pdfPages": 2,
+          "revisionLabel": "差替え2",
+          "kind": "ANSWER_PDF",
+          "sha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+          "publicationPermission": "UNVERIFIED"
+        }
+      ],
+      "sections": [
+        {
+          "rawTableCode": "M1",
+          "tableCode": "M1",
+          "subjectCode": "04",
+          "pages": [
+            1,
+            4
+          ],
+          "questionLabels": 20,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M3",
+          "tableCode": "M3",
+          "subjectCode": "09",
+          "pages": [
+            5,
+            12
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M16",
+          "tableCode": "M16",
+          "subjectCode": "17",
+          "pages": [
+            13,
+            18
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M30",
+          "tableCode": "M30",
+          "subjectCode": "10",
+          "pages": [
+            19,
+            26
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        }
+      ],
+      "answerTableStatus": "TEXT_GRID_READ",
+      "status": "HOLD_EVIDENCE_MISSING",
+      "candidates": 95,
+      "answerCellsMatchedByTwoTextExtractors": 95,
+      "answerCellsReadFromImage": 0,
+      "fullyVerifiedOriginals": 0,
+      "bluebookVerified": 0,
+      "approved": 0,
+      "published": 0
+    },
+    {
+      "period": "R1,7",
+      "isoMonth": "2019-07",
+      "sources": [
+        {
+          "sourceId": "2019-07:QUESTION_PDF:b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
+          "originalFilename": "R1,7.pdf",
+          "fileSize": 826389,
+          "pdfPages": 24,
+          "revisionLabel": "受領版",
+          "kind": "QUESTION_PDF",
+          "sha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
+          "publicationPermission": "UNVERIFIED"
+        },
+        {
+          "sourceId": "2019-07:ANSWER_PDF:cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+          "originalFilename": "R1,7 Anser.pdf",
+          "fileSize": 52711,
+          "pdfPages": 2,
+          "revisionLabel": "受領版",
+          "kind": "ANSWER_PDF",
+          "sha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+          "publicationPermission": "UNVERIFIED"
+        }
+      ],
+      "sections": [
+        {
+          "rawTableCode": "M1",
+          "tableCode": "M1",
+          "subjectCode": "04",
+          "pages": [
+            1,
+            4
+          ],
+          "questionLabels": 20,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M3",
+          "tableCode": "M3",
+          "subjectCode": "09",
+          "pages": [
+            5,
+            11
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M16",
+          "tableCode": "M16",
+          "subjectCode": "17",
+          "pages": [
+            12,
+            17
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M30",
+          "tableCode": "M30",
+          "subjectCode": "10",
+          "pages": [
+            18,
+            24
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        }
+      ],
+      "answerTableStatus": "TEXT_GRID_READ",
+      "status": "HOLD_EVIDENCE_MISSING",
+      "candidates": 95,
+      "answerCellsMatchedByTwoTextExtractors": 95,
+      "answerCellsReadFromImage": 0,
+      "fullyVerifiedOriginals": 0,
+      "bluebookVerified": 0,
+      "approved": 0,
+      "published": 0
+    },
+    {
+      "period": "R1,11",
+      "isoMonth": "2019-11",
+      "sources": [
+        {
+          "sourceId": "2019-11:QUESTION_PDF:522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
+          "originalFilename": "R1,11.pdf",
+          "fileSize": 840882,
+          "pdfPages": 25,
+          "revisionLabel": "受領版",
+          "kind": "QUESTION_PDF",
+          "sha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
+          "publicationPermission": "UNVERIFIED"
+        },
+        {
+          "sourceId": "2019-11:ANSWER_PDF:7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+          "originalFilename": "R1,11 Anser.pdf",
+          "fileSize": 48602,
+          "pdfPages": 2,
+          "revisionLabel": "一部修正",
+          "kind": "ANSWER_PDF",
+          "sha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+          "publicationPermission": "UNVERIFIED"
+        }
+      ],
+      "sections": [
+        {
+          "rawTableCode": "M1",
+          "tableCode": "M1",
+          "subjectCode": "04",
+          "pages": [
+            1,
+            4
+          ],
+          "questionLabels": 20,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M3",
+          "tableCode": "M3",
+          "subjectCode": "09",
+          "pages": [
+            5,
+            12
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M16",
+          "tableCode": "M16",
+          "subjectCode": "17",
+          "pages": [
+            13,
+            18
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M30",
+          "tableCode": "M30",
+          "subjectCode": "10",
+          "pages": [
+            19,
+            25
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        }
+      ],
+      "answerTableStatus": "TEXT_GRID_READ",
+      "status": "HOLD_EVIDENCE_MISSING",
+      "candidates": 95,
+      "answerCellsMatchedByTwoTextExtractors": 95,
+      "answerCellsReadFromImage": 0,
+      "fullyVerifiedOriginals": 0,
+      "bluebookVerified": 0,
+      "approved": 0,
+      "published": 0
+    },
+    {
+      "period": "R2,3",
+      "isoMonth": "2020-03",
+      "sources": [
+        {
+          "sourceId": "2020-03:QUESTION_PDF:96f6d44fb56e5a3bbdbaf553b5316ade4c6024ad7ce058b129b16cd405d2793d",
+          "originalFilename": "R2,3.pdf",
+          "fileSize": 601899,
+          "pdfPages": 25,
+          "revisionLabel": "受領版",
+          "kind": "QUESTION_PDF",
+          "sha256": "96f6d44fb56e5a3bbdbaf553b5316ade4c6024ad7ce058b129b16cd405d2793d",
+          "publicationPermission": "UNVERIFIED"
+        },
+        {
+          "sourceId": "2020-03:ANSWER_PDF:fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
+          "originalFilename": "R2,3 Anser.pdf",
+          "fileSize": 225456,
+          "pdfPages": 2,
+          "revisionLabel": "受領版",
+          "kind": "ANSWER_PDF",
+          "sha256": "fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
+          "publicationPermission": "UNVERIFIED"
+        }
+      ],
+      "sections": [
+        {
+          "rawTableCode": "M1",
+          "tableCode": "M1",
+          "subjectCode": "04",
+          "pages": [
+            1,
+            5
+          ],
+          "questionLabels": 20,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M3",
+          "tableCode": "M3",
+          "subjectCode": "09",
+          "pages": [
+            6,
+            12
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M16",
+          "tableCode": "M16",
+          "subjectCode": "17",
+          "pages": [
+            13,
+            18
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        },
+        {
+          "rawTableCode": "M30",
+          "tableCode": "M30",
+          "subjectCode": "10",
+          "pages": [
+            19,
+            25
+          ],
+          "questionLabels": 25,
+          "status": "CANDIDATE"
+        }
+      ],
+      "answerTableStatus": "IMAGE_REQUIRES_REVIEW",
+      "status": "HOLD_EVIDENCE_MISSING",
+      "candidates": 95,
+      "answerCellsMatchedByTwoTextExtractors": 0,
+      "answerCellsReadFromImage": 95,
+      "fullyVerifiedOriginals": 0,
+      "bluebookVerified": 0,
+      "approved": 0,
+      "published": 0
+    }
+  ]
+}

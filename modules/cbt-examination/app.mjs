@@ -1,5 +1,5 @@
-import { eligible, importBank, loadBank, snapshotQuestion, subjects } from './question-bank.mjs';
-import { makeExam, missing, remainingSeconds, summarize, targetScore } from './exam-engine.mjs';
+import { acceptedChoiceIds, distinctQuestions, importBank, loadBank, subjects } from './question-bank.mjs';
+import { earnsCredit, makeExam, missing, remainingSeconds, summarize, targetScore } from './exam-engine.mjs';
 import { openExamStorage } from './storage.mjs';
 
 const moduleId = 'cbt-examination';
@@ -69,11 +69,11 @@ function relay(type) {
   if (!standalone) window.parent.postMessage({ channel, id: moduleId, type }, location.origin);
 }
 
-function refreshBank(next) {
+async function refreshBank(next) {
   if (data && data.privateRevision === next.privateRevision) return;
   bank = baseBank;
-  if (next.privateBank) {
-    try { bank = importBank(baseBank, next.privateBank); }
+  if (next.privateBank?.schemaVersion === 2) {
+    try { bank = await importBank(baseBank, next.privateBank); }
     catch (error) { warn('端末内の取込バンクを利用できません。' + error.message); }
   }
 }
@@ -81,7 +81,7 @@ function refreshBank(next) {
 function apply(command, { focus, quiet = false } = {}) {
   updates = updates.then(async () => {
     const next = await storage.apply(command);
-    refreshBank(next);
+    await refreshBank(next);
     data = next;
     if (!quiet) broadcast?.postMessage('changed');
     render();
@@ -98,7 +98,7 @@ function refresh() {
       next = await storage.apply({ type: 'tick' });
       broadcast?.postMessage('changed');
     }
-    refreshBank(next);
+    await refreshBank(next);
     data = next;
     render();
   }).catch(error => warn('保存状態の確認に失敗しました。' + error.message));
@@ -109,21 +109,24 @@ function listFor(subject, settings = bank) {
 }
 
 function subjectSelection() {
-  const header = title('一等航空整備士（飛行機）', '科目選択', '4科目の模擬試験と復習を利用できます。問題数と制限時間はこの教材の設定です。');
+  const header = title('一等航空整備士（飛行機）', '科目選択', '公式過去問・公式解答・指定された青本の照合が完了した問題を出題します。');
   const grid = element('div', undefined, 'subjects');
   for (const subject of subjects) {
     const history = data.history.filter(result => result.subject === subject.id);
-    const summary = summarize(history);
+    const summary = summarize(history.filter(result => result.format === 'CBT-610'));
     const questions = listFor(subject);
-    const ready = questions.filter(q => eligible(q, bank)).length;
+    const ready = distinctQuestions(questions).length;
+    const candidates = baseBank.candidateCounts[subject.id] ?? 0;
+    const published = baseBank.questions.filter(q => q.subject === subject.id).length;
     const card = element('section', undefined, 'card');
     card.append(element('h2', subject.name), element('p', `${subject.count}問　·　${subject.seconds / 60}分`, 'subject-format'),
-      terms([['問題バンク', `${questions.length}問（出題可能 ${ready}問）`], ['受験回数', history.length ? `${history.length}回` : '未受験'],
+      terms([['収録候補', `${candidates}問`], ['保留（公開資料）', `${Math.max(0, candidates - published)}問`],
+        ['承認済み', `${questions.length}問（重複除外後 ${ready}問）`], ['受験回数', history.length ? `${history.length}回` : '未受験'],
         ['前回', points(summary.last)], ['最高', points(summary.best)], ['直近5回平均', points(summary.five)]]),
       actionRow(button('模擬試験を開始', () => { setup = subject; render(); main.querySelector('h1').focus(); }, { className: 'primary', disabled: ready < subject.count }),
         button('復習', () => { practice = { subject, mode: 'incorrect', topic: '', index: 0, show: false }; render(); main.querySelector('h1').focus(); }),
         button('成績', () => { statsSubject = subject; render(); main.querySelector('h1').focus(); })));
-    if (ready < subject.count) card.append(element('p', `受験には承認済み問題が${subject.count}問必要です。`, 'muted'));
+    if (ready < subject.count) card.append(element('p', `準備中 · 開始に必要 ${subject.count}問 / 利用可能 ${ready}問`, 'muted'));
     grid.append(card);
   }
   const info = element('details', undefined, 'card private');
@@ -133,18 +136,24 @@ function subjectSelection() {
   picker.addEventListener('change', async () => {
     const file = picker.files[0];
     if (!file) return;
+    const revision = data.privateRevision ?? 0;
     try {
       if (file.size > 16 * 1024 * 1024) throw new Error('16 MB以下のJSONを指定してください。');
       const bundle = JSON.parse(await file.text());
-      importBank(baseBank, bundle);
-      await apply({ type: 'import', bundle });
-      if (data.privateBank?.version === bundle.version) warn('問題バンクをこの端末に保存しました。');
+      await importBank(baseBank, bundle);
+      await apply({ type: 'import', bundle, revision });
+      if (data.privateRevision === revision + 1 && data.privateBank?.version === bundle.version) warn('承認済み問題バンクをこの端末に保存しました。');
     } catch (error) { warn(error.message); }
   });
   info.append(element('summary', '問題バンクの管理'), element('p', `使用中の問題バンク ${bank.version}`),
-    element('p', '確認・承認済みの問題JSONを端末に取り込めます。新しい取込は前回の取込バンクを置き換えます。成績と提出後の解説は受験時の状態で保存されます。', 'muted'), label, picker);
-  if (data.privateBank) info.append(button('取込バンクを外す', () => apply({ type: 'import', bundle: null })));
-  return [header, grid, info];
+    element('p', '照合済みのCBT-610問題バンクJSONを端末に読み込めます。科目を追加するときは、使用する全科目を含む新しいバンクを指定してください。受験当時の出題内容と成績は履歴に残ります。', 'muted'), label, picker);
+  if (data.privateBank) info.append(button('取込バンクを外す', () => apply({ type: 'import', bundle: null, revision: data.privateRevision })));
+  if (data.privateBank && data.privateBank.schemaVersion !== 2) {
+    info.append(element('p', '旧取込バンクは端末に保持しています。新しい受験と復習にはCBT-610方式のバンクが必要です。', 'muted'));
+  }
+  const evidenceStatus = baseBank.evidenceStatus === 'SOURCE_MISSING'
+    ? element('p', '公開問題バンクは青本の参照資料待ちです。', 'muted') : null;
+  return [header, ...(evidenceStatus ? [evidenceStatus] : []), grid, info];
 }
 
 function setupScreen(subject) {
@@ -159,17 +168,32 @@ function setupScreen(subject) {
       const previous = summarize(data.history.filter(item => item.subject === subject.id)).recent[0];
       const session = makeExam(bank, subject, previous, Date.now(), crypto.randomUUID());
       setup = null;
-      apply({ type: 'start', session }, { focus: 'question-title' });
+      if (session.repeatedSet) warn('利用できる問題の組合せが限られるため、前回と同じ問題が出題されます。');
+      apply({ type: 'start', session, revision: data.privateRevision }, { focus: 'question-title' });
     } catch (error) { warn(error.message); }
   }, { className: 'primary', id: 'start-exam' })));
   return [title('試験前の確認', subject.name), card];
 }
 
 function figure(question) {
-  if (!question.figure) return null;
-  const node = element('figure', undefined, 'figure');
-  const img = element('img'); img.src = question.figure.src; img.alt = question.figure.alt;
-  node.append(img);
+  const images = question.originalImages ?? (question.figure ? [question.figure] : []);
+  if (!images.length) return null;
+  const node = element('div', undefined, 'question-images');
+  for (const image of images) {
+    const frame = element('figure', undefined, 'figure');
+    const img = element('img'); img.src = image.src; img.alt = image.alt;
+    frame.append(img);
+    if (image.pdfPage) {
+      const zoom = button('図表を拡大', () => {
+        const expanded = frame.classList.toggle('expanded');
+        zoom.textContent = expanded ? '図表を元の大きさに戻す' : '図表を拡大';
+        zoom.setAttribute('aria-expanded', String(expanded));
+      });
+      zoom.setAttribute('aria-expanded', 'false');
+      node.append(zoom);
+    }
+    node.append(frame);
+  }
   return node;
 }
 
@@ -202,7 +226,7 @@ function examScreen(session) {
     const control = element('input'); control.type = 'radio'; control.name = 'choice'; control.value = choice.id;
     control.id = `choice-${i + 1}`; control.checked = session.answers[q.questionId] === choice.id;
     control.addEventListener('change', () => commit({ type:'answer', questionId:q.questionId, choiceId:choice.id }, control.id));
-    label.append(control, element('span', `${i + 1}. ${choice.text}`));
+    label.append(control, element('span', `${choice.number ?? (i + 1) + "."} ${choice.text}`));
     fieldset.append(label);
   });
   const flagged = session.flags.includes(q.questionId);
@@ -240,8 +264,8 @@ function resultScreen(result) {
   const score = element('div', undefined, 'score');
   score.append(element('strong', String(result.score)), element('span',' / 100点'));
   card.append(score, element('p', `学習目標 ${result.targetScore}点 · ${result.score >= result.targetScore ? '到達' : '未到達'}`, 'target'),
-    terms([['正解', `${result.correct}問`], ['不正解',`${result.incorrect}問`], ['未解答',`${result.unanswered}問`],
-      ['正答率',percent(result.correct,result.questions.length)], ['解答時間',duration(result.elapsedSeconds)], ['終了日時',dateTime.format(result.endedAt)], ['問題バンク',result.bankVersion]]));
+    terms([...(result.creditedUnanswered ? [['未解答への公式加点', `${result.creditedUnanswered}問`]] : []), ['正解', `${result.correct}問`], ['不正解',`${result.incorrect}問`], ['未解答',`${result.unanswered}問`],
+      ['正答率',percent(result.correct,result.questions.length)], ['解答時間',duration(result.elapsedSeconds)], ['終了日時',dateTime.format(result.endedAt)], ['問題バンク', result.format === 'CBT-610' ? result.bankVersion : `旧方式 ${result.bankVersion}`]]));
   const table = element('section', undefined, 'card'); table.append(element('h2','分野別正答率'));
   for (const topic of result.topics) table.append(rate(topic.name,topic.correct,topic.count));
   return [h, card, table, actionRow(button('全問題の解答・解説', () => apply({type:'review',resultId:result.id}, {focus:'review-title'}), {className:'primary', id:'open-review'}),
@@ -257,19 +281,46 @@ function rate(label, correct, count) {
 
 function explanation(q, answer, number) {
   const card = element('article', undefined, 'card explanation');
-  const choice = id => q.choices.find(item => item.id === id)?.text ?? '未解答';
-  if (number) card.append(element('p', `第${number}問　${answer === undefined ? '未解答' : answer === q.correctChoiceId ? '正解' : '不正解'}`, 'eyebrow'));
+  const choice = id => {
+    const item = q.choices.find(item => item.id === id);
+    return item ? (item.number ? `${item.number} ${item.text}` : item.text) : '未解答';
+  };
+  const accepted = acceptedChoiceIds(q);
+  if (number) card.append(element('p', `第${number}問　${answer === undefined ? '未解答' : earnsCredit(q, answer) ? '正解' : '不正解'}`, 'eyebrow'));
   card.append(element('h2',q.prompt), element('p', `分野　${q.topic} / ${q.subtopic}`, 'muted'));
   const drawing = figure(q);
   if (drawing) card.append(drawing);
-  card.append(terms([...(number ? [['あなたの解答', choice(answer)]] : []), ['正答', choice(q.correctChoiceId)]]), element('p',q.explanation,'explain-text'));
-  const answers = element('ol',undefined,'choice-notes');
+  const fullCredit = q.officialKey?.policy === 'ALL_CANDIDATES_CREDIT' ? '全員に加点' : accepted.map(choice).join(' / ');
+  card.append(terms([...(number ? [['あなたの解答', choice(answer)]] : []),
+    [q.officialKey ? '公式正答' : '正答', fullCredit]]), element('p', q.explanation.summary ?? q.explanation, 'explain-text'));
+  const answers = element('ul', undefined, 'choice-notes');
+  const truth = { TRUE: '記述は正しい', FALSE: '記述は誤り', CONDITIONAL: '条件による' };
   for (const c of q.choices) {
-    const row = element('li'); row.dataset.correct = String(c.id === q.correctChoiceId);
-    row.append(element('strong',`${c.id === q.correctChoiceId ? '正答 · ' : ''}${c.text}`),element('p',q.choiceExplanations[c.id]));
+    const row = element('li'); row.dataset.correct = String(accepted.includes(c.id));
+    const detail = q.officialKey ? q.explanation.choices.find(item => item.choiceId === c.id) : null;
+    row.append(element('strong', `${accepted.includes(c.id) ? '正答 · ' : ''}${choice(c.id)}`),
+      element('p', detail ? [truth[detail.statementTruth], detail.reasoning].filter(Boolean).join(' · ') : q.choiceExplanations[c.id]));
     answers.append(row);
   }
   card.append(answers);
+  if (q.officialKey) {
+    const key = q.officialKey;
+    if (key.correctionNote) card.append(element('p', key.correctionNote));
+    if (q.explanation.calculation) card.append(element('h3', '計算過程'), element('p', q.explanation.calculation, 'explain-text'));
+    for (const statement of q.explanation.statementExplanations ?? []) {
+      card.append(terms([[statement.originalStatementLabel, `${truth[statement.truth] ?? statement.truth} · ${statement.reasoning}`]]));
+    }
+    card.append(terms([
+      ['問題出典', `${q.examPeriodRaw}期 ${q.rawTableCode} 原本問${q.originalQuestionNumber} · ${q.questionSource} PDF p.${[...new Set(q.sourceSpans.map(span => span.pdfPage))].join(', ')}`],
+      ['採点出典', `${q.answerSource} · ${key.sourceRevision} · PDF p.${key.answerPdfPage} ${key.answerTableCode}列 問${key.answerRowNumber}行`],
+      ...(q.validation.legalAsOf ? [['法令の適用確認日', q.validation.legalAsOf]] : [])
+    ]), element('h3', '青本根拠'));
+    for (const ref of q.references) {
+      card.append(terms([[ref.bookTitle, `${ref.edition} · ${ref.chapter} ${ref.section} · ${ref.printedPage === null ? '' : '印刷 p.' + ref.printedPage + ' / '}PDF p.${ref.pdfPage}${ref.figureOrTable ? ' · ' + ref.figureOrTable : ''}`]]),
+        element('p', `${ref.claim} · ${ref.evidenceSummary}`));
+    }
+    return card;
+  }
   if (q.calculation) card.append(element('h3','計算過程'),terms([
     ['与えられた値',q.calculation.given],['求める値',q.calculation.required],['式',q.calculation.formula],['単位換算',q.calculation.conversion],
     ['代入',q.calculation.substitution],['途中計算',q.calculation.intermediate],['答え',q.calculation.answer]]));
@@ -293,7 +344,8 @@ function review(result) {
 }
 
 function statistics(subject) {
-  const summary = summarize(data.history.filter(result => result.subject === subject.id));
+  const records = data.history.filter(result => result.subject === subject.id);
+  const summary = summarize(records.filter(result => result.format === 'CBT-610'));
   const header = title(subject.name, '学習成績');
   const card = element('section', undefined, 'card');
   card.append(terms([['総受験回数', `${summary.recent.length}回`], ['総解答数', `${summary.answered}問`], ['正答数',`${summary.correct}問`],
@@ -306,20 +358,20 @@ function statistics(subject) {
     for (const [topic, item] of [...summary.topics].sort((a,b)=>a[1].correct/a[1].served-b[1].correct/b[1].served)) card.append(rate(topic,item.correct,item.served));
     const details = element('details'); details.append(element('summary','問題別正答率'));
     for (const [id, item] of summary.questions) details.append(rate(id,item.correct,item.served));
-    card.append(details, element('h2','受験履歴'));
-    for (const record of summary.recent) card.append(button(`${dateTime.format(record.endedAt)} · ${record.score}点`, () => {
+    card.append(details);
+  }
+  if (records.length) card.append(element('h2','受験履歴'));
+  for (const record of summarize(records).recent) card.append(button(
+    `${dateTime.format(record.endedAt)} · ${record.score}点 · ${record.format === 'CBT-610' ? record.bankVersion : '旧方式 ' + record.bankVersion}`, () => {
       statsSubject = null; apply({type:'result',resultId:record.id},{focus:'result-title'});
     }));
-  }
   return [header, card, actionRow(button('科目選択へ', () => { statsSubject=null; render(); document.getElementById('subjects-title').focus(); }))];
 }
 
 function practiceScreen(options) {
   const header = title(options.subject.name,'復習');
-  const history = summarize(data.history.filter(item=>item.subject===options.subject.id));
-  const current = listFor(options.subject).filter(q=>eligible(q,bank)).map(q=>snapshotQuestion(q,bank));
-  const collection = new Map(current.map(q=>[q.questionId,q]));
-  for (const result of history.recent) for (const q of result.questions) if (!collection.has(q.questionId)) collection.set(q.questionId,q);
+  const history = summarize(data.history.filter(item=>item.subject===options.subject.id && item.format === 'CBT-610'));
+  const collection = new Map(listFor(options.subject).map(q => [q.questionId,q]));
   const categories = [['incorrect','不正解のみ'],['new','未出題'],['topic','分野別'],['flagged','見直し登録']];
   const matches = [...collection.values()].filter(q => {
     const record = history.questions.get(q.questionId);
@@ -346,7 +398,7 @@ function practiceScreen(options) {
     card.append(element('p',`${options.index+1} / ${matches.length}`,'eyebrow'),element('h2',q.prompt));
     if (!options.show) {
       const drawing=figure(q);if (drawing) card.append(drawing);
-      const list=element('ol');q.choices.forEach(c=>list.append(element('li',c.text)));card.append(list);
+      const list=element('ul');q.choices.forEach(c=>list.append(element('li',`${c.number} ${c.text}`)));card.append(list);
     }
     const step = delta => { options.index+=delta; options.show=false; render(); };
     card.append(actionRow(button('‹ 前',()=>step(-1),{disabled:options.index<=0}),
@@ -406,12 +458,9 @@ try {
     broadcast.onmessage = refresh;
   }
   if (standalone && 'serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(()=>{});
-  data = await storage.apply({type:'tick'});
-  bank = baseBank;
-  if (data.privateBank) {
-    try { bank = importBank(baseBank,data.privateBank); }
-    catch (error) { warn('端末内の取込バンクを利用できません。'+error.message); }
-  }
+  const next = await storage.apply({type:'tick'});
+  await refreshBank(next);
+  data = next;
   render();
   setInterval(updateClock, 250);
   relay('ready');

@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
+const { officialFixture } = require('./helpers/cbt-610-fixture.cjs');
 const {chromium,webkit,devices} = require('playwright');
 const root = process.env.MCDU_TEST_URL || 'http://localhost:3000/';
 const menuUrl = new URL('?training=menu',root).href;
@@ -22,6 +23,14 @@ async function examFrame(page) {
   await page.locator('#training-systems[data-module="cbt-examination"][data-boot-state="ready"]').waitFor();
   return page.frameLocator('iframe[data-module="cbt-examination"]');
 }
+async function importFixture(frame, fixture = officialFixture()) {
+  await frame.locator('.private summary').click();
+  await frame.locator('#private-bank').setInputFiles({
+    name: 'cbt-610-test.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(fixture))
+  });
+  await frame.getByRole('status').filter({ hasText: 'この端末に保存しました' }).waitFor();
+}
+
 async function begin(frame,subject) {
   const card=frame.locator('.subjects .card').filter({has:frame.getByRole('heading',{name:subject,exact:true})});
   await card.getByRole('button',{name:'模擬試験を開始'}).click();
@@ -43,6 +52,7 @@ test('CBT launches without the MCDU, persists the set, confirms submission, expl
   assert.equal(await page.locator('#display > *').count(),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('mcdu-v3')),null);
   assert.equal(await frame.locator('.subjects article,.subjects section').count(),4);
+  await importFixture(frame);
   await begin(frame,'航空法規');
   assert.equal(await frame.locator('.numbers button').count(),20);
   const first=await frame.locator('#question-title').textContent();
@@ -54,9 +64,12 @@ test('CBT launches without the MCDU, persists the set, confirms submission, expl
   assert.notEqual(await frame.locator('#question-title').textContent(),first);
   await frame.locator('#confirm-exam').click();
   assert.equal(await frame.locator('#submit-exam').isDisabled(),true);
-  await frame.getByRole('button',{name:'試験に戻る'}).click();
   await page.reload();
   frame=await examFrame(page);
+  await frame.locator('#confirm-title').waitFor();
+  assert.equal(await frame.locator('#submit-exam').isDisabled(),true);
+  await frame.getByRole('button',{name:'試験に戻る'}).click();
+  await frame.locator('#question-title').waitFor();
   await frame.locator('#question-1').click();
   await frame.locator('#question-1[aria-current]').waitFor();
   assert.equal(await frame.locator('#question-title').textContent(),first);
@@ -112,6 +125,7 @@ test('CBT installed assets work offline and advancing the wall clock finalizes a
   const started=new Date('2026-12-14T03:00:00.000Z');
   await page.clock.setFixedTime(started);
   await page.goto(examUrl);
+  await importFixture(page);
   await begin(page,'電気装備品');
   assert.equal(await page.locator('.numbers button').count(),25);
   assert.equal(await page.locator('#clock').textContent(),'80:00');
@@ -139,6 +153,7 @@ test('aviation law starts at 40 minutes and submits at the deadline', {timeout:4
   await page.goto(examUrl);
   const law=page.locator('.subjects .card').filter({has:page.getByRole('heading',{name:'航空法規',exact:true})});
   assert.match(await law.textContent(),/20問\s*·\s*40分/);
+  await importFixture(page);
   await law.getByRole('button',{name:'模擬試験を開始'}).click();
   assert.match(await page.locator('.terms').textContent(),/制限時間40分/);
   await page.locator('#start-exam').click();
@@ -158,7 +173,12 @@ test('aviation law starts at 40 minutes and submits at the deadline', {timeout:4
 test('CBT WebKit works by touch in iPad landscape and portrait', {skip:!process.env.MCDU_TEST_WEBKIT,timeout:50000},async t=>{
   const {page}=await environment(t,{safari:true});
   await page.goto(examUrl);
+  await importFixture(page, officialFixture({ withImage:true, choicesCount:6 }));
   await begin(page,'タービン発動機');
+  assert.equal(await page.locator('.choice').count(), 6);
+  assert.match(await page.locator('.choice').last().textContent(), /（6）/);
+  await page.getByRole('button', { name:'図表を拡大', exact:true }).tap();
+  assert.equal(await page.locator('.figure.expanded').count(), 1);
   const choice=page.locator('.choice').first();
   await choice.tap();
   assert.equal(await choice.locator('input').isChecked(),true);
@@ -170,4 +190,60 @@ test('CBT WebKit works by touch in iPad landscape and portrait', {skip:!process.
     const rect=await page.locator('#question-7').boundingBox();
     assert.ok(rect.width>=44&&rect.height>=44);
   }
+});
+
+test('CBT public and offline routes report held candidates and never draw an old question', {timeout:45000}, async t=>{
+  const {page,context}=await environment(t,{offline:true});
+  await page.goto(menuUrl);
+  await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
+  await context.setOffline(true);
+  await page.goto(examUrl);
+  const starts=page.getByRole('button',{name:'模擬試験を開始'});
+  assert.equal(await starts.count(),4);
+  for (const control of await starts.all()) assert.equal(await control.isDisabled(),true);
+  assert.match(await page.locator('.subjects .card').first().textContent(),/収録候補160問.*保留（公開資料）160問.*利用可能 0問/s);
+  await page.getByRole('button',{name:'復習',exact:true}).first().click();
+  await page.getByRole('button',{name:'未出題',exact:true}).click();
+  await page.getByText('該当する問題はありません。').waitFor();
+  assert.equal(await page.locator('.choice-notes').count(),0);
+});
+
+test('CBT migration completes an old saved attempt offline and keeps it in history only', {timeout:50000}, async t=>{
+  const {page,context}=await environment(t,{offline:true});
+  await page.goto(menuUrl);
+  await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
+  const started = new Date('2026-12-14T03:00:00.000Z');
+  await page.clock.setFixedTime(started);
+  await context.setOffline(true);
+  await page.goto(examUrl);
+  await page.locator('#subjects-title').waitFor();
+  const original = require('../data/examination/electrical-equipment.json').questions.find(q => q.figureId);
+  const drawing = require('../data/examination/manifest.json').figures.find(fig => fig.id === original.figureId);
+  await page.evaluate(async ({ original, drawing }) => {
+    const { openExamStorage } = await import('./storage.mjs');
+    const storage = await openExamStorage();
+    const now = Date.now();
+    const question = { ...original, references: [], figure: { ...drawing, src: '../../data/examination/' + drawing.path } };
+    await storage.apply({type:'start', session:{id:'legacy-test', subject:original.subject, bankVersion:'6.0.0',
+      startedAt:now, deadline:now+10000, questions:[question], answers:{}, flags:[],index:0}});
+    storage.close();
+  }, { original, drawing });
+  await page.reload();
+  await page.locator('#question-title').waitFor();
+  const image = page.locator('.figure img');
+  await image.evaluate(element => element.decode());
+  await answer(page, original.correctChoiceId);
+  await page.clock.setFixedTime(new Date(started.getTime()+10000));
+  await page.locator('#result-title').waitFor();
+  assert.match(await page.locator('#content').textContent(),/旧方式 6\.0\.0/);
+  assert.equal(await page.locator('.score strong').textContent(),'100');
+  await page.getByRole('button',{name:'終了・科目選択へ'}).click();
+  const electrical = page.locator('.subjects .card').filter({hasText:'電気装備品'});
+  assert.equal(await electrical.getByRole('button',{name:'模擬試験を開始'}).isDisabled(),true);
+  await electrical.getByRole('button',{name:'復習'}).click();
+  await page.getByRole('button',{name:'分野別',exact:true}).click();
+  await page.getByText('該当する問題はありません。').waitFor();
+  await page.getByRole('button',{name:'科目選択へ'}).click();
+  await electrical.getByRole('button',{name:'成績'}).click();
+  await page.getByRole('button',{name:/旧方式 6\.0\.0/}).waitFor();
 });

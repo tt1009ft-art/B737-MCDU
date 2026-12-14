@@ -1,6 +1,10 @@
 # TEST CASES
 
-## CBT-001 Ver.6.0.0
+## CBT-610 Ver.6.1.0
+
+公式出典照合、出題可否、原本番号と選択肢順、特例採点、旧データ保持、公開PWAの試験結果は [受入試験](docs/cbt/ACCEPTANCE_TESTS.md) を参照。
+
+## CBT-001 Ver.6.0.0（旧方式）
 
 `tests/cbt-examination.test.cjs` は承認済み問題の抽出、重複防止、法令の扱い、締切、二重提出、採点・履歴、17計算問の独立検算を検証する。`tests/cbt-examination-browser.test.cjs` は操作、リロード、オフライン、WebKitのタッチを検証する。 [受入試験](docs/examination/ACCEPTANCE_TESTS.md)
 

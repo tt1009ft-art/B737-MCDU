@@ -80,12 +80,8 @@ test('a new cache precaches all script dependencies and retires only the same sc
   for (const modulePath of ['styles.css','app.mjs','question-bank.mjs','exam-engine.mjs','storage.mjs']) {
     assert.ok(assets.has(scope + 'modules/cbt-examination/' + modulePath), modulePath);
   }
-  const questionRoot = new URL('../data/examination/', 'file://' + __filename);
-  const manifest = JSON.parse(fs.readFileSync(new URL('manifest.json', questionRoot), 'utf8'));
-  for (const name of ['manifest.json','source-registry.json','topic-blueprints.json','aviation-law.json','airframe.json',
-    'electrical-equipment.json','turbine-engine.json', ...manifest.figures.map(figure => figure.path)]) {
-    assert.ok(assets.has(scope + 'data/examination/' + name), name);
-  }
+  assert.ok(assets.has(scope + 'data/cbt/release.json'));
+  assert.ok(![...assets.keys()].some(url => url.startsWith(scope + 'data/examination/') && url.endsWith('.json')));
 
   assert.ok(cached.has('mcdu-atis-bundled:' + scope + ':2026.12.11-r1-licenses1'));
   assert.equal(await fire('fetch', {request:{url:scope+'data/atis/current/RJTT.json?dataset=2026.12.11-r1',method:'GET'}}),'data/atis/current/RJTT.json');

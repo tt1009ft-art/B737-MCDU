@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const cachePrefix = 'mcdu-pwa:' + scope + ':';
-const appVersion = '6.0.1';
+const appVersion = '6.1.0';
 const cacheName = cachePrefix + appVersion;
 const atisCacheName = 'mcdu-atis-bundled:' + scope + ':2026.12.11-r1-licenses1';
 const atisFiles = ["data/atis/manifest.json", "data/atis/airports.json", "data/atis/licenses.json", "data/atis/ATIS_v5.0.1_collection_registry.json", "data/atis/current/RJTT.json", "data/atis/current/RJAA.json", "data/atis/current/RJBB.json", "data/atis/current/RJOO.json", "data/atis/current/RJCC.json", "data/atis/current/RJFF.json", "data/atis/current/ROAH.json", "data/atis/current/RJGG.json", "data/atis/current/RJSS.json", "data/atis/current/RJBE.json", "data/atis/current/RKSI.json", "data/atis/current/RKSS.json", "data/atis/current/RCTP.json", "data/atis/current/VHHH.json", "data/atis/current/ZBAA.json", "data/atis/current/ZSPD.json", "data/atis/current/WSSS.json", "data/atis/current/WMKK.json", "data/atis/current/VTBS.json", "data/atis/current/RPLL.json", "data/atis/current/WIII.json", "data/atis/current/KJFK.json", "data/atis/current/KLAX.json", "data/atis/current/KSFO.json", "data/atis/current/KORD.json", "data/atis/current/KSEA.json", "data/atis/current/PHNL.json", "data/atis/current/CYVR.json", "data/atis/current/CYYZ.json", "data/atis/current/EGLL.json", "data/atis/current/EGKK.json", "data/atis/current/LFPG.json", "data/atis/current/EDDF.json", "data/atis/current/EHAM.json", "data/atis/current/LIRF.json", "data/atis/current/LSZH.json", "data/atis/current/OMDB.json", "data/atis/current/OMAA.json", "data/atis/current/OTHH.json", "data/atis/current/YSSY.json", "data/atis/current/YMML.json", "data/atis/current/YBBN.json", "data/atis/current/NZAA.json", "data/atis/current/SBGR.json", "data/atis/current/SBGL.json", "data/atis/current/SCEL.json", "data/atis/current/FAOR.json", "data/atis/current/FACT.json", "data/atis/current/HECA.json"];
@@ -18,22 +18,13 @@ const files = [
   './modules/cbt-examination/storage.mjs',
   './modules/cbt-examination/question-bank.mjs',
   './modules/cbt-examination/exam-engine.mjs',
-  './data/examination/airframe.json',
-  './data/examination/aviation-law.json',
-  './data/examination/electrical-equipment.json',
-  './data/examination/figures/ac-wave.svg',
-  './data/examination/figures/aircraft-forces.svg',
-  './data/examination/figures/brayton.svg',
-  './data/examination/figures/bridge.svg',
-  './data/examination/figures/core.svg',
-  './data/examination/figures/gears.svg',
-  './data/examination/figures/generator.svg',
-  './data/examination/figures/hydraulic-cylinder.svg',
+  './data/cbt/release.json',
+  // v6.0.x attempt snapshots refer to these public illustrations during history review.
+  './data/examination/figures/ac-wave.svg', './data/examination/figures/aircraft-forces.svg',
+  './data/examination/figures/brayton.svg', './data/examination/figures/bridge.svg',
+  './data/examination/figures/core.svg', './data/examination/figures/gears.svg',
+  './data/examination/figures/generator.svg', './data/examination/figures/hydraulic-cylinder.svg',
   './data/examination/figures/structure.svg',
-  './data/examination/manifest.json',
-  './data/examination/source-registry.json',
-  './data/examination/topic-blueprints.json',
-  './data/examination/turbine-engine.json',
   './modules/electric-power/index.html', './modules/electric-power/model.mjs',
   './modules/pneumatic-power/index.html', './modules/pneumatic-power/model.mjs',
   './modules/structure-general/index.html', './modules/structure-general/model.mjs',
