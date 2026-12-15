@@ -234,11 +234,11 @@ test('No.12-8 overlay keeps the original choices and official key untouched', as
   const overlay = prepareExplanations(receivedExplanations);
   const applied = bank.questions.map(q => withExplanation(q,overlay));
   const counts = status => rules.subjects.map(s => applied.filter(q => q.subject === s.id && q.explanation?.status === status).length);
-  assert.equal(overlay.revision,2);
-  assert.equal(overlay.records.size,62);
-  assert.deepEqual(counts('VERIFIED'), [22,10,9,16]);
-  assert.deepEqual(counts('PARTIAL'), [1,0,4,0]);
-  assert.equal(applied.filter(q => !q.explanation).length,93);
+  assert.equal(overlay.revision,3);
+  assert.equal(overlay.records.size,79);
+  assert.deepEqual(counts('VERIFIED'), [22,10,15,24]);
+  assert.deepEqual(counts('PARTIAL'), [1,0,7,0]);
+  assert.equal(applied.filter(q => !q.explanation).length,76);
   for (const [i,q] of applied.entries()) {
     assert.equal(q.prompt, bank.questions[i].prompt);
     assert.deepEqual(q.choices, bank.questions[i].choices);
@@ -257,7 +257,21 @@ test('No.12-8 overlay keeps the original choices and official key untouched', as
   assert.deepEqual(rules.acceptedChoiceIds(tcas),['2']);
   const staticThrust = applied.find(q => q.id === '2023-09:M16:Q005');
   assert.match(staticThrust.explanation.calculation,/13726\.71 lb/);
-  assert.equal(staticThrust.explanation.sourceRevision,2);
+  assert.equal(staticThrust.explanation.sourceRevision,3);
+  const [july, september] = ['2023-07:M16:Q024','2023-09:M16:Q025'].map(id => applied.find(q => q.id === id));
+  assert.equal(july.duplicateGroupId,september.duplicateGroupId);
+  assert.match(july.explanation.calculation,/360\/500×100=72%/);
+  assert.match(september.explanation.calculation,/360÷450×100=80%/);
+  assert.deepEqual(rules.acceptedChoiceIds(july),['3']);
+  assert.deepEqual(rules.acceptedChoiceIds(september),['4']);
+  const units = applied.find(q => q.id === '2023-07:M30:Q008');
+  assert.equal(units.explanation.statementExplanations.at(-1).originalStatementLabel,'E');
+  const corrected = applied.find(q => q.id === '2023-07:M30:Q023');
+  assert.match(corrected.explanation.summary,/ストラップ・ダウン/);
+  assert.deepEqual(rules.acceptedChoiceIds(corrected),['3']);
+  const pressure = applied.find(q => q.id === '2023-09:M30:Q004');
+  assert.equal(pressure.explanation.status,'PARTIAL');
+  assert.match(pressure.explanation.choices[0].reasoning,/出典不明/);
   const matched = bank.questions.find(q => q.id === '2023-09:M1:Q001');
   for (const change of [
     record => record.questionHash = 'different',

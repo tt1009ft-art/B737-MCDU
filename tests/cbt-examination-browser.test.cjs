@@ -161,6 +161,8 @@ test('No.12-8 public explanations and manual all-blank submission work offline o
   const frame=await fromMenu(page);
   const law=frame.locator('.subjects .card').filter({has:frame.getByRole('heading',{name:'航空法規',exact:true})});
   assert.match(await law.textContent(),/青本で解説を照合22問.*解説を部分確認1問/s);
+  const electrical=frame.locator('.subjects .card').filter({has:frame.getByRole('heading',{name:'電気装備品',exact:true})});
+  assert.match(await electrical.textContent(),/青本で解説を照合15問.*解説を部分確認7問/s);
   await begin(frame,'航空法規');
   assert.equal(await frame.locator('.explanation').count(),0);
   await frame.locator('#confirm-exam').tap();

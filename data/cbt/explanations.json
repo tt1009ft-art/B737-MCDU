@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 2,
+  "revision": 3,
   "books": [
     {
       "bookId": "BB01",
@@ -2228,6 +2228,558 @@
           "section": "3-12-3 チタニウム合金の一般的性質",
           "printedPage": 104,
           "pdfPage": 113
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q002",
+      "questionHash": "3328fe37989b14d6b519d7ebec6070b708f8560a3bc24f617fef2b4cf2e03a91",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "航空エンジンには出力に対する小型軽量性、燃料消費率の低さ、信頼性・耐久性、環境適合性が求められる。A～Dすべて正しい。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。重量当たり出力を大きくする。",
+        "B": "正。燃費改善は有償荷重・航続距離に寄与する。",
+        "C": "正。IFSDなどの重大故障が少なく長時間使用できること。",
+        "D": "正。騒音・有害排出物への対応。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "1-1 航空エンジンの具備条件",
+          "printedPage": 1,
+          "pdfPage": 16
+        },
+        {
+          "bookId": "BB07",
+          "section": "1-1 航空エンジンの具備条件",
+          "printedPage": 2,
+          "pdfPage": 17
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q003",
+      "questionHash": "e5a2931c96a52ea83050999b15012fc7fd04c000cafc8124fd640b8befa10715",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "本書は航空機推進をニュートンの運動法則で説明する。第1法則は慣性、第2法則は力と運動量変化、第3法則は作用反作用。公式正答は3つ。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。本書3-1の推進原理の説明に第1法則が用いられる。",
+        "B": "正。力は質量と加速度の積で表す。",
+        "C": "正。作用と反作用の法則。",
+        "D": "誤。作用反作用は真空でも成り立つ。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "3-1 推進の原理",
+          "printedPage": 8,
+          "pdfPage": 23
+        },
+        {
+          "bookId": "BB07",
+          "section": "3-1 推進の原理",
+          "printedPage": 9,
+          "pdfPage": 24
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q004",
+      "questionHash": "a3f007a3e1dd2b6ad3eb594907b37477e30cdbc3526d12dfbcc20006394e1017",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "応力は力／面積でPa、トルクはN·m、仕事はJ（N·m）、仕事率はW。馬力は仕事率の単位なのでWに換算できる。",
+      "choiceNotes": {
+        "1": "誤。応力はPa。",
+        "2": "誤。トルクの単位表記はN·m。",
+        "3": "誤。仕事はN·m。",
+        "4": "正。馬力は仕事率でWに換算。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "1-1-1 SI組立単位 表1-3・1-4",
+          "printedPage": 4,
+          "pdfPage": 13
+        },
+        {
+          "bookId": "BB04",
+          "section": "1-1-1 SI組立単位 表1-3・1-4",
+          "printedPage": 5,
+          "pdfPage": 14
+        },
+        {
+          "bookId": "BB05",
+          "section": "3-1-3 仕事・動力",
+          "printedPage": 17,
+          "pdfPage": 26
+        },
+        {
+          "bookId": "BB05",
+          "section": "3-1-3 仕事・動力",
+          "printedPage": 18,
+          "pdfPage": 27
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q005",
+      "questionHash": "a0aa1a9e2aec7a75c7efba14729cfc8e6509ac2dd819fcc8efa6ce78472e460f",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "定容変化では容積が変わらず境界仕事がないため、加えた熱が内部エネルギーの増加となる。等温・断熱・ポリトロープ変化とは区別する。",
+      "choiceNotes": {
+        "1": "誤。等温変化で内部エネルギーが変わらないとき、加えた熱は外部への仕事となる。",
+        "2": "正。定容では仕事をしない。",
+        "3": "誤。断熱膨張で温度は低下。",
+        "4": "誤。ポリトロープ変化を定圧と等温の中間に限定できない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "4-1-5 完全ガスの状態変化",
+          "printedPage": 23,
+          "pdfPage": 38
+        },
+        {
+          "bookId": "BB07",
+          "section": "4-1-5 完全ガスの状態変化",
+          "printedPage": 24,
+          "pdfPage": 39
+        },
+        {
+          "bookId": "BB07",
+          "section": "4-1-5 完全ガスの状態変化",
+          "printedPage": 25,
+          "pdfPage": 40
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q007",
+      "questionHash": "989c8b03b1d4518c3d3f847e5de026ac4dc37451c75aa0032a2498b10f1c3c4f",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "馬力は仕事率。英馬力1HPは550 ft·lb/s＝33000 ft·lb/min≒745.7 W。仏馬力1PSは75 kgf·m/s＝4500 kgf·m/min≒735.5 W。本問は両方の慣用馬力を扱っている。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "正。英馬力は約0.745 kW。",
+        "B": "正。仏馬力PSの値（kgは重量キログラムの意味）。",
+        "C": "正。英馬力HPの値。",
+        "D": "正。単位時間当たりの仕事量。"
+      },
+      "references": [
+        {
+          "bookId": "BB05",
+          "section": "3-1-3 仕事・動力",
+          "printedPage": 17,
+          "pdfPage": 26
+        },
+        {
+          "bookId": "BB05",
+          "section": "3-1-3 仕事・動力",
+          "printedPage": 18,
+          "pdfPage": 27
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q023",
+      "questionHash": "a3d8c301bee90a592737e801a087d3981f56437ea002baf5d5e257b2c59d2247",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "風車ブレーキでは前進角が羽根角を上回り、負の迎え角による負の推力・トルクが生じる。動力ブレーキでは負の羽根角にしエンジンで駆動する。",
+      "choiceNotes": {
+        "1": "正。急降下では前進速度が大きく風車ブレーキになる場合がある。",
+        "2": "誤。前進角が羽根角より大きい。",
+        "3": "正。負の推力と負のトルク。",
+        "4": "正。負の羽根角でエンジン出力を利用する。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB06",
+          "section": "1-6 風車ブレーキと動力ブレーキ",
+          "printedPage": 10,
+          "pdfPage": 18
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q024",
+      "questionHash": "58a58d46db95e9f6c86808b6a8b56355b52b071689d9a6299014b6e1ce50f712",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "プロペラ効率＝推力馬力／ブレーキ馬力。速度250 mph＝366.667 ft/s。推力馬力＝540×366.667÷550＝360 HP。効率は360÷500×100＝72%。最も近いのは70%。",
+      "choiceNotes": {
+        "1": "50%は遠い。",
+        "2": "60%は遠い。",
+        "3": "70%が72%に最も近い。",
+        "4": "80%は70%より遠い。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB06",
+          "section": "1-7 プロペラの効率 式1-10",
+          "printedPage": 11,
+          "pdfPage": 19
+        },
+        {
+          "bookId": "BB05",
+          "section": "3-1-3 仕事・動力",
+          "printedPage": 18,
+          "pdfPage": 27
+        }
+      ],
+      "calculation": "250×5280/3600=366.6667 ft/s\n540×366.6667/550=360 HP\n360/500×100=72%"
+    },
+    {
+      "questionId": "2023-07:M16:Q025",
+      "questionHash": "74ea6859afa2a9bbe733ffdbc49f33ea4b2a6fd8d36a584f98e5156267616b03",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "空力ねじりモーメントは空気力の作用点とピッチ変更軸の関係による。通常飛行では高ピッチ方向、風車ブレーキ時には低ピッチ方向となる。",
+      "choiceNotes": {
+        "1": "誤。通常飛行では高ピッチ方向。",
+        "2": "誤。通常の飛行状態について本書は高ピッチ方向と説明する。",
+        "3": "正。風車状態では低ピッチ方向。",
+        "4": "誤。風車状態でもモーメントが作用。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB06",
+          "section": "2-1-3 空力ねじりモーメント 図2-3",
+          "printedPage": 23,
+          "pdfPage": 31
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q001",
+      "questionHash": "6c71c850c0b2b44a36a971f7ff37fc1a88239b7825a49be6a07171b9bcddafbb",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "QNHは海面気圧を設定し、QNEは標準気圧29.92 inHgを設定する。QFEは飛行場の気圧で、滑走路で高度0を示す。正しいのはBのみ。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。29.92 inHgはQNE。",
+        "B": "正。QNHは海面気圧。",
+        "C": "誤。滑走路で0を示すのはQFE。",
+        "D": "誤。QFHは本書の3つのセッティングに含まれない。"
+      },
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "3-4-3 高度計の規正",
+          "printedPage": 24,
+          "pdfPage": 37
+        },
+        {
+          "bookId": "BB08",
+          "section": "3-4-3 高度計の規正",
+          "printedPage": 25,
+          "pdfPage": 38
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q004",
+      "questionHash": "39598a3a2702f7ad02512a17f37598a4cc139447fb16bb5d56ab4b9004fa7a6e",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "PARTIAL",
+      "summary": "EPRは排気側と入口側の圧力の比であり、差ではない。ブルドン管は中・高圧の測定に使われ、ゲージ圧は絶対圧と大気圧の差である。",
+      "choiceNotes": {
+        "1": "吸気圧力計の絶対圧指示の箇所は出典不明。",
+        "2": "出典不明。各計器の詳細な差圧分類は追加確認が必要。",
+        "3": "正。ブルドン管は中・高圧測定に使用。",
+        "4": "誤。EPRは圧力の比。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "4-4 ブルドン管／4-5 絶対圧とゲージ圧",
+          "printedPage": 46,
+          "pdfPage": 59
+        },
+        {
+          "bookId": "BB08",
+          "section": "4-4 ブルドン管／4-5 絶対圧とゲージ圧",
+          "printedPage": 47,
+          "pdfPage": 60
+        },
+        {
+          "bookId": "BB08",
+          "section": "4-9 EPR計",
+          "printedPage": 52,
+          "pdfPage": 65
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q008",
+      "questionHash": "c3b235ae12f2bf92d9247a3f7daf56138cfa9572cb8f53f007cc57183a385dee",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "6"
+      ],
+      "status": "VERIFIED",
+      "summary": "SI組立単位では仕事率はW、電荷はC、インダクタンスはH、静電容量はF、照度はlx。A～Eのすべてが誤り。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。W（ワット）。",
+        "B": "誤。C（クーロン）。",
+        "C": "誤。H（ヘンリー）。",
+        "D": "誤。F（ファラッド）。",
+        "E": "誤。lx（ルクス）。lmは光束。"
+      },
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "1-4 組立単位 表1-4",
+          "printedPage": 9,
+          "pdfPage": 17
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q021",
+      "questionHash": "cb7080a2ca5bb6753a9517e61688b23982f2c7e832dc784ac5ba9d33c675e6d9",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "PARTIAL",
+      "summary": "電波高度計は下向きに電波を発射して地表反射の遅延を測定する。機体への取付けに伴う遅延（AID）を考慮する。青本の構成図には水平維持機構はなく、アンテナを機体に搭載する方式である。 提供資料では部分確認で、未確認の選択肢は特定されていません。",
+      "choiceNotes": {
+        "1": "正。アンテナ高さ・ケーブル長をAIDとして考慮。",
+        "2": "誤。アンテナを姿勢にかかわらず水平に保つ機構という説明ではない。",
+        "3": "正。反射波の遅延から対地高度を測る。",
+        "4": "正。GPWS、AFCSに高度・降下率を供給。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "4-9 電波高度計 図4-59",
+          "printedPage": 134,
+          "pdfPage": 140
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-9 電波高度計 図4-59",
+          "printedPage": 135,
+          "pdfPage": 141
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q022",
+      "questionHash": "ab8f32c7aad72e99ee604c52d6a0dbb796821699a999e979200f1e5d815594e5",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "A/Tは手動操縦と自動操縦のいずれでも使用できる。速度制御の基本信号は実速度と設定速度の差で、加速度によるダンピングおよびピッチ姿勢による重力成分補正を行う。",
+      "choiceNotes": {
+        "1": "誤。自動操縦との常時連動は不要。",
+        "2": "正。レバーに手を添えたまま解除可能。",
+        "3": "正。速度エラーを用いる。",
+        "4": "正。加速度によるダンピング・ピッチ補正。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "5-8 オートスロットル・システム",
+          "printedPage": 191,
+          "pdfPage": 197
+        },
+        {
+          "bookId": "BB10",
+          "section": "5-8 オートスロットル・システム",
+          "printedPage": 192,
+          "pdfPage": 198
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q023",
+      "questionHash": "9b6e0375d4cd277e9cfba298a19fb74b9658e2db83d440f8f2e4592a867501d6",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "IRSはストラップ・ダウン方式で、3軸加速度計と3軸ジャイロをIRUに組み込む。Alignmentで現在位置の入力を行い、真方位に磁気偏角を加えて磁方位を算出する。",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。機械式安定化プラットフォームを使用しない。",
+        "B": "正。3軸の加速度・角速度を直接計測する。",
+        "C": "正。通常のAlignmentには地上静止と現在位置入力が必要。",
+        "D": "正。本書の磁気偏角の符号規約に従う。"
+      },
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "4-11-1 慣性基準装置の原理および計測装置",
+          "printedPage": 148,
+          "pdfPage": 154
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-11-1 慣性基準装置の原理および計測装置",
+          "printedPage": 149,
+          "pdfPage": 155
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q024",
+      "questionHash": "f9baa012819df04203e1b291cdba8b751edb9fc93bedb4a3865f28ff8bdd3c70",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "FBWは操縦入力を電気信号に変換して飛行制御コンピュータ経由でアクチュエータへ伝える。雷・電磁波の影響を防ぐため信号線をシールドする。",
+      "choiceNotes": {
+        "1": "正。機械的な伝達機構を削減して応答性が良い。",
+        "2": "正。整備性が向上。",
+        "3": "正。機械部品の削減による重量軽減。",
+        "4": "誤。電線は電磁波などの影響を抑えるよう保護されている。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "5-9 フライ・バイ・ワイヤ",
+          "printedPage": 193,
+          "pdfPage": 199
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q025",
+      "questionHash": "1f7b4b36038cfe05757e8632412a2ffdf51e79b91460355de35ce7846c9ca0f3",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "RNAVは地上援助施設、自蔵航法、衛星航法等を用いて任意の経路を飛行する方式。RNPとRNAVの差は、RNPで機上の性能監視・警報を要求する点。",
+      "choiceNotes": {
+        "1": "正。任意経路を飛行する航法。",
+        "2": "正。航法精度指定RNAVはRNAV運航とRNP運航に分けられる。",
+        "3": "正。RNAV運航は機上性能監視・警報を要求しない。",
+        "4": "誤。RNPで要求するのは機上の監視・警報機能。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "8-1 RNAVによる飛行原理",
+          "printedPage": 248,
+          "pdfPage": 254
+        },
+        {
+          "bookId": "BB10",
+          "section": "8-2 航法精度が指定されたRNAV",
+          "printedPage": 251,
+          "pdfPage": 257
+        },
+        {
+          "bookId": "BB10",
+          "section": "8-2 航法精度が指定されたRNAV",
+          "printedPage": 252,
+          "pdfPage": 258
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q004",
+      "questionHash": "9cacee6011253b98357dd041e82ce8405886f7f7429a9147b617276a3e0c89da",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "PARTIAL",
+      "summary": "ゲージ圧は絶対圧から大気圧を引いた値であり、両者の和ではない。EPRは圧力比を指示する。",
+      "choiceNotes": {
+        "1": "出典不明。吸気圧力計の詳細の出典は追加確認が必要。",
+        "2": "出典不明。各計器の分類は追加確認が必要。",
+        "3": "誤。ゲージ圧＝絶対圧−大気圧。",
+        "4": "正。EPRは圧力の比。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "4-5 絶対圧とゲージ圧",
+          "printedPage": 47,
+          "pdfPage": 60
+        },
+        {
+          "bookId": "BB08",
+          "section": "4-9 EPR計",
+          "printedPage": 52,
+          "pdfPage": 65
         }
       ]
     }
