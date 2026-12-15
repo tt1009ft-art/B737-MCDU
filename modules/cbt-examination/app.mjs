@@ -29,6 +29,19 @@ function element(tag, value, className) {
   return node;
 }
 
+// Keep the plain-text fraction in the bank for hashing, copying and narration.
+function formatChoice(node) {
+  const match = /^([^()\n]*)\(([^()\n]+)\)／\(([^()\n]+)\)$/u.exec(node.textContent);
+  if (!match) return node;
+  const [, prefix, numerator, denominator] = match;
+  const fraction = element('span', undefined, 'fraction');
+  fraction.setAttribute('role', 'math');
+  fraction.setAttribute('aria-label', denominator + ' 分の ' + numerator);
+  fraction.append(element('span', numerator), element('span', denominator));
+  node.replaceChildren(prefix, fraction);
+  return node;
+}
+
 function button(label, action, { className = '', disabled = false, id = '' } = {}) {
   const node = element('button', label, className);
   node.type = 'button'; node.disabled = disabled;
@@ -74,7 +87,7 @@ function terms(rows) {
   const list = element('dl', undefined, 'terms');
   for (const [label, value] of rows) {
     const row = element('div');
-    row.append(element('dt', label),element('dd', value));
+    row.append(element('dt', label),formatChoice(element('dd', value)));
     list.append(row);
   }
   return list;
@@ -319,7 +332,7 @@ function examScreen(session) {
     const control = element('input'); control.type = 'radio'; control.name = 'choice'; control.value = choice.id;
     control.id = `choice-${i + 1}`; control.checked = session.answers[q.questionId] === choice.id;
     control.addEventListener('change', () => commit({ type:'answer', questionId:q.questionId, choiceId:choice.id }, control.id));
-    label.append(control, element('span', `${choice.number ?? (i + 1) + "."} ${choice.text}`));
+    label.append(control, formatChoice(element('span', `${choice.number ?? (i + 1) + "."} ${choice.text}`)));
     fieldset.append(label);
   });
   const flagged = session.flags.includes(q.questionId);
@@ -396,11 +409,19 @@ function explanation(q, graded, number) {
   const fullCredit = q.officialKey?.policy === 'ALL_CANDIDATES_CREDIT' ? '全員に加点' : accepted.map(choice).join(' / ');
   card.append(terms([...(number ? [['あなたの解答', choice(graded.answer)], ['配点', points(graded.points)], ['獲得点', points(graded.earned)]] : []),
     [q.officialKey ? '公式正答' : '正答', fullCredit]]));
+  if (q.tableCode === 'M1' && q.validation?.legalCheck) {
+    const archived = q.validation.legalStatus === 'HISTORICAL_ONLY';
+    const date = q.validation.legalReviewDate || q.validation.legalAsOf;
+    const label = archived ? '復習専用の理由' : '現行法との照合';
+    const note = element('section', undefined, 'law-review');
+    note.append(element('h3', date ? label + ' · ' + date : label), element('p', q.validation.legalCheck));
+    card.append(note);
+  }
   const details = q.officialKey ? q.explanation : null;
   if (q.officialKey) card.append(element('p', evidenceLabels[evidenceStatus(q)], 'muted'));
   if (details || !q.officialKey) card.append(element('p', details?.summary ?? q.explanation, 'explain-text'));
   if (details?.sourceRevision && q.tableCode === 'M1') {
-    card.append(element('p', '解説は記載された青本の版に基づきます。青本解説の現行法令との照合は未確認です。', 'muted'));
+    card.append(element('p', '青本の解説は記載の版に基づきます。法令の照合は設問と公式正答を対象とし、解説全文は対象外です。', 'muted'));
   }
   const answers = element('ul', undefined, 'choice-notes');
   const truth = { TRUE: '記述は正しい', FALSE: '記述は誤り', CONDITIONAL: '条件による' };
@@ -410,7 +431,7 @@ function explanation(q, graded, number) {
     const reasoning = q.officialKey
       ? detail && [truth[detail.statementTruth], detail.reasoning].filter(Boolean).join(' · ')
       : q.choiceExplanations?.[c.id];
-    row.append(element('strong', `${accepted.includes(c.id) ? '正答 · ' : ''}${choice(c.id)}`));
+    row.append(formatChoice(element('strong', `${accepted.includes(c.id) ? '正答 · ' : ''}${choice(c.id)}`)));
     if (reasoning) row.append(element('p', reasoning));
     else if (details?.status === 'PARTIAL' && !details.statementExplanations?.length) row.append(element('p', '出典不明', 'muted'));
     answers.append(row);
@@ -585,7 +606,7 @@ function practiceScreen(options) {
   const q = matches[options.index];
   if (q) {
     if (q.validation?.legalStatus === 'HISTORICAL_ONLY') {
-      card.append(element('p', `${q.examPeriodRaw} 問${q.originalQuestionNumber} · 出題当時の公式正答で復習します。模擬試験の対象外です。${q.validation.legalCheck}`));
+      card.append(element('p', `${q.examPeriodRaw} 問${q.originalQuestionNumber} · 出題当時の公式正答で復習します。模擬試験の対象外です。`));
     }
     if (byPeriod && options.answer) {
       const choice = q.choices.find(c => c.id === options.answer);
@@ -600,7 +621,7 @@ function practiceScreen(options) {
       for (const c of q.choices) {
         const row = element('li');
         const label = `${c.number} ${c.text}`;
-        row.append(byPeriod ? button(label, () => { options.answer = c.id; options.show = true; render(); }) : label);
+        row.append(formatChoice(byPeriod ? button(label, () => { options.answer = c.id; options.show = true; render(); }) : element('span', label)));
         list.append(row);
       }
       card.append(list);

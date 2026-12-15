@@ -17,8 +17,8 @@ test('CBT-610 public release excludes all legacy and unapproved items', async ()
   const [rules, engine] = await scripts;
   const bank = await rules.buildBank(release);
   assert.deepEqual(rules.subjects.map(s => [s.count,s.seconds,s.points]), [[20,2400,5],[25,4800,4],[25,4800,4],[25,4800,4]]);
-  assert.equal(bank.questions.length, 1433);
-  assert.deepEqual(rules.subjects.map(subject => bank.questions.filter(q => q.subject === subject.id).length), [105,475,431,422]);
+  assert.equal(bank.questions.length, 1662);
+  assert.deepEqual(rules.subjects.map(subject => bank.questions.filter(q => q.subject === subject.id).length), [334,475,431,422]);
   const mlit = /^https:\/\/(?:web\.archive\.org\/web\/\d+id_\/https:\/\/)?www\.mlit\.go\.jp\//;
   for (const q of [...bank.questions, ...bank.historicalQuestions]) {
     assert.match(q.questionSourceUrl, mlit);
@@ -241,8 +241,8 @@ test('No.12-8 overlay keeps the original choices and official key untouched', as
   const counts = status => rules.subjects.map(s => applied.filter(q => q.subject === s.id && q.explanation?.status === status).length);
   assert.equal(overlay.revision,5);
   assert.equal(overlay.records.size,1695);
-  assert.deepEqual(counts('VERIFIED'), [102,442,406,394]);
-  assert.deepEqual(counts('PARTIAL'), [3,31,25,25]);
+  assert.deepEqual(counts('VERIFIED'), [319,442,406,394]);
+  assert.deepEqual(counts('PARTIAL'), [15,31,25,25]);
   assert.deepEqual(applied.filter(q => !q.explanation).map(q => q.id).sort(), [
     '2023-07:M16:Q012',
     '2023-07:M3:Q013',
@@ -315,7 +315,7 @@ test('CBT public review keeps historical law questions separate and checks all d
   const { prepareExplanations, withExplanation } = await explanations;
   const bank = await rules.buildBank(release);
   const overlay = prepareExplanations(receivedExplanations);
-  assert.equal(bank.historicalQuestions.length, 266);
+  assert.equal(bank.historicalQuestions.length, 37);
   assert.equal(bank.questions.filter(q => q.originalImages.length).length, 74);
   for (const q of bank.historicalQuestions) {
     assert.ok(!release.approvedManifest.includes(q.id));
@@ -355,5 +355,56 @@ test('CBT every public exam ID can be sampled, including rare topics and duplica
       for (const q of session.questions) unseen.delete(q.id);
     }
     assert.deepEqual([...unseen], []);
+  }
+});
+
+test('CBT 6.3.7 law review accounts for 266 official keys and keeps unresolved items out of the exam', async () => {
+  const [rules] = await scripts;
+  const bank = await rules.buildBank(release);
+  const reviewed = [...bank.questions,...bank.historicalQuestions].filter(q => q.validation.legalReviewDate === '2026-12-15');
+  const manifest = new Set(release.approvedManifest);
+  assert.equal(reviewed.length,266);
+  assert.equal(reviewed.filter(q => manifest.has(q.id)).length,229);
+  const records = new Map(receivedExplanations.records.map(r => [r.questionId,r]));
+  for (const q of reviewed) {
+    const v = q.validation;
+    const current = manifest.has(q.id);
+    assert.equal(q.tableCode,'M1');
+    assert.equal(v.legalStatus,current ? 'CURRENT_VERIFIED' : 'HISTORICAL_ONLY');
+    assert.equal(v.legalAsOf,current ? v.legalReviewDate : undefined);
+    assert.ok(v.legalCheck && !v.legalCheck.includes('未確認です。'),q.id);
+    assert.ok(v.legalSources.length > 0);
+    for (const source of v.legalSources) {
+      const url = new URL(source.url);
+      assert.equal(url.origin,'https://laws.e-gov.go.jp');
+      assert.equal(url.searchParams.get('asof'),v.legalReviewDate);
+      assert.match(source.title,/第\d+条/);
+    }
+    const record = records.get(q.id);
+    assert.deepEqual(q.officialKey.acceptedChoiceIds, record.acceptedChoiceIds);
+    assert.equal(q.originalTextHash,record.questionHash);
+  }
+  assert.ok(manifest.has('2017-07:M1:Q016'));
+  for (const id of ['2017-07:M1:Q008','2018-11:M1:Q010','2018-11:M1:Q012','2023-03:M1:Q019']) {
+    assert.ok(bank.historicalQuestions.some(q => q.id === id),id);
+  }
+});
+
+test('CBT original fractions, powers and wording match the four PDF transcriptions and retain their keys', () => {
+  const items = new Map(release.questions.map(q => [q.id,q]));
+  const gear = items.get('2017-07:M16:Q014');
+  const input = '入力歯車の歯数', fixed = '固定歯車の歯数', sum = input + ' ＋ ' + fixed;
+  assert.deepEqual(gear.originalChoices.map(c => c.originalText),
+    [[input,sum],[fixed,sum],[sum,input],[sum,fixed]].map(([n,d]) => '('+n+')／('+d+')'));
+  for (const [id, factor] of [['2019-03:M30:Q009','1.8×10⁻⁸'],['2021-11:M30:Q009','1.8 x 10⁻⁸']]) {
+    const wire = items.get(id);
+    assert.ok(wire.originalText.includes(factor));
+    assert.ok(wire.originalChoices.every(c => c.originalText.endsWith('10⁻⁴')));
+  }
+  assert.match(items.get('2020-07:M3:Q015').originalChoices[1].originalText,/欠陥を検出ができる。$/);
+  for (const [id,key] of [[gear.id,'3'],['2019-03:M30:Q009','2'],['2021-11:M30:Q009','2'],['2020-07:M3:Q015','2']]) {
+    const q = items.get(id);
+    assert.deepEqual(q.officialKey.acceptedChoiceIds,[key]);
+    assert.equal(q.originalTextHash,receivedExplanations.records.find(r=>r.questionId===id).questionHash);
   }
 });

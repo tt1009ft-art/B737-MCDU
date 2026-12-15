@@ -1,5 +1,9 @@
 # TEST CASES
 
+## CBT Ver.6.3.7 航空法規と原文表記
+
+`tests/cbt-examination.test.cjs` で照合対象266問の判定内訳、適用基準日、e-Gov参照先、承認一覧、全IDの抽選、4問の転記と解説の対応を検証します。`tests/cbt-examination-browser.test.cjs` で解答前の理由非表示、現行法と復習専用の判定表示、スマートフォンでの分数・指数・選択肢、オフライン採点を確認します。法令の解釈は自動テストの対象外です。各設問の根拠は[照合一覧](docs/cbt/CBT-6.3.7-law-review-266.csv)を参照してください。
+
 ## 表紙と教材のパスワード入力
 
 ブラウザー試験では環境変数 `MCDU_TEST_PASSWORD` に検証対象のパスワードを設定する。ローカルサーバーの URL を `MCDU_TEST_URL` に指定すると ATIS を含む全試験で同じ配信元を使える。Bash では次の手順で値を非表示で入力する。
