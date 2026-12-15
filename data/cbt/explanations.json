@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 3,
+  "revision": 5,
   "books": [
     {
       "bookId": "BB01",
@@ -2780,6 +2780,3318 @@
           "section": "4-9 EPR計",
           "printedPage": 52,
           "pdfPage": 65
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q002",
+      "questionHash": "aaac2a4218e609f147ccea3eaeee1371fef21a09320b842c41a73941dd2593c7",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "IASから計器・圧力系統誤差を修正したものがCAS、さらに圧縮性を修正したものがEAS。密度補正はTAS=EAS×√(ρ0/ρ)であり、選択肢3は分子・分母が逆。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。IASに全圧系統、静圧系統、計器の誤差を補正する。",
+        "2": "正。CASに圧縮性の補正を行う。",
+        "3": "誤。TAS=EAS×√(ρ0/ρ)。",
+        "4": "正。標準大気海面ではρ=ρ0で、青本の式3-4ではTAS=CAS。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "3-5-3〜3-5-5 対気速度・マッハ計・最大運用限界速度",
+          "pdfPage": 43,
+          "printedPage": 30
+        },
+        {
+          "bookId": "BB08",
+          "section": "3-5-3〜3-5-5 対気速度・マッハ計・最大運用限界速度",
+          "pdfPage": 44,
+          "printedPage": 31
+        },
+        {
+          "bookId": "BB08",
+          "section": "3-5-3〜3-5-5 対気速度・マッハ計・最大運用限界速度",
+          "pdfPage": 45,
+          "printedPage": 32
+        },
+        {
+          "bookId": "BB08",
+          "section": "3-5-3〜3-5-5 対気速度・マッハ計・最大運用限界速度",
+          "pdfPage": 46,
+          "printedPage": 33
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q003",
+      "questionHash": "89bb55aab61b2869dbc4ff8051b8c6ee44f341a0dfe424db060a44962ab12e08",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "マッハ数は真対気速度と局地音速の比。標準大気の対流圏では高度上昇で温度・音速が低下するため、同一MのTASは小さくなる。B、Dが正しい。",
+      "calculation": null,
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。EASではなくTASを音速で除す。",
+        "B": "正。高速機では高度に応じた最大運用限界速度を示す。",
+        "C": "誤。標準大気の対流圏では音速が低下するため、同一MのTASは減少。成層圏の等温域では一定。",
+        "D": "正。音速はその場所の温度に依存する。"
+      },
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "3-5-3〜3-5-5 対気速度・マッハ計・最大運用限界速度",
+          "pdfPage": 43,
+          "printedPage": 30
+        },
+        {
+          "bookId": "BB08",
+          "section": "3-5-3〜3-5-5 対気速度・マッハ計・最大運用限界速度",
+          "pdfPage": 44,
+          "printedPage": 31
+        },
+        {
+          "bookId": "BB08",
+          "section": "3-5-3〜3-5-5 対気速度・マッハ計・最大運用限界速度",
+          "pdfPage": 45,
+          "printedPage": 32
+        },
+        {
+          "bookId": "BB08",
+          "section": "3-5-3〜3-5-5 対気速度・マッハ計・最大運用限界速度",
+          "pdfPage": 46,
+          "printedPage": 33
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q011",
+      "questionHash": "193edc97215c054eeb79534890bc58fbe0d6f86c8546a7ab13effa7da8bec05c",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "電磁石の磁界は巻線数、電流、鉄心の透磁率に比例する。自己誘導は同じコイル、相互誘導は別のコイルに起電力が生じる現象。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。一定の電流なら磁界は変化しない。",
+        "2": "誤。巻線数と透磁率に比例する。",
+        "3": "正。自身の電流変化に伴う磁束変化で自身に起電力を生じる。",
+        "4": "正。結合した他方のコイルに誘導起電力を生じる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "5-1〜5-6 電流と磁界・フレミングの法則・電磁誘導",
+          "pdfPage": 65,
+          "printedPage": 57
+        },
+        {
+          "bookId": "BB09",
+          "section": "5-1〜5-6 電流と磁界・フレミングの法則・電磁誘導",
+          "pdfPage": 66,
+          "printedPage": 58
+        },
+        {
+          "bookId": "BB09",
+          "section": "5-1〜5-6 電流と磁界・フレミングの法則・電磁誘導",
+          "pdfPage": 67,
+          "printedPage": 59
+        },
+        {
+          "bookId": "BB09",
+          "section": "5-1〜5-6 電流と磁界・フレミングの法則・電磁誘導",
+          "pdfPage": 68,
+          "printedPage": 60
+        },
+        {
+          "bookId": "BB09",
+          "section": "5-1〜5-6 電流と磁界・フレミングの法則・電磁誘導",
+          "pdfPage": 69,
+          "printedPage": 61
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q011",
+      "questionHash": "fef63d0db92b5a85a910b5f6781026303c0d2db3051b1600faedbd5ea9ac42cf",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "うず電流損は板厚の二乗に比例する。変圧器の鉄心は薄い板を絶縁して積層し、うず電流を小さくする。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。鉄心内の変化磁束により発生する。",
+        "2": "誤。板厚の二乗に比例し、薄板を絶縁積層する。",
+        "3": "正。磁束変化または金属板の移動で誘導電流が生じる。",
+        "4": "正。永久磁石間で金属板を回転させると回転速度に比例した制動力が働く。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "5-7 うず電流・うず電流損",
+          "pdfPage": 69,
+          "printedPage": 61
+        },
+        {
+          "bookId": "BB09",
+          "section": "5-7 うず電流・うず電流損",
+          "pdfPage": 70,
+          "printedPage": 62
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q012",
+      "questionHash": "8a894b71b70205f417b6ff87dee274052dddc4f6aa139f9217ea2bd0f480af63",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "5"
+      ],
+      "status": "VERIFIED",
+      "summary": "A〜Dはすべて誤り。周波数は極数と回転速度で計算する。純誘導性回路では電流は90°遅れ、コンデンサの直列と並列の電圧関係は問題文と逆。",
+      "calculation": "f=P×N/120=6×8000/120=400 Hz",
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。f=6×8000/120=400 Hz。",
+        "B": "誤。純インダクタンス回路の電流は電圧より90°遅れる。",
+        "C": "誤。直列接続では各端子電圧の和が電源電圧。",
+        "D": "誤。並列接続では各端子電圧がそれぞれ電源電圧と等しい。"
+      },
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "6-2-1〜6-2-2 実効値・周波数",
+          "pdfPage": 80,
+          "printedPage": 72
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-2-1〜6-2-2 実効値・周波数",
+          "pdfPage": 81,
+          "printedPage": 73
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-3〜6-4 インダクタンス・キャパシタンス回路",
+          "pdfPage": 83,
+          "printedPage": 75
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-3〜6-4 インダクタンス・キャパシタンス回路",
+          "pdfPage": 84,
+          "printedPage": 76
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-3〜6-4 インダクタンス・キャパシタンス回路",
+          "pdfPage": 85,
+          "printedPage": 77
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q012",
+      "questionHash": "847444b5aa64aec48aadf715ee19be67ee19ffd34f31194982acd96badd8d40d",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "5"
+      ],
+      "status": "VERIFIED",
+      "summary": "すべて誤り。交流計器は実効値を示す。純インダクタンスの位相とコンデンサ接続時の電圧関係を区別する。",
+      "calculation": null,
+      "choiceNotes": {},
+      "statementNotes": {
+        "A": "誤。通常の交流電圧計、電流計の指示は実効値。",
+        "B": "誤。電流は90°遅れる。",
+        "C": "誤。直列では各端子電圧の和が電源電圧。",
+        "D": "誤。並列では各端子電圧は電源電圧に等しい。"
+      },
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "6-2-1〜6-2-2 実効値・周波数",
+          "pdfPage": 80,
+          "printedPage": 72
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-2-1〜6-2-2 実効値・周波数",
+          "pdfPage": 81,
+          "printedPage": 73
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-3〜6-4 インダクタンス・キャパシタンス回路",
+          "pdfPage": 83,
+          "printedPage": 75
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-3〜6-4 インダクタンス・キャパシタンス回路",
+          "pdfPage": 84,
+          "printedPage": 76
+        },
+        {
+          "bookId": "BB09",
+          "section": "6-3〜6-4 インダクタンス・キャパシタンス回路",
+          "pdfPage": 85,
+          "printedPage": 77
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q002",
+      "questionHash": "fcb40529eb622b8d6fd4ba9636d88a80fc58baa5a68c6e303b1fc172e138f90c",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "マッハ数はTASをその場所の音速で割った比である。560 ktをm/sへ換算し342で除す。計算値は約0.84であり、提示された選択肢では0.82が最も近い。",
+      "calculation": "V=560×1852/3600≈288.09 m/s; M=288.09/342≈0.8424",
+      "choiceNotes": {
+        "1": "誤。計算値と離れている。",
+        "2": "誤。計算値と離れている。",
+        "3": "誤。計算値と離れている。",
+        "4": "正。選択肢中で最も近い。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "3-5-4 マッハ計",
+          "pdfPage": 44,
+          "printedPage": 31
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q024",
+      "questionHash": "e767e13463c2196e7b9c8ed5a6396d6887c55a2e9f43d67162fa379f739ac62a",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのはA、B、D。損傷部を除去して新たに成形する方法では、重量増と空力表面への影響を抑えながら、高い継ぎ手効率を得られる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は3件。",
+        "2": "誤答。正しい記述が2件の場合。実際は3件。",
+        "3": "正答。正しい記述が3件の場合。実際は3件。",
+        "4": "誤答。正しい記述が4件の場合。実際は3件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は3件。"
+      },
+      "statementNotes": {
+        "A": "正。ボルト止めには切削や穿孔が伴い、新たな欠陥を作る可能性がある。青本は修理のための空輸時などの一時修理として挙げている。",
+        "B": "正。板を接着する方法や、クロスに含浸させた樹脂を積層して硬化させる方法がある。ハニカム構造にもソリッド構造にも用いられる。",
+        "C": "誤。損傷部を除去して新たに成形する方法は、ほかの修理法に比べて継ぎ手効率が高い。積層やコアの向きを元の構成に合わせる。",
+        "D": "正。QCRは突発的な小規模損傷に対する応急処置として開発された。適用範囲内で実施し、定められた期限内に恒久修復を行う。"
+      },
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "第5章 複合材料／5-6-2 修理",
+          "pdfPage": 186,
+          "printedPage": 177,
+          "figureOrTable": "図5-22、図5-23"
+        },
+        {
+          "bookId": "BB04",
+          "section": "第5章 複合材料／5-6-2 修理",
+          "pdfPage": 187,
+          "printedPage": 178,
+          "figureOrTable": "図5-22、図5-23、図5-24"
+        },
+        {
+          "bookId": "BB04",
+          "section": "第5章 複合材料／5-6-2 修理",
+          "pdfPage": 188,
+          "printedPage": 179,
+          "figureOrTable": "図5-24"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q024",
+      "questionHash": "e767e13463c2196e7b9c8ed5a6396d6887c55a2e9f43d67162fa379f739ac62a",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのはA、B、D。損傷部を除去して新たに成形する方法では、重量増と空力表面への影響を抑えながら、高い継ぎ手効率を得られる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は3件。",
+        "2": "誤答。正しい記述が2件の場合。実際は3件。",
+        "3": "正答。正しい記述が3件の場合。実際は3件。",
+        "4": "誤答。正しい記述が4件の場合。実際は3件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は3件。"
+      },
+      "statementNotes": {
+        "A": "正。ボルト止めには切削や穿孔が伴い、新たな欠陥を作る可能性がある。青本は修理のための空輸時などの一時修理として挙げている。",
+        "B": "正。板を接着する方法や、クロスに含浸させた樹脂を積層して硬化させる方法がある。ハニカム構造にもソリッド構造にも用いられる。",
+        "C": "誤。損傷部を除去して新たに成形する方法は、ほかの修理法に比べて継ぎ手効率が高い。積層やコアの向きを元の構成に合わせる。",
+        "D": "正。QCRは突発的な小規模損傷に対する応急処置として開発された。適用範囲内で実施し、定められた期限内に恒久修復を行う。"
+      },
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "第5章 複合材料／5-6-2 修理",
+          "pdfPage": 186,
+          "printedPage": 177,
+          "figureOrTable": "図5-22、図5-23"
+        },
+        {
+          "bookId": "BB04",
+          "section": "第5章 複合材料／5-6-2 修理",
+          "pdfPage": 187,
+          "printedPage": 178,
+          "figureOrTable": "図5-22、図5-23、図5-24"
+        },
+        {
+          "bookId": "BB04",
+          "section": "第5章 複合材料／5-6-2 修理",
+          "pdfPage": 188,
+          "printedPage": 179,
+          "figureOrTable": "図5-24"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q022",
+      "questionHash": "08448c3a61e2f64ff23419baa6fe38d56dcfb3b557e2fcc440c9d86a2e19054c",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのは（2）。高純度のチタニウムは軟らかいが、微量の不純物が入ると強度が上がる一方で脆くなる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。約60％の比較対象は鋼。純チタニウムの比重は約4.5で、アルミニウムより大きい。",
+        "2": "正。青本は高純度材へのわずかな不純物の混入で、強さと脆さがともに急に増すことを示している。",
+        "3": "誤。比強度は大きいが熱膨張係数は小さい。純チタニウムでは8.6×10⁻⁶/℃程度である。",
+        "4": "誤。高温では酸素、窒素、水素などとの親和力が大きく、吸収すると脆くなりやすい。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "第3章 金属材料／3-12-3 チタニウム合金の一般的性質",
+          "pdfPage": 112,
+          "printedPage": 103,
+          "figureOrTable": "図3-32"
+        },
+        {
+          "bookId": "BB04",
+          "section": "第3章 金属材料／3-12-3 チタニウム合金の一般的性質",
+          "pdfPage": 113,
+          "printedPage": 104,
+          "figureOrTable": "図3-32"
+        },
+        {
+          "bookId": "BB04",
+          "section": "第3章 金属材料／3-10-3 アルミニウム合金の一般的性質",
+          "pdfPage": 98,
+          "printedPage": 89
+        },
+        {
+          "bookId": "BB04",
+          "section": "第3章 金属材料／3-10-3 アルミニウム合金の一般的性質",
+          "pdfPage": 99,
+          "printedPage": 90
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q023",
+      "questionHash": "2a8d8a399fab2e35e83ef511e4b5e15bf18f06ef395dfec32714c29a71341afc",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "A〜Dはすべて正しい。接着継ぎ手は広い接合面で荷重を伝える。補強材を接着する場合は亀裂進展を抑える効果も期待できる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は4件。",
+        "2": "誤答。正しい記述が2件の場合。実際は4件。",
+        "3": "誤答。正しい記述が3件の場合。実際は4件。",
+        "4": "正答。正しい記述が4件の場合。実際は4件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は4件。"
+      },
+      "statementNotes": {
+        "A": "正。広い面で連続して荷重を伝え、ボルトやリベット周囲のような応力集中を減らす。",
+        "B": "正。青本の例では、外板の亀裂に対し、接着したダブラが進展を抑える。",
+        "C": "正。ボルトやリベットの本数を減らし、重量を軽減できる。",
+        "D": "正。接着層のシール性は与圧部や燃料タンクなどの密閉性向上にも役立つ。"
+      },
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "第4章 非金属材料／4-5-1 構造用接着剤",
+          "pdfPage": 151,
+          "printedPage": 142,
+          "figureOrTable": "図4-13、図4-14"
+        },
+        {
+          "bookId": "BB04",
+          "section": "第4章 非金属材料／4-5-1 構造用接着剤",
+          "pdfPage": 152,
+          "printedPage": 143,
+          "figureOrTable": "図4-14"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q007",
+      "questionHash": "a2623561bc99458bf0afd697b2facf30ff17909536195f4d1377c13135971e5a",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "MACは翼全体の空力特性を代表する翼弦で、縦安定性や重心位置等を表すときの基準に使う。先細翼のMACは翼根翼弦と翼端翼弦の関係から作図で近似できる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。翼面積を翼幅で割って得る幾何学的平均翼弦（GMC）とは区別する。",
+        "2": "正。空力特性を代表する翼弦である。",
+        "3": "誤。定義は空力中心の位置と翼弦線の一致を条件としない。",
+        "4": "誤。先細翼では翼幅方向の中間位置の翼弦を一律に使うのではなく、翼の形状を考慮して求める。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "第4章 安定性／4-2 縦の静安定",
+          "pdfPage": 76,
+          "printedPage": 65,
+          "figureOrTable": "図4-6"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第3章 翼と翼型／3-1 翼と各部の名称",
+          "pdfPage": 53,
+          "printedPage": 42
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q008",
+      "questionHash": "7ac2f0416f2dcca23766555be61a35281e5d19fb7d24110eecd81233d628fa12",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "遷音速域で衝撃波が生じると、翼上面の圧力分布が変化し、主翼の風圧中心が後退する。機首下げモーメントが生じるため（2）が正しい。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。青本では吹き下ろし角が減少し、水平尾翼の下向きの力が弱まる経路も示している。",
+        "2": "正。風圧中心の後退に伴って機首下げモーメントが生じる。",
+        "3": "誤。水平尾翼について説明されるのは吹き下ろし角と下向きの力の減少である。",
+        "4": "誤。主翼について着目するのは抗力の減少ではなく、衝撃波前後の圧力分布と風圧中心の変化である。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "第7章 高速空気力学／7-2-1 タックアンダ",
+          "pdfPage": 157,
+          "printedPage": 146,
+          "figureOrTable": "図7-6"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第7章 高速空気力学／7-2-1 タックアンダ",
+          "pdfPage": 158,
+          "printedPage": 147,
+          "figureOrTable": "図7-6"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q009",
+      "questionHash": "3e73f4a99b703e5365cad4a7a75531d51d10a8832296826b966861032be44760",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのはA、B、C。舵面後縁の小さなタブに生じる空気力を利用し、連結方式に応じて保舵力の調整や舵面の駆動を行う。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は3件。",
+        "2": "誤答。正しい記述が2件の場合。実際は3件。",
+        "3": "正答。正しい記述が3件の場合。実際は3件。",
+        "4": "誤答。正しい記述が4件の場合。実際は3件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は3件。"
+      },
+      "statementNotes": {
+        "A": "正。トリム・タブは一定の飛行状態で舵を保持し続ける力をゼロにするために用いる。",
+        "B": "正。操縦席からタブを動かし、その空気力で舵面を間接的に動かす。",
+        "C": "正。低速では直接舵面を動かし、高速で空気力がばね力に勝つとサーボ・タブとして働くため、広い速度範囲で操舵力を適度に保てる。",
+        "D": "誤。バランス・タブは舵面と逆向きに動き、舵面のヒンジ・モーメントを小さくする。"
+      },
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "第5章 操縦性／5-3-2 タブ",
+          "pdfPage": 100,
+          "printedPage": 89,
+          "figureOrTable": "図5-9(1)、図5-9(2)"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第5章 操縦性／5-3-2 タブ",
+          "pdfPage": 101,
+          "printedPage": 90,
+          "figureOrTable": "図5-9(1)、図5-9(2)"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第5章 操縦性／5-3-2 タブ",
+          "pdfPage": 102,
+          "printedPage": 91,
+          "figureOrTable": "図5-9(1)、図5-9(2)"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q006",
+      "questionHash": "557173250a81652715109a6bc7bd6cdc72fc3eb43ac0129aafafbc47861788c7",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "誤っているのは（2）。風圧分布は迎え角によって変わり、その合力を代表する風圧中心も移動する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。青本は迎え角、飛行速度、翼型によって風圧分布が変わると説明する。",
+        "2": "誤。迎え角が変化すれば翼面の流れと圧力分布が変わる。迎え角の増加時には図3-10の例で風圧中心が前縁側へ移動する。",
+        "3": "正。翼に働く空気力の分布を代表させた点である。",
+        "4": "正。作用位置が移るとモーメントが変わるため、青本は安定性や翼構造上好ましくない特性として挙げている。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "第3章 翼と翼型／3-4-1 風圧中心",
+          "pdfPage": 61,
+          "printedPage": 50
+        },
+        {
+          "bookId": "BB01",
+          "section": "第3章 翼と翼型／3-4-1 風圧中心",
+          "pdfPage": 62,
+          "printedPage": 51,
+          "figureOrTable": "図3-9、図3-10"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第3章 翼と翼型／3-4-1 風圧中心",
+          "pdfPage": 63,
+          "printedPage": 52,
+          "figureOrTable": "図3-11"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q007",
+      "questionHash": "9a1970972fb4e7c7efd6bd5dccd4723516db60e3e44eb2e9a040f71c0043760f",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "A、B、Cが正しい。縦横比は翼幅の二乗を翼面積で割った値で、大きくなると比較条件が同じなら誘導抗力が小さくなり、滑空に有利になる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は3件。",
+        "2": "誤答。正しい記述が2件の場合。実際は3件。",
+        "3": "正答。正しい記述が3件の場合。実際は3件。",
+        "4": "誤答。正しい記述が4件の場合。実際は3件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は3件。"
+      },
+      "statementNotes": {
+        "A": "正。青本の比較では、誘導抗力係数は縦横比に反比例する。",
+        "B": "正。誘導抗力が小さくなるため、揚抗比は大きくなる。",
+        "C": "正。揚抗比が大きいと滑空比が大きくなり、同じ高度差で進める水平距離が増す。",
+        "D": "誤。大きい縦横比は性能重視の機体に適し、機敏な運動を重視する機体には構造を頑丈にしやすい小さい縦横比が適する。"
+      },
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "第3章 翼と翼型／3-1 翼と各部の名称、3-2 縦横比とその効果",
+          "pdfPage": 54,
+          "printedPage": 43,
+          "figureOrTable": "式(3-1)"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第3章 翼と翼型／3-1 翼と各部の名称、3-2 縦横比とその効果",
+          "pdfPage": 55,
+          "printedPage": 44
+        },
+        {
+          "bookId": "BB01",
+          "section": "第3章 翼と翼型／3-1 翼と各部の名称、3-2 縦横比とその効果",
+          "pdfPage": 56,
+          "printedPage": 45,
+          "figureOrTable": "図3-3"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第3章 翼と翼型／3-4 揚力係数、抗力係数",
+          "pdfPage": 61,
+          "printedPage": 50,
+          "figureOrTable": "図3-8"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第6章 性能／6-7-1 滑空距離",
+          "pdfPage": 139,
+          "printedPage": 128,
+          "figureOrTable": "式(6-29)、式(6-30)、図6-15"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q009",
+      "questionHash": "8e7d80880fef3d01ff9bd0872dbfa51f66e3bd472085efcb8b456f13732a9da3",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "Bだけが正しい。風圧中心と弾性軸のずれで翼にねじりモーメントが生じる。翼がねじれることで荷重がさらに増す条件では、変形が拡大してダイバージェンスに至る。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正答。正しい記述が1件の場合。実際は1件。",
+        "2": "誤答。正しい記述が2件の場合。実際は1件。",
+        "3": "誤答。正しい記述が3件の場合。実際は1件。",
+        "4": "誤答。正しい記述が4件の場合。実際は1件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は1件。"
+      },
+      "statementNotes": {
+        "A": "誤。風圧中心と弾性軸を近づけると空気力のモーメント・アームが小さくなり、抑制に役立つ。",
+        "B": "正。翼のねじれ剛性を高め、空気力によるねじれを抑える。",
+        "C": "誤。前進翼はねじり上げが起こりやすく、ダイバージェンスへの配慮を要する。",
+        "D": "誤。ここで扱うのはねじれ変形の発散。空力弾性に基づく自励振動はフラッタである。"
+      },
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "第7章 高速空気力学／7-4-4 ダイバージェンス",
+          "pdfPage": 170,
+          "printedPage": 159,
+          "figureOrTable": "図7-20"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第7章 高速空気力学／7-4-3 フラッタ",
+          "pdfPage": 169,
+          "printedPage": 158
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q010",
+      "questionHash": "719465888529490e770a3e06ff08447684c8549b61a7d79c3465906e83b8b6ac",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "搭乗員の後方移動で基準線まわりの総モーメントが増える。重心の移動量は搭乗員の移動距離に、その重量が総重量に占める比率を掛けた0.32 in。新しい重心は313.32 inで、（1）が最も近い。",
+      "calculation": "後方を正とする。Δx = 345.0 − 313.0 = 32.0 in。ΔM = 170 × 32.0 = 5,440 lb·in。総重量17,000 lbは一定。ΔCG = 5,440 ÷ 17,000 = 0.320 in。CG = 313.0 + 0.320 = 313.320 in。重量と距離をlb・inで統一しているため換算不要。",
+      "choiceNotes": {
+        "1": "正答。313.32 inとの差は0.02 in。",
+        "2": "誤答。315.3 inは計算結果より1.98 in後方。",
+        "3": "誤答。317.6 inは4.28 in後方。",
+        "4": "誤答。319.6 inは6.28 in後方。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "第8章 重量および搭載／8-3-3 重心位置の算出",
+          "pdfPage": 180,
+          "printedPage": 169
+        },
+        {
+          "bookId": "BB01",
+          "section": "第8章 重量および搭載／8-3-3 重心位置の算出",
+          "pdfPage": 181,
+          "printedPage": 170,
+          "figureOrTable": "式(8-2)、図8-8"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第8章 重量および搭載／8-3-4 重心位置計算の実例（機内移動）",
+          "pdfPage": 186,
+          "printedPage": 175,
+          "figureOrTable": "図8-11"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q010",
+      "questionHash": "a24fd781e7cb1af329ee919f0e6dd84b3854e2fe67dd4fbcc1e9e3c3dcb35674",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "搭乗員が前進するため、全体の重心も前進する。総重量は一定で、搭乗員によるモーメント減少分を総重量で割った0.37 inだけ前へ移る。",
+      "calculation": "後方を正とする。Δx = 276.0 − 313.0 = −37.0 in。ΔM = 170 × (−37.0) = −6,290 lb·in。ΔCG = −6,290 ÷ 17,000 = −0.370 in。CG = 313.0 − 0.370 = 312.630 in。lbとinのまま計算できる。",
+      "choiceNotes": {
+        "1": "誤答。276.2 inは移動後の搭乗員位置に近く、全機の重心ではない。",
+        "2": "誤答。276.4 inも搭乗員の移動距離に近い重心移動を仮定した値で、重量比を反映しない。",
+        "3": "正答。計算値312.63 inに最も近い。",
+        "4": "誤答。312.8 inとの差は0.17 inで、312.6 inとの差0.03 inより大きい。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "第8章 重量および搭載／8-3-3 重心位置の算出",
+          "pdfPage": 180,
+          "printedPage": 169
+        },
+        {
+          "bookId": "BB01",
+          "section": "第8章 重量および搭載／8-3-3 重心位置の算出",
+          "pdfPage": 181,
+          "printedPage": 170,
+          "figureOrTable": "式(8-2)、図8-8"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第8章 重量および搭載／8-3-4 重心位置計算の実例（機内移動）",
+          "pdfPage": 186,
+          "printedPage": 175,
+          "figureOrTable": "図8-11"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q015",
+      "questionHash": "ec5c6514283bef0758ccc7da69c3c6c539ba5e5c6a5a2971605d4274ad563392",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのは（4）。安全率は、通常運用で想定する荷重を上回る可能性と、材料・設計上の不確実性を考慮して設定される設計係数である。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。制限荷重に乗じるのは荷重倍数ではなく安全率。",
+        "2": "誤。青本の静的強度試験では、終極荷重をかけたまま少なくとも3秒間耐えると説明している。",
+        "3": "誤。別に規定される場合を除き通常は1.5。",
+        "4": "正。材料や設計上の不確実性に対する余裕を含む。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "第5章 飛行機に加わる荷重／5-1-2 運動による荷重と荷重倍数 C〜E",
+          "pdfPage": 188,
+          "printedPage": 178
+        },
+        {
+          "bookId": "BB02",
+          "section": "第5章 飛行機に加わる荷重／5-1-2 運動による荷重と荷重倍数 C〜E",
+          "pdfPage": 189,
+          "printedPage": 179
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q013",
+      "questionHash": "f7d0337a0a8b6093b407965c44cd343be5ffc7a96137599b5b2143ad3ff63b4b",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのはBとC。オート・ブレーキは車輪の回転等を監視し、選択された減速率になるように制動を調整する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は2件。",
+        "2": "正答。正しい記述が2件の場合。実際は2件。",
+        "3": "誤答。正しい記述が3件の場合。実際は2件。",
+        "4": "誤答。正しい記述が4件の場合。実際は2件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は2件。"
+      },
+      "statementNotes": {
+        "A": "誤。オート・ブレーキ制御弁はアンチスキッド制御弁の上流に置かれる。",
+        "B": "正。RTOを事前選択し、所定の速度到達後にスロットルをアイドルへ戻すなどの条件がそろうと、ペダルを踏まずに最大減速率で制動する。",
+        "C": "正。着陸時は事前に減速率を選択し、接地・車輪速度・スロットル位置などの条件がそろうと自動制動する。",
+        "D": "誤。スイッチ操作やペダル操作に加え、青本の例ではスロットルを出力増加方向へ動かすなどの解除条件もある。"
+      },
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-12 オート・ブレーキ装置",
+          "pdfPage": 126,
+          "printedPage": 116
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-12 オート・ブレーキ装置",
+          "pdfPage": 127,
+          "printedPage": 117,
+          "figureOrTable": "図2-50"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-12 オート・ブレーキ装置",
+          "pdfPage": 128,
+          "printedPage": 118
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q011",
+      "questionHash": "b381d9804a5c5b0aa0f9f257067f218541bb74c097c268a2f95dac7b3548e637",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "誤りは（3）。ケーブル用ターンバックルと異なり、プッシュ・プル・ロッドの両端を逆ねじにして調整させる構成は、青本では禁止と説明される。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。方向を変えるプーリーの軸受は工場で潤滑・密封され、通常は追加潤滑を必要としない。",
+        "2": "正。バレルには左右逆向きのねじが設けられ、回すと両端のねじ込み量を変えてケーブル張力を調整できる。",
+        "3": "誤。ロッドの両端を逆ねじにすると、回り止めが緩んだ場合に振動で長さが変わり、外れるおそれがある。",
+        "4": "正。青本の例ではフランジを固定端側に置き、かしめが緩んでもロッドが脱落しにくい向きに組み付ける。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "第3章 操縦装置／3-2-1 ケーブル（索）操縦系統、3-2-2 プッシュ・プル・ロッド操縦系統",
+          "pdfPage": 137,
+          "printedPage": 127,
+          "figureOrTable": "図3-6"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第3章 操縦装置／3-2-1 ケーブル（索）操縦系統、3-2-2 プッシュ・プル・ロッド操縦系統",
+          "pdfPage": 138,
+          "printedPage": 128,
+          "figureOrTable": "図3-6"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第3章 操縦装置／3-2-1 ケーブル（索）操縦系統、3-2-2 プッシュ・プル・ロッド操縦系統",
+          "pdfPage": 139,
+          "printedPage": 129,
+          "figureOrTable": "図3-9"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第3章 操縦装置／3-2-1 ケーブル（索）操縦系統、3-2-2 プッシュ・プル・ロッド操縦系統",
+          "pdfPage": 140,
+          "printedPage": 130,
+          "figureOrTable": "図3-10"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q012",
+      "questionHash": "a95c664c3e2aeff607777faa179ebbb6db5e0cad4a7004aee8903222e577f67a",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのは（4）。ナイロンタイヤに駐機中の静荷重で生じた一時的なフラット・スポットは、タイヤが正常であれば地上走行で解消できる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。リトレッドやリキャップは摩耗タイヤの再生品を指す。新品を含めたすべての民間機用タイヤを指すのではない。",
+        "2": "誤。ショルダ部の極端な摩耗は圧力不足、中央部の極端な摩耗は圧力過大の兆候。",
+        "3": "誤。十分な溝はタイヤの下から水を逃がし、ハイドロプレーニングの危険を下げる。",
+        "4": "正。正常なタイヤの一時的な静荷重変形は、青本によれば地上走行で取り去ることができる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-10-2 タイヤ、2-10-4 タイヤの整備",
+          "pdfPage": 116,
+          "printedPage": 106
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-10-2 タイヤ、2-10-4 タイヤの整備",
+          "pdfPage": 117,
+          "printedPage": 107,
+          "figureOrTable": "図2-44"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-10-2 タイヤ、2-10-4 タイヤの整備",
+          "pdfPage": 118,
+          "printedPage": 108
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-10-2 タイヤ、2-10-4 タイヤの整備",
+          "pdfPage": 121,
+          "printedPage": 111
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q016",
+      "questionHash": "c327b03684ccff62b07073f7d50f14d9b396b90ecc8837f510608e171db035f8",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "Bだけが正しい。エア・サイクルでは空気を作動媒体とし、圧縮後に熱を捨て、タービンで膨張させて温度を下げる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正答。正しい記述が1件の場合。実際は1件。",
+        "2": "誤答。正しい記述が2件の場合。実際は1件。",
+        "3": "誤答。正しい記述が3件の場合。実際は1件。",
+        "4": "誤答。正しい記述が4件の場合。実際は1件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は1件。"
+      },
+      "statementNotes": {
+        "A": "誤。コンプレッサ出口は圧縮で温度が上がる。青本の系統ではタービンで冷却後に水分離器へ導く。",
+        "B": "正。一次・二次熱交換器でラム空気に熱を逃がす。",
+        "C": "誤。フレオンを使用する例はベーパ・サイクル。エア・サイクルの媒体は空気。",
+        "D": "誤。タービン出口の空気は膨張して低温・低圧になる。"
+      },
+      "references": [
+        {
+          "bookId": "BB03",
+          "section": "第4章 空調・与圧系統／4-5-2 エア・サイクル冷却装置",
+          "pdfPage": 136,
+          "printedPage": 123
+        },
+        {
+          "bookId": "BB03",
+          "section": "第4章 空調・与圧系統／4-5-2 エア・サイクル冷却装置",
+          "pdfPage": 137,
+          "printedPage": 124,
+          "figureOrTable": "図4-8"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第4章 空調・与圧系統／4-5-2 エア・サイクル冷却装置",
+          "pdfPage": 138,
+          "printedPage": 125
+        },
+        {
+          "bookId": "BB03",
+          "section": "第4章 空調・与圧系統／4-5-3 ベーパ・サイクル冷却装置",
+          "pdfPage": 138,
+          "printedPage": 125
+        },
+        {
+          "bookId": "BB03",
+          "section": "第4章 空調・与圧系統／4-5-3 ベーパ・サイクル冷却装置",
+          "pdfPage": 139,
+          "printedPage": 126,
+          "figureOrTable": "図4-9、図4-10"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第4章 空調・与圧系統／4-5-3 ベーパ・サイクル冷却装置",
+          "pdfPage": 140,
+          "printedPage": 127,
+          "figureOrTable": "図4-10"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q018",
+      "questionHash": "13eca89cc0ca16acf7ac30b4b53d18a2e2bb1e4b705a96c749a9b1f42301485a",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "Bだけが正しい。抵抗式ループでは、温度による電気抵抗の変化を検知する。共融塩を使うフェンウォール型では局所の加熱でも抵抗が急に下がり、警報を出せる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正答。正しい記述が1件の場合。実際は1件。",
+        "2": "誤答。正しい記述が2件の場合。実際は1件。",
+        "3": "誤答。正しい記述が3件の場合。実際は1件。",
+        "4": "誤答。正しい記述が4件の場合。実際は1件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は1件。"
+      },
+      "statementNotes": {
+        "A": "誤。サーマル・スイッチ型はバイメタルで接点を作動させる。熱電対を使うサーモカップル型とは別で、警報回路には電源が必要。",
+        "B": "正。抵抗式ループはループの一部分の温度上昇を検知できる。",
+        "C": "誤。圧力型の例では、局所過熱部から放出されるガスで管内圧力が上昇し、局所の火災も検知できる。",
+        "D": "誤。青本の火災検知・警報装置の要求には、操縦室から機能試験ができることが含まれる。"
+      },
+      "references": [
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 198,
+          "printedPage": 185,
+          "figureOrTable": "図6-4"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 199,
+          "printedPage": 186,
+          "figureOrTable": "図6-1"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 200,
+          "printedPage": 187,
+          "figureOrTable": "図6-1、図6-2"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 202,
+          "printedPage": 189,
+          "figureOrTable": "図6-4"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 203,
+          "printedPage": 190,
+          "figureOrTable": "図6-4"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 204,
+          "printedPage": 191,
+          "figureOrTable": "図6-7"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 205,
+          "printedPage": 192,
+          "figureOrTable": "図6-7"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q017",
+      "questionHash": "470e2fb1a2c51cadee489b3962477e77238f5af918221c9171353155bf3685c5",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのは（2）。抵抗式ループ型は、ループの一部が高温になった場合の抵抗の変化も検出できる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。サーマル・スイッチ型は温度で曲がるバイメタルを使い、電源につながった警報回路を作動させる。",
+        "2": "正。フェンウォール型では、共融塩の抵抗が局所的な過熱でも低下して警報を発する。",
+        "3": "誤。圧力型では局所過熱でガスが放出され、管内圧が上がるため部分的な加熱も検知できる。",
+        "4": "誤。操縦室で検知回路と警報の機能試験ができることが要求される。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 198,
+          "printedPage": 185,
+          "figureOrTable": "図6-4"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 199,
+          "printedPage": 186,
+          "figureOrTable": "図6-1"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 200,
+          "printedPage": 187,
+          "figureOrTable": "図6-1、図6-2"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 202,
+          "printedPage": 189,
+          "figureOrTable": "図6-4"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 203,
+          "printedPage": 190,
+          "figureOrTable": "図6-4"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 204,
+          "printedPage": 191,
+          "figureOrTable": "図6-7"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第6章 防火系統／6-3 火災警報、6-5-1 サーマル・スイッチ型、6-5-3 抵抗式ループ型、6-5-5 圧力型",
+          "pdfPage": 205,
+          "printedPage": 192,
+          "figureOrTable": "図6-7"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q018",
+      "questionHash": "758ef1bdefc07496dd433b604e52fc8688fca93af2f603e8dc7c09258f585934",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "（2）が誤り。浮子式は液面から容積を求める。静電容量型はタンク内の電極間の静電容量を測り、補正を加えて燃料質量を算出する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。透明管で直読するサイト・ゲージ、浮子式、静電容量型がある。",
+        "2": "誤。浮子は液面を検出する。タンク・ユニットも質量を直接測るのではなく静電容量を検出する。",
+        "3": "正。燃料に浸る部分と気相にある部分で誘電率が異なるため、液面が変わると静電容量が変化する。",
+        "4": "正。燃料は温度で密度が変化するため、コンペンセータを設けて温度の影響を補正する。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB03",
+          "section": "第7章 燃料系統／7-11 燃料油量計系統",
+          "pdfPage": 241,
+          "printedPage": 228,
+          "figureOrTable": "図7-30"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第7章 燃料系統／7-11 燃料油量計系統",
+          "pdfPage": 242,
+          "printedPage": 229,
+          "figureOrTable": "図7-31"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q020",
+      "questionHash": "8299b865d370b0538c2cd2c0bb9cdd48b31a8cdf0561b4f54d994b139f9b89c4",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "B、C、Dが正しい。燃料フィルタの手前で燃料を加熱し、混在する水分が凍結してフィルタを詰まらせるのを防ぐ。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は3件。",
+        "2": "誤答。正しい記述が2件の場合。実際は3件。",
+        "3": "正答。正しい記述が3件の場合。実際は3件。",
+        "4": "誤答。正しい記述が4件の場合。実際は3件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は3件。"
+      },
+      "statementNotes": {
+        "A": "誤。蒸気が系統にたまるベーパ・ロックとは区別する。青本は燃料蒸気を逃がす方法としてガス帰路を挙げている。",
+        "B": "正。熱源にはエンジンからの高温抽気や加熱された滑油が使われる。",
+        "C": "正。フィルタに達する前に加熱するため、フィルタの上流に設置する。",
+        "D": "正。燃料に含まれる水分の凍結によるフィルタ閉塞を予防する。"
+      },
+      "references": [
+        {
+          "bookId": "BB03",
+          "section": "第7章 燃料系統／7-7-1 ガスおよび余剰燃料帰路、7-7-3 燃料加熱器",
+          "pdfPage": 226,
+          "printedPage": 213
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q023",
+      "questionHash": "cc87c18a1bf5e8671d15602659e1f2bedcae43a907fe73a54ea25324e5c5f4a8",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "誤っているのは（4）。高張力鋼では、材料強度を高くするほど水素脆化への感受性が増す。侵入した水素の影響で微小割れが成長し、静荷重下でも遅れて急に破断し得る。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。青本は鋼中に侵入した水素が材質を脆くすることを遅れ破壊の原因の一つとしている。",
+        "2": "正。静荷重下で時間が経過した後、外見上ほぼ塑性変形がないまま突然破壊する場合がある。",
+        "3": "正。小さな傷や腐食があると応力が集中し、亀裂の起点となり得る。",
+        "4": "誤。高強度化だけでは防げず、水素脆化に敏感になる。青本はメッキで侵入した水素を低減する方法としてベーキングを挙げている。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "第3章 金属材料／3-7 高張力鋼",
+          "pdfPage": 69,
+          "printedPage": 60
+        },
+        {
+          "bookId": "BB04",
+          "section": "第3章 金属材料／3-7 高張力鋼",
+          "pdfPage": 70,
+          "printedPage": 61
+        },
+        {
+          "bookId": "BB04",
+          "section": "第3章 金属材料／3-7 高張力鋼",
+          "pdfPage": 71,
+          "printedPage": 62
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q008",
+      "questionHash": "16edb2ec73c9c71db81ac9f0eaec0bbf0cd34351880163c10bf1deba829d5050",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "AとCが正しい。地面が近いと吹き下ろしが弱まり、誘導抗力が減る。地面近くでは浮揚できても、そこから離れると同じ条件で高度を得にくいことがある。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は2件。",
+        "2": "正答。正しい記述が2件の場合。実際は2件。",
+        "3": "誤答。正しい記述が3件の場合。実際は2件。",
+        "4": "誤答。正しい記述が4件の場合。実際は2件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は2件。"
+      },
+      "statementNotes": {
+        "A": "正。誘導抗力が減り、同じ迎え角で揚力係数が増す。",
+        "B": "誤。水平尾翼に作用する下向きの力が弱まり、機首下げ方向のモーメントが増える。",
+        "C": "正。地面効果の範囲で浮揚した後、高度を取りにくくなる場合がある。",
+        "D": "誤。青本の説明では、翼の縦横比が小さいほど地面の影響を受けやすい。"
+      },
+      "references": [
+        {
+          "bookId": "BB01",
+          "section": "第5章 操縦性／5-4-2 地面効果",
+          "pdfPage": 106,
+          "printedPage": 95,
+          "figureOrTable": "図5-13、図5-14"
+        },
+        {
+          "bookId": "BB01",
+          "section": "第5章 操縦性／5-4-2 地面効果",
+          "pdfPage": 107,
+          "printedPage": 96
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M3:Q016",
+      "questionHash": "e548b7ff171777551c8effc4c9395bf2e1adea47fd5b497da7e34ea3e36397ed",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "A〜Dはいずれも正しい。前縁を保護することで翼の空力性能を保ち、可動部の固着と、剥離した氷が後方に飛ぶことによる障害を防ぐ。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は4件。",
+        "2": "誤答。正しい記述が2件の場合。実際は4件。",
+        "3": "誤答。正しい記述が3件の場合。実際は4件。",
+        "4": "正答。正しい記述が4件の場合。実際は4件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は4件。"
+      },
+      "statementNotes": {
+        "A": "正。前縁の曲率半径が大きい部分は、ラム効果などもあって曲率半径の小さい部分より着氷しにくい傾向がある。",
+        "B": "正。尾翼やエンジンに剥離氷塊が当たって障害を起こすことを防ぐ。",
+        "C": "正。前縁フラップ、スロット、スラットの結氷による固着を防ぐ。",
+        "D": "正。機種によっては、飛行試験で不要と確認した後に尾翼防除氷装置を取り外した例がある。"
+      },
+      "references": [
+        {
+          "bookId": "BB03",
+          "section": "第5章 防除氷系統／5-4 翼の防除氷",
+          "pdfPage": 178,
+          "printedPage": 165
+        },
+        {
+          "bookId": "BB03",
+          "section": "第5章 防除氷系統／5-4 翼の防除氷",
+          "pdfPage": 179,
+          "printedPage": 166
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q003",
+      "questionHash": "4d202326ba9a193f13c78828e3d9b0a270bc6822786dda0815455424552812c6",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "（1）が正しい。与圧された客室と機外の圧力差がドアに作用するため、荷重を受ける金具やロック機構が必要となる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。内外圧力差のもとで1 m²当たり数トンの力がかかり得る。",
+        "2": "誤。プラグ・タイプにも、一度内側に動かしてから機外へ開く例がある。",
+        "3": "誤。青本が示す飛行機輸送Tの90秒以内の脱出実証には、最大乗客定員に加えて所要の乗組員も含む。",
+        "4": "誤。青本の飛行機輸送Tの表にはA、B、C型とI〜IV型が挙がる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "第1章 機体構造／1-9-2 ドア、1-9-3 非常脱出口",
+          "pdfPage": 60,
+          "printedPage": 50
+        },
+        {
+          "bookId": "BB02",
+          "section": "第1章 機体構造／1-9-2 ドア、1-9-3 非常脱出口",
+          "pdfPage": 61,
+          "printedPage": 51,
+          "figureOrTable": "図1-69、図1-70"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第1章 機体構造／1-9-2 ドア、1-9-3 非常脱出口",
+          "pdfPage": 62,
+          "printedPage": 52,
+          "figureOrTable": "飛行機輸送Tの非常脱出口の表"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q012",
+      "questionHash": "3493e318ef9fd056bfadedd7c44c74fcc9926f37c1323bf187188da8604ee57b",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "AとDが正しい。縮むと高圧ガスが圧縮され、作動油が絞りを通ることで衝撃エネルギーが熱に変わる。伸び行程はスナビング装置で戻りを抑える。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は2件。",
+        "2": "正答。正しい記述が2件の場合。実際は2件。",
+        "3": "誤答。正しい記述が3件の場合。実際は2件。",
+        "4": "誤答。正しい記述が4件の場合。実際は2件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は2件。"
+      },
+      "statementNotes": {
+        "A": "正。伸び行程でリコイル・バルブが油の流れを制限する。",
+        "B": "誤。ガス圧縮と油の絞り流動で緩衝する。両者を混合する方式ではない。",
+        "C": "誤。青本の図では外筒を機体に取り付け、内筒が外筒内を上下する。",
+        "D": "正。ガスは圧縮され、油はオリフィスに絞られて圧縮と戻りを減衰させる。"
+      },
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-2-1 ショック・ストラット、C. ショック・ストラットの作動",
+          "pdfPage": 74,
+          "printedPage": 64,
+          "figureOrTable": "図2-7"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-2-1 ショック・ストラット、C. ショック・ストラットの作動",
+          "pdfPage": 75,
+          "printedPage": 65,
+          "figureOrTable": "図2-8"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-2-1 ショック・ストラット、C. ショック・ストラットの作動",
+          "pdfPage": 76,
+          "printedPage": 66,
+          "figureOrTable": "図2-8"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-2-1 ショック・ストラット、C. ショック・ストラットの作動",
+          "pdfPage": 77,
+          "printedPage": 67
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q005",
+      "questionHash": "9eecdcbb60a27c3676b9274d478011a9ab7e41f621e52b43f798a3342f6c2bd2",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "誤りは（4）の耐アルカリ性。青本のポリカーボネートは無色透明で熱や光に安定しているが、アルカリに弱い。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。塩化ビニルの電気絶縁性を電線被覆に、自己消火性を含む性質を客室内張りに利用する。",
+        "2": "正。メタクリル樹脂はアクリルとも呼ばれ、透明性を利用して客室窓やプラカードなどに使う。",
+        "3": "正。ポリアミドはナイロン。摩擦係数の小ささを軸受などに利用し、繊維は安全ベルトにも用いる。",
+        "4": "誤。透明性はよいがアルカリに弱い。青本のこの節は室内掲示板や電灯カバーを主な用途例としている。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB04",
+          "section": "第4章 非金属材料／4-2-1 熱可塑性樹脂",
+          "pdfPage": 127,
+          "printedPage": 118
+        },
+        {
+          "bookId": "BB04",
+          "section": "第4章 非金属材料／4-2-1 熱可塑性樹脂",
+          "pdfPage": 128,
+          "printedPage": 119
+        },
+        {
+          "bookId": "BB04",
+          "section": "第4章 非金属材料／4-2-1 熱可塑性樹脂",
+          "pdfPage": 129,
+          "printedPage": 120
+        },
+        {
+          "bookId": "BB04",
+          "section": "第4章 非金属材料／4-2-1 熱可塑性樹脂",
+          "pdfPage": 131,
+          "printedPage": 122
+        },
+        {
+          "bookId": "BB04",
+          "section": "第4章 非金属材料／4-2-1 熱可塑性樹脂",
+          "pdfPage": 132,
+          "printedPage": 123
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q011",
+      "questionHash": "acb25e436339b59a29fda2af8c0fb6aa7b592691758ed969fd235d63e09213f7",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "A、B、Dが正しい。独立系統はペダルで油圧を作り、動力ブレーキ操作系統は主油圧をブレーキの力に使う。ブースト式では主油圧の役割がペダル動作の補助に限られる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤答。正しい記述が1件の場合。実際は3件。",
+        "2": "誤答。正しい記述が2件の場合。実際は3件。",
+        "3": "正答。正しい記述が3件の場合。実際は3件。",
+        "4": "誤答。正しい記述が4件の場合。実際は3件。",
+        "5": "誤答。正しい記述が0件（無し）の場合。実際は3件。"
+      },
+      "statementNotes": {
+        "A": "正。マスタ・シリンダ型は独自のリザーバを持ち、小型機で機体の主油圧系統と独立して働く。",
+        "B": "正。主油圧系統からブレーキ作動に必要な圧力と油量を供給する。",
+        "C": "誤。ブースト式の主油圧はマスタ・シリンダでペダルの動きを補助する。主油圧が直接ブレーキへ送られるという部分は動力ブレーキ操作系統の説明。",
+        "D": "正。圧縮空気ボンベから非常用のブレーキ圧力を供給する例がある。"
+      },
+      "references": [
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-9-1 ブレーキ系統",
+          "pdfPage": 102,
+          "printedPage": 92,
+          "figureOrTable": "図2-29"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-9-1 ブレーキ系統",
+          "pdfPage": 103,
+          "printedPage": 93,
+          "figureOrTable": "図2-29、図2-30"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-9-1 ブレーキ系統",
+          "pdfPage": 104,
+          "printedPage": 94,
+          "figureOrTable": "図2-30、図2-31"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-9-1 ブレーキ系統",
+          "pdfPage": 105,
+          "printedPage": 95,
+          "figureOrTable": "図2-31"
+        },
+        {
+          "bookId": "BB02",
+          "section": "第2章 着陸装置／2-9-1 ブレーキ系統",
+          "pdfPage": 106,
+          "printedPage": 96,
+          "figureOrTable": "図2-32"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M3:Q004",
+      "questionHash": "d0cd74ae853655d91be22790877672f0cc43d6f0012c93225327711c7314cb1a",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "誤りは（1）。青本の代表的な与圧制御要件では客室高度を約8,000 ft以下に維持する。アウトフロー・バルブを動かして流出量を調節し、客室高度の変化率と構造上の差圧も管理する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。青本の代表値は約8,000 ft以下。12,000 ftではない。",
+        "2": "正。自動モードでの客室高度の上昇率は約500 ft/min以下。",
+        "3": "正。客室高度の降下率は約350 ft/min以下。",
+        "4": "正。構造が耐える設計上の最大差圧を超えないよう制御する。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB03",
+          "section": "第4章 空調・与圧系統／4-9 与圧系統、4-9-1 アウトフロー・バルブ、4-9-2 与圧系統の制御",
+          "pdfPage": 155,
+          "printedPage": 142,
+          "figureOrTable": "図4-23"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第4章 空調・与圧系統／4-9 与圧系統、4-9-1 アウトフロー・バルブ、4-9-2 与圧系統の制御",
+          "pdfPage": 156,
+          "printedPage": 143,
+          "figureOrTable": "図4-23"
+        },
+        {
+          "bookId": "BB03",
+          "section": "第4章 空調・与圧系統／4-9 与圧系統、4-9-1 アウトフロー・バルブ、4-9-2 与圧系統の制御",
+          "pdfPage": 157,
+          "printedPage": 144,
+          "figureOrTable": "図4-24、図4-25"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q005",
+      "questionHash": "d94820c66950055c43dfde4cbed5b544a513a46f0e463cca283054ce67af615f",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "B・C・Dが正しく③。全温度と静温度の差を生じるのは飛行による圧縮であり、高度が低いことだけで両者が等しくなるわけではない。\n\n青本の根拠。低速機ではバイメタル温度計を用いる例がある。高速では気流が受感部で減速して生じる温度上昇を考慮し、マッハ数を用いて静温度へ補正する。",
+      "calculation": "青本BB08の関係式はSAT=TAT/(1+0.2KM²)。TAT・SATはK、Mはマッハ数、Kは受感部固有の回復係数。",
+      "choiceNotes": {
+        "1": "非該当。この選択肢は正しい記述が1件の場合に対応する。",
+        "2": "非該当。この選択肢は正しい記述が2件の場合に対応する。",
+        "3": "該当。この選択肢は正しい記述が3件の場合に対応する。",
+        "4": "非該当。この選択肢は正しい記述が4件の場合に対応する。",
+        "5": "非該当。この選択肢は正しい記述が0件の場合に対応する。"
+      },
+      "statementNotes": {
+        "A": "誤。低高度であっても飛行速度があれば圧縮による温度上昇がある。TATとSATの差を決めるのは高度そのものではない。",
+        "B": "正。低速小型機では感温部を機外に突出させ、操縦者が機内から指示部を読めるようにする例がある。",
+        "C": "正。全温度センサのヒータは、受感部への着氷を防止するために使用される。",
+        "D": "正。静温度と回復係数が同じなら、式のM²項が大きくなり、全温度と静温度の差は増える。"
+      },
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-7 外気温度計",
+          "pdfPage": 78,
+          "printedPage": 65,
+          "figureOrTable": "図5-9"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-7 外気温度計",
+          "pdfPage": 79,
+          "printedPage": 66,
+          "figureOrTable": "図5-9、表5-4"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 主なセンサ、7-1-4 エア・データの算出",
+          "pdfPage": 219,
+          "printedPage": 213,
+          "figureOrTable": "図7-3"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 主なセンサ、7-1-4 エア・データの算出",
+          "pdfPage": 221,
+          "printedPage": 215
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 主なセンサ、7-1-4 エア・データの算出",
+          "pdfPage": 222,
+          "printedPage": 216
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q014",
+      "questionHash": "d11c8fa23ab3e6326be2d46c306c504f94a0ccc9a9a5b25bfd29a3c60c6cd592",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "②が正しい。巻線でのジュール熱と鉄心での磁化・うず電流による損失のため、二次出力は一次入力より小さい。\n\n青本の根拠。一次交流がつくる変動磁束が二次巻線に鎖交することで電圧を変換する。電圧比は巻線数で、電力の差は損失で決まる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。エネルギーが巻線・鉄心で熱になる分、二次出力は一次入力を下回る。",
+        "2": "正。銅損は巻線抵抗による損失、鉄損は鉄心内のヒステリシス損とうず電流損。",
+        "3": "誤。二次巻数が一次より多いと二次側の電圧が上がるので昇圧となる。",
+        "4": "誤。一定の直流を一次に印加しても定常磁束は変化せず、二次に連続した電圧を誘導しない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-8 変圧器、6-8-1 変圧比と定格容量、6-8-2 損失と効率",
+          "pdfPage": 93,
+          "printedPage": 85,
+          "figureOrTable": "図6-19"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-8 変圧器、6-8-1 変圧比と定格容量、6-8-2 損失と効率",
+          "pdfPage": 94,
+          "printedPage": 86,
+          "figureOrTable": "図6-20、式6-30、式6-31、式6-32"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q015",
+      "questionHash": "e11c95dcc71d7e2dc56ea0708164280b7d285023e4edace65208cabcf2a0ff19",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "A〜Dがすべて青本の説明と一致するため④。電解液の種類と比重の変化に着目すると両方式を識別できる。\n\n青本の根拠。鉛式の希硫酸は放電で比重が下がる。Ni-Cd式の水酸化カリウムは反応中の比重変化がほとんどなく、メモリー効果は別に放電中の電圧低下として現れる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "非該当。この選択肢は正しい記述が1件の場合に対応する。",
+        "2": "非該当。この選択肢は正しい記述が2件の場合に対応する。",
+        "3": "非該当。この選択肢は正しい記述が3件の場合に対応する。",
+        "4": "該当。この選択肢は正しい記述が4件の場合に対応する。",
+        "5": "非該当。この選択肢は正しい記述が0件の場合に対応する。"
+      },
+      "statementNotes": {
+        "A": "正。繰り返しの途中充電で特定の放電状態付近から電圧が早く下がることがあり、青本はこれをメモリー効果として説明する。",
+        "B": "正。Ni-Cdのアルカリ性電解液への対処として、試験の根拠に用いた青本の保守節にホウ酸水の記載がある。",
+        "C": "正。鉛蓄電池の充電・放電で酸濃度が変動するため、電解液の比重を充電状態の判定に使える。",
+        "D": "正。鉛蓄電池の電解液は希硫酸。青本の保守記述では中和剤として炭酸水素ナトリウム（重曹）が挙がっている。"
+      },
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-6-1 鉛蓄電池、7-6-2 ニッケル・カドミウム蓄電池",
+          "pdfPage": 117,
+          "printedPage": 109,
+          "figureOrTable": "図7-14"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-6-1 鉛蓄電池、7-6-2 ニッケル・カドミウム蓄電池",
+          "pdfPage": 118,
+          "printedPage": 110,
+          "figureOrTable": "図7-14"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-6-1 鉛蓄電池、7-6-2 ニッケル・カドミウム蓄電池",
+          "pdfPage": 119,
+          "printedPage": 111,
+          "figureOrTable": "図7-15"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-6-1 鉛蓄電池、7-6-2 ニッケル・カドミウム蓄電池",
+          "pdfPage": 121,
+          "printedPage": 113
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q017",
+      "questionHash": "e497355811b98c3e32ec2222c2dfb3e87b9be92d8870512a0773b5b64f80069e",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "誤りは④。直流に重なる交流成分が小さいほど、出力は完全な直流に近い。\n\n青本の根拠。整流では出力の極性を一方向にそろえるが、脈動が残る。直流平均電圧に対する脈動の実効値がリップル百分率。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。脈動の大きさを表すリップル百分率と、電力変換を表す整流効率を区別する。",
+        "2": "正。整流効率は、交流側の入力電力に対する直流成分の出力電力の比で表す。",
+        "3": "正。入力が交流、出力が一方向の電圧・電流となるよう変換する操作を整流という。",
+        "4": "誤。リップル百分率が小さいほど完全な直流に近い。大きい場合は交流成分が多い。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "第11章 電子回路 11-1 電源回路、11-1-1 整流回路",
+          "pdfPage": 206,
+          "printedPage": 198,
+          "figureOrTable": "式(11-1)、図11-1"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第11章 電子回路 11-1 電源回路、11-1-1 整流回路",
+          "pdfPage": 207,
+          "printedPage": 199,
+          "figureOrTable": "式(11-1)、式(11-2)、図11-1"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q003",
+      "questionHash": "588d40fc4278fbfb1e58d2ac9d0a1ab705e70679ba1a32593a410cbd43feef96",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "A・Dが正しく②。ピトー圧系統の閉塞時、青本が示す全圧が閉じ込められる場合は、降下で静圧が増すので速度計の指示は減る。\n\n青本の根拠。速度計は全圧と静圧との差を検出する。気圧高度計に使うのは静圧。ピトー配管に残った水は圧力の伝達を妨げ、指示の振れや誤差の原因になる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "非該当。この選択肢は正しい記述が1件の場合に対応する。",
+        "2": "該当。この選択肢は正しい記述が2件の場合に対応する。",
+        "3": "非該当。この選択肢は正しい記述が3件の場合に対応する。",
+        "4": "非該当。この選択肢は正しい記述が4件の場合に対応する。",
+        "5": "非該当。この選択肢は正しい記述が0件の場合に対応する。"
+      },
+      "statementNotes": {
+        "A": "正。どちらの系統の漏れでも、速度計の感圧部で得られる全圧と静圧の差が変わり、正しい指示を失いうる。",
+        "B": "誤。気圧高度計は静圧を用いる。ピトー圧系統の破断・詰まりは、ピトー圧を必要とする対気速度計などに影響する。",
+        "C": "誤。全圧が閉じ込められ静圧系が正常なら、降下でP_sが増し、差P_t−P_sは小さくなる。指示は増加ではなく減少する。",
+        "D": "正。青本の説明では、接続計器を切り離してから計器接続側より水分を除いた圧縮空気を使い、配管内の水分を除去する。"
+      },
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-5-1 静圧と全圧、3-5-2 対気速度計の構造と作動",
+          "pdfPage": 42,
+          "printedPage": 29,
+          "figureOrTable": "式(3-2)、図3-13、図3-14、図3-15"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-5-1 静圧と全圧、3-5-2 対気速度計の構造と作動",
+          "pdfPage": 43,
+          "printedPage": 30,
+          "figureOrTable": "図3-15"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-7-2 ピトー圧系統、3-7-3 静圧系統、3-7-4 点検",
+          "pdfPage": 50,
+          "printedPage": 37
+        },
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-7-2 ピトー圧系統、3-7-3 静圧系統、3-7-4 点検",
+          "pdfPage": 51,
+          "printedPage": 38
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q005",
+      "questionHash": "dbd8d7aba9d90dbbb3e4a1f69d596d8eee4fa30b460fcac4471b4a2e6be82c11",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "A・B・Dの3件が正しい。Cはガス温度の多点計測で得た値の「最大値」としたところが誤り。\n\n青本の根拠。熱電対は高温側と冷接点との差に従って起電力を生じる。タービンのガス温度計は周方向の複数点を代表する平均値を得る。全温度情報はADCでも用いる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "非該当。この選択肢は正しい記述が1件の場合に対応する。",
+        "2": "非該当。この選択肢は正しい記述が2件の場合に対応する。",
+        "3": "該当。この選択肢は正しい記述が3件の場合に対応する。",
+        "4": "非該当。この選択肢は正しい記述が4件の場合に対応する。",
+        "5": "非該当。この選択肢は正しい記述が0件の場合に対応する。"
+      },
+      "statementNotes": {
+        "A": "正。冷接点の温度を知り、熱起電力から得る温度差と組み合わせることで高温側の温度を求める。",
+        "B": "正。交差線輪式では電源電圧の変動で両コイルの磁界がともに変化する。合成磁界の向きは比で決まるので指示がほとんど変わらない。",
+        "C": "誤。複数の熱電対を周方向に配置し、分布を平均した代表温度を得る。最大値を選び出す回路ではない。",
+        "D": "正。センサの全温度とマッハ数から静温度を求め、静温度とマッハ数から真対気速度を算出する。"
+      },
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-3 熱起電力、5-4 滑油温度計、5-5 シリンダ温度計、5-6 ガス温度計",
+          "pdfPage": 70,
+          "printedPage": 57,
+          "figureOrTable": "図5-1、図5-2"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-3 熱起電力、5-4 滑油温度計、5-5 シリンダ温度計、5-6 ガス温度計",
+          "pdfPage": 71,
+          "printedPage": 58,
+          "figureOrTable": "図5-1、図5-2"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-3 熱起電力、5-4 滑油温度計、5-5 シリンダ温度計、5-6 ガス温度計",
+          "pdfPage": 72,
+          "printedPage": 59,
+          "figureOrTable": "図5-2"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-3 熱起電力、5-4 滑油温度計、5-5 シリンダ温度計、5-6 ガス温度計",
+          "pdfPage": 73,
+          "printedPage": 60,
+          "figureOrTable": "図5-2、図5-5"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-3 熱起電力、5-4 滑油温度計、5-5 シリンダ温度計、5-6 ガス温度計",
+          "pdfPage": 75,
+          "printedPage": 62,
+          "figureOrTable": "図5-5、図5-6"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-3 熱起電力、5-4 滑油温度計、5-5 シリンダ温度計、5-6 ガス温度計",
+          "pdfPage": 76,
+          "printedPage": 63,
+          "figureOrTable": "図5-6、図5-7"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-3 熱起電力、5-4 滑油温度計、5-5 シリンダ温度計、5-6 ガス温度計",
+          "pdfPage": 77,
+          "printedPage": 64,
+          "figureOrTable": "図5-7"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 主なセンサ、7-1-4 エア・データの算出",
+          "pdfPage": 219,
+          "printedPage": 213,
+          "figureOrTable": "図7-3"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 主なセンサ、7-1-4 エア・データの算出",
+          "pdfPage": 221,
+          "printedPage": 215
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 主なセンサ、7-1-4 エア・データの算出",
+          "pdfPage": 222,
+          "printedPage": 216
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q006",
+      "questionHash": "9c65529445d203f942fa2b5b262413721cb8b4bdee61f9e302e15243b6ecc649",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのは④。タンク内の検出部は電極間に燃料を取り込むコンデンサで、フロート等の可動部を必要としない。\n\n青本の根拠。燃料と空気では誘電率が異なるので、電極が液中に浸る割合に応じて静電容量が変化する。青本の例は交流ブリッジによってその変化を感知する。",
+      "calculation": "交流の例で I=2πfCE。周波数f [Hz]と交流電圧E [V]が一定なら、電流I [A]は静電容量C [F]に比例する。",
+      "choiceNotes": {
+        "1": "誤。検出するのは燃料と空気の誘電率の違いで生じる静電容量の変化。燃料の比重を直接測定して液量を決める方式ではない。",
+        "2": "誤。同じ形状の電極なら、燃料中では空気中より静電容量が大きくなり、青本の例では約2倍。",
+        "3": "誤。交流電圧を用い、容量で変化する交流電流を検出する。定常直流を通して誘電率を読む方式ではない。",
+        "4": "正。タンク内で液面を追従する機械的な可動部がなく、タンク内の修理が難しい環境に適する。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "第7章 液量計・流量計 7-1-3 蓄電器、7-1-4 静電容量式液量計",
+          "pdfPage": 92,
+          "printedPage": 79,
+          "figureOrTable": "図7-6、図7-7"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第7章 液量計・流量計 7-1-3 蓄電器、7-1-4 静電容量式液量計",
+          "pdfPage": 93,
+          "printedPage": 80,
+          "figureOrTable": "図7-7、図7-8"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第7章 液量計・流量計 7-1-3 蓄電器、7-1-4 静電容量式液量計",
+          "pdfPage": 94,
+          "printedPage": 81,
+          "figureOrTable": "図7-9、図7-10"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q007",
+      "questionHash": "56409813f35f7857f38577c2290dc63d9eb5ffa071cd22aaefd36851ea1c0633",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "B・C・Dの3件が正しい。Aの渦流誤差は動的誤差で、コンパス液の比重変更を自差修正の方法として扱わない。\n\n青本の根拠。自差は半円差、四分円差、不易差という静的誤差の合計。渦流誤差は乱気流や長い旋回でコンパス液が動き、カードが不規則に動くことによる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "非該当。この選択肢は正しい記述が1件の場合に対応する。",
+        "2": "非該当。この選択肢は正しい記述が2件の場合に対応する。",
+        "3": "該当。この選択肢は正しい記述が3件の場合に対応する。",
+        "4": "非該当。この選択肢は正しい記述が4件の場合に対応する。",
+        "5": "非該当。この選択肢は正しい記述が0件の場合に対応する。"
+      },
+      "statementNotes": {
+        "A": "誤。コンパス液の渦がカードの動きに影響する動的誤差。青本の自差修正の項目は不易差・半円差・四分円差であり、液の比重を調整する方法は挙げていない。",
+        "B": "正。航空機が持つ磁気の影響による半円差を、N–S、E–Wの補正ねじで補償する。",
+        "C": "正。軟鉄による磁界の乱れを軟鉄片等で補償できる。製造・大修理・改造などの例を除き機体完成後は通常行わない。",
+        "D": "正。取付け軸線のずれによる一定の偏りを、コンパス本体の取付けを正して減らす。"
+      },
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-4 磁気コンパスの誤差、9-5 自差の修正",
+          "pdfPage": 128,
+          "printedPage": 115,
+          "figureOrTable": "図9-3、図9-4"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-4 磁気コンパスの誤差、9-5 自差の修正",
+          "pdfPage": 129,
+          "printedPage": 116,
+          "figureOrTable": "図9-3、図9-4"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-4 磁気コンパスの誤差、9-5 自差の修正",
+          "pdfPage": 130,
+          "printedPage": 117,
+          "figureOrTable": "図9-4、図9-5"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-4 磁気コンパスの誤差、9-5 自差の修正",
+          "pdfPage": 132,
+          "printedPage": 119,
+          "figureOrTable": "図9-4"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-4 磁気コンパスの誤差、9-5 自差の修正",
+          "pdfPage": 133,
+          "printedPage": 120,
+          "figureOrTable": "図9-5"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q008",
+      "questionHash": "e5fcb7c6aec802d6f3a58832d0c848466ce55996cb027dbd9e22d980e86f6281",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "正しいのはA・B・Cの3件。ボンディング・ワイヤは低抵抗の電気的接続を与えるための導線で、部品の機械的な脱落を防ぐ部材ではない。\n\n青本の根拠。電気的な接続が不完全な機体部分に電荷の差ができると、放電や電気雑音の原因になる。ボンディングで電位差を抑え、ヒンジ部などの不十分な接触に大電流が集中するのを防ぐ。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "非該当。この選択肢は正しい記述が1件の場合に対応する。",
+        "2": "非該当。この選択肢は正しい記述が2件の場合に対応する。",
+        "3": "該当。この選択肢は正しい記述が3件の場合に対応する。",
+        "4": "非該当。この選択肢は正しい記述が4件の場合に対応する。",
+        "5": "非該当。この選択肢は正しい記述が0件の場合に対応する。"
+      },
+      "statementNotes": {
+        "A": "正。機体部分を低抵抗で結んで電荷の偏りを減らし、電位差を小さくする。",
+        "B": "正。ヒンジの接触面に大電流が集中すると発熱して溶着することがある。ボンディングは電流の通路を確保してこの危険を減らす。",
+        "C": "正。静電気の蓄積や放電を抑え、無線受信機への雑音障害を減らす。",
+        "D": "誤。ボンディングは電気的な接続が目的。可動部分の保持・脱落防止はその機能に含まれない。"
+      },
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-9-2 ボンディング",
+          "pdfPage": 134,
+          "printedPage": 126,
+          "figureOrTable": "図7-32"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-9-2 ボンディング",
+          "pdfPage": 135,
+          "printedPage": 127
+        },
+        {
+          "bookId": "BB08",
+          "section": "第2章 2-5-2 ボンディング",
+          "pdfPage": 28,
+          "printedPage": 15
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q015",
+      "questionHash": "94f2bdd33e3b1644458d59134f7be1d1591c8fb0a5abd9252d4b3377ffcc4ac6",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "AとCが正しく②。Ni-Cd蓄電池の電解液は水酸化カリウム、鉛蓄電池では希硫酸を使う。\n\n青本の根拠。鉛蓄電池では放電に伴い硫酸が消費され、水が生成して比重が下がる。Ni-Cdの電解液は充放電反応で消費されず、比重と充電状態の関係は鉛蓄電池と異なる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "非該当。この選択肢は正しい記述が1件の場合に対応する。",
+        "2": "該当。この選択肢は正しい記述が2件の場合に対応する。",
+        "3": "非該当。この選択肢は正しい記述が3件の場合に対応する。",
+        "4": "非該当。この選択肢は正しい記述が4件の場合に対応する。",
+        "5": "非該当。この選択肢は正しい記述が0件の場合に対応する。"
+      },
+      "statementNotes": {
+        "A": "正。Ni-Cdで不完全放電と継ぎ足し充電を繰り返すと、青本がいうメモリー効果によって放電中の電圧が低下する場合がある。",
+        "B": "誤。希硫酸と重曹は青本の鉛蓄電池の記述。Ni-Cdの電解液は水酸化カリウム溶液であり、酸とアルカリが反対。",
+        "C": "正。鉛蓄電池では充放電で電解液の硫酸濃度が変わるため、比重は充電状態の指標になる。",
+        "D": "誤。ホウ酸水はこの青本のNi-Cd蓄電池の保守上の記載。鉛蓄電池の酸性電解液についての説明ではない。"
+      },
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-6-1 鉛蓄電池、7-6-2 ニッケル・カドミウム蓄電池",
+          "pdfPage": 117,
+          "printedPage": 109,
+          "figureOrTable": "図7-14"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-6-1 鉛蓄電池、7-6-2 ニッケル・カドミウム蓄電池",
+          "pdfPage": 118,
+          "printedPage": 110,
+          "figureOrTable": "図7-14"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-6-1 鉛蓄電池、7-6-2 ニッケル・カドミウム蓄電池",
+          "pdfPage": 119,
+          "printedPage": 111,
+          "figureOrTable": "図7-15"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-6-1 鉛蓄電池、7-6-2 ニッケル・カドミウム蓄電池",
+          "pdfPage": 121,
+          "printedPage": 113
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M30:Q017",
+      "questionHash": "cd679f4fad78f6f77fb647844fa21c5e72cf441db057265f97bf1136381c93f8",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "誤りは③。分巻電動機では界磁と電機子が並列につながって共通の電源を使う。電源が別々なのは他励電動機。\n\n青本の根拠。直流電動機は電機子と界磁巻線の接続の違いで、始動付近のトルクや速度調整方法が変わる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。直巻界磁には電機子電流が流れ、低速度・大電流時に大きなトルクが得られる。",
+        "2": "正。複巻では直巻界磁と分巻界磁を併用する。青本の例では分巻界磁電流によって速度を調整する。",
+        "3": "誤。分巻では界磁側と電機子側に共通の電源を用いる。2電源を必要とする接続は他励。",
+        "4": "正。他励では界磁電源と別に電機子電圧を調整でき、青本は速度制御範囲が広いと説明している。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "第9章 電気機械 9-3 直流電動機",
+          "pdfPage": 161,
+          "printedPage": 153,
+          "figureOrTable": "図9-7、図9-8、式(9-2)"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第9章 電気機械 9-3 直流電動機",
+          "pdfPage": 162,
+          "printedPage": 154,
+          "figureOrTable": "図9-7、式(9-2)"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q006",
+      "questionHash": "e96d9bc6aba4c7b6461e5d57acc40e093370c8d42ab1fff9d10234e008e254af",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "誤りは①。コンパス液はカードなどの不要な振動を制動する。\n\n青本の根拠。コンパス液とフロートで動揺およびピボットへの荷重を減らし、磁石とカードで磁方位を指示する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。液は静電気によるカードの傾きを止めるためではなく、動揺を制動する。",
+        "2": "正。膨張室はコンパス液の体積の温度変化を吸収する。",
+        "3": "正。伏角によるカードの傾きを重りで補い、使用地域で水平に近く保つ。",
+        "4": "正。半円差、四分円差、不易差の合計を自差という。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-2 地磁気、9-3 構造と機能、9-4・9-5 誤差と修正",
+          "chapter": "第9章",
+          "pdfPage": 126,
+          "printedPage": 113,
+          "figureOrTable": "図9-1、図9-2"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-2 地磁気、9-3 構造と機能、9-4・9-5 誤差と修正",
+          "chapter": "第9章",
+          "pdfPage": 127,
+          "printedPage": 114,
+          "figureOrTable": "図9-1、図9-2、図9-3"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-2 地磁気、9-3 構造と機能、9-4・9-5 誤差と修正",
+          "chapter": "第9章",
+          "pdfPage": 128,
+          "printedPage": 115,
+          "figureOrTable": "図9-3、図9-4"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-2 地磁気、9-3 構造と機能、9-4・9-5 誤差と修正",
+          "chapter": "第9章",
+          "pdfPage": 129,
+          "printedPage": 116,
+          "figureOrTable": "図9-3、図9-4"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-2 地磁気、9-3 構造と機能、9-4・9-5 誤差と修正",
+          "chapter": "第9章",
+          "pdfPage": 130,
+          "printedPage": 117,
+          "figureOrTable": "図9-4、図9-5"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-2 地磁気、9-3 構造と機能、9-4・9-5 誤差と修正",
+          "chapter": "第9章",
+          "pdfPage": 132,
+          "printedPage": 119,
+          "figureOrTable": "図9-4"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第9章 磁気コンパスと遠隔指示コンパス 9-2 地磁気、9-3 構造と機能、9-4・9-5 誤差と修正",
+          "chapter": "第9章",
+          "pdfPage": 133,
+          "printedPage": 120,
+          "figureOrTable": "図9-5"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q007",
+      "questionHash": "df83db317a4d727e086be08293e5610ab77f1a286c4aeba2ea6f0be86a11dd40",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "A〜Dの4件が正しい。角度を交流信号として伝送するシンクロの構造、基準、配線、分類を述べている。\n\n青本の根拠。回転子の交流励磁により、固定子の3巻線に角度に応じた電圧が誘起される。その関係を受信側で使う。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。"
+      },
+      "statementNotes": {
+        "A": "正。回転子の一次励磁が回転角に応じて固定子の二次巻線に結合するため、回転変圧器として働く。二次巻線は固定子側の巻線を指し、個数の意味ではない。",
+        "B": "正。Electrical Zeroは回転子と固定子の相対位置の電気的なゼロで、角度の送受や調整の基準になる。",
+        "C": "正。結線の変更によって一定角度の差や回転方向の反転を設定できる。",
+        "D": "正。機能別に、発信機、受信機、差動発信機、差動受信機、コントロール・トランスの5つに分ける。"
+      },
+      "references": [
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ、構造・分類・作動原理・接続変更・EZ",
+          "chapter": "第10章",
+          "pdfPage": 145,
+          "printedPage": 132,
+          "figureOrTable": "図10-1"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ、構造・分類・作動原理・接続変更・EZ",
+          "chapter": "第10章",
+          "pdfPage": 146,
+          "printedPage": 133,
+          "figureOrTable": "図10-3"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ、構造・分類・作動原理・接続変更・EZ",
+          "chapter": "第10章",
+          "pdfPage": 147,
+          "printedPage": 134,
+          "figureOrTable": "図10-3"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ、構造・分類・作動原理・接続変更・EZ",
+          "chapter": "第10章",
+          "pdfPage": 150,
+          "printedPage": 137,
+          "figureOrTable": "図10-8"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ、構造・分類・作動原理・接続変更・EZ",
+          "chapter": "第10章",
+          "pdfPage": 151,
+          "printedPage": 138,
+          "figureOrTable": "図10-11"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ、構造・分類・作動原理・接続変更・EZ",
+          "chapter": "第10章",
+          "pdfPage": 152,
+          "printedPage": 139,
+          "figureOrTable": "図10-11"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q016",
+      "questionHash": "9a6653509dd65f6a65733527a26c1869abff1d40b4f594087e2ff743a6caae7c",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "②。青本の構成例ではコアとクラッドの境界で全反射を繰り返し、臨界角は約80°。\n\n青本の根拠。入射角が臨界角を超えると境界面を通って外側へ屈折せず、光は内側を伝わる。約80°は青本の例の値。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。掲載例のコアが石英ガラスで外側のクラッドがナイロン。",
+        "2": "正。コア内を全反射で伝搬する。臨界角は境界面の法線から測る。",
+        "3": "誤。発光ダイオードやレーザー・ダイオードは送信側。受信側の例はアバランシェ・フォトダイオード、PINフォトダイオード。",
+        "4": "誤。青本は雷電流を通さず、他のファイバーからの妨害や電磁波放出が問題になりにくい点を利点としている。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-1-3 光ファイバー",
+          "chapter": "第7章",
+          "pdfPage": 104,
+          "printedPage": 96,
+          "figureOrTable": "図7-1"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第7章 電気部品と機内配線 7-1-3 光ファイバー",
+          "chapter": "第7章",
+          "pdfPage": 105,
+          "printedPage": 97,
+          "figureOrTable": "図7-1、図7-2"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M30:Q019",
+      "questionHash": "309e4e2add1abdc63b6a02284d5e549f91300b924825e853e56f09f8a948ce71",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "Cのみが正しい。UHFの用途としてILSのグライド・スロープとGPSが該当する。\n\n青本の根拠。電波伝搬の帯域分類と各機器の周波数を照合する。雨滴や雲による吸収・散乱は高い周波数帯において無視できないことがある。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。"
+      },
+      "statementNotes": {
+        "A": "誤。ローカライザとマーカ・ビーコンはVHF。MF、HFに割り当てた用途が誤り。",
+        "B": "誤。ADFやAMラジオ放送は主に長波・中波。見通し距離内伝搬はVHFの代表的特性に合うが、用途が誤り。",
+        "C": "正。グライド・スロープとGPSはUHF帯に入る。大気中の雨や雲による吸収や反射は、その伝搬に影響し得る減衰要因。",
+        "D": "誤。気象レーダーや電波高度計の周波数帯にSHFの例はあるが、デリンジャー現象はHFの急激な減衰・消失を指す。"
+      },
+      "references": [
+        {
+          "bookId": "BB10",
+          "section": "第2章 アンテナと電波伝搬 2-3 電波の性質、2-14 電波伝搬の実際",
+          "chapter": "第2章",
+          "pdfPage": 44,
+          "printedPage": 38,
+          "figureOrTable": "表2-1"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第2章 アンテナと電波伝搬 2-3 電波の性質、2-14 電波伝搬の実際",
+          "chapter": "第2章",
+          "pdfPage": 45,
+          "printedPage": 39,
+          "figureOrTable": "表2-1"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第2章 アンテナと電波伝搬 2-3 電波の性質、2-14 電波伝搬の実際",
+          "chapter": "第2章",
+          "pdfPage": 66,
+          "printedPage": 60
+        },
+        {
+          "bookId": "BB10",
+          "section": "第2章 アンテナと電波伝搬 2-3 電波の性質、2-14 電波伝搬の実際",
+          "chapter": "第2章",
+          "pdfPage": 67,
+          "printedPage": 61
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-3 計器着陸装置、4-12 全地球測位システム",
+          "chapter": "第4章",
+          "pdfPage": 104,
+          "printedPage": 98,
+          "figureOrTable": "表4-3"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-3 計器着陸装置、4-12 全地球測位システム",
+          "chapter": "第4章",
+          "pdfPage": 109,
+          "printedPage": 103,
+          "figureOrTable": "表4-3"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-3 計器着陸装置、4-12 全地球測位システム",
+          "chapter": "第4章",
+          "pdfPage": 160,
+          "printedPage": 154
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q006",
+      "questionHash": "7c90909ae41339b225ac2ee7539f2b01bee13f2b1a4076021821f632946e396f",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（2）。静止条件なので機速はゼロ。一次流とファン流それぞれの運動量から求めた推力を合計し、両流路の総吸入空気流量で割る。",
+      "calculation": "F=[292×1,232+1,476×985]/32.2≈56,323.11 lbf。W=292+1,476=1,768 lb/s。比推力=56,323.11/1,768≈31.86 lbf/(lb/s) → 32。",
+      "choiceNotes": {
+        "1": "不正答。6は推力を総吸入空気流量で割った値より小さい。",
+        "2": "正答。約31.86となり、最も近い値は32。",
+        "3": "不正答。一次空気流量だけを分母に使わず、ファン空気流量も加える。118は求めた値と一致しない。",
+        "4": "不正答。650は推力と総流量の比から得られない。",
+        "5": "不正答。1,014のような排気速度スケールの値をそのまま比推力にできない。重力加速度で重量流量を質量流量相当へ換える。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "5-1-1 c. 排気分離型ターボファン・エンジンの正味スラスト",
+          "pdfPage": 56,
+          "printedPage": 41,
+          "figureOrTable": "式5-8、図5-2"
+        },
+        {
+          "bookId": "BB07",
+          "section": "5-1-2 b. 比推力／5-1-3 h. 比推力の計算例",
+          "pdfPage": 59,
+          "printedPage": 44,
+          "figureOrTable": "式5-16"
+        },
+        {
+          "bookId": "BB07",
+          "section": "5-1-2 b. 比推力／5-1-3 h. 比推力の計算例",
+          "pdfPage": 62,
+          "printedPage": 47
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q008",
+      "questionHash": "06ec98757a606a574ef0833ff3f8a1c99e7043c84eaa27a0668d309a40f8d2ee",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（3）。高度が上がると気圧低下と気温低下が同時に起こる範囲がある。本文では気圧低下の効果が大きく、密度と推力は低下する。",
+      "calculation": "ρ=P/(RT)。絶対静圧Pの低下で密度は下がり、絶対静温Tの低下では密度は上がる。",
+      "choiceNotes": {
+        "1": "誤。気圧一定では温度が上がると単位体積当たりの空気重量は減る。",
+        "2": "誤。気温一定では圧力が下がると密度は下がる。",
+        "3": "正。気圧低下の推力減少効果は、温度低下の推力増加効果より大きい。",
+        "4": "誤。湿度が増すと水蒸気の分圧分だけ単位体積当たりの乾燥空気量が減少し、タービンの出力低下は小さい。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "5-3-1 大気状態の影響／5-3-3 飛行高度の影響",
+          "pdfPage": 65,
+          "printedPage": 50
+        },
+        {
+          "bookId": "BB07",
+          "section": "5-3-1 大気状態の影響／5-3-3 飛行高度の影響",
+          "pdfPage": 66,
+          "printedPage": 51
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q009",
+      "questionHash": "fd073d5eab01d2d3f4953d320fb0034d00007e21afcdf25fc008b933b22bc019",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（4）。アイドルは最小推力位置での運転状態。フラット・レートは一定の外気温域で定格の最大出力を一定に設定する考え方。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。フライト・アイドルは着陸復行に備え、地上アイドルより回転数を高く設定する。",
+        "2": "正。グランド・アイドルは地上でエンジンが安定して自立回転できる最小出力状態。",
+        "3": "正。着陸復行の適切な加速応答を得て、フレーム・アウトを防止できるよう設定する。",
+        "4": "誤。フラット・レートは外気温と定格出力の関係を示す図5-10の平坦な範囲に由来する。グランド・アイドル位置の名称ではない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "5-5-3 エンジン定格（グランド・アイドル、フライト・アイドル、フラット・レート）",
+          "pdfPage": 77,
+          "printedPage": 62
+        },
+        {
+          "bookId": "BB07",
+          "section": "5-5-3 エンジン定格（グランド・アイドル、フライト・アイドル、フラット・レート）",
+          "pdfPage": 78,
+          "printedPage": 63,
+          "figureOrTable": "図5-10"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q010",
+      "questionHash": "742789c5e6033d888bad9fa3185185683153731c0d83b8e06b603313678932fc",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（4）。スクイズ・フィルム（オイル・ダンプド）・ベアリングでは、支持ハウジングとアウタ・レースとの小すき間を圧力油で満たす。油膜を介して半径方向の動的荷重を減衰させ、支持構造への振動伝達を小さくする。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。この主軸のローラ・ベアリングはラジアル荷重を受ける。スラスト荷重はボール・ベアリングが受ける。",
+        "2": "誤。ボールがインナ・レースとアウタ・レースの溝を転がる。オイル・ダンプド型でもアウタ・レースには回り止めを設ける。",
+        "3": "誤。軸方向の熱伸びはローラ・ベアリングで吸収し、ボール・ベアリングでロータの軸方向位置を定める。",
+        "4": "正。アウタ・レースを半径方向に油膜で支持するため、剛体支持に比べて振動荷重を逃がし、共振による疲労損傷を抑えられる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-1 ベアリング（軸受）",
+          "pdfPage": 98,
+          "printedPage": 83,
+          "figureOrTable": "図6-11-(1)"
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-1 ベアリング（軸受）",
+          "pdfPage": 99,
+          "printedPage": 84,
+          "figureOrTable": "図6-11-(2)、図6-12"
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-1 ベアリング（軸受）",
+          "pdfPage": 100,
+          "printedPage": 85,
+          "figureOrTable": "図6-12"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q011",
+      "questionHash": "03d55b4c0ef4902fdf99722798a7eefe4326b62fb7952ab4bb7e33ab0f77504c",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（2）。AとBが正しい。断面積が下流に向かって広がる亜音速ディフューザは流入空気を減速して静圧を上げる。均一な空気流を圧縮機に送り、損失や流れの剥離を抑える。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "不正答。1つを選ぶ選択肢。本文の判定では2つ。",
+        "2": "正答。2つを選ぶ選択肢。本文の判定では2つ。",
+        "3": "不正答。3つを選ぶ選択肢。本文の判定では2つ。",
+        "4": "不正答。4つを選ぶ選択肢。本文の判定では2つ。",
+        "5": "不正答。なしを選ぶ選択肢。本文の判定では2つ。"
+      },
+      "statementNotes": {
+        "A": "正。圧縮機へ乱れの少ない、均一に分布した空気流を供給する。",
+        "B": "正。亜音速ディフューザで流速を下げて、ラム・エアの速度に対応する動圧の一部を静圧に変換する。",
+        "C": "誤。エンジン入口手前では一般に減速させ、エンジンが受け入れられる速度に収める。",
+        "D": "誤。剥離を防ぎながらダクトの空気抵抗を最小限に抑える。急な拡大を避け、内壁と流れの角度を小さく取る。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "6-2-1 エア・インレットの概要／6-2-2 エア・インレット・ダクト a. 亜音速エア・インレット",
+          "pdfPage": 108,
+          "printedPage": 93
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-2-1 エア・インレットの概要／6-2-2 エア・インレット・ダクト a. 亜音速エア・インレット",
+          "pdfPage": 109,
+          "printedPage": 94,
+          "figureOrTable": "図6-17"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q014",
+      "questionHash": "5cfbaf01aa88787465cbd9e2710b8ee1c8a8160b47ca47b4373725b504309936",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（2）。ベアリング支持構造はケースに結合されている。軸受にかかる荷重はこの支持構造を通じてケースに伝わる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。ケーシングは内圧に耐えるほか、タービンが生じる軸方向荷重とねじり荷重を構造部材に伝える。",
+        "2": "誤。シャフトのベアリング・サポートをケーシングにつなぐ構造部材が軸受荷重をケーシングへ伝える。",
+        "3": "正。本文は鍛造鋼またはニッケル基耐熱合金を例示する。十分な強度でタービンの高温ガスを囲む。",
+        "4": "正。シール・セグメントはブレード先端の周囲に摩擦材の円周リングを形成する。摩耗を許容する材料で先端のすき間からの漏れを抑える。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "6-5-4-6 タービン・ケースおよび構造部",
+          "pdfPage": 152,
+          "printedPage": 137
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-5-4-6 タービン・ケースおよび構造部",
+          "pdfPage": 153,
+          "printedPage": 138
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q015",
+      "questionHash": "1fe7bf9732b1ce28b15c0502c9a59e357479eeb04205b161dbf3668f8f522876",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（1）。Dのみ正しい。青本の表では Jet A-1 と Jet A は灯油形、Jet B はケロシン留分とナフサ留分を混ぜた広範囲沸点形に分類される。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正答。1つを選ぶ選択肢。本文の判定では1つ。",
+        "2": "不正答。2つを選ぶ選択肢。本文の判定では1つ。",
+        "3": "不正答。3つを選ぶ選択肢。本文の判定では1つ。",
+        "4": "不正答。4つを選ぶ選択肢。本文の判定では1つ。",
+        "5": "不正答。なしを選ぶ選択肢。本文の判定では1つ。"
+      },
+      "statementNotes": {
+        "A": "誤。Jet A-1 は低析出点の灯油形で、揮発性は低く、引火点が高い。",
+        "B": "誤。表7-1の析出点の上限は Jet A が −40 ℃、Jet A-1 が −47 ℃。Jet A-1 の方が低い。",
+        "C": "誤。Jet B はワイド・カット系で、着火性に優れると書かれているのは低温・高空である。",
+        "D": "正。ケロシン留分に軽質・重質ナフサ留分を混合する。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "7-1-5 燃料の規格と成分 a. 燃料規格",
+          "pdfPage": 168,
+          "printedPage": 153,
+          "figureOrTable": "表7-1"
+        },
+        {
+          "bookId": "BB07",
+          "section": "7-1-5 燃料の規格と成分 a. 燃料規格",
+          "pdfPage": 169,
+          "printedPage": 154,
+          "figureOrTable": "表7-1"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q016",
+      "questionHash": "1ff4c40ea9b1ee0cf849df04cea6c434963efbebbf4f9ca07e3bf892055572c0",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（4）。シンクロナス・マス・フロー方式は燃料流量計の方式。圧力指示には、燃圧によるダイアフラムの変位を可変リラクタンス式トランスミッタで電圧に変換する方式が示されている。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。流量・圧力・フィルタのバイパス警報で、燃料系統の状態を監視する。警報はフィルタ入口と出口の差圧によって作動する。",
+        "2": "正。燃料流量計は時間当たりの使用量を表示する。表示例は lb/h または kg/h。",
+        "3": "正。ベーン式では燃料がバネに抗してベーンを動かし、変位に対応した流量を指示する。",
+        "4": "誤。シンクロナス・マス・フロー式では、燃料の流れによるタービンの角変位を利用して流量を測る。燃料圧力を測る方式ではない。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "8-1-5 燃料指示系統",
+          "pdfPage": 194,
+          "printedPage": 179
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-1-5 燃料指示系統",
+          "pdfPage": 195,
+          "printedPage": 180,
+          "figureOrTable": "図8-13-1、図8-13-2"
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-1-5 燃料指示系統",
+          "pdfPage": 196,
+          "printedPage": 181,
+          "figureOrTable": "図8-13-3"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q017",
+      "questionHash": "377aac82b834616863225e0139ca77360e2fa0984f6a95139b148ab950d4ffaa",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（4）。A～Dがすべて正しい。FADECは指令とセンサから検出した実際の状態を使い、エンジン全体を制御・監視する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "不正答。1つを選ぶ選択肢。本文の判定では4つ。",
+        "2": "不正答。2つを選ぶ選択肢。本文の判定では4つ。",
+        "3": "不正答。3つを選ぶ選択肢。本文の判定では4つ。",
+        "4": "正答。4つを選ぶ選択肢。本文の判定では4つ。",
+        "5": "不正答。なしを選ぶ選択肢。本文の判定では4つ。"
+      },
+      "statementNotes": {
+        "A": "正。スロットルの位置に対する出力を閉ループで調整し、飛行条件とエンジン状態に合わせて燃料を計量する。",
+        "B": "正。可変静翼角度とサージ抽気バルブを調整して、定常運転や加減速でのコンプレッサの安定性を確保する。",
+        "C": "正。必要条件を満たしたときにリバーサの展開を指令し、ドアと制御装置の状態をフィードバックで監視する。",
+        "D": "正。BITEで内部・外部故障を検出する。二重系統では健全なチャンネルへの切替えによりエンジン制御を継続できる。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "8-4-3 FADECシステムの機能と構成 a. FADECの機能／b. 構成",
+          "pdfPage": 209,
+          "printedPage": 194
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-4-3 FADECシステムの機能と構成 a. FADECの機能／b. 構成",
+          "pdfPage": 210,
+          "printedPage": 195
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-4-3 FADECシステムの機能と構成 a. FADECの機能／b. 構成",
+          "pdfPage": 211,
+          "printedPage": 196,
+          "figureOrTable": "図8-26"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q018",
+      "questionHash": "533a2fa8bd3686ea11ec0716dbad01c2f965e45f4b0f62752f77b98fe3ee078f",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（2）。BとCが正しい。ホット方式は高温の戻り油を一度タンクに戻して脱気し、その後に供給側の熱交換器で冷却する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "不正答。1つを選ぶ選択肢。本文の判定では2つ。",
+        "2": "正答。2つを選ぶ選択肢。本文の判定では2つ。",
+        "3": "不正答。3つを選ぶ選択肢。本文の判定では2つ。",
+        "4": "不正答。4つを選ぶ選択肢。本文の判定では2つ。",
+        "5": "不正答。なしを選ぶ選択肢。本文の判定では2つ。"
+      },
+      "statementNotes": {
+        "A": "誤。戻り油を先に冷やしてタンクへ戻すのはコールド方式。ホット方式ではタンクの後で冷却する。",
+        "B": "正。ホット方式では高温で貯蔵される時間が長くなり、コールド方式より滑油劣化を促す恐れがある。",
+        "C": "正。熱交換器はタンク出口からサンプへ向かう供給ラインの、ポンプ・フィルタ後方にある。",
+        "D": "誤。タンクで分離した空気をほとんど含まない油を通せるので、ホット方式では熱交換器を小型化できる。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "8-6-1 エンジン・オイル・システム一般",
+          "pdfPage": 227,
+          "printedPage": 212,
+          "figureOrTable": "図8-39-1"
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-6-1 エンジン・オイル・システム一般",
+          "pdfPage": 228,
+          "printedPage": 213,
+          "figureOrTable": "図8-39-1"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q019",
+      "questionHash": "47dbbed2813ccecd65e08ce6f4d229852a73186cf7a980b276b063efc8f27ea9",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（1）。Cのみ正しい。始動から停止まで、ディスクの内側と外側の温度差により引張応力と圧縮応力が交互に発生し、運転サイクルごとに疲労が蓄積する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正答。1つを選ぶ選択肢。本文の判定では1つ。",
+        "2": "不正答。2つを選ぶ選択肢。本文の判定では1つ。",
+        "3": "不正答。3つを選ぶ選択肢。本文の判定では1つ。",
+        "4": "不正答。4つを選ぶ選択肢。本文の判定では1つ。",
+        "5": "不正答。なしを選ぶ選択肢。本文の判定では1つ。"
+      },
+      "statementNotes": {
+        "A": "誤。時間の長い負荷の繰り返しで生じる低周期疲労。高周期疲労は振動などによる短い周期の負荷を扱う。",
+        "B": "誤。本文では出力増加時にディスク内に引張応力、出力減少時に圧縮応力が生じる。",
+        "C": "正。引張りと圧縮の反復で熱疲労が蓄積し、最終的に破断する可能性がある。",
+        "D": "誤。青本は総使用時間か総使用サイクルのいずれかが先に限界に達した場合に、取り卸して廃棄すると説明する。検査を行うだけではない。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "9-3-2 ロー・サイクル・ファティーグ",
+          "pdfPage": 247,
+          "printedPage": 232
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q020",
+      "questionHash": "9483e4543ab6f37ddd22564f7d6c6ad1da3d2ec44f228fb0264f34dba08137b5",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（3）。ウェット・スタートは燃料が供給されても着火しない現象で、青本は点火系統の不具合を原因として挙げる。残留燃料への着火で温度が上がるのはホット・スタートの例。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。着火後に排気ガス温度が始動限界を超える。回転数に対する燃料過多や残留燃料の着火が原因になり得る。",
+        "2": "正。着火しても所定時間内にアイドル回転数まで加速しない。自立回転に至る前のスタータ援助の不足などで発生する。",
+        "3": "誤。燃料供給があるのに着火しない場合は点火系統の不具合が原因として考えられる。残留燃料の量を一般的原因とする説明は不適切。",
+        "4": "正。始動操作で始動できない状態で、始動に関わる系統の不具合が考えられる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "10-3-2 不完全始動",
+          "pdfPage": 255,
+          "printedPage": 240
+        },
+        {
+          "bookId": "BB07",
+          "section": "10-3-2 不完全始動",
+          "pdfPage": 256,
+          "printedPage": 241
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q021",
+      "questionHash": "0cf98a8835ed3be2b41f4a6e2190a98a4e02756526863014e293e30bbfa50c9d",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "3"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（3）。A・B・Dが正しい。青本は、一発停止時にも所定時間内に代替空港へ到達できる経路を使う運航方式としてETOPSを説明し、機体とエンジンの組合せおよび運航・整備の条件を扱っている。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "不正答。1つを選ぶ選択肢。本文の判定では3つ。",
+        "2": "不正答。2つを選ぶ選択肢。本文の判定では3つ。",
+        "3": "正答。3つを選ぶ選択肢。本文の判定では3つ。",
+        "4": "不正答。4つを選ぶ選択肢。本文の判定では3つ。",
+        "5": "不正答。なしを選ぶ選択肢。本文の判定では3つ。"
+      },
+      "statementNotes": {
+        "A": "正。エンジンが一基停止した場合に代替空港へ到達できる範囲を前提に飛行経路を設定する。",
+        "B": "正。航空機、運航、整備に関する要件を満たし、ETOPSで運航できる能力を実証する。",
+        "C": "誤。型式の認定は機体とエンジンの組合せによる。さらに青本は実際の運航にあたり機体ごとの個別認可を扱う。",
+        "D": "正。機種と型式が同じでも、運航実績や整備水準によって適用時間が異なる場合がある。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "11-6 ETOPS",
+          "pdfPage": 275,
+          "printedPage": 260,
+          "figureOrTable": "図11-8"
+        },
+        {
+          "bookId": "BB07",
+          "section": "11-6 ETOPS",
+          "pdfPage": 276,
+          "printedPage": 261
+        }
+      ]
+    },
+    {
+      "questionId": "2023-07:M16:Q022",
+      "questionHash": "90a70a727df3750bcd0d29a3baa3d46e2b0da60b217b5b5e31964880e03c8a70",
+      "sourceSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+      "answerRevision": "2023-08-04訂正通知付き公式版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（4）。図12-9では、燃料質量当たりのHCとCOの排出はアイドル側で多く、NOxは高出力側で多い。HCとCOには不完全燃焼、NOxには高い燃焼温度が関係する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。HCは不完全燃焼生成物で、低温域が生じやすいアイドル付近で多い。",
+        "2": "誤。COは不完全燃焼生成物で、離陸時よりアイドル付近で多い。",
+        "3": "誤。炭化水素燃料の完全燃焼によってCO₂は生成される。",
+        "4": "正。図12-9の運転モードでは、NOxの排出指数は離陸出力側で最も高い。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "12-2-1 c. ガス状排出物",
+          "pdfPage": 286,
+          "printedPage": 271,
+          "figureOrTable": "図12-9"
+        },
+        {
+          "bookId": "BB07",
+          "section": "12-2-1 c. ガス状排出物",
+          "pdfPage": 287,
+          "printedPage": 272,
+          "figureOrTable": "図12-9"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q014",
+      "questionHash": "ea4c4b03748a6d1dd870141d9c8af639f5ccf0f02db2d4e4486db60ffe939437",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（2）。BとDが正しい。滑油は油膜による摩擦低減に加え、緩衝・冷却・洗浄・防錆にも働く。粘度指数は温度に対する粘度の変化を、全酸価は酸化劣化の程度を判断する指標。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "不正答。1つを選ぶ選択肢。本文の判定では2つ。",
+        "2": "正答。2つを選ぶ選択肢。本文の判定では2つ。",
+        "3": "不正答。3つを選ぶ選択肢。本文の判定では2つ。",
+        "4": "不正答。4つを選ぶ選択肢。本文の判定では2つ。",
+        "5": "不正答。なしを選ぶ選択肢。本文の判定では2つ。"
+      },
+      "statementNotes": {
+        "A": "誤。粘度指数が大きいほど、温度変化に伴う粘度の変化が小さい。",
+        "B": "正。油膜は金属面間を緩衝し、滑油は熱や異物を運び去り、防錆にも寄与する。",
+        "C": "誤。初期には鉱物油が用いられた。現在のタービン・エンジンには高温特性などを改善した合成油が多い。",
+        "D": "正。全酸価は単位量の油の中和に必要な水酸化カリウム量で、単位は mg KOH/g。値が大きいほど酸化・劣化が進んでいる。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "7-2 タービン・エンジン・オイル一般／7-2-1 タービン・エンジン・オイルの具備条件",
+          "pdfPage": 172,
+          "printedPage": 157
+        },
+        {
+          "bookId": "BB07",
+          "section": "7-2 タービン・エンジン・オイル一般／7-2-1 タービン・エンジン・オイルの具備条件",
+          "pdfPage": 173,
+          "printedPage": 158
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q015",
+      "questionHash": "e9f5cf164ae2543170d3cd0ef36a213a0642c97ee806c10c3d8f465bc1ae9fd3",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（1）。燃料／オイル熱交換器は、滑油から燃料に熱を移す。燃料を加温して氷による流路の閉塞を抑えながら、滑油を冷却する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。燃料中の水分の氷結を防ぎ、燃料フィルタのエレメントや下流の流路の閉塞を抑える。",
+        "2": "誤。燃料側の一般的な装着位置は低圧燃料ポンプと燃料フィルタの間。フィルタ手前で加温する。",
+        "3": "誤。図8-8の管型では燃料が細管側を流れ、滑油は細管の外側を流れる。",
+        "4": "誤。タンクで脱気した油を熱交換器に送れるホット・オイル・タンク方式に小型化の利点がある。コールド方式では空気を含む返油を冷やすため、より大きな熱交換容量を必要とする。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "8-1-4 燃料分配系統 b. 燃料ヒータ",
+          "pdfPage": 188,
+          "printedPage": 173
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-1-4 燃料分配系統 b. 燃料ヒータ",
+          "pdfPage": 189,
+          "printedPage": 174,
+          "figureOrTable": "図8-8"
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-6-1 エンジン・オイル・システム一般",
+          "pdfPage": 227,
+          "printedPage": 212,
+          "figureOrTable": "図8-39-1"
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-6-1 エンジン・オイル・システム一般",
+          "pdfPage": 228,
+          "printedPage": 213,
+          "figureOrTable": "図8-39-1"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q016",
+      "questionHash": "4e3e3993222bb887e92457d7b4f07680c360468808ca8d25eb961371bc753bb3",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（4）。中心電極から円周電極へ流れる電流で半導体ペレットが白熱し、表面がイオン化しやすくなる。このため約2,000 Vで火花を発生させられる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。空間があるのはエア・ギャップ型。サーフェイス・ディスチャージ型は中心電極と円周電極の間を半導体ペレットで満たす。",
+        "2": "誤。半導体ペレットの白熱により表面のイオン化が起きやすくなり、放電を助ける。",
+        "3": "誤。放電の向きは中心電極から円周電極へ。",
+        "4": "正。本文の比較では、エア・ギャップ型が約25,000 V、サーフェイス・ディスチャージ型が約2,000 V。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "8-2-3 b. 点火プラグ",
+          "pdfPage": 199,
+          "printedPage": 184
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-2-3 b. 点火プラグ",
+          "pdfPage": 200,
+          "printedPage": 185,
+          "figureOrTable": "図8-17"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q017",
+      "questionHash": "da79559c51e26bcdc5ca6e54725a14acdbb31a6080de398e051cd83531fec3c8",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（1）。タンクを加圧して供給ポンプ入口への滑油の流れを確保すると、吸込み側の圧力低下によるキャビテーションを防げる。タンクと外気またはベント系統との差圧はベント・リリーフ・バルブで調整する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。ポンプ入口に滑油を確実に供給し、キャビテーションによるエロージョンを抑える。",
+        "2": "誤。シールの漏れ対策と滑油タンクを加圧する目的は別。タンク加圧は供給側の吸込みを確保する。",
+        "3": "誤。スカベンジ・ポンプはサンプやギア・ボックスから使用済みの滑油を排出してタンクに戻す。タンクから吸い込むのは供給ポンプ。",
+        "4": "誤。全流量方式の各部への供給量は末端のリストリクタで決まり、油圧指示は作動状態で変動する。供給圧を調整弁で一定にするのは定圧方式。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "8-6-1 エンジン・オイル・システム一般（供給・回収・ブリーザ）",
+          "pdfPage": 226,
+          "printedPage": 211
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-6-1 エンジン・オイル・システム一般（供給・回収・ブリーザ）",
+          "pdfPage": 227,
+          "printedPage": 212
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-6-1 エンジン・オイル・システム一般（供給・回収・ブリーザ）",
+          "pdfPage": 229,
+          "printedPage": 214
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-6-2 オイル・タンク／8-6-3 プレッシャ・オイル・ポンプとスカベンジ・オイル・ポンプ",
+          "pdfPage": 229,
+          "printedPage": 214
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-6-2 オイル・タンク／8-6-3 プレッシャ・オイル・ポンプとスカベンジ・オイル・ポンプ",
+          "pdfPage": 230,
+          "printedPage": 215
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q018",
+      "questionHash": "ab86ae37eafeb675972b87d206f2e30d4dad8aa0f16852f0dbce2eeb5715b6f5",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "1"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（1）。マグネシウム合金は軽量な実用合金で、本文の例はアクセサリ・ギア・ボックスのケース。強度を要する同ギア・ボックスのギア・シャフトには低合金鋼が用いられる。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "誤。軽量という性質は正しい。用途はケースなどの低応力部品で、ギア・シャフトは低合金鋼の使用例。",
+        "2": "正。アルミニウム合金は比強度（強度を比重で割った値）が高く、低圧コンプレッサ静翼などコールド・セクションに用いられる。",
+        "3": "正。本文の比較ではアルミニウム合金より引張強さが大きく、ファン・ブレードなどに用いられる。",
+        "4": "正。炭素鋼に微量の金属元素を添加して機械的性質を改善した材料。本文の用途にはボールおよびローラ・ベアリングが含まれる。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "9-2 代表的タービン・エンジン材料の概要 a～d",
+          "pdfPage": 242,
+          "printedPage": 227,
+          "figureOrTable": "図9-1、図9-2"
+        },
+        {
+          "bookId": "BB07",
+          "section": "9-2 代表的タービン・エンジン材料の概要 a～d",
+          "pdfPage": 243,
+          "printedPage": 228
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q020",
+      "questionHash": "045e09c07aa7ecac5feab7f549815b5256d9fc67fe889eb8fa41ff4d869c84ac",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "4"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（4）。典型的な方法では巡航データを所定の条件に補正し、型式別のベースライン・エンジン・モデルとの差を時系列にして監視する。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "正。パラメータの変化量と推移を追って、性能劣化や系統不具合の兆候を捉える。",
+        "2": "正。故障を早期に発見すれば、飛行中停止や離陸中止などを減らし、計画整備につなげることができる。",
+        "3": "正。排気温度や燃料流量などの性能パラメータと、油圧・振動など機械状態を示すパラメータがある。回転数は両方に用いられる。",
+        "4": "誤。条件補正後のデータを型式別のベースラインと比較して変化量を求める。"
+      },
+      "statementNotes": {},
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "11-1-1 フライト・データ・モニタリングの概要／11-1-2 トレンド・モニタリングの基本的方法",
+          "pdfPage": 266,
+          "printedPage": 251,
+          "figureOrTable": "図11-1"
+        },
+        {
+          "bookId": "BB07",
+          "section": "11-1-1 フライト・データ・モニタリングの概要／11-1-2 トレンド・モニタリングの基本的方法",
+          "pdfPage": 267,
+          "printedPage": 252
+        },
+        {
+          "bookId": "BB07",
+          "section": "11-1-1 フライト・データ・モニタリングの概要／11-1-2 トレンド・モニタリングの基本的方法",
+          "pdfPage": 268,
+          "printedPage": 253,
+          "figureOrTable": "図11-1"
+        }
+      ]
+    },
+    {
+      "questionId": "2023-09:M16:Q021",
+      "questionHash": "906bdd9f2ae4c3614d968dabda8d9cd93bf25b8b9438e05fe69bceab0f5b393a",
+      "sourceSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+      "answerRevision": "令和5年9月公式掲載版",
+      "acceptedChoiceIds": [
+        "2"
+      ],
+      "status": "VERIFIED",
+      "summary": "正答（2）。BとCが正しい。シェブロンはノズル縁を鋸歯状にする低周波騒音対策。ローブ型は波形のダクトで多数の小ジェットに分ける構造。",
+      "calculation": null,
+      "choiceNotes": {
+        "1": "不正答。1つを選ぶ選択肢。本文の判定では2つ。",
+        "2": "正答。2つを選ぶ選択肢。本文の判定では2つ。",
+        "3": "不正答。3つを選ぶ選択肢。本文の判定では2つ。",
+        "4": "不正答。4つを選ぶ選択肢。本文の判定では2つ。",
+        "5": "不正答。なしを選ぶ選択肢。本文の判定では2つ。"
+      },
+      "statementNotes": {
+        "A": "誤。多数の小さな排気ジェットに分割する説明はローブ型に対応する。",
+        "B": "正。ファン側またはコア側ノズルの縁に鋸歯状のシェブロンを設ける。",
+        "C": "正。鋸歯状の形状によって、遠方に伝わりやすい低周波音の発生を抑える。",
+        "D": "誤。図12-3の波形流路と図12-4の鋸歯状の縁は構造が異なる。"
+      },
+      "references": [
+        {
+          "bookId": "BB07",
+          "section": "12-1-3 a. ジェット排気騒音の低減",
+          "pdfPage": 281,
+          "printedPage": 266,
+          "figureOrTable": "図12-3、図12-4"
+        },
+        {
+          "bookId": "BB07",
+          "section": "12-1-3 a. ジェット排気騒音の低減",
+          "pdfPage": 282,
+          "printedPage": 267,
+          "figureOrTable": "図12-3、図12-4"
         }
       ]
     }
