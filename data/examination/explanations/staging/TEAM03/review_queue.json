@@ -2805,7 +2805,7 @@
       "questionStatus": "STAGED_CANDIDATE",
       "explanationStatus": "PARTIAL",
       "explanationReview": "PARTIAL",
-      "explanationFollowUp": "選択肢①について、TCASへの個々の入力信号の根拠は未確認。"
+      "explanationFollowUp": "選択肢①は出典不明。青本［8］12-2・12-5・12-12と［10］4-7-1・7-1-1・7-1-5を再確認。ADCからTCASへの気圧高度と真対気速度の送信は未確認。"
     },
     {
       "questionId": "2021-11:M30:Q025",

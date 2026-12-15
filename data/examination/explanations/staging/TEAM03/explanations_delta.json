@@ -4727,9 +4727,9 @@
       "questionId": "2021-11:M30:Q024",
       "officialAnswerAtReview": 3,
       "explanationStatus": "PARTIAL",
-      "explanation": "公式正答は③。ADCは静圧から計算した気圧高度を、ATCトランスポンダ用の高度応答データとして出力する。\n\n青本の根拠。青本の信号図では、静圧から高度・昇降率を求める経路と、全圧・全温度を使って速度や温度を求める経路が区別される。\n\n出典不明。選択肢①について、TCASへの個々の入力信号の根拠は未確認。",
+      "explanation": "公式正答は③。ADCは静圧から求めた気圧高度を高度応答信号に変換し、ATCトランスポンダに送る。青本［8］12-5と［10］7-1-5にこの経路が記載されている。\n\n出典不明。選択肢①のADCからTCASへの気圧高度と真対気速度の送信は、確認した青本の入出力一覧と構成図からは確定できない。",
       "choiceExplanations": {
-        "1": "出典不明。確認箇所ではADCが気圧高度と真対気速度を求めることまで確認した。TCASに両者を送るというインターフェースの根拠は確認できていない。",
+        "1": "出典不明。青本［8］図12-1と［10］図7-1は気圧高度と真対気速度をADCの出力として示す。［10］図4-46の構成例では気圧高度はMode Sトランスポンダ、電波高度とディスクリート信号はTCASコンピュータの入力として示される。ADCからTCASへ両データを送る経路はこの図からは確認できない。",
         "2": "誤。青本のIRSは慣性計測から速度を算出する。風の算出のためにCADCから得るのは真対気速度である。",
         "3": "正。ADCで計算した気圧高度を高度応答信号に変換し、ATCトランスポンダへ送る。",
         "4": "誤。図7-1の静圧補正入力は迎角センサ、温度、静圧孔の補正情報等。IRUから姿勢角を受けて全圧と静圧を補正する構成は図と異なる。"
@@ -4767,10 +4767,56 @@
           "filename": "［10］航空電子・電気装備 2.pdf",
           "edition": "2021年10月 改訂第5版（まえがき）",
           "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第12章 エア・データ・コンピュータ 12-2 CADCの概要／12-5 高度応答信号発生部",
+          "pdfPages": [
+            172,
+            173
+          ],
+          "printedPages": [
+            159,
+            160
+          ],
+          "figureOrEquation": "図12-1",
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第12章 エア・データ・コンピュータ 12-12 TAS計算部",
+          "pdfPages": [
+            176
+          ],
+          "printedPages": [
+            163
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-7-1 TCAS Ⅱの構成",
+          "pdfPages": [
+            127
+          ],
+          "printedPages": [
+            121
+          ],
+          "figureOrEquation": "図4-46",
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
         }
       ],
       "calculation": null,
-      "verificationNote": "選択肢①について、TCASへの個々の入力信号の根拠は未確認。",
+      "verificationNote": "選択肢①は出典不明。青本［8］12-2・12-5・12-12と［10］4-7-1・7-1-1・7-1-5を再確認。ADCからTCASへの気圧高度と真対気速度の送信は未確認。",
       "reviewState": "PARTIAL_EVIDENCE_CONFIRMED",
       "questionPdf": "R3,11.pdf",
       "questionPdfPage": 27,

@@ -277,8 +277,24 @@
   "authoringDeltaSha256": "70d9407b9de30f36a10de7c950e8b4a703ef23183a655412b2f40d504826dbdd",
   "questionPreflightSha256": "245316864e3ffc6339f66f743401dd7a00978fea65c28801d8050ef77a543906",
   "filesSha256": {
-    "explanations_delta.json": "b417fe4d7bc0dc248035e79cbbb0c2c2cd6fe0a8abb5e07a167295e01512b565",
+    "explanations_delta.json": "4df142187eccb37eac09a01250e155ea6c5b60ec3610d730c65e8d50d08c0787",
     "question_candidates_delta.json": "c9ab54bc4b94ec4598e1c618daa87bcf35aae171d06ef233e45ca73c0dad40bf",
-    "review_queue.json": "9ccc9719b81937cd5a6504b3cff5efe5b09c10a7538041bc61fbe3b6bb9045fc"
+    "review_queue.json": "a05d8778df959183765ad54b621303565da7f5ec2282a3b6475435a4283a4504",
+    "VALIDATION_REPORT.txt": "b566395f3eab19a4c53b87874ac0bd80b438d0a697ebb37e06b4654cf365fa6c",
+    "CODEX_HANDOFF.md": "7649cbb4727da82adc580fff1e09dfd4f465b057173bf1f2a680904ec703f444"
+  },
+  "preImplementationReview": {
+    "dateJST": "2026-12-15",
+    "inputDeltaSha256": "70d9407b9de30f36a10de7c950e8b4a703ef23183a655412b2f40d504826dbdd",
+    "questionOriginalAndOfficialAnswerCheckedCount": 171,
+    "reuseVerifiedCount": 47,
+    "reuseVisualChecks": 12,
+    "reuseDiagramsComparedCount": 11,
+    "partialQuestionId": "2021-11:M30:Q024",
+    "partialEvidenceDisposition": "PARTIAL",
+    "partialUnverifiedClaim": "ADCからTCASへの気圧高度と真対気速度の送信",
+    "bluebook08Edition": null,
+    "bluebook08EditionFinding": "表紙・扉・まえがき・巻末を目視。版・改訂年月の記載と奥付を確認できず。",
+    "distinctBookPhysicalPageCount": 144
   }
 }
