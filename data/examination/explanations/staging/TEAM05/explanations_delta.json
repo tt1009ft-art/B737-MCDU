@@ -1,0 +1,4468 @@
+{
+  "manifest": {
+    "applicationVersion": "6.3.3",
+    "questionDatasetRevision": 3,
+    "baseExplanationRevision": 4,
+    "targetExplanationRevision": 5,
+    "explanationRevision": 5,
+    "teamId": "TEAM05",
+    "scope": "INCREMENTAL_EXPLANATIONS_ONLY",
+    "assignedCount": 321,
+    "previousExplanationCount": 216,
+    "newExplanationCount": 96,
+    "newExplanationCounts": {
+      "VERIFIED": 87,
+      "PARTIAL": 9
+    },
+    "newDirectCount": 71,
+    "newReuseCount": 25,
+    "pendingCount": 225,
+    "examEligibilityChangedByExplanation": false
+  },
+  "records": [
+    {
+      "questionId": "2017-07:M16:Q007",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Bの2つ。EPRはタービン出口全圧をコンプレッサ入口全圧で割った比で、推力の設定・指示に使う。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "正。従来のEPRはガス・ジェネレータ側の圧力比である。",
+        "B": "正。青本では発生推力の変化に比例する特性を利用して指示・設定に使うと説明している。",
+        "C": "誤。青本の説明では、バイパス比が増すとファンを駆動するタービンがより多くのエネルギーを吸収し、タービン出口全圧が下がってEPRは小さくなる。",
+        "D": "誤。IEPRはファン側とコア側の圧力比を各排気出口面積で重み付けした総合エンジン圧力比である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "5-2 推力・軸出力設定のパラメータ a、b",
+          "printedPages": [
+            48
+          ],
+          "pdfPages": [
+            63
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685"
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-5-2 推力指示系統",
+          "printedPages": [
+            201
+          ],
+          "pdfPages": [
+            216
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図8-29"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 15,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M16:Q007"
+    },
+    {
+      "questionId": "2017-07:M16:Q011",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・Cの2つ。フリー・タービン式ではガス・ジェネレータがガス流を作り、そのガスが独立した出力タービンを回す。ホット・セクションの区分は燃焼ガスにさらされるかで決まる。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。燃焼室はホット・セクション、コンプレッサはコールド・セクションに属する。",
+        "B": "正。フリー・タービンは燃焼ガスを受けるため、ホット・セクションに属する。",
+        "C": "正。圧縮機・燃焼室・ガス・ジェネレータ・タービンで、出力タービンを駆動するガス流を作る。",
+        "D": "誤。パワー・タービンはガス・ジェネレータの下流でガスから出力を取り出す。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-2 構造上の用語と構造区分 a、c",
+          "printedPages": [
+            76,
+            77
+          ],
+          "pdfPages": [
+            91,
+            92
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-4・6-5"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2023-09:M16:Q009",
+      "verificationNote": "再利用元のPDFに重なる手書き注記は原本の印刷設問・選択肢の照合対象から除いた。根拠は青本本文と公式表のM16欄。"
+    },
+    {
+      "questionId": "2017-07:M16:Q012",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はAのみ。青本では主軸の高速回転を転がり軸受で支え、ボール・ベアリングとローラ・ベアリングの役割を分けている。 この設問で採点上選ぶのは（1）。",
+      "choiceExplanations": {
+        "A": "正。主軸は高速回転による摩擦熱の蓄積を避けるため、ボールやローラを用いた転がり軸受で支持する。",
+        "B": "誤。青本の例ではボール・ベアリングがロータの軸方向位置を決め、他方や中間部はローラ・ベアリングが支持する。",
+        "C": "誤。コールド・セクションに置く理由は、スラスト荷重も受けるボール・ベアリングの発熱がローラ・ベアリングより大きく、許容温度以下に保つため。",
+        "D": "誤。スクイズ・フィルムによる減衰はボール・ベアリングとローラ・ベアリングの両方に用いられる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-1 ベアリング",
+          "printedPages": [
+            82,
+            83,
+            84,
+            85
+          ],
+          "pdfPages": [
+            97,
+            98,
+            99,
+            100
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-11-(1)・(2)、図6-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M16:Q013",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "誤っているのは（1）。シールはベアリング室の油の流出や外部の高温ガス流入を抑える。ラビリンス型、カーボン型、ブラシ型で密封方法が異なる。",
+      "choiceExplanations": {
+        "1": "誤。ラビリンス・シールは、ベアリング・ハウジングに使われる非接触型の一つ。",
+        "2": "正。ブラシ・シールの回転側接触面には、セラミックなどの耐摩耗性コーティングを施す。",
+        "3": "正。ブラシ・シールでは静止側の金属剛毛を回転側ラブ・リング表面に接触させる。",
+        "4": "正。カーボン・シールの一部には、セグメントを磁化して磁力で密着性を高める方式がある。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-2 シール",
+          "printedPages": [
+            85,
+            86,
+            87
+          ],
+          "pdfPages": [
+            100,
+            101,
+            102
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-13(a)〜(c)"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M16:Q014",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "公式正答は（3）。キャリアを出力、歯車の一方を固定した減速機では、青本の「出力回転数÷入力回転数」は入力歯数÷（入力歯数＋固定歯数）。公式正答は、その逆数である「入力回転数÷出力回転数」で表した減速比である。",
+      "choiceExplanations": {
+        "1": "誤。青本が「変速比（減速比）」として載せる出力÷入力の式である。公式正答の表記とは分子・分母が逆。",
+        "2": "誤。出力÷入力を表す式に使う分子は入力側の歯数である。",
+        "3": "正。入力回転数÷出力回転数は、青本の出力÷入力の式の逆数で、（入力側歯数＋固定側歯数）÷入力側歯数。",
+        "4": "誤。入力÷出力の減速比を求める場合の分母は入力歯車の歯数である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-7-2 遊星歯車変速装置",
+          "printedPages": [
+            88,
+            89
+          ],
+          "pdfPages": [
+            103,
+            104
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-15・6-15-1、変速比（減速比）の式"
+        }
+      ],
+      "calculation": "入力歯数をZi、固定歯数をZf、回転数をni（入力）、no（出力）とする。青本の式 no/ni＝Zi/(Zi＋Zf) を反転すると ni/no＝(Zi＋Zf)/Zi（無次元）。",
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "verificationNote": "公式正答（3）は入力回転数÷出力回転数。青本図6-15-1付近の変速比表記は出力回転数÷入力回転数として説明した。"
+    },
+    {
+      "questionId": "2017-07:M16:Q019",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい選択肢は（1）。燃焼室に入る総空気量の約25％を一次空気として燃料と混合する。残りはライナの冷却や燃焼ガスの希釈に用いる。",
+      "choiceExplanations": {
+        "1": "正。総空気量の約25％を燃焼領域へ送り、混合比を燃焼に適した範囲にする。",
+        "2": "誤。青本の約25％の基準は総空気量。一次空気の半分という割合ではない。",
+        "3": "誤。約75％は総空気量に対する冷却・希釈等に使う側の割合である。",
+        "4": "誤。総空気量を燃料に混ぜると混合気が希薄になりすぎるため、一次空気を分ける。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-4-2 燃焼室の作動原理",
+          "printedPages": [
+            120
+          ],
+          "pdfPages": [
+            135
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-36"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 17,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M16:Q023",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "図中は（ア）ラセン角、（イ）ピッチ角、（ウ）迎え角、（エ）正トルクで、選択肢（2）が一致する。動力ブレーキでは推力の向きは逆になるが、回転を続けるためにエンジンの動力を要する。",
+      "choiceExplanations": {
+        "1": "誤。前進角はラセン角と同義で、（ア）〜（ウ）は合う。（エ）は回転に抵抗する正トルク。",
+        "2": "正。（ア）は回転面と相対気流の角度、（イ）は回転面と翼弦の角度、（ウ）は翼弦と相対気流の角度。（エ）は回転方向と逆向きの空気力成分で、青本の符号では正トルク。",
+        "3": "誤。（イ）の羽根角はピッチ角と同義だが、（ア）はラセン角、（ウ）は迎え角、（エ）は正トルクである。",
+        "4": "誤。（ア）の前進角と（エ）の正トルクは合う。（イ）はピッチ角、（ウ）は迎え角が入る。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB06",
+          "section": "プロペラ各部の名称と記号",
+          "printedPages": [
+            4
+          ],
+          "pdfPages": [
+            12
+          ],
+          "bookTitle": "プロペラ",
+          "filename": "［ 6 ］プロペラ 2.pdf",
+          "edition": null,
+          "sourceSha256": "467387f67a6fdcaf8f463c09322dcdeb531e6013ea0aab000c9163f20a3eaa12",
+          "figureOrEquation": "図1-3"
+        },
+        {
+          "bookId": "BB06",
+          "section": "1-5 プロペラのピッチ／1-6 風車ブレーキと動力ブレーキ",
+          "printedPages": [
+            9,
+            10
+          ],
+          "pdfPages": [
+            17,
+            18
+          ],
+          "bookTitle": "プロペラ",
+          "filename": "［ 6 ］プロペラ 2.pdf",
+          "edition": null,
+          "sourceSha256": "467387f67a6fdcaf8f463c09322dcdeb531e6013ea0aab000c9163f20a3eaa12",
+          "figureOrEquation": "図1-10・1-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 18,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M16:Q024",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい組合せは（3）。1回転の円周2πrに、機体の前進を表す角度と翼弦の角度の正接をそれぞれ掛ける。",
+      "choiceExplanations": {
+        "1": "誤。有効ピッチ3.63 mは合うが、幾何ピッチは6.28 m。",
+        "2": "誤。有効ピッチと幾何ピッチが逆である。",
+        "3": "正。有効ピッチは約3.63 m、幾何ピッチは6.28 m。",
+        "4": "誤。与えられた半径1.0 mでの組合せは3.63 mと6.28 m。",
+        "5": "誤。幾何ピッチは正しいが、有効ピッチは前進角30°から得られる約3.63 m。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB06",
+          "section": "1-5 プロペラのピッチ",
+          "printedPages": [
+            8,
+            9
+          ],
+          "pdfPages": [
+            16,
+            17
+          ],
+          "bookTitle": "プロペラ",
+          "filename": "［ 6 ］プロペラ 2.pdf",
+          "edition": null,
+          "sourceSha256": "467387f67a6fdcaf8f463c09322dcdeb531e6013ea0aab000c9163f20a3eaa12",
+          "figureOrEquation": "図1-10、式（1-7）"
+        }
+      ],
+      "calculation": "前進角φ＝45°−15°＝30°。2πr＝2×3.14×1.0＝6.28 m。有効ピッチ＝6.28×tan30°＝3.625… m≒3.63 m。幾何ピッチ＝6.28×tan45°＝6.28 m。",
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 18,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M30:Q007",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "PARTIAL",
+      "explanation": "公式正答は（4）。青本のEFIS表示例は、表示情報の切替え、背景と記号の描き分け、色による情報の区別を説明する。設問Dの点滅による優先表示は出典不明。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。電子式飛行計器では1つの計器で多数の情報を切り替えて表示できる。",
+        "B": "正。空や地面を表す広い面積を塗りつぶす表示にラスター・スキャンを使う。",
+        "C": "正。ストローク・スキャンは連続した線で文字、数字、シンボルを明瞭に描く。",
+        "D": "一部確認。赤は警報、アンバーは注意報や故障情報など、色による区別は確認済み。点滅による優先度表示の根拠は未確認。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "7-2 電子式飛行計器システム／7-2-1 画像の表示方法",
+          "printedPages": [
+            216,
+            217,
+            218
+          ],
+          "pdfPages": [
+            222,
+            223,
+            224
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図7-16〜7-18"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M30:Q007"
+    },
+    {
+      "questionId": "2017-07:M30:Q020",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・Dの2つ。PAは操縦室または客室乗務員席から乗客へ案内を伝え、緊急時には優先順位に従って放送する。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。PAの目的は乗客への案内と緊急時の伝達である。搭乗時のBGMを流すことはあるが、娯楽番組は別の乗客サービスに当たる。",
+        "B": "正。緊急放送にも使用する。あらかじめ録音した緊急放送を送出できる。",
+        "C": "誤。客室、調理室、化粧室などのスピーカーにも放送され、座席のイヤホンにも送られる。",
+        "D": "正。青本の大型機例では操縦室、客室、録音放送、音楽の順に優先する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "3-4-4 拡声放送システム",
+          "printedPages": [
+            75,
+            76
+          ],
+          "pdfPages": [
+            81,
+            82
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M30:Q021",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "地図状の画像表示を否定した（4）が誤り。気象レーダは雨滴などの反射を表示し、地図表示では陸地と水面の反射の強さの違いを利用する。",
+      "choiceExplanations": {
+        "1": "正。青本の例ではCバンドは5.4 GHz、Xバンドは9.4 GHzを使用する。",
+        "2": "正。Cバンドのほうが降雨による減衰が少なく、手前の降雨域の背後からのエコーを得やすい。",
+        "3": "正。同じ大きさのアンテナなら、波長の短いXバンドはビーム幅が狭く方位分解能が高い。",
+        "4": "誤。陸地と海面の反射強度が異なるため、海岸線や河川などを地図状に表示できる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-8 気象レーダー／4-8-1 気象レーダーの原理",
+          "printedPages": [
+            127,
+            129
+          ],
+          "pdfPages": [
+            133,
+            135
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-52・4-54"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 26,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M30:Q022",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "オートパイロットとの常時連動を述べる（1）が誤り。オートスロットルは機速の偏差に応じてエンジンの推力レバーを動かす。",
+      "choiceExplanations": {
+        "1": "誤。オートスロットルは手動操縦時と自動操縦時のいずれにも使用できる。",
+        "2": "正。青本のクラッチ式の例では、エンゲージ中にレバーへ所定以上の力を加えるとクラッチが滑り、手動で操作できる。",
+        "3": "正。速度エラーは実際の指示対気速度と設定速度との差である。",
+        "4": "正。速度エラーを減らす方向に推力レバーを動かし、機速を設定値に近づける。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "5-8 オートスロットル・システム",
+          "printedPages": [
+            191,
+            192
+          ],
+          "pdfPages": [
+            197,
+            198
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図5-35"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 26,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M30:Q023",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・C・Dの3つ。ストラップ・ダウン式のIRUは、機体軸に固定したジャイロと加速度計の出力を座標変換に用いる。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。アラインメント時にジャイロが地球の自転率を検出し、方位の算出に利用する。",
+        "B": "誤。局地垂直を求めるための重力加速度は加速度計で検出する。",
+        "C": "正。3軸の角速度を測り、座標変換を更新して機体の姿勢・方位の変化を計算する。",
+        "D": "正。アラインメントでは加速度計で求めた局地垂直と、ジャイロが検出した自転の成分から真北を計算する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-11-1 慣性基準装置の原理および計測装置",
+          "printedPages": [
+            148,
+            149
+          ],
+          "pdfPages": [
+            154,
+            155
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-73"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 26,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M30:Q023"
+    },
+    {
+      "questionId": "2017-07:M3:Q009",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Cの3つ。タブは小さな可動面に生じる空気力を使い、舵面のヒンジ・モーメントや保持力を調整する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。トリム・タブを調節し、その飛行状態で舵面を保持するための操作力をゼロに近づける。",
+        "B": "正。コントロール・タブは青本のサーボ・タブに当たり、操縦入力でタブを動かし、タブの空気力で主舵面を動かす。",
+        "C": "正。低速では主舵面の直接操作、高速ではサーボ・タブの補助が働くようにし、広い速度範囲で操舵力を適切に保つ。",
+        "D": "誤。バランス・タブは操縦翼面と逆方向へ動き、ヒンジ・モーメントを減らす。同方向へ動くのはアンチ・バランス・タブ。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "5-3-2 タブ",
+          "printedPages": [
+            89,
+            90
+          ],
+          "pdfPages": [
+            100,
+            101
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図5-9(1)、図5-9(2)参照記述"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 8,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M3:Q010",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい説明は（2）。遷音速域で主翼に衝撃波が生じると翼面の圧力分布が変化し、風圧中心の後退で機首下げモーメントが生じる。",
+      "choiceExplanations": {
+        "1": "誤。青本では、主翼上面の流れが乱れて水平尾翼に対する吹き下ろし角が小さくなり、尾翼の下向きの力が減る経路も説明している。",
+        "2": "正。主翼の風圧中心が後退して、機首下げ方向のモーメントが生じる。",
+        "3": "誤。尾翼側の要因は、水平尾翼の下向きの空気力の減少である。",
+        "4": "誤。主翼側の要因は、圧力分布の変化と風圧中心の後退である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "7-2-1 タックアンダ",
+          "printedPages": [
+            146,
+            147
+          ],
+          "pdfPages": [
+            157,
+            158
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図7-6"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 8,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-07:M3:Q014",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい対策はB・Cの2つ。補助翼でロールさせるとき、下げ舵側の抗力が大きくなり、その抗力差が旋回と反対向きのヨーを生む。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。スラットは前縁の隙間を使って大迎え角での剥離を遅らせる高揚力装置。逆偏揺れの対策として青本が挙げるのは差動補助翼やフライト・スポイラなど。",
+        "B": "正。上げ側の補助翼の舵角を下げ側より大きくして、左右翼の抗力差を抑える。",
+        "C": "正。下げたい翼のスポイラを立てて、その翼の揚力を減らすと同時に抗力を増し、逆向きのヨーを抑える。",
+        "D": "誤。青本が示す補助翼による対策は、上下の舵角を変える差動や上げ舵側で抗力を増やすフリーズ型である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "5-5-1 補助翼アドバース・ヨー／5-5-2 アドバース・ヨーの対策",
+          "printedPages": [
+            96,
+            97,
+            98
+          ],
+          "pdfPages": [
+            107,
+            108,
+            109
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図5-15・5-16"
+        },
+        {
+          "bookId": "BB01",
+          "section": "3-6-3 前縁高揚力装置",
+          "printedPages": [
+            57
+          ],
+          "pdfPages": [
+            68
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図3-16-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 9,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2019-03:M3:Q009"
+    },
+    {
+      "questionId": "2017-07:M3:Q015",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はC・Dの2つ。軽量な芯材で表板を離して支えるサンドイッチ構造は、強度と曲げ剛性を確保しながら重量を抑えられる。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。青本の補強外板との比較では、サンドイッチ構造の剛性が高い。",
+        "B": "誤。芯材が表板を支えるので局部座屈に強い。",
+        "C": "正。必要な剛性を軽い構造で得られ、外板の補強材を省略または削減できる。",
+        "D": "正。青本は断熱・保温性も利点に挙げる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "1-3-3 サンドイッチ構造",
+          "printedPages": [
+            11
+          ],
+          "pdfPages": [
+            21
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図1-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 9,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-03:M3:Q015"
+    },
+    {
+      "questionId": "2017-07:M3:Q017",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "外気との通気の必要性を述べる（1）が正しい。インテグラル・タンクは翼の構造部分をタンクとして利用するため、内外差圧の管理が構造保護につながる。",
+      "choiceExplanations": {
+        "1": "正。通気でタンク内外の差圧を抑え、構造の不要な応力やタンクの膨張・つぶれを防ぐ。",
+        "2": "誤。ブラダ・タンクは機体の空間に取り付ける合成ゴム製の袋型。インテグラル・タンクは翼構造を利用する別形式。",
+        "3": "誤。燃料タンクの低い部分にサンプを設け、水を集めて排出するなどの対策を行う。",
+        "4": "誤。青本でセル・タンクと呼ばれるのはブラダ・タンクである。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "7-3 通気系統",
+          "printedPages": [
+            209
+          ],
+          "pdfPages": [
+            222
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db"
+        },
+        {
+          "bookId": "BB03",
+          "section": "7-10-1 燃料タンク",
+          "printedPages": [
+            219,
+            220
+          ],
+          "pdfPages": [
+            232,
+            233
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+          "figureOrEquation": "図7-12・7-13"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-03:M3:Q017"
+    },
+    {
+      "questionId": "2017-07:M3:Q019",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。青本は客室の空調・与圧に大量かつ連続した空気が必要であることと、エンジン抽気を供給源とする利点・制約を説明する。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。圧縮機から空気を抽出し、客室系統に必要な圧力、温度および流量に調整して供給する。",
+        "B": "正。抽気は通常清浄だが、滑油や燃料の漏れに伴う空気汚染は供給源としての欠点となる。",
+        "C": "正。供給可能な空気はエンジンの運転状態・性能に依存する。",
+        "D": "正。空調と与圧を継続するには、大量の空気を途切れずに供給できることが必要である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "4-4-1 エンジンからの抽気",
+          "printedPages": [
+            118
+          ],
+          "pdfPages": [
+            131
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,7.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2017-11:M3:Q019"
+    },
+    {
+      "questionId": "2017-11:M16:Q008",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "静止相当軸馬力は、プロペラに供給される軸馬力に排気の正味推力を換算した等価分を加えた値。米国馬力で614 HPとなり、百の位が6の（4）を選ぶ。",
+      "choiceExplanations": {
+        "1": "誤。百の位は3ではなく6。",
+        "2": "誤。4は計算結果614の一の位。",
+        "3": "誤。5はプロペラに供給される軸馬力550 HPの百の位であり、排気推力の等価分を足す必要がある。",
+        "4": "正。排気推力分64 HPを加えた614 HPの百の位は6。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "5-1-1(f) 相当軸馬力・静止相当軸馬力",
+          "printedPages": [
+            42,
+            43
+          ],
+          "pdfPages": [
+            57,
+            58
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "式（5-13）"
+        }
+      ],
+      "calculation": "SESHP＝SHP＋Fn÷2.5。米国式換算で160 lb÷(2.5 lb/HP)＝64 HP。550＋64＝614 HP。百の位は6。",
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 15,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-11:M16:Q013",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "PARTIAL",
+      "explanation": "公式正答は（4）。青本で、油膜を用いた振動減衰とボール・ローラ各軸受の荷重方向を確認できる。支持剛性の変化の明示は出典不明。",
+      "choiceExplanations": {
+        "1": "誤。主軸用ローラ・ベアリングが受けるのはラジアル荷重。スラスト荷重はボール・ベアリング側で受ける。",
+        "2": "誤。ボールが内外輪の溝を転走する構造である。青本のスクイズ・フィルム例では外輪に回り止めがある。",
+        "3": "誤。シャフトの熱伸びに伴う軸方向移動はローラ・ベアリングで吸収する。",
+        "4": "一部確認。外輪と支持部の間の圧力油膜が半径方向の振動を減衰させ、共振点も変化する。支持剛性が下がるという比較の記述は出典不明。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-1 ベアリング",
+          "printedPages": [
+            82,
+            83,
+            84,
+            85
+          ],
+          "pdfPages": [
+            97,
+            98,
+            99,
+            100
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-11-(1)・(2)、図6-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-11:M16:Q014",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "平歯車方式の歯面荷重を説明した（1）が正しい。遊星方式は複数の遊星歯車に荷重を分担させ、同軸で入出力を構成できる。",
+      "choiceExplanations": {
+        "1": "正。青本の平歯車方式では同時にかみ合う歯数が少なく、一歯当たりの荷重が大きい。",
+        "2": "誤。大きな変速比をコンパクトな体格で実現しやすいのは遊星歯車方式。",
+        "3": "誤。青本の平歯車の配置では軸が離れて平行に置かれる。入出力軸を同一線上に置けるのは遊星方式。",
+        "4": "誤。多数の部品と変速比選定の制約を伴うのは遊星式。青本の平歯車方式は簡素で減速比を選びやすい。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-7-1 平歯車減速装置／6-1-7-2 遊星歯車変速装置",
+          "printedPages": [
+            87,
+            88,
+            89
+          ],
+          "pdfPages": [
+            102,
+            103,
+            104
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-14・6-15・6-15-1"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-11:M16:Q015",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "吸気から砂や氷片を分離する（4）が正しい。インレットで異物を分離して圧縮機の損傷や侵食を抑える。",
+      "choiceExplanations": {
+        "1": "誤。設問の装置は吸入口の空気中の異物を分離する。燃料から異物を除く装置は燃料ろ過器。",
+        "2": "誤。設問の装置が扱う流体は吸入空気で、分離するのは固形異物である。",
+        "3": "誤。インレットの装置であり、抽気から水分を分離する目的とは異なる。",
+        "4": "正。青本の遠心式の例では流れを旋回させ、慣性の大きい粒子を空気流から分離する。慣性を使う別形式も紹介されている。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-2-4 ターボプロップ／ターボシャフトのエア・インレット",
+          "printedPages": [
+            95,
+            96
+          ],
+          "pdfPages": [
+            110,
+            111
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-20"
+        },
+        {
+          "bookId": "BB03",
+          "section": "7-10-3 燃料ろ過器",
+          "printedPages": [
+            225
+          ],
+          "pdfPages": [
+            238
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+          "figureOrEquation": "図7-22・7-23"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-11:M16:Q020",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はAのみ。青本の灯油形の比較では、Jet A-1はJet Aより析出点が低い。ケロシン留分とナフサ留分の混合はワイド・カット系の特徴である。 この設問で採点上選ぶのは（1）。",
+      "choiceExplanations": {
+        "A": "正。Jet A-1は低揮発性で引火点が高い灯油形燃料として示されている。",
+        "B": "誤。両者には析出点の差があり、Jet A-1のほうが低い。",
+        "C": "誤。ケロシン留分とナフサ留分を混合するのはワイド・カット系である。",
+        "D": "誤。青本の説明ではワイド・カット系のほうが析出点が低い。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "7-1 ジェット燃料一般／7-1-5 燃料の規格と成分",
+          "printedPages": [
+            148,
+            153
+          ],
+          "pdfPages": [
+            163,
+            168
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 17,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-11:M30:Q017",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "巻線接続を誤った（2）が公式正答。青本のTRU例では三相変圧器で電圧を変え、二次側を全波整流して直流出力を得る。",
+      "choiceExplanations": {
+        "1": "正。三相全波ブリッジ1組には6個のダイオードを使う。青本の二重ブリッジ例ではダイオード6個のブリッジを2組使用する。",
+        "2": "誤。青本の図では一次側がY結線、二次側にY結線とΔ結線の2系統がある。",
+        "3": "正。変圧器と整流器の組合せがTRUである。",
+        "4": "正。交流母線から電力を受け、直流母線に整流した電力を供給する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "1-3-5 交流電源方式機の直流電源系統",
+          "printedPages": [
+            24,
+            25
+          ],
+          "pdfPages": [
+            30,
+            31
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図1-23"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-11:M30:Q022",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・C・Dの3つ。モードCはSSRからの質問に標準気圧を基準にした自機の気圧高度で応答する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。質問パルス間隔からモードCを識別し、自機の気圧高度をコード化して自動応答する。",
+        "B": "誤。送信する高度は気圧高度計の現地気圧設定にかかわらず、29.92 inHg基準である。",
+        "C": "正。SSRは質問に1,030 MHz、応答に1,090 MHzを使う。DMEも同じ1,000 MHz帯で質問・応答を行う。",
+        "D": "正。青本の機上トランスポンダ構成例ではほぼ無指向性のATCアンテナを使う。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-5-2 質問モード・パルスと応答コード・パルス／4-5-3",
+          "printedPages": [
+            112,
+            113
+          ],
+          "pdfPages": [
+            118,
+            119
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-34・4-36"
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-4 距離測定装置",
+          "printedPages": [
+            105
+          ],
+          "pdfPages": [
+            111
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-27"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-11:M30:Q023",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "PARTIAL",
+      "explanation": "公式正答は（2）。青本では対地高度の測定と警報・自動操縦への高度・降下率の利用を確認できる。BとCに関する直接の記述は出典不明。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "正。対地高度を低高度域で精密に測定し、対地接近警報装置や自動操縦装置に高度と降下率の情報を与える。",
+        "B": "出典不明。青本の構成例は機体に取り付けた下向きの送受信アンテナを示す。姿勢に合わせて地表を追尾する回路の有無を明記した箇所は未確認。",
+        "C": "出典不明。青本が説明する補正は、アンテナの取り付け高さやケーブル長に伴う取り付け遅延（AID）の補正。設問のADC/CADC入力については根拠を確認できない。",
+        "D": "正。地表面へ向けた電波の往復遅延から対地高度を求める。FM-CW型は送信波と反射波の周波数差から遅延を求める。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-9 電波高度計／4-9-1 FM-CW型電波高度計",
+          "printedPages": [
+            134,
+            135
+          ],
+          "pdfPages": [
+            140,
+            141
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-59・4-60"
+        },
+        {
+          "bookId": "BB10",
+          "section": "6-3 対地接近警報装置",
+          "printedPages": [
+            199,
+            200
+          ],
+          "pdfPages": [
+            205,
+            206
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M30:Q021"
+    },
+    {
+      "questionId": "2017-11:M3:Q001",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・Cの2つ。青本で扱う耐火性材料の区分は、熱に対する基準と発火源を取り除いた後の燃焼性で区別する。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。鋼と同程度以上の耐熱性を持つのが第1種。点火しても激しく燃えないという記述は第4種に対応する。",
+        "B": "正。第2種の板材・構造材は、アルミニウム合金と同程度以上の耐熱性を持つ。",
+        "C": "正。第3種は発火源を除いた後の燃焼が危険な程度に続かない材料。",
+        "D": "誤。鋼と同程度以上の耐熱性は第1種の基準。第4種は、点火した場合に激しく燃焼しないという区分である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "1-2-2 耐火性材料",
+          "printedPages": [
+            7,
+            8
+          ],
+          "pdfPages": [
+            17,
+            18
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "表1-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 6,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M3:Q001"
+    },
+    {
+      "questionId": "2017-11:M3:Q004",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。青本は前縁と後縁の高揚力装置について、キャンバ、翼面積、剥離を遅らせる効果を分けて説明している。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。クルーガ・フラップは前縁下側から前方へ張り出し、空力的に前縁半径を大きくして失速を遅らせる。",
+        "B": "正。スプリット・フラップは後縁下面を開く。フラップ付近の流れが翼上面の気流を引き込み、キャンバ増大と同様に揚力を増す一方、後縁の剥離で抗力も大きくなる。",
+        "C": "正。青本の単独比較では、弦長を大きくすると下げ角の大きいときに剥離しやすい。翼幅方向に長いほうが効率的とされる。",
+        "D": "正。ファウラ・フラップは後方へ移動して翼面積を広げた後、隙間を形成しながら下がる。面積、キャンバ、隙間からの気流の効果を組み合わせる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "3-6-2 後縁フラップ／3-6-3 前縁高揚力装置",
+          "printedPages": [
+            55,
+            56,
+            57
+          ],
+          "pdfPages": [
+            66,
+            67,
+            68
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図3-16-1(b)・(d)、図3-16-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 6,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M3:Q004"
+    },
+    {
+      "questionId": "2017-11:M3:Q005",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "PARTIAL",
+      "explanation": "公式正答は（4）。青本の縦横比と滑空距離の記述からA〜Cを確認。Dの失速速度は翼面荷重と最大揚力係数に依存するため、条件を伴わない一般化は出典不明。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。揚力係数と飛行機効率を一定とすると、誘導抗力係数は縦横比に反比例する。",
+        "B": "正。誘導抗力が減れば、比較する揚力に対する全抗力が減って揚抗比が向上する。",
+        "C": "正。青本の無風滑空で、同じ高度からの水平滑空距離と高度の比は揚抗比に等しい。揚抗比が大きいほうが遠くまで滑空できる。",
+        "D": "一部確認。図3-3の比較で縦横比を大きくすると最大揚力係数が増す条件では、重量・翼面積・空気密度が同じなら失速速度は低下する。縦横比だけで失速速度を決める記述は出典不明。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "2-2 誘導抗力",
+          "printedPages": [
+            26
+          ],
+          "pdfPages": [
+            37
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096"
+        },
+        {
+          "bookId": "BB01",
+          "section": "3-2 縦横比とその効果",
+          "printedPages": [
+            44,
+            45
+          ],
+          "pdfPages": [
+            55,
+            56
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図3-3"
+        },
+        {
+          "bookId": "BB01",
+          "section": "6-2-2 最小速度と最大速度／6-7-1 滑空距離",
+          "printedPages": [
+            110,
+            127,
+            128
+          ],
+          "pdfPages": [
+            121,
+            138,
+            139
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "式（6-6）、（6-29）、（6-30）"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 7,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M3:Q005"
+    },
+    {
+      "questionId": "2017-11:M3:Q006",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "マッハ数は飛行速度を音速で割った無次元の比。音速342 m/sに0.6を掛け、ノットに換算して（2）の410 Ktを選ぶ。",
+      "choiceExplanations": {
+        "1": "誤。205はm/sで求めた速度に近い数値であり、設問はKtを問う。",
+        "2": "正。青本の概算換算1 Kt≒0.5 m/sで約410 Ktとなる。青本の海里換算を使っても選択は同じ。",
+        "3": "誤。462 Ktは青本の近似換算で約231 m/sとなり、求めた205.2 m/sを上回る。",
+        "4": "誤。739は205.2 m/sをkm/hに変えた738.72に近い値。Ktへ換算するには海里とkmの換算が必要。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "1-5 単位系",
+          "printedPages": [
+            9
+          ],
+          "pdfPages": [
+            20
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096"
+        },
+        {
+          "bookId": "BB01",
+          "section": "7-1-4 衝撃波／7-1-5 マッハ数と速度領域",
+          "printedPages": [
+            144
+          ],
+          "pdfPages": [
+            155
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "式（7-10）の a/V＝1/M"
+        }
+      ],
+      "calculation": "V＝Ma＝0.6×342＝205.2 m/s。1 Kt≒0.5 m/sなら205.2÷0.5＝410.4 Kt。1 nm≒1.85 kmを使う場合は205.2×3.6÷1.85≒399.3 Ktで、選択肢では410 Ktが最も近い。",
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 7,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M3:Q006"
+    },
+    {
+      "questionId": "2017-11:M3:Q009",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい対策はB・Cの2つ。補助翼でロールさせるとき、下げ舵側の抗力が大きくなり、その抗力差が旋回と反対向きのヨーを生む。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。スラットは前縁の隙間を使って大迎え角での剥離を遅らせる高揚力装置。逆偏揺れの対策として青本が挙げるのは差動補助翼やフライト・スポイラなど。",
+        "B": "正。上げ側の補助翼の舵角を下げ側より大きくして、左右翼の抗力差を抑える。",
+        "C": "正。下げたい翼のスポイラを立てて、その翼の揚力を減らすと同時に抗力を増し、逆向きのヨーを抑える。",
+        "D": "誤。青本が示す補助翼による対策は、上下の舵角を変える差動や上げ舵側で抗力を増やすフリーズ型である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "5-5-1 補助翼アドバース・ヨー／5-5-2 アドバース・ヨーの対策",
+          "printedPages": [
+            96,
+            97,
+            98
+          ],
+          "pdfPages": [
+            107,
+            108,
+            109
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図5-15・5-16"
+        },
+        {
+          "bookId": "BB01",
+          "section": "3-6-3 前縁高揚力装置",
+          "printedPages": [
+            57
+          ],
+          "pdfPages": [
+            68
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図3-16-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 8,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2019-03:M3:Q009"
+    },
+    {
+      "questionId": "2017-11:M3:Q017",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "通気系統の目的を述べる（2）が正しい。タンク上部の気相を外気に通じさせて、燃料の出入りや外気圧変化に伴う差圧を抑える。",
+      "choiceExplanations": {
+        "1": "誤。加圧給油では外部から燃料を圧送する。タンクのベントは内外の差圧を抑える。",
+        "2": "正。差圧でタンクが膨張・変形するのを防ぎ、燃料の流入・流出を容易にしてポンプ機能を確保する。",
+        "3": "誤。ベントはタンク内を外気圧に近づけるための系統である。",
+        "4": "誤。問題のベント系統の主目的は差圧抑制による構造保護と燃料の出入りの確保である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "7-3 通気系統／7-4 燃料補給系統",
+          "printedPages": [
+            209,
+            210
+          ],
+          "pdfPages": [
+            222,
+            223
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M3:Q017"
+    },
+    {
+      "questionId": "2017-11:M3:Q018",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。青本の比較では、薄い外板2枚を軽量な芯材で隔てて接着する構造が、曲げと局部座屈に有利である。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。青本は従来の補強外板より曲げ強度などを高くできると説明している。表板が主に荷重を受ける。",
+        "B": "正。外板間の間隔を芯材で保つため曲げ剛性が大きい。同等の剛性を薄い表板で得られる。",
+        "C": "正。芯材が表板を面で支えるため局部座屈に強い。",
+        "D": "正。青本は保温性も利点に挙げている。泡状・ハニカム状など、芯材には軽い構造が使われる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "1-3-3 サンドイッチ構造",
+          "printedPages": [
+            11
+          ],
+          "pdfPages": [
+            21
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図1-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M3:Q018"
+    },
+    {
+      "questionId": "2017-11:M3:Q019",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。青本は客室の空調・与圧に大量かつ連続した空気が必要であることと、エンジン抽気を供給源とする利点・制約を説明する。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。圧縮機から空気を抽出し、客室系統に必要な圧力、温度および流量に調整して供給する。",
+        "B": "正。抽気は通常清浄だが、滑油や燃料の漏れに伴う空気汚染は供給源としての欠点となる。",
+        "C": "正。供給可能な空気はエンジンの運転状態・性能に依存する。",
+        "D": "正。空調と与圧を継続するには、大量の空気を途切れずに供給できることが必要である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "4-4-1 エンジンからの抽気",
+          "printedPages": [
+            118
+          ],
+          "pdfPages": [
+            131
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2017-11:M3:Q020",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Cの3つ。青本の多層風防の例では、外側を防氷と鳥衝突時の衝撃緩和、内側を防曇に利用する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。導電膜などを通電加熱して風防外側の着氷を防ぎ、前方視界を確保する。",
+        "B": "正。風防内側の温度を保ち、結露による曇りを抑える。",
+        "C": "正。青本の風防例は外側加熱の働きとして鳥衝突時の衝撃緩和を挙げる。多層風防の中間層にも衝撃を吸収する役割がある。",
+        "D": "誤。青本はクレージングをアクリル材表面の細かい割れとして説明する。対策には材料の選択や溶剤からの保護があり、設問の加熱目的とは区別する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "1-9-1 ウィンド・シールドとウィンドウ",
+          "printedPages": [
+            49,
+            50
+          ],
+          "pdfPages": [
+            59,
+            60
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図1-68(b)"
+        },
+        {
+          "bookId": "BB03",
+          "section": "5-13 風防と窓の防氷／5-13-3 電熱の使用",
+          "printedPages": [
+            172,
+            173
+          ],
+          "pdfPages": [
+            185,
+            186
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+          "figureOrEquation": "図5-19・5-22"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M3:Q020"
+    },
+    {
+      "questionId": "2017-11:M3:Q021",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はCのみ。スポイラを立てると上面流が乱れてその翼の揚力が減少し、抗力が増加する。片翼側で作動させれば横揺れを制御できる。 この設問で採点上選ぶのは（1）。",
+      "choiceExplanations": {
+        "A": "誤。揚力は減り、増えるのは推力ではなく抗力である。",
+        "B": "誤。開いたスポイラは揚力を減らして抗力を増やす。",
+        "C": "正。補助翼の横操縦を補い、下げたい翼側で揚力を減らす。",
+        "D": "誤。抗力は増えるが、揚力は減る。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "5-5-2(c) フライト・スポイラ",
+          "printedPages": [
+            97,
+            98
+          ],
+          "pdfPages": [
+            108,
+            109
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図5-16(c)"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M3:Q021"
+    },
+    {
+      "questionId": "2017-11:M3:Q022",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はC・Dの2つ。アンチスキッドの制御対象は車輪の回転とブレーキ圧。接地保護では制動圧を解放してタイヤの損傷を防ぐ。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。アンチスキッドは車輪ロックによる制動力の低下を防いで、停止距離の増大を抑える。",
+        "B": "誤。青本が説明する保護対象は車輪のスキッド・ロックと、接地時にブレーキが掛かったままになることによるタイヤ損傷である。",
+        "C": "正。接地保護では接地・車輪回転の条件がそろうまでブレーキを解放し、回転していないタイヤが滑走路面に接して損傷するのを防ぐ。",
+        "D": "正。車輪速センサで回転低下を検出し、アンチスキッド制御弁でブレーキ圧を下げ、回転が回復するよう調整する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "2-11 アンチスキッド装置／2-12 オート・ブレーキ装置",
+          "printedPages": [
+            112,
+            114,
+            115,
+            116
+          ],
+          "pdfPages": [
+            122,
+            124,
+            125,
+            126
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図2-48・2-49"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-11:M3:Q022"
+    },
+    {
+      "questionId": "2017-11:M3:Q024",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "誤っているのは（4）。ブラダ型は圧縮性のある気体と作動液を袋で隔て、作動液の流入で気体を圧縮してエネルギーを蓄える。",
+      "choiceExplanations": {
+        "1": "正。作動液と気体の力が釣り合う加圧状態では、ブラダを介して油側の系統圧が気体に伝わる。",
+        "2": "正。青本の概略では予充填圧を系統圧の約1/3とするため、3,000 psiなら約1,000 psiとなる。",
+        "3": "正。密閉した一定量の気体は温度が変わると圧力または体積が変わる。油側を無圧にして予充填圧を評価する際も温度の影響を受ける。",
+        "4": "誤。気体室は作動液ラインとブラダで隔離される。窒素を追加する必要性は、指定の条件で予充填圧を確認して判断する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "1-5-5 アキュムレータ",
+          "printedPages": [
+            40,
+            41
+          ],
+          "pdfPages": [
+            53,
+            54
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+          "figureOrEquation": "図1-44"
+        },
+        {
+          "bookId": "BB07",
+          "section": "4-1-4 完全ガスの定義および性質",
+          "printedPages": [
+            23
+          ],
+          "pdfPages": [
+            38
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H29,11.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H29,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2018-03:M3:Q024"
+    },
+    {
+      "questionId": "2018-03:M16:Q006",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正味推力を求め、飛行速度を掛けて推力馬力へ換算する。計算結果は7,425 HPなので、千の位は7。",
+      "choiceExplanations": {
+        "1": "誤。2は7,425の千の位ではない。",
+        "2": "誤。4は7,425の百の位である。",
+        "3": "誤。5は7,425の一の位である。",
+        "4": "正。約7,425 HPの千の位は7。",
+        "5": "誤。7,425 HPに対して8を選ぶ根拠はなく、問われた桁は7である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "5-1-1(b) 正味スラスト／(e) スラスト馬力",
+          "printedPages": [
+            40,
+            41,
+            42
+          ],
+          "pdfPages": [
+            55,
+            56,
+            57
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "式（5-7）、（5-9）"
+        }
+      ],
+      "calculation": "圧力推力の項を含まない青本の簡略式を使用。Fn＝(193.2÷32.2)×(1650−825)＝6×825＝4,950 lb。1 HP＝550 ft·lb/sより、THP＝4,950×825÷550＝7,425 HP。千の位は7。",
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 15,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M16:Q009",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "該当する部位は（3）のディフューザ。問題のディフューザは圧縮機出口側・燃焼室入口側で空気を減速する部分。青本は高温の燃焼ガスに直接さらされる燃焼室、タービンおよび排気ノズルをホット・セクションに区分している。",
+      "choiceExplanations": {
+        "1": "誤。テール・コーンは排気ダクト側に位置し、燃焼後のガスにさらされる。",
+        "2": "誤。燃焼室は燃焼によって高温ガスを作るホット・セクションの一部。",
+        "3": "正。圧縮機出口側のディフューザは燃焼前の空気を扱う。",
+        "4": "誤。タービンは燃焼ガスから仕事を取り出すホット・セクションの一部。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-2 構造上の用語と構造区分",
+          "printedPages": [
+            76,
+            77
+          ],
+          "pdfPages": [
+            91,
+            92
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-4・6-5"
+        },
+        {
+          "bookId": "BB07",
+          "section": "6-3-10 ディフューザ・セクション",
+          "printedPages": [
+            116,
+            117
+          ],
+          "pdfPages": [
+            131,
+            132
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 15,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M16:Q010",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "ローラ・ベアリングの荷重方向を逆にした（3）が誤り。青本の主軸支持例ではボール・ベアリングが軸位置を決め、ローラ・ベアリングが熱伸びを許容する。",
+      "choiceExplanations": {
+        "1": "正。ボールやローラが内輪と外輪の間を転走する。ケージで転動体の間隔を保つ。",
+        "2": "正。ボール・ベアリングでは軸方向・半径方向の双方の荷重を支持できる。",
+        "3": "誤。青本の円筒ローラの例はラジアル荷重を受け、スラスト荷重はボール・ベアリングが受け持つ。",
+        "4": "正。ローラ・ベアリングの平らな内輪面により、熱伸びによるシャフトの軸方向移動を吸収できる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-1 ベアリング",
+          "printedPages": [
+            82,
+            83,
+            84,
+            85
+          ],
+          "pdfPages": [
+            97,
+            98,
+            99,
+            100
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-11-(1)・(2)、図6-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 15,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M16:Q011",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "圧力の高低を逆にした（3）が誤り。ラビリンス・シールでは、回転側と静止側の小すきまを介して外部からベアリング室内へシール空気を流す。",
+      "choiceExplanations": {
+        "1": "正。ナイフ・エッジと静止側の間に小さなすきまを持つ非接触型。",
+        "2": "正。回転側の多数のナイフ・エッジがシール・ダムを形成する。",
+        "3": "誤。空気がベアリング・ハウジングの外部から内部へ流れるよう、外部側を高圧に保って圧力差を作る。",
+        "4": "正。ナイフ・エッジのシール・ダムによって、コンパートメントへ通る空気流量が調整される。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-2 シール",
+          "printedPages": [
+            85,
+            86,
+            87
+          ],
+          "pdfPages": [
+            100,
+            101,
+            102
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-13(a)〜(c)"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M16:Q012",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "亜音速ディフューザで速度が増すとした（2）が誤り。流路を徐々に広げて吸入空気を減速し、静圧を回復する。",
+      "choiceExplanations": {
+        "1": "正。流れの下流ほど断面積を広くする。",
+        "2": "誤。設問の亜音速流では速度と動圧が下がり、静圧が上がる。",
+        "3": "正。空気流の運動エネルギーの一部を静圧の回復に利用する。",
+        "4": "正。亜音速空気の減速・静圧回復に使う末広がりの流路を亜音速ディフューザと呼ぶ。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-2-2 エア・インレット・ダクト a. 亜音速エア・インレット／6-3-10 ディフューザ・セクション",
+          "printedPages": [
+            94,
+            116,
+            117
+          ],
+          "pdfPages": [
+            109,
+            131,
+            132
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-17"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M16:Q014",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Cの3つ。アニュラ型はエンジン軸の周りに一体の環状燃焼空間を設け、内部空間を効率よく利用する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。環状の燃焼空間を設けることで、軸の周囲の使用可能な空間を有効に利用できる。",
+        "B": "正。同じ空気量なら燃焼室の直径を小さくできる。",
+        "C": "正。一体の環状構造は簡素で、必要な容積のための板金表面積が少なく軽量になる。",
+        "D": "誤。円周方向に均等な圧力と燃焼を得やすく、ライナ冷却空気を減らして燃焼に回せることが燃焼効率の向上と有害排出物の減少に寄与する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-4-1(b) アニュラ型燃焼室",
+          "printedPages": [
+            118
+          ],
+          "pdfPages": [
+            133
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-34"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M16:Q016",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "PARTIAL",
+      "explanation": "公式正答は（3）。軸流タービンでは静翼が燃焼ガスを加速・整流し、動翼が軸仕事を受け取る。ラジアル・タービンは外周から中心へ流す方式である。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。ガスを動翼へ適切な角度で向けるほか、膨張させて圧力エネルギーを速度に変える。",
+        "B": "正。円周に設けたノズルからホイール中央へガスを送り、ホイールを回転させた後に軸方向へ排気する。",
+        "C": "一部確認。単段で効率が高く、多段では効率が下がることや、青本では主に補助動力用に使われるとする点を確認。単段当たりの膨張比の大小を比較した記述は出典不明。",
+        "D": "誤。反動度の分子は段内の膨張のうち動翼が受け持つ分である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-5-1 タービンの種類と特徴／6-5-2 タービンの作動原理",
+          "printedPages": [
+            124,
+            125,
+            126,
+            127
+          ],
+          "pdfPages": [
+            139,
+            140,
+            141,
+            142
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-40・6-41、反動度の式"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M16:Q017",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。青本はジェット燃料を灯油形とワイド・カット系に分け、留分組成と低温特性を説明している。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。ケロシン系は灯油形、ワイド・カット系は低蒸気圧ガソリン系である。",
+        "B": "正。ケロシン系はケロシンを主とし、ナフサを含まない区分である。",
+        "C": "正。ワイド・カット系はケロシン留分とナフサ留分を混合したもの。",
+        "D": "正。青本では、ワイド・カット系は低温特性に優れ、析出点が低いと説明している。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "7-1 ジェット燃料一般／7-1-5 燃料の規格と成分",
+          "printedPages": [
+            148,
+            153
+          ],
+          "pdfPages": [
+            163,
+            168
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 17,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M30:Q018",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "交流電源方式機には装備しないとした（2）が誤り。青本は主交流電源喪失時に蓄電池と緊急交流母線を結ぶ用途を示している。",
+      "choiceExplanations": {
+        "1": "正。半導体スイッチで直流を交互に切り替えるため、可動部のない小型軽量の装置にできる。",
+        "2": "誤。交流電源方式機にも、主交流電源喪失時に蓄電池から緊急交流母線へ給電するインバータを備える例がある。",
+        "3": "正。駆動回路がスイッチを交互に導通させ、変圧器と波形整形フィルタで交流出力を作る。",
+        "4": "正。入力は直流電力、出力は交流電力である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "1-3-6 静止型インバータ",
+          "printedPages": [
+            24,
+            25
+          ],
+          "pdfPages": [
+            30,
+            31
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図1-24"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M30:Q019",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Cの3つ。DMEは機上の質問と地上局の応答の時間差から斜距離を求める二次レーダ方式である。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。VORまたはILSの選局に連動して対応するDMEチャネルが選ばれる。",
+        "B": "正。往復所要時間から応答器内の遅延を除き、電波の片道伝搬時間に換算して地上局までの斜距離を求める。",
+        "C": "正。DMEとTCASはいずれも1,000 MHz帯に含まれる周波数を用いる。青本のTCASの例では質問1,030 MHz、応答1,090 MHz。",
+        "D": "誤。地上トランスポンダの応答パルスを使う二次レーダ方式である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-4 距離測定装置／4-4-1 DMEの原理",
+          "printedPages": [
+            105,
+            106
+          ],
+          "pdfPages": [
+            111,
+            112
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-27・4-28、式（4-2）"
+        },
+        {
+          "bookId": "BB10",
+          "section": "4-7 衝突防止装置",
+          "printedPages": [
+            121
+          ],
+          "pdfPages": [
+            127
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-46"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M30:Q020",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。モードSは地上局が新規目標を捕捉した後、航空機の個別アドレスを指定して質問する仕組みを持つ。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。個別アドレスによって航空機を識別する。",
+        "B": "正。個別呼びでは指定アドレスに一致した航空機が応答する。",
+        "C": "正。機上と地上のデータ交換・メッセージ伝送が可能で、音声交信の負担を軽減できる。",
+        "D": "正。全機呼びは捕捉用、個別呼びは捕捉した目標を選択して追跡するために用いる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-6 個別識別トランスポンダ／4-6-1・4-6-2",
+          "printedPages": [
+            114,
+            115,
+            116
+          ],
+          "pdfPages": [
+            120,
+            121,
+            122
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-38"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M30:Q021",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・Cの2つ。ヨー角速度信号をフィルタで処理し、方向舵に減衰指令を送ることでダッチ・ロールを抑え、旋回への入りを調整する。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。ヨー・ダンパが制御するのは方向舵による偏揺れ。ピッチ姿勢の制御は縦操縦系統の役割。",
+        "B": "正。左右に振動するヨー角速度成分を取り出し、方向舵を操作してダッチ・ロールを減衰させる。",
+        "C": "正。旋回開始に伴う偏揺れを補正して釣り合い旋回に導く。定常旋回のヨー角速度成分はフィルタで抑えられる。",
+        "D": "誤。ヨー・ダンパの入力はヨー角速度で、設定した機首方位の偏差を追従する機能はオートパイロットの方位モードが担う。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "5-1-8 ダッチ・ロール",
+          "printedPages": [
+            167,
+            168
+          ],
+          "pdfPages": [
+            173,
+            174
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図5-8"
+        },
+        {
+          "bookId": "BB10",
+          "section": "5-5 オートパイロットのモード",
+          "printedPages": [
+            180,
+            181
+          ],
+          "pdfPages": [
+            186,
+            187
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図5-25"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M30:Q022",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Dの3つ。速度エラーで推力レバーを動かし、縦方向の加速度信号で応答を減衰させる。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。速度モードでは推力レバーを調整し、実際の指示対気速度を設定速度に近づける。",
+        "B": "正。前後方向の加速度をダンピングに使用する。青本の例ではピッチ角で重力成分を補正する。",
+        "C": "誤。オートスロットルは手動操縦時にも使用できる。",
+        "D": "正。実際の指示対気速度と設定速度との差が速度制御の基本信号となる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "5-8 オートスロットル・システム",
+          "printedPages": [
+            191,
+            192
+          ],
+          "pdfPages": [
+            197,
+            198
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図5-35"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M30:Q023",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・C・Dの3つ。TCASは侵入機のトランスポンダ応答を利用して相対位置を求め、自機との衝突のおそれを評価する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。質問送信から応答受信までの時間差から機間距離を求める。",
+        "B": "誤。地形への過度な接近を扱うのは対地接近警報装置。TCASの監視対象は他機である。",
+        "C": "正。指向性アンテナで応答波の到来方向を測る。",
+        "D": "正。応答に高度情報が含まれる場合、その情報から侵入機の飛行高度を得る。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-7 衝突防止装置",
+          "printedPages": [
+            119,
+            121
+          ],
+          "pdfPages": [
+            125,
+            127
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-43・4-46"
+        },
+        {
+          "bookId": "BB10",
+          "section": "6-3 対地接近警報装置",
+          "printedPages": [
+            199,
+            200
+          ],
+          "pdfPages": [
+            205,
+            206
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M30:Q025",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "PARTIAL",
+      "explanation": "公式正答は（4）。青本で121.5 MHz、243 MHz、406 MHz帯の役割を確認できる。搭載VHF受信機での直接モニターについては出典不明。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。121.5 MHzの搬送波を300〜1,500 Hzの音声周波数で振幅変調し、捜索機のホーミングに利用する。",
+        "B": "正。243 MHzは軍用緊急周波数である。",
+        "C": "出典不明。121.5 MHzが民間用緊急周波数であることは確認済み。設問の搭載受信機でのモニター可否の根拠は未確認。",
+        "D": "正。406 MHz帯は、発信機の国番号・ID等を含む衛星捜索救難用のデジタル信号に使用される。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "6-6 航空機用救命無線機",
+          "printedPages": [
+            209
+          ],
+          "pdfPages": [
+            215
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 26,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M3:Q003",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。翼端にウイングレットを設けると翼端渦の影響が弱まり、誘導抗力を減らせる。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。翼端付近の上下の圧力差で生じる回り込みと吹き上げを抑え、翼端付近の揚力損失を緩和する。",
+        "B": "正。翼幅をそのままに翼端渦の影響を弱めることで、縦横比を大きくしたときと同様に誘導抗力を減らす効果を得られる。",
+        "C": "正。翼端渦の影響による吹き下ろしが弱まると、誘導迎え角に起因する後向きの力が減る。",
+        "D": "正。青本の比較図は、一般の主翼の強い翼端渦と、ウイングレットで拡散して弱くなった渦を示す。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "2-1-7 翼と循環／2-2 誘導抗力／2-3 翼の揚力分布",
+          "printedPages": [
+            25,
+            26,
+            27
+          ],
+          "pdfPages": [
+            36,
+            37,
+            38
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図2-15・2-17(a)"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 6,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2019-03:M3:Q006"
+    },
+    {
+      "questionId": "2018-03:M3:Q015",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はC・Dの2つ。軽量な芯材で表板を離して支えるサンドイッチ構造は、強度と曲げ剛性を確保しながら重量を抑えられる。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。青本の補強外板との比較では、サンドイッチ構造の剛性が高い。",
+        "B": "誤。芯材が表板を支えるので局部座屈に強い。",
+        "C": "正。必要な剛性を軽い構造で得られ、外板の補強材を省略または削減できる。",
+        "D": "正。青本は断熱・保温性も利点に挙げる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "1-3-3 サンドイッチ構造",
+          "printedPages": [
+            11
+          ],
+          "pdfPages": [
+            21
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図1-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 9,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M3:Q017",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "外気との通気の必要性を述べる（1）が正しい。インテグラル・タンクは翼の構造部分をタンクとして利用するため、内外差圧の管理が構造保護につながる。",
+      "choiceExplanations": {
+        "1": "正。通気でタンク内外の差圧を抑え、構造の不要な応力やタンクの膨張・つぶれを防ぐ。",
+        "2": "誤。ブラダ・タンクは機体の空間に取り付ける合成ゴム製の袋型。インテグラル・タンクは翼構造を利用する別形式。",
+        "3": "誤。燃料タンクの低い部分にサンプを設け、水を集めて排出するなどの対策を行う。",
+        "4": "誤。青本でセル・タンクと呼ばれるのはブラダ・タンクである。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "7-3 通気系統",
+          "printedPages": [
+            209
+          ],
+          "pdfPages": [
+            222
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db"
+        },
+        {
+          "bookId": "BB03",
+          "section": "7-10-1 燃料タンク",
+          "printedPages": [
+            219,
+            220
+          ],
+          "pdfPages": [
+            232,
+            233
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+          "figureOrEquation": "図7-12・7-13"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-03:M3:Q021",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Cの3つ。動力操縦装置では、ばねや油圧で操縦者に反力を与え、速度に応じた手応えを再現する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。青本の昇降舵の例では、カムとばねが中立位置を保つ。",
+        "B": "正。速度が上がるとフィール・コンピュータがフィール・アクチュエータの圧力を上げ、操縦桿を動かすのに大きな力が必要になる。",
+        "C": "正。操縦者に適切な反力を伝え、過大な舵の操作を抑える目的がある。",
+        "D": "誤。操舵力を軽減する主役は動力操縦のアクチュエータ。人工感覚装置は操作時に適切な反力を付け加える。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "3-3-4 人工感覚装置",
+          "printedPages": [
+            143,
+            144
+          ],
+          "pdfPages": [
+            153,
+            154
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図3-31"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2019-03:M3:Q021"
+    },
+    {
+      "questionId": "2018-03:M3:Q024",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "誤っているのは（4）。ブラダ型は圧縮性のある気体と作動液を袋で隔て、作動液の流入で気体を圧縮してエネルギーを蓄える。",
+      "choiceExplanations": {
+        "1": "正。作動液と気体の力が釣り合う加圧状態では、ブラダを介して油側の系統圧が気体に伝わる。",
+        "2": "正。青本の概略では予充填圧を系統圧の約1/3とするため、3,000 psiなら約1,000 psiとなる。",
+        "3": "正。密閉した一定量の気体は温度が変わると圧力または体積が変わる。油側を無圧にして予充填圧を評価する際も温度の影響を受ける。",
+        "4": "誤。気体室は作動液ラインとブラダで隔離される。窒素を追加する必要性は、指定の条件で予充填圧を確認して判断する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "1-5-5 アキュムレータ",
+          "printedPages": [
+            40,
+            41
+          ],
+          "pdfPages": [
+            53,
+            54
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+          "figureOrEquation": "図1-44"
+        },
+        {
+          "bookId": "BB07",
+          "section": "4-1-4 完全ガスの定義および性質",
+          "printedPages": [
+            23
+          ],
+          "pdfPages": [
+            38
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,3.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M16:Q003",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Dの2つ。青本はボイルとシャルルの関係を、一定量の気体についてPV＝GRTとまとめている。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "正。温度と気体量が一定ならPVが一定となり、体積は絶対圧力に反比例する。",
+        "B": "誤。圧力と気体量が一定なら体積は絶対温度に比例する。密度を掛ける関係ではない。",
+        "C": "誤。V＝GRT/Pより、一定量では体積は絶対圧力Pに反比例し、絶対温度Tに正比例する。",
+        "D": "正。青本ではボイル・シャルルの法則に従い、比熱を温度・圧力に依存しない定数として扱う気体を完全ガスと呼ぶ。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "4-1-4 完全ガスの定義および性質",
+          "printedPages": [
+            23
+          ],
+          "pdfPages": [
+            38
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "Pv＝RT、PV＝GRT"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 14,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M16:Q007",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Bの2つ。EPRはタービン出口全圧をコンプレッサ入口全圧で割った比で、推力の設定・指示に使う。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "正。従来のEPRはガス・ジェネレータ側の圧力比である。",
+        "B": "正。青本では発生推力の変化に比例する特性を利用して指示・設定に使うと説明している。",
+        "C": "誤。青本の説明では、バイパス比が増すとファンを駆動するタービンがより多くのエネルギーを吸収し、タービン出口全圧が下がってEPRは小さくなる。",
+        "D": "誤。IEPRはファン側とコア側の圧力比を各排気出口面積で重み付けした総合エンジン圧力比である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "5-2 推力・軸出力設定のパラメータ a、b",
+          "printedPages": [
+            48
+          ],
+          "pdfPages": [
+            63
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685"
+        },
+        {
+          "bookId": "BB07",
+          "section": "8-5-2 推力指示系統",
+          "printedPages": [
+            201
+          ],
+          "pdfPages": [
+            216
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図8-29"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 15,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M16:Q011",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "ボール・ベアリングがスラスト荷重を受け持つ（4）が正しい。主軸では軸方向の位置を決める支持と、熱伸びを吸収できる支持を組み合わせる。",
+      "choiceExplanations": {
+        "1": "誤。青本の主軸用ローラ・ベアリングは半径方向のラジアル荷重を受ける。",
+        "2": "誤。スクイズ・フィルムは外輪と支持部の間の圧力油膜で半径方向の振動を減衰させる。油膜を設けて剛支持を避ける仕組みである。",
+        "3": "誤。熱伸びによる軸方向移動を吸収するのは、青本の配置例ではローラ・ベアリング側。",
+        "4": "正。ボール・ベアリングはラジアル荷重に加えて、軸方向のスラスト荷重を支持する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-1 ベアリング",
+          "printedPages": [
+            82,
+            83,
+            84,
+            85
+          ],
+          "pdfPages": [
+            97,
+            98,
+            99,
+            100
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-11-(1)・(2)、図6-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M16:Q012",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しいのは（4）。カーボン・フェイス・シールではカーボンのリングを回転側シール・プレートの側面に密着させ、ベアリング室をシールする。",
+      "choiceExplanations": {
+        "1": "誤。回転軸に複数のリングを設ける説明はカーボン・リング・シールに対応する。フェイス型は回転側プレートの側面を使う。",
+        "2": "誤。ナイフ・エッジとシール・ダムで空気流を調量するのはラビリンス・シール。",
+        "3": "誤。静止側の金属剛毛を回転側ラブ・リングに接触させるのはブラシ・シール。接触面には耐摩耗コーティングを施す。",
+        "4": "正。カーボン・シール・セグメントを磁化し、磁力で密着を助ける方式がある。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-1-6-2 シール",
+          "printedPages": [
+            85,
+            86,
+            87
+          ],
+          "pdfPages": [
+            100,
+            101,
+            102
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "図6-13(a)〜(c)"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M16:Q014",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しいのは（3）。コンプレッサ出口から燃焼室へ向かう空気を末広がりの流路で減速させ、その速度エネルギーの一部を静圧に変える。青本ではディフューザ出口で静圧が最も高くなると説明している。",
+      "choiceExplanations": {
+        "1": "誤。ディフューザ・セクションはコンプレッサ出口と燃焼室入口の間にある。",
+        "2": "誤。空気を減速するため末広がりのダイバージェント・ダクトを形成する。",
+        "3": "正。速度エネルギーが静圧に変わり、ディフューザ出口でエンジン内の静圧が最大となる。",
+        "4": "誤。燃焼室に適した流入速度まで空気を減速する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "6-3-10 ディフューザ・セクション",
+          "printedPages": [
+            116,
+            117
+          ],
+          "pdfPages": [
+            131,
+            132
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 16,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M16:Q016",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "分類を取り違えた（1）が誤り。青本は灯油形と広範囲沸点形を成分と低温特性で区別している。",
+      "choiceExplanations": {
+        "1": "誤。ケロシン系は灯油形。広範囲沸点形に分類されるのはJet Bなどのワイド・カット系である。",
+        "2": "正。青本の区分では、ケロシン系はケロシンを主体とし、ナフサを含まない。",
+        "3": "正。青本が説明するワイド・カット系は低い析出点を持ち、低温での使用に適する。",
+        "4": "正。ワイド・カット系はケロシン留分にナフサ留分を混合した低蒸気圧ガソリン系である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB07",
+          "section": "7-1 ジェット燃料一般／7-1-5 燃料の規格と成分",
+          "printedPages": [
+            148,
+            153
+          ],
+          "pdfPages": [
+            163,
+            168
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 17,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M16:Q023",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "使用場面を飛行中とした（4）が誤り。青本の動力ブレーキは着陸後の減速に使う逆推力である。風車と動力の両状態で負の推力を生じるが、回転に対する空気力の向きが異なる。",
+      "choiceExplanations": {
+        "1": "正。前進角が羽根角を超えると負の迎え角となり、風車ブレーキ状態に入る。",
+        "2": "正。羽根を負角にしてエンジンが回転を駆動すると、動力ブレーキで負の推力を得る。",
+        "3": "正。風車ブレーキでは機体の進行を妨げる負の推力と、プロペラの回転を助ける負トルクが生じる。",
+        "4": "誤。青本が説明する動力ブレーキの使用場面は着陸後の地上減速である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB06",
+          "section": "1-6 風車ブレーキと動力ブレーキ",
+          "printedPages": [
+            10
+          ],
+          "pdfPages": [
+            18
+          ],
+          "bookTitle": "プロペラ",
+          "filename": "［ 6 ］プロペラ 2.pdf",
+          "edition": null,
+          "sourceSha256": "467387f67a6fdcaf8f463c09322dcdeb531e6013ea0aab000c9163f20a3eaa12",
+          "figureOrEquation": "図1-11・1-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 18,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M16:Q025",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "プロペラ効率は推力馬力をブレーキ馬力で割った値で、80％となる。",
+      "choiceExplanations": {
+        "1": "誤。65％なら有効出力は292.5 HPとなり、推力と飛行速度から求めた360 HPと合わない。",
+        "2": "誤。70％なら有効出力は315 HP。",
+        "3": "誤。75％なら有効出力は337.5 HP。",
+        "4": "正。推力馬力360 HPを入力450 HPで割ると0.80。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB06",
+          "section": "1-7 プロペラの効率",
+          "printedPages": [
+            11
+          ],
+          "pdfPages": [
+            19
+          ],
+          "bookTitle": "プロペラ",
+          "filename": "［ 6 ］プロペラ 2.pdf",
+          "edition": null,
+          "sourceSha256": "467387f67a6fdcaf8f463c09322dcdeb531e6013ea0aab000c9163f20a3eaa12",
+          "figureOrEquation": "式（1-10）"
+        },
+        {
+          "bookId": "BB07",
+          "section": "5-1-1(e) スラスト馬力",
+          "printedPages": [
+            42
+          ],
+          "pdfPages": [
+            57
+          ],
+          "bookTitle": "タービン・エンジン",
+          "filename": "［ 7 ］タービン・エンジン 2.pdf",
+          "edition": "第6版第1刷（2019年12月13日）",
+          "sourceSha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+          "figureOrEquation": "式（5-9）"
+        }
+      ],
+      "calculation": "250 mile/h×5,280 ft/mile÷3,600 s/h＝366.666… ft/s。540 lb×366.666… ft/s＝198,000 ft·lb/s。198,000÷550＝360 HP。η＝360÷450×100＝80％。",
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 18,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M30:Q007",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "PARTIAL",
+      "explanation": "公式正答は（4）。青本のEFIS表示例は、表示情報の切替え、背景と記号の描き分け、色による情報の区別を説明する。設問Dの点滅による優先表示は出典不明。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。電子式飛行計器では1つの計器で多数の情報を切り替えて表示できる。",
+        "B": "正。空や地面を表す広い面積を塗りつぶす表示にラスター・スキャンを使う。",
+        "C": "正。ストローク・スキャンは連続した線で文字、数字、シンボルを明瞭に描く。",
+        "D": "一部確認。赤は警報、アンバーは注意報や故障情報など、色による区別は確認済み。点滅による優先度表示の根拠は未確認。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "7-2 電子式飛行計器システム／7-2-1 画像の表示方法",
+          "printedPages": [
+            216,
+            217,
+            218
+          ],
+          "pdfPages": [
+            222,
+            223,
+            224
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図7-16〜7-18"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M30:Q017",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・C・Dの3つ。静止型インバータは直流をスイッチングし、変圧・整形して交流を供給する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。半導体スイッチで直流を交互に切り替えるため、可動部のない小型軽量の装置にできる。",
+        "B": "誤。交流電源方式機にも、主交流電源喪失時に蓄電池から緊急交流母線へ給電するインバータを備える例がある。",
+        "C": "正。駆動回路がスイッチを交互に導通させ、変圧器と波形整形フィルタで交流出力を作る。",
+        "D": "正。入力は直流電力、出力は交流電力である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "1-3-6 静止型インバータ",
+          "printedPages": [
+            24,
+            25
+          ],
+          "pdfPages": [
+            30,
+            31
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図1-24"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M30:Q018",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "周波数の単位を説明した（4）が正しい。電波の波長λは進行速度cを周波数fで割ったλ＝c/fで求める。",
+      "choiceExplanations": {
+        "1": "誤。発生した電波の電界・磁界の強さは、もとになる高周波電流と同じ周期で変化する。",
+        "2": "誤。割る向きは進行速度÷周波数。m/sをHz（1/s）で割るとmになる。",
+        "3": "誤。進行速度が一定なら低周波ほど長波長、高周波ほど短波長となる。",
+        "4": "正。kHz・MHz・GHzは周波数の単位で、1 kHz＝10³ Hz、1 MHz＝10⁶ Hz、1 GHz＝10⁹ Hz。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "2-3 電波の性質",
+          "printedPages": [
+            36,
+            37
+          ],
+          "pdfPages": [
+            42,
+            43
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図2-3、式（2-1）"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M30:Q019",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Dの3つ。青本の衛星通信構成図では、航空機地球局と衛星が上下方向で別の周波数を用い、地上局がデータ・リンクと公衆電話回線に接続する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。データ通信回線はACARSの管理装置に、電話回線はフライト・インタホンや客室電話に接続される。",
+        "B": "正。SDUは衛星との通信開始・終了の手続きを行い、音声またはデータを衛星通信用のデータ列に変換する。",
+        "C": "誤。低利得の単素子アンテナで扱えるのはデータ通信。音声通信には指向性のある高利得アンテナを用いる。高利得アンテナは両方に共用できる。",
+        "D": "正。青本の構成例では、機上から衛星に1.6 GHz、衛星から機上に1.5 GHzを使う。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "3-5 衛星通信システム／3-5-1 航空機地球局",
+          "printedPages": [
+            76,
+            77
+          ],
+          "pdfPages": [
+            82,
+            83
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図3-12・3-13"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2017-11:M30:Q020"
+    },
+    {
+      "questionId": "2018-11:M30:Q020",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "周波数帯を逆にした（1）が誤り。ILSではローカライザが滑走路中心線に対する横方向の偏位を、グライド・パスが降下経路に対する上下方向の偏位を示す。",
+      "choiceExplanations": {
+        "1": "誤。ローカライザはVHF帯、グライド・パスはUHF帯を使う。",
+        "2": "正。設置位置は滑走路に近い順にインナ、ミドル、アウタ。通過時の識別で滑走路末端までの距離の目安を得る。",
+        "3": "正。受信機、各アンテナ、周波数選択装置、偏位表示とマーカ・ライトから成る。",
+        "4": "正。ローカライザの周波数選択に連動し、所定の組合せに従ってグライド・パス受信機の周波数も選ばれる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-3 計器着陸装置／4-3-1・4-3-2",
+          "printedPages": [
+            98,
+            101,
+            102,
+            103
+          ],
+          "pdfPages": [
+            104,
+            107,
+            108,
+            109
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-20・4-24、表4-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M30:Q021",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "PARTIAL",
+      "explanation": "公式正答は（2）。青本では対地高度の測定と警報・自動操縦への高度・降下率の利用を確認できる。BとCに関する直接の記述は出典不明。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "正。対地高度を低高度域で精密に測定し、対地接近警報装置や自動操縦装置に高度と降下率の情報を与える。",
+        "B": "出典不明。青本の構成例は機体に取り付けた下向きの送受信アンテナを示す。姿勢に合わせて地表を追尾する回路の有無を明記した箇所は未確認。",
+        "C": "出典不明。青本が説明する補正は、アンテナの取り付け高さやケーブル長に伴う取り付け遅延（AID）の補正。設問のADC/CADC入力については根拠を確認できない。",
+        "D": "正。地表面へ向けた電波の往復遅延から対地高度を求める。FM-CW型は送信波と反射波の周波数差から遅延を求める。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-9 電波高度計／4-9-1 FM-CW型電波高度計",
+          "printedPages": [
+            134,
+            135
+          ],
+          "pdfPages": [
+            140,
+            141
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-59・4-60"
+        },
+        {
+          "bookId": "BB10",
+          "section": "6-3 対地接近警報装置",
+          "printedPages": [
+            199,
+            200
+          ],
+          "pdfPages": [
+            205,
+            206
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M30:Q022",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "消去を「いつでも」行えるとする（3）が誤り。CVRは操縦室の音と交信を記録し、耐熱・耐衝撃のカプセルが記録媒体を保護する。",
+      "choiceExplanations": {
+        "1": "正。乗員のインタホンからの交信・会話とエリア・マイクが拾う音を記録する。青本には半導体メモリ型も示されている。",
+        "2": "正。マイクロホン・モニタ装置の例にはエリア・マイク、試験・消去スイッチ、試験結果を示すモニタ・ライトがある。",
+        "3": "誤。青本の例では、地上でパーキング・ブレーキをセットした状態で消去スイッチを操作する。",
+        "4": "正。記録媒体は耐衝撃・耐熱カプセル内にあり、記録装置は類焼しにくい機尾付近に置かれる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "6-4 操縦室音声記録装置",
+          "printedPages": [
+            202,
+            203
+          ],
+          "pdfPages": [
+            208,
+            209
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図6-7・6-8"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M30:Q023",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・C・Dの3つ。ストラップ・ダウン式のIRUは、機体軸に固定したジャイロと加速度計の出力を座標変換に用いる。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。アラインメント時にジャイロが地球の自転率を検出し、方位の算出に利用する。",
+        "B": "誤。局地垂直を求めるための重力加速度は加速度計で検出する。",
+        "C": "正。3軸の角速度を測り、座標変換を更新して機体の姿勢・方位の変化を計算する。",
+        "D": "正。アラインメントでは加速度計で求めた局地垂直と、ジャイロが検出した自転の成分から真北を計算する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "4-11-1 慣性基準装置の原理および計測装置",
+          "printedPages": [
+            148,
+            149
+          ],
+          "pdfPages": [
+            154,
+            155
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図4-73"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M30:Q024",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Cの3つ。操縦入力をセンサが電気信号に変換し、飛行制御コンピュータの出力でアクチュエータが操縦翼面を動かす。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。操縦桿からの伝達を電気信号に置き換え、複雑な機械式リンクを省いて応答性を上げられる。",
+        "B": "正。ケーブル・ロッド等による機械式伝達機構を省くことで整備性が向上する。",
+        "C": "正。機械部品の削減は機体重量の軽減に寄与する。",
+        "D": "誤。信号線には雷や電磁波の影響を受けにくくするためのシールドを施した電線を用いる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "5-9 フライ・バイ・ワイヤ",
+          "printedPages": [
+            193
+          ],
+          "pdfPages": [
+            199
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図5-36"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 26,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M30:Q025",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。ACARSは定型的な運航情報を空地間でデジタル伝送し、機上の管理装置が機内データと無線区間のフォーマットを変換する。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。地上局と機上装置の間でVHFや衛星通信を使い、上り・下りの通信を行う。",
+        "B": "正。受信データはプリンタで印刷したり、CDUで確認したりできる。",
+        "C": "正。重量・重心位置やターミナル気象情報などは地上から機上に送るデータの例である。",
+        "D": "正。離発着時刻や到着予定時刻は機上から地上に送るデータの例である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "7-6 データ・リンク・システム／7-6-1〜7-6-3",
+          "printedPages": [
+            230,
+            231,
+            232
+          ],
+          "pdfPages": [
+            236,
+            237,
+            238
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "第5版第1刷（2021年12月24日）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+          "figureOrEquation": "図7-29・7-30"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 26,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q001",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・Cの2つ。青本で扱う耐火性材料の区分は、熱に対する基準と発火源を取り除いた後の燃焼性で区別する。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。鋼と同程度以上の耐熱性を持つのが第1種。点火しても激しく燃えないという記述は第4種に対応する。",
+        "B": "正。第2種の板材・構造材は、アルミニウム合金と同程度以上の耐熱性を持つ。",
+        "C": "正。第3種は発火源を除いた後の燃焼が危険な程度に続かない材料。",
+        "D": "誤。鋼と同程度以上の耐熱性は第1種の基準。第4種は、点火した場合に激しく燃焼しないという区分である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "1-2-2 耐火性材料",
+          "printedPages": [
+            7,
+            8
+          ],
+          "pdfPages": [
+            17,
+            18
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "表1-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 6,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q004",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。青本は前縁と後縁の高揚力装置について、キャンバ、翼面積、剥離を遅らせる効果を分けて説明している。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。クルーガ・フラップは前縁下側から前方へ張り出し、空力的に前縁半径を大きくして失速を遅らせる。",
+        "B": "正。スプリット・フラップは後縁下面を開く。フラップ付近の流れが翼上面の気流を引き込み、キャンバ増大と同様に揚力を増す一方、後縁の剥離で抗力も大きくなる。",
+        "C": "正。青本の単独比較では、弦長を大きくすると下げ角の大きいときに剥離しやすい。翼幅方向に長いほうが効率的とされる。",
+        "D": "正。ファウラ・フラップは後方へ移動して翼面積を広げた後、隙間を形成しながら下がる。面積、キャンバ、隙間からの気流の効果を組み合わせる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "3-6-2 後縁フラップ／3-6-3 前縁高揚力装置",
+          "printedPages": [
+            55,
+            56,
+            57
+          ],
+          "pdfPages": [
+            66,
+            67,
+            68
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図3-16-1(b)・(d)、図3-16-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 6,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q005",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "PARTIAL",
+      "explanation": "公式正答は（4）。青本の縦横比と滑空距離の記述からA〜Cを確認。Dの失速速度は翼面荷重と最大揚力係数に依存するため、条件を伴わない一般化は出典不明。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。揚力係数と飛行機効率を一定とすると、誘導抗力係数は縦横比に反比例する。",
+        "B": "正。誘導抗力が減れば、比較する揚力に対する全抗力が減って揚抗比が向上する。",
+        "C": "正。青本の無風滑空で、同じ高度からの水平滑空距離と高度の比は揚抗比に等しい。揚抗比が大きいほうが遠くまで滑空できる。",
+        "D": "一部確認。図3-3の比較で縦横比を大きくすると最大揚力係数が増す条件では、重量・翼面積・空気密度が同じなら失速速度は低下する。縦横比だけで失速速度を決める記述は出典不明。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "2-2 誘導抗力",
+          "printedPages": [
+            26
+          ],
+          "pdfPages": [
+            37
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096"
+        },
+        {
+          "bookId": "BB01",
+          "section": "3-2 縦横比とその効果",
+          "printedPages": [
+            44,
+            45
+          ],
+          "pdfPages": [
+            55,
+            56
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図3-3"
+        },
+        {
+          "bookId": "BB01",
+          "section": "6-2-2 最小速度と最大速度／6-7-1 滑空距離",
+          "printedPages": [
+            110,
+            127,
+            128
+          ],
+          "pdfPages": [
+            121,
+            138,
+            139
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "式（6-6）、（6-29）、（6-30）"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 7,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q006",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "マッハ数は飛行速度を音速で割った無次元の比。音速342 m/sに0.6を掛け、ノットに換算して（2）の410 Ktを選ぶ。",
+      "choiceExplanations": {
+        "1": "誤。205はm/sで求めた速度に近い数値であり、設問はKtを問う。",
+        "2": "正。青本の概算換算1 Kt≒0.5 m/sで約410 Ktとなる。青本の海里換算を使っても選択は同じ。",
+        "3": "誤。462 Ktは青本の近似換算で約231 m/sとなり、求めた205.2 m/sを上回る。",
+        "4": "誤。739は205.2 m/sをkm/hに変えた738.72に近い値。Ktへ換算するには海里とkmの換算が必要。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "1-5 単位系",
+          "printedPages": [
+            9
+          ],
+          "pdfPages": [
+            20
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096"
+        },
+        {
+          "bookId": "BB01",
+          "section": "7-1-4 衝撃波／7-1-5 マッハ数と速度領域",
+          "printedPages": [
+            144
+          ],
+          "pdfPages": [
+            155
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "式（7-10）の a/V＝1/M"
+        }
+      ],
+      "calculation": "V＝Ma＝0.6×342＝205.2 m/s。1 Kt≒0.5 m/sなら205.2÷0.5＝410.4 Kt。1 nm≒1.85 kmを使う場合は205.2×3.6÷1.85≒399.3 Ktで、選択肢では410 Ktが最も近い。",
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 7,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q007",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "重心位置はMAC前縁から約35.93 in後方、約29.94％MACとなる。（2）の30％が最も近い。",
+      "choiceExplanations": {
+        "1": "誤。24％MACなら基準線後方108.8 in。計算で得た約115.93 inより前方となる。",
+        "2": "正。モーメントの合計を重量の合計で割り、MAC前縁を起点に換算すると約29.94％となる。",
+        "3": "誤。32％MACなら基準線後方118.4 inとなる。",
+        "4": "誤。34％MACなら基準線後方120.8 inとなる。",
+        "5": "誤。37％MACなら基準線後方124.4 inとなる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "8-3-2 重心位置の表示／8-3-3 重心位置の算出",
+          "printedPages": [
+            168,
+            169,
+            170
+          ],
+          "pdfPages": [
+            179,
+            180,
+            181
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図8-6・8-8、式（8-2）"
+        }
+      ],
+      "calculation": "W＝450＋670＋660＝1,780 lb。M＝450×30＋670×145＋660×145＝13,500＋97,150＋95,700＝206,350 lb·in。基準線からCGまで206,350÷1,780＝115.927… in。MAC前縁からは115.927…−80＝35.927… in。35.927…÷120×100＝29.939…％。",
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 7,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q017",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "通気系統の目的を述べる（2）が正しい。タンク上部の気相を外気に通じさせて、燃料の出入りや外気圧変化に伴う差圧を抑える。",
+      "choiceExplanations": {
+        "1": "誤。加圧給油では外部から燃料を圧送する。タンクのベントは内外の差圧を抑える。",
+        "2": "正。差圧でタンクが膨張・変形するのを防ぎ、燃料の流入・流出を容易にしてポンプ機能を確保する。",
+        "3": "誤。ベントはタンク内を外気圧に近づけるための系統である。",
+        "4": "誤。問題のベント系統の主目的は差圧抑制による構造保護と燃料の出入りの確保である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "7-3 通気系統／7-4 燃料補給系統",
+          "printedPages": [
+            209,
+            210
+          ],
+          "pdfPages": [
+            222,
+            223
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q018",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。青本の比較では、薄い外板2枚を軽量な芯材で隔てて接着する構造が、曲げと局部座屈に有利である。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。青本は従来の補強外板より曲げ強度などを高くできると説明している。表板が主に荷重を受ける。",
+        "B": "正。外板間の間隔を芯材で保つため曲げ剛性が大きい。同等の剛性を薄い表板で得られる。",
+        "C": "正。芯材が表板を面で支えるため局部座屈に強い。",
+        "D": "正。青本は保温性も利点に挙げている。泡状・ハニカム状など、芯材には軽い構造が使われる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "1-3-3 サンドイッチ構造",
+          "printedPages": [
+            11
+          ],
+          "pdfPages": [
+            21
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図1-12"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q020",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Cの3つ。青本の多層風防の例では、外側を防氷と鳥衝突時の衝撃緩和、内側を防曇に利用する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。導電膜などを通電加熱して風防外側の着氷を防ぎ、前方視界を確保する。",
+        "B": "正。風防内側の温度を保ち、結露による曇りを抑える。",
+        "C": "正。青本の風防例は外側加熱の働きとして鳥衝突時の衝撃緩和を挙げる。多層風防の中間層にも衝撃を吸収する役割がある。",
+        "D": "誤。青本はクレージングをアクリル材表面の細かい割れとして説明する。対策には材料の選択や溶剤からの保護があり、設問の加熱目的とは区別する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "1-9-1 ウィンド・シールドとウィンドウ",
+          "printedPages": [
+            49,
+            50
+          ],
+          "pdfPages": [
+            59,
+            60
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図1-68(b)"
+        },
+        {
+          "bookId": "BB03",
+          "section": "5-13 風防と窓の防氷／5-13-3 電熱の使用",
+          "printedPages": [
+            172,
+            173
+          ],
+          "pdfPages": [
+            185,
+            186
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+          "figureOrEquation": "図5-19・5-22"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 10,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q021",
+      "officialAnswerAtReview": 1,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はCのみ。スポイラを立てると上面流が乱れてその翼の揚力が減少し、抗力が増加する。片翼側で作動させれば横揺れを制御できる。 この設問で採点上選ぶのは（1）。",
+      "choiceExplanations": {
+        "A": "誤。揚力は減り、増えるのは推力ではなく抗力である。",
+        "B": "誤。開いたスポイラは揚力を減らして抗力を増やす。",
+        "C": "正。補助翼の横操縦を補い、下げたい翼側で揚力を減らす。",
+        "D": "誤。抗力は増えるが、揚力は減る。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "5-5-2(c) フライト・スポイラ",
+          "printedPages": [
+            97,
+            98
+          ],
+          "pdfPages": [
+            108,
+            109
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図5-16(c)"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q022",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はC・Dの2つ。アンチスキッドの制御対象は車輪の回転とブレーキ圧。接地保護では制動圧を解放してタイヤの損傷を防ぐ。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。アンチスキッドは車輪ロックによる制動力の低下を防いで、停止距離の増大を抑える。",
+        "B": "誤。青本が説明する保護対象は車輪のスキッド・ロックと、接地時にブレーキが掛かったままになることによるタイヤ損傷である。",
+        "C": "正。接地保護では接地・車輪回転の条件がそろうまでブレーキを解放し、回転していないタイヤが滑走路面に接して損傷するのを防ぐ。",
+        "D": "正。車輪速センサで回転低下を検出し、アンチスキッド制御弁でブレーキ圧を下げ、回転が回復するよう調整する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "2-11 アンチスキッド装置／2-12 オート・ブレーキ装置",
+          "printedPages": [
+            112,
+            114,
+            115,
+            116
+          ],
+          "pdfPages": [
+            122,
+            124,
+            125,
+            126
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図2-48・2-49"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2018-11:M3:Q023",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "排出先を貨物室内とする（2）が誤り。青本の高圧型酸素供給装置の図では、圧力リリーフ・バルブから機体外板のグリーン・ディスク側へ放出経路を設けている。",
+      "choiceExplanations": {
+        "1": "正。青本の充填圧表示の例では21 ℃を基準とし、温度変化に応じて圧力表示を補正して酸素量を把握する。",
+        "2": "誤。過圧時の放出経路は機外に通じる。",
+        "3": "正。希釈要求流量型は、機内気圧高度に応じて空気と酸素の割合を調整し、必要な酸素分圧を得る。",
+        "4": "正。操縦室の補充用酸素装置は防護用を兼ねる場合があり、煙や有毒ガスに対して100％酸素を供給する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "3-3-2 防護用呼吸装置",
+          "printedPages": [
+            92
+          ],
+          "pdfPages": [
+            105
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db"
+        },
+        {
+          "bookId": "BB03",
+          "section": "3-5-1 圧縮酸素ガス方式／3-6-2 要求流量型",
+          "printedPages": [
+            96,
+            101,
+            102
+          ],
+          "pdfPages": [
+            109,
+            114,
+            115
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+          "figureOrEquation": "図3-6・3-13、表3-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H30,11.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H30,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2019-07:M3:Q024"
+    },
+    {
+      "questionId": "2019-03:M16:Q024",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "効率80％からすべり20％とする（3）が誤り。効率は仕事の比で、すべりは一回転当たりの進みの距離差またはその割合である。",
+      "choiceExplanations": {
+        "1": "正。幾何ピッチから実際の前進距離に当たる有効ピッチを引いた量がすべり。",
+        "2": "正。すべりは直線距離で示すか、幾何平均ピッチに対する百分率で表す。",
+        "3": "誤。すべりには両ピッチの値が必要で、仕事率の効率から求めるものではない。",
+        "4": "正。有効仕事をエンジンから受け取った全入力で割る。同じ時間で比較すれば推力馬力とブレーキ馬力の比になる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB06",
+          "section": "1-7 プロペラの効率／1-8 すべり",
+          "printedPages": [
+            11,
+            12
+          ],
+          "pdfPages": [
+            19,
+            20
+          ],
+          "bookTitle": "プロペラ",
+          "filename": "［ 6 ］プロペラ 2.pdf",
+          "edition": null,
+          "sourceSha256": "467387f67a6fdcaf8f463c09322dcdeb531e6013ea0aab000c9163f20a3eaa12",
+          "figureOrEquation": "式（1-10）、図1-13"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 18,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2019-03:M16:Q025",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい組合せは（4）。羽根角と迎え角の差が前進角となる。1回転の円周に、それぞれ前進角と羽根角の正接を掛けると、翼断面の有効ピッチと幾何ピッチになる。",
+      "choiceExplanations": {
+        "1": "誤。有効ピッチ5.44 mは合うが、幾何ピッチは9.42 m。",
+        "2": "誤。幾何ピッチ9.42 mは合うが、有効ピッチは5.44 m。",
+        "3": "誤。この半径では有効ピッチ5.44 m、幾何ピッチ9.42 mになる。",
+        "4": "正。計算した順序と数値は有効ピッチ5.44 m、幾何ピッチ9.42 m。",
+        "5": "誤。幾何ピッチと有効ピッチを逆に並べている。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB06",
+          "section": "1-5 プロペラのピッチ",
+          "printedPages": [
+            8,
+            9
+          ],
+          "pdfPages": [
+            16,
+            17
+          ],
+          "bookTitle": "プロペラ",
+          "filename": "［ 6 ］プロペラ 2.pdf",
+          "edition": null,
+          "sourceSha256": "467387f67a6fdcaf8f463c09322dcdeb531e6013ea0aab000c9163f20a3eaa12",
+          "figureOrEquation": "図1-10、式（1-7）"
+        }
+      ],
+      "calculation": "前進角φ＝45°−15°＝30°。2πr＝2×3.14×1.5＝9.42 m。有効ピッチ＝9.42×tan30°＝5.438… m≒5.44 m。幾何ピッチ＝9.42×tan45°＝9.42 m。",
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 18,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2019-03:M3:Q006",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dのすべてが正しい。翼端にウイングレットを設けると翼端渦の影響が弱まり、誘導抗力を減らせる。 この設問で採点上選ぶのは（4）。",
+      "choiceExplanations": {
+        "A": "正。翼端付近の上下の圧力差で生じる回り込みと吹き上げを抑え、翼端付近の揚力損失を緩和する。",
+        "B": "正。翼幅をそのままに翼端渦の影響を弱めることで、縦横比を大きくしたときと同様に誘導抗力を減らす効果を得られる。",
+        "C": "正。翼端渦の影響による吹き下ろしが弱まると、誘導迎え角に起因する後向きの力が減る。",
+        "D": "正。青本の比較図は、一般の主翼の強い翼端渦と、ウイングレットで拡散して弱くなった渦を示す。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "2-1-7 翼と循環／2-2 誘導抗力／2-3 翼の揚力分布",
+          "printedPages": [
+            25,
+            26,
+            27
+          ],
+          "pdfPages": [
+            36,
+            37,
+            38
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図2-15・2-17(a)"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 7,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2019-03:M3:Q009",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい対策はB・Cの2つ。補助翼でロールさせるとき、下げ舵側の抗力が大きくなり、その抗力差が旋回と反対向きのヨーを生む。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。スラットは前縁の隙間を使って大迎え角での剥離を遅らせる高揚力装置。逆偏揺れの対策として青本が挙げるのは差動補助翼やフライト・スポイラなど。",
+        "B": "正。上げ側の補助翼の舵角を下げ側より大きくして、左右翼の抗力差を抑える。",
+        "C": "正。下げたい翼のスポイラを立てて、その翼の揚力を減らすと同時に抗力を増し、逆向きのヨーを抑える。",
+        "D": "誤。青本が示す補助翼による対策は、上下の舵角を変える差動や上げ舵側で抗力を増やすフリーズ型である。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB01",
+          "section": "5-5-1 補助翼アドバース・ヨー／5-5-2 アドバース・ヨーの対策",
+          "printedPages": [
+            96,
+            97,
+            98
+          ],
+          "pdfPages": [
+            107,
+            108,
+            109
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図5-15・5-16"
+        },
+        {
+          "bookId": "BB01",
+          "section": "3-6-3 前縁高揚力装置",
+          "printedPages": [
+            57
+          ],
+          "pdfPages": [
+            68
+          ],
+          "bookTitle": "航空力学",
+          "filename": "［ 1 ］航空力学 2.pdf",
+          "edition": null,
+          "sourceSha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+          "figureOrEquation": "図3-16-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 8,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2019-03:M3:Q021",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Cの3つ。動力操縦装置では、ばねや油圧で操縦者に反力を与え、速度に応じた手応えを再現する。 この設問で採点上選ぶのは（3）。",
+      "choiceExplanations": {
+        "A": "正。青本の昇降舵の例では、カムとばねが中立位置を保つ。",
+        "B": "正。速度が上がるとフィール・コンピュータがフィール・アクチュエータの圧力を上げ、操縦桿を動かすのに大きな力が必要になる。",
+        "C": "正。操縦者に適切な反力を伝え、過大な舵の操作を抑える目的がある。",
+        "D": "誤。操舵力を軽減する主役は動力操縦のアクチュエータ。人工感覚装置は操作時に適切な反力を付け加える。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "3-3-4 人工感覚装置",
+          "printedPages": [
+            143,
+            144
+          ],
+          "pdfPages": [
+            153,
+            154
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図3-31"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2019-03:M3:Q024",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はC・Dの2つ。アンチスキッドは車輪速を監視してブレーキ圧を調整し、接地時のタイヤ損傷や車輪ロックを防ぐ。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。アンチスキッドは車輪ロックによる制動力の低下を防いで、停止距離の増大を抑える。",
+        "B": "誤。ペダルを踏まずにブレーキを作動させるのはオート・ブレーキの役割。アンチスキッドは制動圧を調整する。",
+        "C": "正。接地保護では接地・車輪回転の条件がそろうまでブレーキを解放し、回転していないタイヤが滑走路面に接して損傷するのを防ぐ。",
+        "D": "正。車輪速センサで回転低下を検出し、アンチスキッド制御弁でブレーキ圧を下げ、回転が回復するよう調整する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "2-11 アンチスキッド装置／2-12 オート・ブレーキ装置",
+          "printedPages": [
+            112,
+            114,
+            115,
+            116
+          ],
+          "pdfPages": [
+            122,
+            124,
+            125,
+            126
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図2-48・2-49"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_PROSE_REUSE_ANSWER_CELL_INSPECTED",
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 12,
+      "questionTextReview": "NORMALIZED_COMPLETE_PROSE_MATCH_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2019-07:M3:Q022"
+    },
+    {
+      "questionId": "2019-07:M3:Q022",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はC・Dの2つ。アンチスキッドは車輪速を監視してブレーキ圧を調整し、接地時のタイヤ損傷や車輪ロックを防ぐ。 この設問で採点上選ぶのは（2）。",
+      "choiceExplanations": {
+        "A": "誤。アンチスキッドは車輪ロックによる制動力の低下を防いで、停止距離の増大を抑える。",
+        "B": "誤。ペダルを踏まずにブレーキを作動させるのはオート・ブレーキの役割。アンチスキッドは制動圧を調整する。",
+        "C": "正。接地保護では接地・車輪回転の条件がそろうまでブレーキを解放し、回転していないタイヤが滑走路面に接して損傷するのを防ぐ。",
+        "D": "正。車輪速センサで回転低下を検出し、アンチスキッド制御弁でブレーキ圧を下げ、回転が回復するよう調整する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB02",
+          "section": "2-11 アンチスキッド装置／2-12 オート・ブレーキ装置",
+          "printedPages": [
+            112,
+            114,
+            115,
+            116
+          ],
+          "pdfPages": [
+            122,
+            124,
+            125,
+            126
+          ],
+          "bookTitle": "飛行機構造",
+          "filename": "［ 2 ］飛行機構造 2.pdf",
+          "edition": null,
+          "sourceSha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+          "figureOrEquation": "図2-48・2-49"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    },
+    {
+      "questionId": "2019-07:M3:Q024",
+      "officialAnswerAtReview": 2,
+      "explanationStatus": "VERIFIED",
+      "explanation": "排出先を貨物室内とする（2）が誤り。青本の高圧型酸素供給装置の図では、圧力リリーフ・バルブから機体外板のグリーン・ディスク側へ放出経路を設けている。",
+      "choiceExplanations": {
+        "1": "正。青本の充填圧表示の例では21 ℃を基準とし、温度変化に応じて圧力表示を補正して酸素量を把握する。",
+        "2": "誤。過圧時の放出経路は機外に通じる。",
+        "3": "正。希釈要求流量型は、機内気圧高度に応じて空気と酸素の割合を調整し、必要な酸素分圧を得る。",
+        "4": "正。操縦室の補充用酸素装置は防護用を兼ねる場合があり、煙や有毒ガスに対して100％酸素を供給する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB03",
+          "section": "3-3-2 防護用呼吸装置",
+          "printedPages": [
+            92
+          ],
+          "pdfPages": [
+            105
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db"
+        },
+        {
+          "bookId": "BB03",
+          "section": "3-5-1 圧縮酸素ガス方式／3-6-2 要求流量型",
+          "printedPages": [
+            96,
+            101,
+            102
+          ],
+          "pdfPages": [
+            109,
+            114,
+            115
+          ],
+          "bookTitle": "航空機システム",
+          "filename": "［ 3 ］航空機システム 2.pdf",
+          "edition": null,
+          "sourceSha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+          "figureOrEquation": "図3-6・3-13、表3-2"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "BLUEBOOK_TEXT_OR_IMAGE_CHECKED_ANSWER_CELL_INSPECTED",
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 11,
+      "questionTextReview": "SOURCE_TEXT_INSPECTED_LAYOUT_REVIEW_SEPARATE",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "ANSWER_CELL_VISUALLY_CHECKED_THIS_REVISION",
+      "legalApplicability": null
+    }
+  ]
+}

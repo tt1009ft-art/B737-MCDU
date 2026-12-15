@@ -1,0 +1,1617 @@
+{
+  "applicationVersion": "6.3.3",
+  "questionDatasetRevision": 3,
+  "baseExplanationRevision": 4,
+  "targetExplanationRevision": 5,
+  "explanationRevision": 5,
+  "teamId": "TEAM05",
+  "scope": "INCREMENTAL_EXPLANATIONS_ONLY",
+  "assignedCount": 321,
+  "previousExplanationCount": 216,
+  "newExplanationCount": 96,
+  "newExplanationCounts": {
+    "VERIFIED": 87,
+    "PARTIAL": 9
+  },
+  "newDirectCount": 71,
+  "newReuseCount": 25,
+  "pendingCount": 225,
+  "examEligibilityChangedByExplanation": false,
+  "baseGitBranch": "develop-v5",
+  "baseCommitSha": "9088392a9e6a3be7bb21cf6b0544aa556bfbb7c2",
+  "publicExplanationRevision": 3,
+  "sourcePackageApplicationVersion": "6.1.0",
+  "currentPublicQuestionCount": 155,
+  "publicQuestionMatches": 0,
+  "pendingPublicQuestionIds": [
+    "2017-07:M16:Q007",
+    "2017-07:M16:Q011",
+    "2017-07:M16:Q012",
+    "2017-07:M16:Q013",
+    "2017-07:M16:Q014",
+    "2017-07:M16:Q019",
+    "2017-07:M16:Q023",
+    "2017-07:M16:Q024",
+    "2017-07:M30:Q007",
+    "2017-07:M30:Q020",
+    "2017-07:M30:Q021",
+    "2017-07:M30:Q022",
+    "2017-07:M30:Q023",
+    "2017-07:M3:Q009",
+    "2017-07:M3:Q010",
+    "2017-07:M3:Q014",
+    "2017-07:M3:Q015",
+    "2017-07:M3:Q017",
+    "2017-07:M3:Q019",
+    "2017-11:M16:Q008",
+    "2017-11:M16:Q013",
+    "2017-11:M16:Q014",
+    "2017-11:M16:Q015",
+    "2017-11:M16:Q020",
+    "2017-11:M30:Q017",
+    "2017-11:M30:Q022",
+    "2017-11:M30:Q023",
+    "2017-11:M3:Q001",
+    "2017-11:M3:Q004",
+    "2017-11:M3:Q005",
+    "2017-11:M3:Q006",
+    "2017-11:M3:Q009",
+    "2017-11:M3:Q017",
+    "2017-11:M3:Q018",
+    "2017-11:M3:Q019",
+    "2017-11:M3:Q020",
+    "2017-11:M3:Q021",
+    "2017-11:M3:Q022",
+    "2017-11:M3:Q024",
+    "2018-03:M16:Q006",
+    "2018-03:M16:Q009",
+    "2018-03:M16:Q010",
+    "2018-03:M16:Q011",
+    "2018-03:M16:Q012",
+    "2018-03:M16:Q014",
+    "2018-03:M16:Q016",
+    "2018-03:M16:Q017",
+    "2018-03:M30:Q018",
+    "2018-03:M30:Q019",
+    "2018-03:M30:Q020",
+    "2018-03:M30:Q021",
+    "2018-03:M30:Q022",
+    "2018-03:M30:Q023",
+    "2018-03:M30:Q025",
+    "2018-03:M3:Q003",
+    "2018-03:M3:Q015",
+    "2018-03:M3:Q017",
+    "2018-03:M3:Q021",
+    "2018-03:M3:Q024",
+    "2018-11:M16:Q003",
+    "2018-11:M16:Q007",
+    "2018-11:M16:Q011",
+    "2018-11:M16:Q012",
+    "2018-11:M16:Q014",
+    "2018-11:M16:Q016",
+    "2018-11:M16:Q023",
+    "2018-11:M16:Q025",
+    "2018-11:M30:Q007",
+    "2018-11:M30:Q017",
+    "2018-11:M30:Q018",
+    "2018-11:M30:Q019",
+    "2018-11:M30:Q020",
+    "2018-11:M30:Q021",
+    "2018-11:M30:Q022",
+    "2018-11:M30:Q023",
+    "2018-11:M30:Q024",
+    "2018-11:M30:Q025",
+    "2018-11:M3:Q001",
+    "2018-11:M3:Q004",
+    "2018-11:M3:Q005",
+    "2018-11:M3:Q006",
+    "2018-11:M3:Q007",
+    "2018-11:M3:Q017",
+    "2018-11:M3:Q018",
+    "2018-11:M3:Q020",
+    "2018-11:M3:Q021",
+    "2018-11:M3:Q022",
+    "2018-11:M3:Q023",
+    "2019-03:M16:Q024",
+    "2019-03:M16:Q025",
+    "2019-03:M3:Q006",
+    "2019-03:M3:Q009",
+    "2019-03:M3:Q021",
+    "2019-03:M3:Q024",
+    "2019-07:M3:Q022",
+    "2019-07:M3:Q024"
+  ],
+  "officialAnswerConflicts": 0,
+  "subjectCounts": {
+    "M3": {
+      "subjectName": "機体",
+      "assigned": 139,
+      "delivered": 40,
+      "VERIFIED": 38,
+      "PARTIAL": 2,
+      "SOURCE_UNKNOWN_REVIEWED": 0,
+      "PENDING_NOT_REVIEWED": 99
+    },
+    "M30": {
+      "subjectName": "電気装備品",
+      "assigned": 88,
+      "delivered": 25,
+      "VERIFIED": 20,
+      "PARTIAL": 5,
+      "SOURCE_UNKNOWN_REVIEWED": 0,
+      "PENDING_NOT_REVIEWED": 63
+    },
+    "M16": {
+      "subjectName": "タービン発動機",
+      "assigned": 94,
+      "delivered": 31,
+      "VERIFIED": 29,
+      "PARTIAL": 2,
+      "SOURCE_UNKNOWN_REVIEWED": 0,
+      "PENDING_NOT_REVIEWED": 63
+    }
+  },
+  "assignedFile": {
+    "name": "TEAM05_assignment.json",
+    "sha256": "68185faf8cd7b965ea43302bb277a711ca146e7c85dae0a232173a78b384a11c"
+  },
+  "baseFile": {
+    "name": "explanations_rev4.json",
+    "sha256": "23423f8b427070cc4e1a5ca353bbaa1600969ac820bba2cc57d010a69cff4505"
+  },
+  "sourceRegistry": {
+    "name": "bluebook_source_registry.json",
+    "sha256": "711a88ec075afb9bbf64e7074079df9132ddae5595de08860356874fb57e928a"
+  },
+  "sourceBooks": [
+    {
+      "bookId": "BB01",
+      "filename": "［ 1 ］航空力学 2.pdf",
+      "title": "航空力学",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 195,
+      "sha256": "7cee40e1c14fe01f6be4e437cbe0de39d900e3f8abf687c8cec7275046c83096",
+      "edition": null,
+      "pageMappingNote": "印刷ページとPDF物理ページの対応は引用箇所ごとに目視確認する。冊全体の固定オフセットを保証しない。",
+      "editionEvidence": {
+        "sourcePdfPage": 4,
+        "note": "まえがきに改訂についての記載（2017年3月）。版番号未確認。"
+      },
+      "bodyReview": "RENDERED_PAGE_VISUALLY_CHECKED"
+    },
+    {
+      "bookId": "BB03",
+      "filename": "［ 3 ］航空機システム 2.pdf",
+      "title": "航空機システム",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 266,
+      "sha256": "ae6918dd048ce6b6e773148bfe1fc8d36ffd8aad2ada6746629d32ec2c5272db",
+      "edition": null,
+      "pageMappingNote": "印刷ページとPDF物理ページの対応は引用箇所ごとに目視確認する。冊全体の固定オフセットを保証しない。",
+      "editionEvidence": {
+        "sourcePdfPage": 4,
+        "note": "まえがきに改訂についての記載（2005年2月）。版番号未確認。"
+      },
+      "bodyReview": "RENDERED_PAGE_VISUALLY_CHECKED"
+    },
+    {
+      "bookId": "BB06",
+      "filename": "［ 6 ］プロペラ 2.pdf",
+      "title": "プロペラ",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 116,
+      "sha256": "467387f67a6fdcaf8f463c09322dcdeb531e6013ea0aab000c9163f20a3eaa12",
+      "edition": null,
+      "pageMappingNote": "印刷ページとPDF物理ページの対応は引用箇所ごとに目視確認する。冊全体の固定オフセットを保証しない。",
+      "editionEvidence": {
+        "sourcePdfPage": 4,
+        "note": "まえがきに改訂についての記載（2018年3月）。版番号未確認。"
+      },
+      "bodyReview": "RENDERED_PAGE_VISUALLY_CHECKED"
+    },
+    {
+      "bookId": "BB07",
+      "filename": "［ 7 ］タービン・エンジン 2.pdf",
+      "title": "タービン・エンジン",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 311,
+      "sha256": "65c68daa16180dcfb834047eea17c331e15f85ba98584aceca63fdab9a02e685",
+      "edition": "第6版第1刷（2019年12月13日）",
+      "pageMappingNote": "印刷ページとPDF物理ページの対応は引用箇所ごとに目視確認する。冊全体の固定オフセットを保証しない。",
+      "editionEvidence": {
+        "sourcePdfPage": 311,
+        "note": "奥付で発行版・発行日を確認。"
+      },
+      "bodyReview": "RENDERED_PAGE_VISUALLY_CHECKED"
+    },
+    {
+      "bookId": "BB10",
+      "filename": "［10］航空電子・電気装備 2.pdf",
+      "title": "航空電子・電気装備",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 286,
+      "sha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f",
+      "edition": "第5版第1刷（2021年12月24日）",
+      "pageMappingNote": "印刷ページとPDF物理ページの対応は引用箇所ごとに目視確認する。冊全体の固定オフセットを保証しない。",
+      "editionEvidence": {
+        "sourcePdfPage": 285,
+        "note": "奥付で発行版・発行日を確認。"
+      },
+      "bodyReview": "TEXT_LAYER_CHECKED"
+    },
+    {
+      "bookId": "BB02",
+      "filename": "［ 2 ］飛行機構造 2.pdf",
+      "title": "飛行機構造",
+      "publisher": "公益社団法人 日本航空技術協会",
+      "pdfPages": 210,
+      "sha256": "e6d6f04ca8a96235fd5904a8ef8f8ced8322fea6f3f7e48a754db03b0907fdab",
+      "edition": null,
+      "pageMappingNote": "印刷ページとPDF物理ページの対応は引用箇所ごとに目視確認する。冊全体の固定オフセットを保証しない。",
+      "editionEvidence": {
+        "sourcePdfPage": 4,
+        "note": "まえがきに改訂についての記載（2020年3月）。版番号未確認。"
+      },
+      "bodyReview": "RENDERED_PAGE_VISUALLY_CHECKED"
+    }
+  ],
+  "referenceSections": [
+    {
+      "bookId": "BB01",
+      "chapter": "第1章 航空力学の基礎",
+      "section": "1-5 単位系"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第3章 翼と翼型",
+      "section": "3-6-2 後縁フラップ／3-6-3 前縁高揚力装置"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第3章 翼と翼型",
+      "section": "3-6-3 前縁高揚力装置"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第5章 操縦性",
+      "section": "5-5-1 補助翼アドバース・ヨー／5-5-2 アドバース・ヨーの対策"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第5章 操縦性",
+      "section": "5-5-2(c) フライト・スポイラ"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第7章 高速空気力学",
+      "section": "7-1-4 衝撃波／7-1-5 マッハ数と速度領域"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第7章 高速空気力学",
+      "section": "7-2-1 タックアンダ"
+    },
+    {
+      "bookId": "BB03",
+      "chapter": "第7章 燃料系統",
+      "section": "7-10-1 燃料タンク"
+    },
+    {
+      "bookId": "BB03",
+      "chapter": "第7章 燃料系統",
+      "section": "7-3 通気系統"
+    },
+    {
+      "bookId": "BB03",
+      "chapter": "第7章 燃料系統",
+      "section": "7-3 通気系統／7-4 燃料補給系統"
+    },
+    {
+      "bookId": "BB06",
+      "chapter": "第1章 プロペラの基礎",
+      "section": "1-5 プロペラのピッチ"
+    },
+    {
+      "bookId": "BB06",
+      "chapter": "第1章 プロペラの基礎",
+      "section": "1-5 プロペラのピッチ／1-6 風車ブレーキと動力ブレーキ"
+    },
+    {
+      "bookId": "BB06",
+      "chapter": "第1章 プロペラの基礎",
+      "section": "1-7 プロペラの効率"
+    },
+    {
+      "bookId": "BB06",
+      "chapter": "第1章 プロペラの基礎",
+      "section": "1-7 プロペラの効率／1-8 すべり"
+    },
+    {
+      "bookId": "BB06",
+      "chapter": "第1章 プロペラの基礎",
+      "section": "プロペラ各部の名称と記号"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第5章 タービン・エンジンの出力",
+      "section": "5-1-1(b) 正味スラスト／(e) スラスト馬力"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第5章 タービン・エンジンの出力",
+      "section": "5-1-1(e) スラスト馬力"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第5章 タービン・エンジンの出力",
+      "section": "5-1-1(f) 相当軸馬力・静止相当軸馬力"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第5章 タービン・エンジンの出力",
+      "section": "5-2 推力・軸出力設定のパラメータ a、b"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-1-2 構造上の用語と構造区分"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-1-2 構造上の用語と構造区分 a、c"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-3-10 ディフューザ・セクション"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-4-2 燃焼室の作動原理"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第7章 タービン用燃料およびエンジン・オイル",
+      "section": "7-1 ジェット燃料一般／7-1-5 燃料の規格と成分"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第8章 タービン・エンジンの各種系統",
+      "section": "8-5-2 推力指示系統"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第2章 アンテナと電波伝搬",
+      "section": "2-3 電波の性質"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第3章 通信システム",
+      "section": "3-5 衛星通信システム／3-5-1 航空機地球局"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第4章 航法システム",
+      "section": "4-11-1 慣性基準装置の原理および計測装置"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第4章 航法システム",
+      "section": "4-3 計器着陸装置／4-3-1・4-3-2"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第4章 航法システム",
+      "section": "4-4 距離測定装置"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第4章 航法システム",
+      "section": "4-4 距離測定装置／4-4-1 DMEの原理"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第4章 航法システム",
+      "section": "4-5-2 質問モード・パルスと応答コード・パルス／4-5-3"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第4章 航法システム",
+      "section": "4-6 個別識別トランスポンダ／4-6-1・4-6-2"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第4章 航法システム",
+      "section": "4-7 衝突防止装置"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第4章 航法システム",
+      "section": "4-9 電波高度計／4-9-1 FM-CW型電波高度計"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第5章 自動操縦装置",
+      "section": "5-1-8 ダッチ・ロール"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第5章 自動操縦装置",
+      "section": "5-5 オートパイロットのモード"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第5章 自動操縦装置",
+      "section": "5-8 オートスロットル・システム"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第5章 自動操縦装置",
+      "section": "5-9 フライ・バイ・ワイヤ"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第6章 警報装置、記録装置および救助捜索装置",
+      "section": "6-3 対地接近警報装置"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第6章 警報装置、記録装置および救助捜索装置",
+      "section": "6-4 操縦室音声記録装置"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第6章 警報装置、記録装置および救助捜索装置",
+      "section": "6-6 航空機用救命無線機"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第7章 その他の電子システム",
+      "section": "7-2 電子式飛行計器システム／7-2-1 画像の表示方法"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第7章 その他の電子システム",
+      "section": "7-6 データ・リンク・システム／7-6-1〜7-6-3"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第2章 揚力と抗力",
+      "section": "2-1-7 翼と循環／2-2 誘導抗力／2-3 翼の揚力分布"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第2章 揚力と抗力",
+      "section": "2-2 誘導抗力"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第3章 翼と翼型",
+      "section": "3-2 縦横比とその効果"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第5章 操縦性",
+      "section": "5-3-2 タブ"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第6章 性能",
+      "section": "6-2-2 最小速度と最大速度／6-7-1 滑空距離"
+    },
+    {
+      "bookId": "BB01",
+      "chapter": "第8章 重量および搭載",
+      "section": "8-3-2 重心位置の表示／8-3-3 重心位置の算出"
+    },
+    {
+      "bookId": "BB02",
+      "chapter": "第1章 機体構造",
+      "section": "1-2-2 耐火性材料"
+    },
+    {
+      "bookId": "BB02",
+      "chapter": "第1章 機体構造",
+      "section": "1-3-3 サンドイッチ構造"
+    },
+    {
+      "bookId": "BB02",
+      "chapter": "第1章 機体構造",
+      "section": "1-9-1 ウィンド・シールドとウィンドウ"
+    },
+    {
+      "bookId": "BB02",
+      "chapter": "第2章 着陸装置",
+      "section": "2-11 アンチスキッド装置／2-12 オート・ブレーキ装置"
+    },
+    {
+      "bookId": "BB02",
+      "chapter": "第3章 操縦装置",
+      "section": "3-3-4 人工感覚装置"
+    },
+    {
+      "bookId": "BB03",
+      "chapter": "第1章 油圧系統",
+      "section": "1-5-5 アキュムレータ"
+    },
+    {
+      "bookId": "BB03",
+      "chapter": "第3章 酸素系統",
+      "section": "3-3-2 防護用呼吸装置"
+    },
+    {
+      "bookId": "BB03",
+      "chapter": "第3章 酸素系統",
+      "section": "3-5-1 圧縮酸素ガス方式／3-6-2 要求流量型"
+    },
+    {
+      "bookId": "BB03",
+      "chapter": "第4章 空調・与圧系統",
+      "section": "4-4-1 エンジンからの抽気"
+    },
+    {
+      "bookId": "BB03",
+      "chapter": "第5章 防除氷系統",
+      "section": "5-13 風防と窓の防氷／5-13-3 電熱の使用"
+    },
+    {
+      "bookId": "BB03",
+      "chapter": "第7章 燃料系統",
+      "section": "7-10-3 燃料ろ過器"
+    },
+    {
+      "bookId": "BB06",
+      "chapter": "第1章 プロペラの基礎",
+      "section": "1-6 風車ブレーキと動力ブレーキ"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第4章 タービン・エンジンの熱力学と空気力学",
+      "section": "4-1-4 完全ガスの定義および性質"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-1-6-1 ベアリング"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-1-6-2 シール"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-1-7-1 平歯車減速装置／6-1-7-2 遊星歯車変速装置"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-1-7-2 遊星歯車変速装置"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-2-2 エア・インレット・ダクト a. 亜音速エア・インレット／6-3-10 ディフューザ・セクション"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-2-4 ターボプロップ／ターボシャフトのエア・インレット"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-4-1(b) アニュラ型燃焼室"
+    },
+    {
+      "bookId": "BB07",
+      "chapter": "第6章 タービン・エンジン本体の基本構成要素",
+      "section": "6-5-1 タービンの種類と特徴／6-5-2 タービンの作動原理"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第1章 電源システムと照明",
+      "section": "1-3-5 交流電源方式機の直流電源系統"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第1章 電源システムと照明",
+      "section": "1-3-6 静止型インバータ"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第3章 通信システム",
+      "section": "3-4-4 拡声放送システム"
+    },
+    {
+      "bookId": "BB10",
+      "chapter": "第4章 航法システム",
+      "section": "4-8 気象レーダー／4-8-1 気象レーダーの原理"
+    }
+  ],
+  "officialExamSources": [
+    {
+      "period": "2017-07",
+      "questionPdf": {
+        "filename": "H29,7.pdf",
+        "sha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H29,7 Anser.pdf",
+        "sha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2
+    },
+    {
+      "period": "2017-11",
+      "questionPdf": {
+        "filename": "H29,11.pdf",
+        "sha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H29,11 Anser.pdf",
+        "sha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2
+    },
+    {
+      "period": "2018-03",
+      "questionPdf": {
+        "filename": "H30,3.pdf",
+        "sha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H30,3 Anser.pdf",
+        "sha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2
+    },
+    {
+      "period": "2018-11",
+      "questionPdf": {
+        "filename": "H30,11.pdf",
+        "sha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H30,11 Anser.pdf",
+        "sha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2
+    },
+    {
+      "period": "2019-03",
+      "questionPdf": {
+        "filename": "H31,3.pdf",
+        "sha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H31,3 Anser.pdf",
+        "sha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2
+    },
+    {
+      "period": "2019-07",
+      "questionPdf": {
+        "filename": "R1,7.pdf",
+        "sha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
+        "pdfPages": 24
+      },
+      "answerPdf": {
+        "filename": "R1,7 Anser.pdf",
+        "sha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2
+    },
+    {
+      "period": "2023-09",
+      "questionPdf": {
+        "filename": "R5,9.pdf",
+        "sha256": "34f100c85b6cbf1d6a18c65db2d55eca7852241a7958bd3178a2277c9907481f",
+        "pdfPages": 28
+      },
+      "answerPdf": {
+        "filename": "R5,9 anser.pdf",
+        "sha256": "1b873e9082e1bd779434bc9ad187cd73abfcfb70ba2924553e08a853e7945a74",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2
+    }
+  ],
+  "questionAudit": {
+    "2017-07:M16:Q007": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        15
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 7
+    },
+    "2017-07:M16:Q011": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 11
+    },
+    "2017-07:M16:Q019": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        17
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 19
+    },
+    "2017-07:M16:Q023": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        18
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 23
+    },
+    "2017-07:M16:Q024": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        18
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 24
+    },
+    "2017-07:M30:Q007": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        22
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 7
+    },
+    "2017-07:M30:Q022": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        26
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 22
+    },
+    "2017-07:M30:Q023": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        26
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 23
+    },
+    "2017-07:M3:Q010": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        8
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 10
+    },
+    "2017-07:M3:Q014": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        9
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 14
+    },
+    "2017-07:M3:Q017": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 17
+    },
+    "2017-11:M16:Q008": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        15
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 8
+    },
+    "2017-11:M16:Q020": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        17
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 20
+    },
+    "2017-11:M30:Q022": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 22
+    },
+    "2017-11:M30:Q023": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 23
+    },
+    "2017-11:M3:Q004": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        6
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 4
+    },
+    "2017-11:M3:Q006": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        7
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 6
+    },
+    "2017-11:M3:Q009": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        8
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 9
+    },
+    "2017-11:M3:Q017": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 17
+    },
+    "2017-11:M3:Q021": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 21
+    },
+    "2018-03:M16:Q006": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        15
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 6
+    },
+    "2018-03:M16:Q009": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        15
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 9
+    },
+    "2018-03:M16:Q017": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        17
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 17
+    },
+    "2018-03:M30:Q019": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        24
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 19
+    },
+    "2018-03:M30:Q020": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 20
+    },
+    "2018-03:M30:Q021": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 21
+    },
+    "2018-03:M30:Q022": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 22
+    },
+    "2018-03:M30:Q023": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 23
+    },
+    "2018-03:M30:Q025": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        26
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 25
+    },
+    "2018-03:M3:Q017": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 17
+    },
+    "2018-11:M16:Q007": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        15
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 7
+    },
+    "2018-11:M16:Q014": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 14
+    },
+    "2018-11:M16:Q016": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        17
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 16
+    },
+    "2018-11:M16:Q025": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        18
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 25
+    },
+    "2018-11:M30:Q007": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        21
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 7
+    },
+    "2018-11:M30:Q018": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        24
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 18
+    },
+    "2018-11:M30:Q019": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        24
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 19
+    },
+    "2018-11:M30:Q020": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 20
+    },
+    "2018-11:M30:Q021": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 21
+    },
+    "2018-11:M30:Q022": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 22
+    },
+    "2018-11:M30:Q023": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 23
+    },
+    "2018-11:M30:Q024": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        26
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 24
+    },
+    "2018-11:M30:Q025": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        26
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 25
+    },
+    "2018-11:M3:Q004": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        6
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 4
+    },
+    "2018-11:M3:Q006": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        7
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 6
+    },
+    "2018-11:M3:Q017": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 17
+    },
+    "2018-11:M3:Q021": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 21
+    },
+    "2019-03:M16:Q024": {
+      "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+      "questionPdfPages": [
+        18
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 24
+    },
+    "2019-03:M16:Q025": {
+      "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+      "questionPdfPages": [
+        18
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 25
+    },
+    "2019-03:M3:Q009": {
+      "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+      "questionPdfPages": [
+        8
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 9
+    },
+    "2017-07:M16:Q012": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 12
+    },
+    "2017-07:M16:Q013": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 13
+    },
+    "2017-07:M16:Q014": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 14
+    },
+    "2017-07:M30:Q020": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        25
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 20
+    },
+    "2017-07:M30:Q021": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        26
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 21
+    },
+    "2017-07:M3:Q009": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        8
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 9
+    },
+    "2017-07:M3:Q015": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        9
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 15
+    },
+    "2017-07:M3:Q019": {
+      "questionPdfSha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 19
+    },
+    "2017-11:M16:Q013": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 13
+    },
+    "2017-11:M16:Q014": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 14
+    },
+    "2017-11:M16:Q015": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 15
+    },
+    "2017-11:M30:Q017": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        24
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 17
+    },
+    "2017-11:M3:Q001": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        6
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 1
+    },
+    "2017-11:M3:Q005": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        7
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 5
+    },
+    "2017-11:M3:Q018": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 18
+    },
+    "2017-11:M3:Q019": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 19
+    },
+    "2017-11:M3:Q020": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 20
+    },
+    "2017-11:M3:Q022": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 22
+    },
+    "2017-11:M3:Q024": {
+      "questionPdfSha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 24
+    },
+    "2018-03:M16:Q010": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        15
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 10
+    },
+    "2018-03:M16:Q011": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 11
+    },
+    "2018-03:M16:Q012": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 12
+    },
+    "2018-03:M16:Q014": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 14
+    },
+    "2018-03:M16:Q016": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 16
+    },
+    "2018-03:M30:Q018": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        24
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 18
+    },
+    "2018-03:M3:Q003": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        6
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 3
+    },
+    "2018-03:M3:Q015": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        9
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 15
+    },
+    "2018-03:M3:Q021": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 21
+    },
+    "2018-03:M3:Q024": {
+      "questionPdfSha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 24
+    },
+    "2018-11:M16:Q003": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        14
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 3
+    },
+    "2018-11:M16:Q011": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 11
+    },
+    "2018-11:M16:Q012": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        16
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 12
+    },
+    "2018-11:M16:Q023": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        18
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M16",
+      "answerTableQuestionNumber": 23
+    },
+    "2018-11:M30:Q017": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        24
+      ],
+      "questionLayoutVisuallyChecked": false,
+      "answerTableSubjectCode": "M30",
+      "answerTableQuestionNumber": 17
+    },
+    "2018-11:M3:Q001": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        6
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 1
+    },
+    "2018-11:M3:Q005": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        7
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 5
+    },
+    "2018-11:M3:Q007": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        7
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 7
+    },
+    "2018-11:M3:Q018": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 18
+    },
+    "2018-11:M3:Q020": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        10
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 20
+    },
+    "2018-11:M3:Q022": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 22
+    },
+    "2018-11:M3:Q023": {
+      "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 23
+    },
+    "2019-03:M3:Q006": {
+      "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+      "questionPdfPages": [
+        7
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 6
+    },
+    "2019-03:M3:Q021": {
+      "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 21
+    },
+    "2019-03:M3:Q024": {
+      "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+      "questionPdfPages": [
+        12
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 24
+    },
+    "2019-07:M3:Q022": {
+      "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 22
+    },
+    "2019-07:M3:Q024": {
+      "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
+      "questionPdfPages": [
+        11
+      ],
+      "questionLayoutVisuallyChecked": true,
+      "answerTableSubjectCode": "M3",
+      "answerTableQuestionNumber": 24
+    }
+  },
+  "batches": [
+    {
+      "batchId": "Batch01",
+      "recordCount": 50,
+      "sha256": "200f4167868d8dabdf281298c94f388d9d5a021ea6dc889fad6677752db8a08b"
+    },
+    {
+      "batchId": "Batch02",
+      "recordCount": 46,
+      "sha256": "e5f1ac327bb5bdd814e682266da7cb7c35a35e58578a9a77b7f3fe2e651ffc0a"
+    }
+  ],
+  "fileChecksums": {
+    "explanations_delta.json": "696ad75f3c24a24eb94b677879ab9b2aa46fd4cb6a1bf747e9b249de6a24fe30",
+    "review_queue.json": "399a9ff0c8b0c842d6605bf9049541b9bb916d197fae911a0dd16a3c9935a8c9"
+  }
+}
