@@ -1,4 +1,4 @@
-const { enterSimulator } = require('./helpers/launcher.cjs');
+const { authenticate, enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { chromium, webkit, devices } = require('playwright');
@@ -621,6 +621,7 @@ test('PWA update page can still apply a release from an already-open old version
   await updater.locator('#open').waitFor({ state: 'visible' });
   assert.equal(await updater.locator('#status').innerText(), 'Ver.' + appVersion + ' に更新しました。');
   await updater.locator('#open').click();
+  await authenticate(updater);
   await updater.locator('#training-menu').waitFor({ state: 'visible' });
   assert.equal(await updater.locator('html').getAttribute('data-release'), 'after');
 });

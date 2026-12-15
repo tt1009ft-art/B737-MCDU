@@ -36,6 +36,8 @@
   let hydraulicTimer;
   let hydraulicGeneration = 0;
   let current = 'cover';
+  let unlocked = false;
+  const access = root.B737TrainingAccess;
   let ready = false;
   let bootPromise = null;
   let resumeBoot = null;
@@ -74,6 +76,12 @@
 
   function show(view, { historyMode = 'push', focus = true } = {}) {
     if (!views[view] && !systemEntries.has(view)) return;
+    if (view === 'cover') {
+      unlocked = false;
+      access.close();
+    } else if (!unlocked) {
+      return;
+    }
     if (dialog.open) dialog.close();
     const previous = current;
     if (view !== previous) offsets[previous] = root.scrollY;
@@ -112,6 +120,19 @@
     root.dispatchEvent(new CustomEvent('training:viewchange', { detail: { view, simulatorInitialized: ready } }));
   }
 
+  function navigate(view, options = {}) {
+    if (view !== 'cover' && !unlocked) {
+      return access.request(() => {
+        unlocked = true;
+        navigate(view, options);
+      }, () => show('cover', { historyMode: 'replace' }));
+    }
+    if (view === 'simulator') return startMcdu(options);
+    if (view === 'hydraulic') return startHydraulic(options);
+    if (systemEntries.has(view)) return startSystem(systemEntries.get(view), options.historyMode, options.retry);
+    show(view, options);
+  }
+
   function messageHydraulic(type) {
     hydraulicFrame?.contentWindow?.postMessage({ channel: 'b737-ata29', type }, location.origin);
   }
@@ -147,8 +168,8 @@
   }
 
   if (hydraulic) {
-    hydraulicCard.onclick = () => startHydraulic();
-    document.getElementById('hydraulic-retry').onclick = () => startHydraulic({ retry: true });
+    hydraulicCard.onclick = () => navigate('hydraulic');
+    document.getElementById('hydraulic-retry').onclick = () => navigate('hydraulic', { retry: true });
     document.getElementById('hydraulic-home').onclick = () => show('menu');
     root.addEventListener('message', event => {
       if (event.origin !== location.origin || !hydraulicFrame || event.source !== hydraulicFrame.contentWindow ||
@@ -207,11 +228,11 @@
   }
 
   if (systems) {
-    for (const entry of systemEntries.values()) entry.card.onclick = () => startSystem(entry);
+    for (const entry of systemEntries.values()) entry.card.onclick = () => navigate(entry.id);
     document.getElementById('systems-home').onclick = () => show('menu');
     document.getElementById('systems-retry').onclick = () => {
       const entry = systemEntries.get(current);
-      if (entry?.state === 'failed') startSystem(entry, 'push', true);
+      if (entry?.state === 'failed') navigate(entry.id, { retry: true });
     };
     root.addEventListener('message', event => {
       if (event.origin !== location.origin || event.data?.channel !== 'b737-training-module') return;
@@ -270,7 +291,8 @@
     return bootPromise || Promise.resolve();
   }
 
-  document.getElementById('cover-enter').onclick = event => { event.stopPropagation(); show('menu'); };
+  const showMenu = () => navigate('menu');
+  document.getElementById('cover-enter').onclick = showMenu;
   const coverUpdate = document.getElementById('cover-update');
   coverUpdate.onclick = async () => {
     coverUpdate.disabled = true;
@@ -290,16 +312,16 @@
     coverUpdate.removeAttribute('aria-busy');
   };
   cover.addEventListener('click', event => {
-    if (!event.target.closest('button,a') && !root.getSelection()?.toString()) show('menu');
+    if (!event.target.closest('button,a') && !root.getSelection()?.toString()) showMenu();
   });
   document.getElementById('menu-cover').onclick = () => show('cover');
   document.getElementById('training-home').onclick = () => show('menu');
-  launch.onclick = () => bootFailed ? location.reload() : startMcdu();
+  launch.onclick = () => bootFailed ? location.reload() : navigate('simulator');
   loadRetry.onclick = () => location.reload();
   document.querySelectorAll('.training-module[aria-disabled="true"]').forEach(button => {
     button.addEventListener('click', () => notify(button.querySelector('.module-name').textContent + ' は今後実装予定です。'));
   });
-  document.getElementById('training-diagram-open').onclick = () => dialog.showModal();
+  document.getElementById('training-diagram-open').onclick = () => { if (unlocked) dialog.showModal(); };
   document.getElementById('training-diagram-close').onclick = () => dialog.close();
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -308,21 +330,23 @@
   });
   root.addEventListener('popstate', event => {
     const view = event.state?.trainingView;
-    if (view === 'simulator' && !ready) startMcdu({ historyMode: 'none' });
-    else if (systemEntries.has(view)) startSystem(systemEntries.get(view), 'none');
-    else if (view === 'hydraulic' && hydraulic) startHydraulic({ historyMode: 'none' });
-    else show(views[view] ? view : 'cover', { historyMode: 'none' });
+    navigate(views[view] || systemEntries.has(view) ? view : 'cover', { historyMode: 'none' });
+  });
+  root.addEventListener('pagehide', event => {
+    if (event.persisted) show('cover', { historyMode: 'none', focus: false });
   });
 
   // Restore a timed exam on reload. The other modules retain the existing cover entry.
   const directMenu = Boolean(location.search && new URLSearchParams(location.search).get('training') === 'menu');
   const exam = history.state?.trainingView === 'cbt-examination' && systemEntries.get('cbt-examination');
-  if (exam && !directMenu) startSystem(exam, 'none');
-  else show(directMenu ? 'menu' : 'cover', { historyMode: 'replace', focus: false });
+  show('cover', { historyMode: exam ? 'none' : 'replace', focus: false });
   if (directMenu) {
     const url = new URL(location.href);
     url.searchParams.delete('training');
-    try { history.replaceState({ trainingView: 'menu' }, '', url.href); } catch (_) { /* Local preview restriction. */ }
+    try { history.replaceState({ trainingView: 'cover' }, '', url.href); } catch (_) { /* Local preview restriction. */ }
+    navigate('menu', { historyMode: 'replace' });
+  } else if (exam) {
+    navigate(exam.id, { historyMode: 'none' });
   }
   // The shell owns offline status even before app.js is loaded.
   // navigator.serviceWorker.ready alone can describe an old active release.
@@ -382,5 +406,11 @@
   } else {
     showCache('unavailable', 'ONLINE SESSION', 'Local preview — PWA requires HTTPS hosting');
   }
-  root.B737TrainingLauncher = { startMcdu, showMenu: () => show('menu'), get view() { return current; }, get ready() { return ready; } };
+  root.B737TrainingLauncher = {
+    startMcdu: options => navigate('simulator', options),
+    showMenu,
+    allowsFrame: frame => unlocked && (frame === hydraulicFrame || [...systemEntries.values()].some(entry => entry.frame === frame)),
+    get view() { return current; },
+    get ready() { return ready; }
+  };
 })(globalThis);

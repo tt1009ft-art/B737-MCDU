@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#102132">
   <link rel="stylesheet" href="styles.css">
   <title>学科試験 · Boeing 737-800 Training Simulator</title>
-  <script type="module" src="app.mjs"></script>
+  <link rel="stylesheet" href="../../ui/training-access.css">
+  <script defer src="../../ui/training-access.js" data-entry="app.mjs"></script>
 </head>
-<body>
+<body data-access-pending>
   <header class="topbar">
     <button type="button" id="training-menu">‹ Training Menu</button>
     <div class="product"><span>CBT EXAMINATION</span><strong>学科試験</strong></div>
@@ -16,6 +17,6 @@
   </header>
   <main id="content" aria-busy="true"><p>教材を読み込んでいます…</p></main>
   <p id="notice" class="notice" role="status" hidden></p>
-  <footer><span>一等航空整備士（飛行機）・学習専用</span><span>Ver.6.3.3</span></footer>
+  <footer><span>一等航空整備士（飛行機）・学習専用</span><span>Ver.6.3.4</span></footer>
 </body>
 </html>

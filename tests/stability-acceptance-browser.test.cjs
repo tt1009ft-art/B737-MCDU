@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const test=require('node:test');
 const {chromium,devices}=require('playwright');
-const {enterSimulator}=require('./helpers/launcher.cjs');
+const { enterMenu, enterSimulator } = require('./helpers/launcher.cjs');
 const url=process.env.MCDU_TEST_URL||'http://localhost:3000/';
 async function session(t,serviceWorkers='block'){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
@@ -41,7 +41,7 @@ test('5.1.1 print-media visibility, CUT and history use the same permission and 
 });
 test('5.1.1 real worker refuses OFFLINE READY when a precached resource is missing', {timeout:55000},async t=>{
   const {page}=await session(t,'allow');
-  await page.goto(url);await page.locator('#cover-enter').click();
+  await page.goto(url);await enterMenu(page);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
   const removed=await page.evaluate(async()=>{
     const version=document.querySelector('meta[name="training-app-version"]').content;

@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { chromium, devices } = require('playwright');
-const { enterSimulator } = require('./helpers/launcher.cjs');
+const { enterMenu, enterSimulator } = require('./helpers/launcher.cjs');
 
 const url = process.env.MCDU_TEST_URL || 'http://localhost:3000/';
 const availableModules = [
@@ -47,7 +47,7 @@ test('No.11 cover, eleven learning modules and one-time MCDU initialization',
     assert.equal(await page.locator('#training-simulator').isVisible(), false);
     await notInitialized(page);
 
-    await page.locator('#cover-enter').click();
+    await enterMenu(page);
     await page.locator('#training-menu').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#training-cover').isVisible(), false);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'training-menu-title');
@@ -99,7 +99,7 @@ test('No.11 iPhone and iPad cover and menu fit portrait and landscape, with usab
       const button = await page.locator('#cover-enter').boundingBox();
       assert.ok(button.width >= 44 && button.height >= 44, 'start button must remain a usable touch target');
     }
-    await page.locator('#cover-enter').click();
+    await enterMenu(page);
     await page.locator('#training-menu').waitFor({ state: 'visible' });
     for (const viewport of [
       { width: 375, height: 812 }, { width: 812, height: 375 },
@@ -153,7 +153,7 @@ test('No.11 LAUNCH-06/11/12 slow dependency, early menu, Back/Forward and deferr
     await page.route('**/data/nav-data.js',async route=>{await gate;await route.continue();});
     await page.goto(url,{waitUntil:'commit'});
     // The shell must work before the parser-blocking dependency has returned.
-    await page.locator('#cover-enter').click();
+    await enterMenu(page);
     await page.locator('#launch-mcdu').click();
     await page.locator('#training-load-status').waitFor({state:'visible'});
     assert.equal(await page.locator('#training-simulator-entry').count(),0);
@@ -178,7 +178,7 @@ test('No.11 LAUNCH-13 app loads while hidden, resumes same DOM and renders DU', 
   let resume;const gate=new Promise(resolve=>{resume=resolve;});t.after(()=>resume());
   await page.route('**/app.js',async route=>{await gate;await route.continue();});
   await page.goto(url);
-  await page.locator('#cover-enter').click();await page.locator('#launch-mcdu').click();
+  await enterMenu(page);await page.locator('#launch-mcdu').click();
   await page.locator('#training-simulator-entry').waitFor({state:'attached'});
   await page.locator('#training-home').click();resume();
   await page.waitForFunction(()=>window.B737TrainingLauncher?.ready===true);

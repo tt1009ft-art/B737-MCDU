@@ -1,3 +1,4 @@
+const { authenticate } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { officialFixture } = require('./helpers/cbt-610-fixture.cjs');
@@ -62,6 +63,7 @@ test('CBT launches without the MCDU, persists the set, confirms submission, expl
   const {page}=await environment(t);
   const unexpected=[];page.on('pageerror',error=>unexpected.push(error.message));
   await page.goto(menuUrl);
+  await authenticate(page);
   let frame=await fromMenu(page);
   assert.equal(await page.locator('#display > *').count(),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem('mcdu-v3')),null);
@@ -80,6 +82,7 @@ test('CBT launches without the MCDU, persists the set, confirms submission, expl
   assert.equal(await frame.locator('#submit-exam').isDisabled(),false);
   assert.match(await frame.locator('#content').textContent(),/解答済み 1問.*未解答 19問/s);
   await page.reload();
+  await authenticate(page);
   frame=await examFrame(page);
   await frame.locator('#confirm-title').waitFor();
   assert.equal(await frame.locator('#submit-exam').isDisabled(),false);
@@ -156,6 +159,7 @@ test('No.12-8 public explanations and manual all-blank submission work offline o
   t.after(()=>server.close());
   const {page}=await environment(t,{offline:true,safari:true,realBank:true,deviceName:'iPhone 13 Mini'});
   await page.goto(`http://127.0.0.1:${server.address().port}/?training=menu`);
+  await authenticate(page);
   await page.waitForFunction(()=>navigator.serviceWorker.controller && document.querySelector('#training-cache-status').dataset.ready==='true');
   disconnected=true;
   const frame=await fromMenu(page);
@@ -195,6 +199,7 @@ test('No.12-8 imports a matching Blue Book locally and creates a page-specific o
     window.open=()=>({ location:{replace(url){ window.openedBlueBook=url; }}, close(){} });
   });
   await page.goto(examUrl);
+  await authenticate(page);
   await page.getByText('青本PDFの端末内管理',{exact:true}).click();
   const pick=page.locator('#bluebook-pdf');
   await pick.setInputFiles({name:'different.pdf',mimeType:'application/pdf',buffer:Buffer.concat([pdf,Buffer.from('\n')])});
@@ -202,6 +207,7 @@ test('No.12-8 imports a matching Blue Book locally and creates a page-specific o
   await pick.setInputFiles({name:'same.pdf',mimeType:'application/pdf',buffer:pdf});
   await page.getByRole('status').filter({hasText:'この端末に保存しました'}).waitFor();
   await page.reload();
+  await authenticate(page);
   await begin(page,'航空法規');
   await page.locator('#confirm-exam').click();
   await page.locator('#submit-exam').click();
@@ -216,11 +222,13 @@ test('No.12-8 imports a matching Blue Book locally and creates a page-specific o
 test('CBT installed assets work offline and advancing the wall clock finalizes an incomplete session once', {timeout:60000},async t=>{
   const {page,context}=await environment(t,{offline:true});
   await page.goto(menuUrl);
+  await authenticate(page);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
   await context.setOffline(true);
   const started=new Date('2026-12-14T03:00:00.000Z');
   await page.clock.setFixedTime(started);
   await page.goto(examUrl);
+  await authenticate(page);
   await importFixture(page);
   await begin(page,'電気装備品');
   assert.equal(await page.locator('.numbers button').count(),25);
@@ -229,10 +237,12 @@ test('CBT installed assets work offline and advancing the wall clock finalizes a
   const again=await context.newPage();
   await again.clock.setFixedTime(new Date(started.getTime()+4802000));
   await again.goto(examUrl);
+  await authenticate(again);
   await again.locator('#result-title').waitFor();
   assert.equal(await again.locator('.score strong').textContent(),'4');
   assert.match(await again.locator('#content').textContent(),/未解答24問/);
   await again.reload();
+  await authenticate(again);
   assert.equal(await again.locator('.score strong').textContent(),'4');
   await again.locator('#open-review').click();
   await again.locator('#review-title').waitFor();
@@ -247,6 +257,7 @@ test('aviation law starts at 40 minutes and submits at the deadline', {timeout:4
   const started=new Date('2026-12-14T03:00:00.000Z');
   await page.clock.setFixedTime(started);
   await page.goto(examUrl);
+  await authenticate(page);
   const law=page.locator('.subjects .card').filter({has:page.getByRole('heading',{name:'航空法規',exact:true})});
   assert.match(await law.textContent(),/20問\s*·\s*40分/);
   await importFixture(page);
@@ -258,6 +269,7 @@ test('aviation law starts at 40 minutes and submits at the deadline', {timeout:4
   await answer(page);
   await page.clock.setFixedTime(new Date(started.getTime()+2399000));
   await page.reload();
+  await authenticate(page);
   await page.locator('#question-title').waitFor();
   assert.equal(await page.locator('#clock').textContent(),'00:01');
   await page.clock.setFixedTime(new Date(started.getTime()+2400000));
@@ -269,6 +281,7 @@ test('aviation law starts at 40 minutes and submits at the deadline', {timeout:4
 test('CBT WebKit works by touch in iPad landscape and portrait', {skip:!process.env.MCDU_TEST_WEBKIT,timeout:50000},async t=>{
   const {page}=await environment(t,{safari:true});
   await page.goto(examUrl);
+  await authenticate(page);
   await importFixture(page, officialFixture({ withImage:true, choicesCount:6 }));
   await begin(page,'タービン発動機');
   assert.equal(await page.locator('.choice').count(), 6);
@@ -291,9 +304,11 @@ test('CBT WebKit works by touch in iPad landscape and portrait', {skip:!process.
 test('CBT public offline route starts with official past questions in every subject and grades the law exam', {timeout:60000}, async t=>{
   const {page,context}=await environment(t,{offline:true,realBank:true});
   await page.goto(menuUrl);
+  await authenticate(page);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
   await context.setOffline(true);
   await page.goto(examUrl);
+  await authenticate(page);
   await page.locator('#subjects-title').waitFor();
   const starts=page.getByRole('button',{name:'模擬試験を開始'});
   assert.equal(await starts.count(),4);
@@ -326,11 +341,13 @@ test('CBT public offline route starts with official past questions in every subj
 test('CBT migration completes an old saved attempt offline and keeps it in history only', {timeout:50000}, async t=>{
   const {page,context}=await environment(t,{offline:true});
   await page.goto(menuUrl);
+  await authenticate(page);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
   const started = new Date('2026-12-14T03:00:00.000Z');
   await page.clock.setFixedTime(started);
   await context.setOffline(true);
   await page.goto(examUrl);
+  await authenticate(page);
   await page.locator('#subjects-title').waitFor();
   const original = require('../data/examination/electrical-equipment.json').questions.find(q => q.figureId);
   const drawing = require('../data/examination/manifest.json').figures.find(fig => fig.id === original.figureId);
@@ -344,6 +361,7 @@ test('CBT migration completes an old saved attempt offline and keeps it in histo
     storage.close();
   }, { original, drawing });
   await page.reload();
+  await authenticate(page);
   await page.locator('#question-title').waitFor();
   const image = page.locator('.figure img');
   await image.evaluate(element => element.decode());
@@ -375,11 +393,13 @@ test('CBT scores an explanation-pending bank offline and shows the official sour
     q.choiceExplanations={a:'TEST LEGACY DRAFT'};
   }
   await page.goto(menuUrl);
+  await authenticate(page);
   await page.waitForFunction(()=>document.querySelector('#training-cache-status').dataset.ready==='true');
   await context.setOffline(true);
   const started=new Date('2026-12-14T03:00:00.000Z');
   await page.clock.setFixedTime(started);
   await page.goto(examUrl);
+  await authenticate(page);
   await importFixture(page,fixture);
   const airframe=page.locator('.subjects .card').filter({hasText:'機体'});
   assert.match(await airframe.textContent(),/青本で解説を照合0問/);

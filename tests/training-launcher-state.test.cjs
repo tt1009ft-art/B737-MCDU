@@ -103,6 +103,7 @@ function harness(readyState = 'loading', workerEnv = {}) {
     }
   };
   const context = vm.createContext({
+    B737TrainingAccess: { request: onSuccess => onSuccess(), close() {} },
     document, history, navigator: {}, ...workerEnv,
     location: { protocol: 'https:', reload: () => { reloads++; } },
     scrollY: 0, scrollTo() {}, getSelection: () => ({ toString: () => '' }),
@@ -150,7 +151,7 @@ function sameView(h, expected) {
 test('No.11 shell loads after its DOM and before ordered simulator dependencies', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const scripts = [...html.matchAll(/<script\b([^>]*)src="([^"]+)"([^>]*)>/g)];
-  assert.deepEqual(scripts.slice(0, 2).map(item => item[2]), ['ui/pwa-update.js', 'ui/training-launcher.js']);
+  assert.deepEqual(scripts.slice(0, 3).map(item => item[2]), ['ui/pwa-update.js', 'ui/training-access.js', 'ui/training-launcher.js']);
   assert.ok(html.indexOf('id="training-load-status"') < scripts[1].index);
   assert.ok(html.indexOf('id="sim-screens"') < scripts[1].index);
   assert.ok(scripts.length > 2);

@@ -1,3 +1,4 @@
+const { authenticate, enterMenu } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { chromium, devices, webkit } = require('playwright');
@@ -61,7 +62,7 @@ test('ATA29 C01 C03 C07 C08 C11 D07 isolated training entry, schematic, reload a
   const mcduRequests = [];
   page.on('request', req => { if (new URL(req.url()).pathname.endsWith('/app.js') && !req.url().includes('/modules/')) mcduRequests.push(req.url()); });
   await page.goto(url);
-  await page.locator('#cover-enter').click();
+  await enterMenu(page);
   assert.equal(await page.locator('.module-count strong').textContent(), '11');
   assert.equal(await page.locator('.training-module[aria-disabled="true"]').count(), 0);
   const frame = await card(page);
@@ -116,7 +117,7 @@ test('ATA29 C01 C03 C07 C08 C11 D07 isolated training entry, schematic, reload a
   await page.locator('#reset').click();
   assert.equal((await state()).exercise.state.memory.k3, true);
   await page.reload();
-  await page.locator('#cover-enter').click();
+  await enterMenu(page);
   await card(page);
   assert.equal((await state()).exercise.state.memory.k3, true);
   assert.equal(await frame.locator('#pause').textContent(), '再開');
@@ -135,8 +136,10 @@ test('ATA29 C02 C06 standalone E3, URL consumption, corrupted/future/protected s
   const { page, context } = await open(t);
   await context.route('**/data/nav-data.js', route => route.abort());
   await page.goto(moduleUrl);
+  await authenticate(page);
   await walkE3(page);
   await page.locator('#training-return').click();
+  await authenticate(page);
   await page.locator('#training-menu').waitFor({ state: 'visible' });
   assert.equal(new URL(page.url()).searchParams.has('training'), false);
   const frame = await card(page);
@@ -145,6 +148,7 @@ test('ATA29 C02 C06 standalone E3, URL consumption, corrupted/future/protected s
   for (const record of ['broken record', '{"schemaVersion":99}']) {
     await page.evaluate(([key, raw]) => localStorage.setItem(key, raw), [store.key, record]);
     await page.goto(moduleUrl);
+    await authenticate(page);
     assert.match(await page.locator('#checkpoint').textContent(), /保存データを保護中/);
     await page.locator('[data-switch="sys"]').click();
     assert.equal(await page.evaluate(key => localStorage.getItem(key), store.key), record);
@@ -162,6 +166,7 @@ test('ATA29 C02 C06 standalone E3, URL consumption, corrupted/future/protected s
     };
   });
   await page.goto(moduleUrl);
+  await authenticate(page);
   await page.locator('[data-switch="sys"]').click();
   assert.match(await page.locator('#checkpoint').textContent(), /保存不可/);
   assert.equal(await page.locator('#psi-a').textContent(), '3000');
@@ -178,7 +183,7 @@ test('ATA29 C04 slow load, duplicate actions, history and asset failure/retry', 
     else await route.continue();
   });
   await page.goto(url);
-  await page.locator('#cover-enter').click();
+  await enterMenu(page);
   await page.locator('[data-module="hydraulic-power"]').evaluate(el => { el.click(); el.click(); });
   await page.locator('#hydraulic-launch-status').waitFor({ state: 'visible' });
   assert.equal(await page.locator(frameSelector).count(), 1);
@@ -204,7 +209,7 @@ test('ATA29 C05 C09 P04 P06 P07 touch release, pause on Menu, SYS and responsive
   initial.free.paused = true;
   await page.addInitScript(([key, json]) => { if (!localStorage.getItem(key)) localStorage.setItem(key, json); }, [store.key, store.encode(initial)]);
   await page.goto(url);
-  await page.locator('#cover-enter').click();
+  await enterMenu(page);
   const frame = await card(page);
   assert.equal(await frame.locator('#clock').textContent(), '00:00.25');
   await frame.locator('#training-return').click();
@@ -234,13 +239,15 @@ test('ATA29 C05 C09 P04 P06 P07 touch release, pause on Menu, SYS and responsive
 test('ATA29 C10 Chromium cache completeness and offline module + MCDU cold start', { timeout: 70000 }, async t => {
   const { context, page } = await open(t, { offline: true });
   await page.goto(url);
-  await page.locator('#cover-enter').click();
+  await enterMenu(page);
   await page.waitForFunction(() => document.querySelector('#training-cache-status').dataset.ready === 'true');
   await context.setOffline(true);
   await page.goto(new URL('modules/hydraulic-power/', url).href);
+  await authenticate(page);
   await tab(page, 'references');
   assert.match(await page.locator('#references').textContent(), /29-25 F3-17/);
   await page.locator('#training-return').click();
+  await authenticate(page);
   await card(page);
   await page.frameLocator(frameSelector).locator('#training-return').click();
   await launchMcdu(page);
@@ -260,6 +267,7 @@ test('ATA29 C10 Chromium cache completeness and offline module + MCDU cold start
 test('ATA29 C09 WebKit keyboard and touch-compatible iPad layout', { skip: !process.env.MCDU_TEST_WEBKIT, timeout: 30000 }, async t => {
   const { page } = await open(t, { browserType: webkit });
   await page.goto(moduleUrl);
+  await authenticate(page);
   await page.locator('[data-switch="guardAlt"]').click();
   await page.locator('[data-switch="alt"][data-value="true"]').click();
   await page.locator('#down').press('Enter');
@@ -273,7 +281,7 @@ test('ATA29 C09 WebKit keyboard and touch-compatible iPad layout', { skip: !proc
 test('ATA29 C01 C08 E4 PTU qualification, hydraulic isolation and hold in the browser', { timeout: 35000 }, async t => {
   const { page } = await open(t);
   await page.goto(url);
-  await page.locator('#cover-enter').click();
+  await enterMenu(page);
   const frame = await card(page);
   await tab(frame, 'exercise');
   await frame.locator('[data-exercise="E4"]').click();
@@ -299,6 +307,7 @@ test('ATA29 C01 C08 E4 PTU qualification, hydraulic isolation and hold in the br
 test('QSG panels map right ENG 2, P7 reset preserves the cause, and PTU observes a 490/500 ms boundary', { timeout: 50000 }, async t => {
   const { page } = await open(t);
   await page.goto(moduleUrl);
+  await authenticate(page);
   const axis = await page.locator('.pump-face').evaluate(panel => {
     const origin = panel.getBoundingClientRect();
     return [...panel.querySelectorAll('.pump-lever')].map(el => {

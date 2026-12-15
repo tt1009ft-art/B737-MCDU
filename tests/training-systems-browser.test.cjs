@@ -1,3 +1,4 @@
+const { authenticate, enterMenu } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { chromium, webkit, devices } = require('playwright');
@@ -18,7 +19,7 @@ async function browser(t, { offline=false, web=false, mobile=false }={}) {
 }
 async function menu(page) {
   await page.goto(url);
-  await page.locator('#cover-enter').click();
+  await enterMenu(page);
 }
 async function enter(page,key) {
   const slug=cards.get(key);
@@ -93,7 +94,7 @@ test('ATA24 panel, AC path, exercise scoring and IndexedDB after reload', {timeo
   await frame.locator('#training-return').click();
   await page.locator('#training-menu').waitFor({state:'visible'});
   await page.reload();
-  await page.locator('#cover-enter').click();
+  await enterMenu(page);
   frame=await enter(page,'electric-power');
   assert.match(await frame.locator('#exercise-progress').textContent(),/1 \/ 22/);
   await frame.locator('#tab-panel').click();
@@ -107,6 +108,7 @@ test('ATA24 panel, AC path, exercise scoring and IndexedDB after reload', {timeo
 test('Standalone Exterior Mobile and access fixtures, momentary release, explicit Menu return', {timeout:40000}, async t=>{
   const {page}=await browser(t,{mobile:true});
   await page.goto(moduleUrl('structure-general'));
+  await authenticate(page);
   await page.locator('#tab-overview').waitFor({state:'visible'});
   await page.locator('#tab-panel').tap();
   const unlock=page.locator('[data-control="unlock"]');
@@ -124,6 +126,7 @@ test('Standalone Exterior Mobile and access fixtures, momentary release, explici
     assert.ok(bounds.width>=44&&bounds.height>=44,width);
   }
   await page.locator('#training-return').tap();
+  await authenticate(page);
   await page.locator('#training-menu').waitFor({state:'visible'});
   assert.equal(new URL(page.url()).searchParams.has('training'),false);
 });
@@ -155,6 +158,7 @@ test('Training PWA caches all eight modules for offline direct navigation and ke
   await context.setOffline(true);
   for(const id of cards.values()){
     await page.goto(moduleUrl(id,true));
+    await authenticate(page);
     await page.locator('#tab-schematic').click();
     assert.ok(await page.locator('#diagram svg rect').count()>=8,id);
     if (id==='flight-control') {
@@ -164,6 +168,7 @@ test('Training PWA caches all eight modules for offline direct navigation and ke
     }
   }
   await page.locator('#training-return').click();
+  await authenticate(page);
   await page.locator('[data-module="hydraulic-power"]').click();
   await page.locator('#training-hydraulic[data-boot-state="ready"]').waitFor({state:'visible'});
   await page.frameLocator('#hydraulic-frame-slot iframe').locator('#training-return').click();
@@ -249,11 +254,13 @@ test('ATA27 migrates a v2 save and protects a newer checkpoint during a stale ta
   },{key,legacy});
   const direct=moduleUrl('flight-control');
   await page.goto(direct);
+  await authenticate(page);
   await page.locator('meter[aria-label="AILERON"][value="25"]').waitFor();
   assert.equal(await page.locator('[data-control="shaker1"]').first().getAttribute('aria-pressed'),'false');
   assert.match(await page.locator('#exercise-progress').textContent(),/1 \/ 11/);
   const second=await context.newPage();
   await second.goto(direct);
+  await authenticate(second);
   await second.locator('meter[aria-label="AILERON"][value="25"]').waitFor();
   const persisted=async (tab,predicate)=>tab.waitForFunction(async ({key,predicate})=>{
     const value=await new Promise((resolve,reject)=>{
@@ -279,6 +286,7 @@ test('ATA27 migrates a v2 save and protects a newer checkpoint during a stale ta
   await persisted(page,'OFF');
   await second.locator('#tab-references').click();
   await second.locator('#reload-module').click();
+  await authenticate(second);
   await second.locator('#panel').waitFor();
   assert.match(await output(second,'supplies'),/^未成立 \/ 成立/);
   await second.locator('#tab-references').click();
@@ -294,6 +302,7 @@ test('ATA27 WebKit respects flap gates and restores the LE latch after pointer c
 }, async t=>{
   const {page}=await browser(t,{web:true,mobile:true});
   await page.goto(moduleUrl('flight-control',true));
+  await authenticate(page);
   await page.locator('#tab-panel').tap();
   const flap=page.getByRole('button',{name:'FLAP LEVER 2',exact:true});
   await flap.tap();
@@ -321,6 +330,7 @@ test('ATA27 WebKit respects flap gates and restores the LE latch after pointer c
   assert.ok(teBefore>0 && leBefore>0);
   await page.locator('#tab-references').tap();
   await page.locator('#reload-module').tap();
+  await authenticate(page);
   await page.locator('#references').waitFor();
   await page.locator('#tab-panel').tap();
   assert.equal(Number(await te.getAttribute('value')),teBefore);
@@ -333,6 +343,7 @@ test('ATA27 WebKit respects flap gates and restores the LE latch after pointer c
 test('ATA27 can score ground Shaker observation after releasing the switch and changing tabs', {timeout:20000},async t=>{
   const {page}=await browser(t);
   await page.goto(moduleUrl('flight-control',true));
+  await authenticate(page);
   await page.locator('#tab-exercise').click();
   await page.locator('#scenario-select').selectOption('A24');
   await page.locator('#scenario-start').click();

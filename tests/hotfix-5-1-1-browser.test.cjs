@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const test = require('node:test');
 const {chromium, devices} = require('playwright');
-const {enterSimulator} = require('./helpers/launcher.cjs');
+const { enterMenu, enterSimulator } = require('./helpers/launcher.cjs');
 const url = process.env.MCDU_TEST_URL || 'http://localhost:3000/';
 async function session(t, serviceWorkers='block'){
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
@@ -41,7 +41,7 @@ test('5.1.1 partial startup cannot mark the simulator ready', {timeout:45000}, a
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);
-  await page.locator('#cover-enter').click();await page.locator('#launch-mcdu').click();
+  await enterMenu(page);await page.locator('#launch-mcdu').click();
   await page.waitForFunction(()=>document.getElementById('training-simulator').dataset.bootState==='failed');
   assert.equal(await page.locator('#display > *').count(),14);
   assert.equal(await page.locator('#sim-screens').evaluate(el=>el.inert),true);
@@ -52,7 +52,7 @@ test('5.1.1 partial startup cannot mark the simulator ready', {timeout:45000}, a
 test('5.1.1 verified offline status agrees on launcher and simulator', {timeout:70000}, async t=>{
   const {context,page}=await session(t,'allow');
   await page.goto(url);
-  await page.locator('#cover-enter').click();
+  await enterMenu(page);
   await page.waitForFunction(()=>document.getElementById('training-cache-status').dataset.ready==='true');
   assert.equal(await page.locator('#offline').textContent(),'Offline cache ready');
   await context.setOffline(true);

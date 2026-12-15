@@ -1,0 +1,55 @@
+body[data-access-pending] > :not(#training-access) { display: none !important; }
+body:has(#training-access[open]) { overflow: hidden; }
+#training-access {
+  box-sizing: border-box;
+  width: min(390px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(20px, 5vw, 30px);
+  border: 1px solid #476b7c;
+  border-radius: 10px;
+  color: #f0f7f9;
+  background: #102b3b;
+  box-shadow: 0 18px 60px #020d1999;
+  font: 14px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;
+  text-align: left;
+  color-scheme: dark;
+}
+#training-access::backdrop { background: rgb(4 15 26 / 74%); }
+#training-access form { display: block; margin: 0; padding: 0; }
+#training-access h2 { margin: 0 0 18px; font-size: 20px; line-height: 1.4; color: inherit; }
+#training-access input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  font-size: 18px;
+  background: #071e2d;
+  color: white;
+  border: 1px solid #7596a6;
+  border-radius: 5px;
+}
+#access-status { margin: 12px 0 22px; color: #c2d7e2; font-size: 13px; }
+#access-password:disabled + #access-status { color: #ffd697; }
+#training-access .access-actions { display: flex; gap: 12px; }
+#training-access button {
+  flex: 1;
+  min-height: 46px;
+  padding: 8px;
+  border: 1px solid #648695;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+#training-access #access-submit { background: #d8f7f4; color: #082b3b; font-weight: 650; }
+#training-access :disabled { opacity: .55; cursor: default; }
+#training-access :focus-visible { outline: 2px solid #7bdeea; outline-offset: 3px; }
+@media (hover: hover) {
+  #training-access button:enabled:hover { border-color: white; background: #23495d; }
+  #training-access #access-submit:enabled:hover { background: white; }
+}

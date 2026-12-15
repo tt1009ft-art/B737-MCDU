@@ -1,5 +1,18 @@
 # TEST CASES
 
+## 表紙と教材のパスワード入力
+
+ブラウザー試験では環境変数 `MCDU_TEST_PASSWORD` に検証対象のパスワードを設定する。ローカルサーバーの URL を `MCDU_TEST_URL` に指定すると ATIS を含む全試験で同じ配信元を使える。Bash では次の手順で値を非表示で入力する。
+
+```sh
+read -rs -p 'Test password ' MCDU_TEST_PASSWORD
+export MCDU_TEST_PASSWORD
+export MCDU_TEST_URL=http://127.0.0.1:3000/
+node --test tests/training-access-browser.test.cjs
+```
+
+表紙のボタンと背景、認証の中止、正解後の失敗回数リセット、表紙に戻った後の履歴移動、直リンク、別タブとオフライン再読込の制限を確認する。3回目の失敗から59,999ミリ秒と60,000ミリ秒の境界をブラウザーのテスト時計で確認する。全試験終了後に `unset MCDU_TEST_PASSWORD` で値を破棄する。
+
 ## 表紙のバージョン表示とワンタップ更新
 
 `tests/browser.test.cjs` で、旧版を表示した状態からの更新、最新版での再読み込み、通信エラー後の再試行、既存の更新ページからの起動を検証する。ChromiumとWebKitで、表紙右上の表示とタップ領域も確認する。
