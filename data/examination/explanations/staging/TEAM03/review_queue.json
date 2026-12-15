@@ -13,7 +13,20 @@
       "questionStatus": "PRIVATE_CANDIDATE_PERMISSION_UNVERIFIED",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          20
+        ],
+        "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+        "answerPdf": "H30,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+        "officialAnswer": 2,
+        "publicSourceReview": "MLIT_CURRENT_ARCHIVE_LINK_NOT_FOUND",
+        "archiveUrl": "https://www.mlit.go.jp/koku/koku_fr10_000025.html",
+        "distributionPermission": "UNVERIFIED"
+      }
     },
     {
       "questionId": "2018-11:M30:Q002",
@@ -25,7 +38,20 @@
       "questionPdfPage": 20,
       "questionStatus": "PRIVATE_CANDIDATE_PERMISSION_UNVERIFIED",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          20
+        ],
+        "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+        "answerPdf": "H30,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+        "officialAnswer": 4,
+        "publicSourceReview": "MLIT_CURRENT_ARCHIVE_LINK_NOT_FOUND",
+        "archiveUrl": "https://www.mlit.go.jp/koku/koku_fr10_000025.html",
+        "distributionPermission": "UNVERIFIED"
+      }
     },
     {
       "questionId": "2018-11:M30:Q003",
@@ -37,7 +63,20 @@
       "questionPdfPage": 20,
       "questionStatus": "PRIVATE_CANDIDATE_PERMISSION_UNVERIFIED",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          20
+        ],
+        "questionPdfSha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+        "answerPdf": "H30,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+        "officialAnswer": 4,
+        "publicSourceReview": "MLIT_CURRENT_ARCHIVE_LINK_NOT_FOUND",
+        "archiveUrl": "https://www.mlit.go.jp/koku/koku_fr10_000025.html",
+        "distributionPermission": "UNVERIFIED"
+      }
     },
     {
       "questionId": "2019-03:M30:Q001",
@@ -73,9 +112,29 @@
       "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
       "questionPdfPage": 20,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          20
+        ],
+        "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001279247.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001284007.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "H31,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+        "officialAnswer": 4,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2019-03-M30-Q003.jpg",
+          "sha256": "fdb9fe0262945092709681ccd5d5ee21f40fd74bfe5b4cd92a605a5d72fd8c07"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2019-03:M30:Q004",
@@ -86,9 +145,8 @@
       "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
       "questionPdfPage": 21,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-03:M30:Q005",
@@ -137,9 +195,8 @@
       "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
       "questionPdfPage": 22,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-03:M30:Q009",
@@ -150,9 +207,8 @@
       "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
       "questionPdfPage": 22,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-03:M30:Q010",
@@ -163,9 +219,29 @@
       "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001279247.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001284007.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "H31,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+        "officialAnswer": 4,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2019-03-M30-Q010.jpg",
+          "sha256": "c11a1d1cda61cf21bb2b01d0b209d0df83534344d38c195b6cfca77cee7c10ea"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2019-03:M30:Q011",
@@ -189,9 +265,8 @@
       "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
       "questionPdfPage": 23,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-03:M30:Q013",
@@ -214,9 +289,8 @@
       "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
       "questionPdfPage": 23,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-03:M30:Q015",
@@ -253,7 +327,28 @@
       "questionPdfPage": 24,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          24
+        ],
+        "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001279247.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001284007.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "H31,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+        "officialAnswer": 4,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2019-03-M30-Q017.jpg",
+          "sha256": "f72b778ac5e484317108b9ab84f1b49324502536f619121028c0b3e8ccac5b1f"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2019-03:M30:Q018",
@@ -303,9 +398,8 @@
       "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
       "questionPdfPage": 25,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-03:M30:Q022",
@@ -342,9 +436,8 @@
       "questionPdfSha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
       "questionPdfPage": 26,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-07:M30:Q001",
@@ -355,9 +448,8 @@
       "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
       "questionPdfPage": 19,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-07:M30:Q002",
@@ -368,9 +460,8 @@
       "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
       "questionPdfPage": 19,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-07:M30:Q003",
@@ -420,9 +511,8 @@
       "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
       "questionPdfPage": 20,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-07:M30:Q007",
@@ -446,9 +536,8 @@
       "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
       "questionPdfPage": 20,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-07:M30:Q009",
@@ -461,7 +550,28 @@
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          20
+        ],
+        "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001300245.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001301067.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R1,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+        "officialAnswer": 3,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2019-07-M30-Q009.jpg",
+          "sha256": "161b10cd38e00b2000cbd1be7100bb2e3ba76d24c03e073444d85e567d98d9f7"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2019-07:M30:Q010",
@@ -472,9 +582,8 @@
       "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
       "questionPdfPage": 21,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-07:M30:Q011",
@@ -485,9 +594,29 @@
       "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
       "questionPdfPage": 21,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          21
+        ],
+        "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001300245.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001301067.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R1,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+        "officialAnswer": 5,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2019-07-M30-Q011.jpg",
+          "sha256": "ec1abe610eaae2b74ccd39962c8ac29c23fa304d77cf3c319dc605f5b1d02041"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2019-07:M30:Q012",
@@ -498,9 +627,8 @@
       "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
       "questionPdfPage": 21,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-07:M30:Q013",
@@ -536,9 +664,8 @@
       "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
       "questionPdfPage": 22,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-07:M30:Q016",
@@ -648,9 +775,8 @@
       "questionPdfSha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
       "questionPdfPage": 24,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-07:M30:Q025",
@@ -772,9 +898,29 @@
       "questionPdfSha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
       "questionPdfPage": 21,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          21
+        ],
+        "questionPdfSha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001317402.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001319474.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R1,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+        "officialAnswer": 3,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2019-11-M30-Q009.jpg",
+          "sha256": "7bfa82e5e25539391bf94b75eeccaac51094080c081b68038702da9c262b5fa9"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2019-11:M30:Q010",
@@ -798,7 +944,28 @@
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001317402.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001319474.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R1,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2019-11-M30-Q011.jpg",
+          "sha256": "f036b38702e1ae492fb0cd4bdad2b20009a538871d6dfc009f0efb878e164180"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2019-11:M30:Q012",
@@ -809,9 +976,8 @@
       "questionPdfSha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
       "questionPdfPage": 22,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-11:M30:Q013",
@@ -835,9 +1001,8 @@
       "questionPdfSha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
       "questionPdfPage": 23,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-11:M30:Q015",
@@ -863,7 +1028,28 @@
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001317402.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001319474.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R1,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2019-11-M30-Q016.jpg",
+          "sha256": "9b1c400a90f6aa715200d3f7a1049453379abe72f3c20f9c89a33ae648c14002"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2019-11:M30:Q017",
@@ -962,9 +1148,8 @@
       "questionPdfSha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
       "questionPdfPage": 25,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2019-11:M30:Q025",
@@ -975,9 +1160,8 @@
       "questionPdfSha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
       "questionPdfPage": 25,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2020-03:M30:Q001",
@@ -1025,9 +1209,8 @@
       "questionPdfSha256": "96f6d44fb56e5a3bbdbaf553b5316ade4c6024ad7ce058b129b16cd405d2793d",
       "questionPdfPage": 20,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2020-03:M30:Q005",
@@ -1077,9 +1260,8 @@
       "questionPdfSha256": "96f6d44fb56e5a3bbdbaf553b5316ade4c6024ad7ce058b129b16cd405d2793d",
       "questionPdfPage": 21,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2020-03:M30:Q009",
@@ -1092,7 +1274,28 @@
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          21
+        ],
+        "questionPdfSha256": "96f6d44fb56e5a3bbdbaf553b5316ade4c6024ad7ce058b129b16cd405d2793d",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001341145.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001392205.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R2,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2020-03-M30-Q009.jpg",
+          "sha256": "38caddadc0fe0a16fc852412d9e33c1f76e2d483fc46151066264c6f019a9ee9"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2020-03:M30:Q010",
@@ -1104,7 +1307,28 @@
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "96f6d44fb56e5a3bbdbaf553b5316ade4c6024ad7ce058b129b16cd405d2793d",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001341145.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001392205.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R2,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
+        "officialAnswer": 1,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2020-03-M30-Q010.jpg",
+          "sha256": "c2d59d17b0548f32d475f3b66cb98524ad03c7156ad97605270ed5542707a29e"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2020-03:M30:Q011",
@@ -1167,7 +1391,28 @@
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "96f6d44fb56e5a3bbdbaf553b5316ade4c6024ad7ce058b129b16cd405d2793d",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001341145.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001392205.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R2,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
+        "officialAnswer": 3,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2020-03-M30-Q015.jpg",
+          "sha256": "ed515c5f1fc40ef5cf12c2a9f3201ee5b2e665b91c14f787e25e55223292f5d0"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2020-03:M30:Q016",
@@ -1284,7 +1529,7 @@
       "questionStatus": "STAGED_CANDIDATE",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "公式正答③をM30解答表で照合済み。選択肢①のADCからTCASへの気圧高度・真対気速度の両信号について、青本［8］・［10］の再確認で直接の経路が特定できず、選択肢別解説は保留。"
     },
     {
       "questionId": "2020-03:M30:Q025",
@@ -1295,9 +1540,8 @@
       "questionPdfSha256": "96f6d44fb56e5a3bbdbaf553b5316ade4c6024ad7ce058b129b16cd405d2793d",
       "questionPdfPage": 25,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2020-07:M30:Q001",
@@ -1307,10 +1551,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          19
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 4,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q002",
@@ -1320,10 +1579,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          19
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 2,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q003",
@@ -1333,10 +1607,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          19
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 3,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q004",
@@ -1346,10 +1635,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          19
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 4,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q005",
@@ -1359,10 +1663,26 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
+      "questionStatus": "STAGED_CANDIDATE",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          20
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 2,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q006",
@@ -1372,10 +1692,33 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "PRIVATE_FIGURE_CANDIDATE_PERMISSION_UNVERIFIED",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          20
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 1,
+        "permissionReview": "FIGURE_PERMISSION_UNVERIFIED",
+        "termsUrl": "https://www.mlit.go.jp/link.html",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2020-07-M30-Q006.jpg",
+          "sha256": "264fee45720d8ae64f27de294e804c2a3d4031cb6e11cac55f36d1c88db89c47"
+        }
+      }
     },
     {
       "questionId": "2020-07:M30:Q007",
@@ -1385,10 +1728,26 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
+      "questionStatus": "STAGED_CANDIDATE",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          21
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 4,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q008",
@@ -1424,7 +1783,28 @@
       "questionPdfPage": 21,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          21
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2020-07-M30-Q010.jpg",
+          "sha256": "5a357394352943e0a4787568759cb00c6e94322c24552e567d3447b94a9ea700"
+        },
+        "candidateDraft": "PRIVATE_VISUAL_TRANSCRIPTION_AND_ORIGINAL_FIGURE"
+      }
     },
     {
       "questionId": "2020-07:M30:Q011",
@@ -1434,10 +1814,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 3,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q012",
@@ -1449,7 +1844,28 @@
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswer": 5,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2020-07-M30-Q012.jpg",
+          "sha256": "f4594291e6f5a7f80a7ef4faf41d84fdc9bf2e6d2d6fc6d10f6c7ccb6d60f2ad"
+        },
+        "candidateDraft": "PRIVATE_VISUAL_TRANSCRIPTION_AND_ORIGINAL_FIGURE"
+      }
     },
     {
       "questionId": "2020-07:M30:Q013",
@@ -1459,10 +1875,26 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
+      "questionStatus": "STAGED_CANDIDATE",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 4,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q014",
@@ -1484,10 +1916,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 2,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q016",
@@ -1497,10 +1944,26 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
+      "questionStatus": "STAGED_CANDIDATE",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 3,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q017",
@@ -1510,10 +1973,26 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
+      "questionStatus": "STAGED_CANDIDATE",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 3,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q018",
@@ -1535,10 +2014,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          24
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 1,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q020",
@@ -1548,10 +2042,26 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
+      "questionStatus": "STAGED_CANDIDATE",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          24
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 4,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q021",
@@ -1561,10 +2071,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          24
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 3,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q022",
@@ -1574,10 +2099,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          24
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 3,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q023",
@@ -1599,10 +2139,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          25
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 4,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-07:M30:Q025",
@@ -1612,10 +2167,25 @@
       "questionPdf": "R2,7.pdf",
       "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
       "questionPdfPage": null,
-      "questionStatus": "QUESTION_LABEL_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "questionStatus": "STAGED_CANDIDATE",
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          25
+        ],
+        "questionPdfSha256": "39f7bdba1041780195f1b46c48eb3d48104ff567a56aa27a30e2bf8fbc6361d4",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001355241.pdf",
+        "qualificationCoverPdfPage": 18,
+        "sourceReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+        "answerPdf": "R2,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001410462.pdf",
+        "officialAnswer": 2,
+        "permissionReview": "PUBLIC_DEPOSIT_TEXT_TERMS_IDENTIFIED_APPROVAL_PENDING",
+        "termsUrl": "https://www.mlit.go.jp/link.html"
+      }
     },
     {
       "questionId": "2020-11:M30:Q001",
@@ -1650,9 +2220,8 @@
       "questionPdfSha256": "a9931b32ce3e80d63751fbdf9f07858715c6239983f1329cabfc14aa6a378576",
       "questionPdfPage": 21,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2020-11:M30:Q004",
@@ -1714,9 +2283,29 @@
       "questionPdfSha256": "a9931b32ce3e80d63751fbdf9f07858715c6239983f1329cabfc14aa6a378576",
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "a9931b32ce3e80d63751fbdf9f07858715c6239983f1329cabfc14aa6a378576",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001372779.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001372767.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R2,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "9c4c4531aae60362e81bb233947eac994dbfcebb553b04d96879d7f2f978285b",
+        "officialAnswer": 3,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2020-11-M30-Q009.jpg",
+          "sha256": "3b795995d1a15648c1346c4d23d06184a34f47e28b73a10d84680851c6985a8d"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2020-11:M30:Q010",
@@ -1751,9 +2340,8 @@
       "questionPdfSha256": "a9931b32ce3e80d63751fbdf9f07858715c6239983f1329cabfc14aa6a378576",
       "questionPdfPage": 23,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2020-11:M30:Q013",
@@ -1765,7 +2353,28 @@
       "questionPdfPage": 23,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "a9931b32ce3e80d63751fbdf9f07858715c6239983f1329cabfc14aa6a378576",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001372779.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001372767.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R2,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "9c4c4531aae60362e81bb233947eac994dbfcebb553b04d96879d7f2f978285b",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2020-11-M30-Q013.jpg",
+          "sha256": "5b68c4aee4700ddfb2f5ce3c98fb7dc8bdced8488572dfdc990e011fec4d901c"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2020-11:M30:Q014",
@@ -1972,9 +2581,8 @@
       "questionPdfSha256": "44af98b14457f378c35a658f973c2483d5c2312ae0afecc5664dce90ee520f6b",
       "questionPdfPage": 21,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2021-03:M30:Q006",
@@ -2022,9 +2630,29 @@
       "questionPdfSha256": "44af98b14457f378c35a658f973c2483d5c2312ae0afecc5664dce90ee520f6b",
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "44af98b14457f378c35a658f973c2483d5c2312ae0afecc5664dce90ee520f6b",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001391746.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001391546.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R3,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "a506118bbc5ccf81ab3b4cd9c68784bdf2dee9f26678ba77d2b09997a29edf6d",
+        "officialAnswer": 3,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2021-03-M30-Q009.jpg",
+          "sha256": "98fd0005c512a29bcd1cdbc03c7278499afc0e04b73109f690ed2bbbf982dea3"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2021-03:M30:Q010",
@@ -2036,7 +2664,28 @@
       "questionPdfPage": 23,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "44af98b14457f378c35a658f973c2483d5c2312ae0afecc5664dce90ee520f6b",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001391746.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001391546.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R3,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "a506118bbc5ccf81ab3b4cd9c68784bdf2dee9f26678ba77d2b09997a29edf6d",
+        "officialAnswer": 3,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2021-03-M30-Q010.jpg",
+          "sha256": "2de5cc7ffd032a7020ca8220db44ca87d8139477c07c3c8bdd79516e38a645f0"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2021-03:M30:Q011",
@@ -2072,7 +2721,28 @@
       "questionPdfPage": 23,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "44af98b14457f378c35a658f973c2483d5c2312ae0afecc5664dce90ee520f6b",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001391746.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001391546.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R3,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "a506118bbc5ccf81ab3b4cd9c68784bdf2dee9f26678ba77d2b09997a29edf6d",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2021-03-M30-Q013.jpg",
+          "sha256": "3eb380a1b4e04a4bcd02a31d37afc8ad246f6083e84cef6fae06b0580d906e49"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2021-03:M30:Q014",
@@ -2134,7 +2804,28 @@
       "questionPdfPage": 25,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          25
+        ],
+        "questionPdfSha256": "44af98b14457f378c35a658f973c2483d5c2312ae0afecc5664dce90ee520f6b",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001391746.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001391546.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R3,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "a506118bbc5ccf81ab3b4cd9c68784bdf2dee9f26678ba77d2b09997a29edf6d",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2021-03-M30-Q018.jpg",
+          "sha256": "30313e643e619776fe52bb8cb8bb4bf9cb73d714f69f955989a7ec618de5152b"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2021-03:M30:Q019",
@@ -2229,9 +2920,8 @@
       "questionPdfSha256": "ce884670c78f39f27b083956447e596a3032964aa0e87dc77f5fd7ab5bf0ced7",
       "questionPdfPage": 21,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2021-07:M30:Q004",
@@ -2305,9 +2995,8 @@
       "questionPdfSha256": "ce884670c78f39f27b083956447e596a3032964aa0e87dc77f5fd7ab5bf0ced7",
       "questionPdfPage": 22,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2021-07:M30:Q010",
@@ -2319,7 +3008,28 @@
       "questionPdfPage": 23,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "ce884670c78f39f27b083956447e596a3032964aa0e87dc77f5fd7ab5bf0ced7",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001415200.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001414860.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R3,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "c1b3c69fcb6e7d929f1697e5ec95e36c7590c8c8b2b5c2629c559a632cb599b5",
+        "officialAnswer": 1,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2021-07-M30-Q010.jpg",
+          "sha256": "b63f43f508a6d7a4e12fb4b9eeeb44cb56c586e29abed443cb5b083e6e8aadef"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2021-07:M30:Q011",
@@ -2331,7 +3041,28 @@
       "questionPdfPage": 23,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "ce884670c78f39f27b083956447e596a3032964aa0e87dc77f5fd7ab5bf0ced7",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001415200.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001414860.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R3,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "c1b3c69fcb6e7d929f1697e5ec95e36c7590c8c8b2b5c2629c559a632cb599b5",
+        "officialAnswer": 4,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2021-07-M30-Q011.jpg",
+          "sha256": "6caf56c611ea4fa8f77083fa523d9486928d474998ac996c3267349e490800de"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2021-07:M30:Q012",
@@ -2354,9 +3085,8 @@
       "questionPdfSha256": "ce884670c78f39f27b083956447e596a3032964aa0e87dc77f5fd7ab5bf0ced7",
       "questionPdfPage": 23,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2021-07:M30:Q014",
@@ -2393,7 +3123,28 @@
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "SOURCE_UNKNOWN",
       "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。",
+      "questionEvidence": {
+        "questionPdfPages": [
+          24
+        ],
+        "questionPdfSha256": "ce884670c78f39f27b083956447e596a3032964aa0e87dc77f5fd7ab5bf0ced7",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001415200.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001414860.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R3,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "c1b3c69fcb6e7d929f1697e5ec95e36c7590c8c8b2b5c2629c559a632cb599b5",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2021-07-M30-Q016.jpg",
+          "sha256": "4c84e6a9edf0e1274aa26d27ece9b1a287f5074ed185dac46894b4ef76e2efb6"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2021-07:M30:Q017",
@@ -2539,9 +3290,8 @@
       "questionPdfSha256": "50f67c1a5552e22549a0a45b72ae1b9a26688fc33153971a2dbdc42213999eba",
       "questionPdfPage": 22,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2021-11:M30:Q004",
@@ -2565,9 +3315,8 @@
       "questionPdfSha256": "50f67c1a5552e22549a0a45b72ae1b9a26688fc33153971a2dbdc42213999eba",
       "questionPdfPage": 22,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2021-11:M30:Q006",
@@ -2615,9 +3364,8 @@
       "questionPdfSha256": "50f67c1a5552e22549a0a45b72ae1b9a26688fc33153971a2dbdc42213999eba",
       "questionPdfPage": 23,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2021-11:M30:Q010",
@@ -2640,9 +3388,29 @@
       "questionPdfSha256": "50f67c1a5552e22549a0a45b72ae1b9a26688fc33153971a2dbdc42213999eba",
       "questionPdfPage": 24,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          24
+        ],
+        "questionPdfSha256": "50f67c1a5552e22549a0a45b72ae1b9a26688fc33153971a2dbdc42213999eba",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001441781.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001444470.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R3,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "0a5c2058c80d44f94349a4353a2035cd5ceb809fe9d814fb5943c8c758b35472",
+        "officialAnswer": 5,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2021-11-M30-Q011.jpg",
+          "sha256": "5f96371cba7fbe4b5d4004cc411286ce13acb0b913862c3d3a8502abe4c2113c"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2021-11:M30:Q012",
@@ -2828,9 +3596,8 @@
       "questionPdfSha256": "d0d72e1f4f06d3b2727df9ba204e00418090f41d18946683fff6ea977d1e24dc",
       "questionPdfPage": 22,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2022-03:M30:Q002",
@@ -2903,9 +3670,8 @@
       "questionPdfSha256": "d0d72e1f4f06d3b2727df9ba204e00418090f41d18946683fff6ea977d1e24dc",
       "questionPdfPage": 23,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2022-03:M30:Q008",
@@ -2929,7 +3695,28 @@
       "questionPdfPage": 23,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "d0d72e1f4f06d3b2727df9ba204e00418090f41d18946683fff6ea977d1e24dc",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001470842.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001473652.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "5b140fe6916025a06ab4a77aa920018dbc57eb9f417ff68e4316cae09896646f",
+        "officialAnswer": 4,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-03-M30-Q009.jpg",
+          "sha256": "e3f7e92677ba145fd337111f856430624a048c2e3bb152ef07113dad344a2df2"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-03:M30:Q010",
@@ -2940,9 +3727,8 @@
       "questionPdfSha256": "d0d72e1f4f06d3b2727df9ba204e00418090f41d18946683fff6ea977d1e24dc",
       "questionPdfPage": 24,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2022-03:M30:Q012",
@@ -2954,7 +3740,28 @@
       "questionPdfPage": 24,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          24
+        ],
+        "questionPdfSha256": "d0d72e1f4f06d3b2727df9ba204e00418090f41d18946683fff6ea977d1e24dc",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001470842.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001473652.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "5b140fe6916025a06ab4a77aa920018dbc57eb9f417ff68e4316cae09896646f",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-03-M30-Q012.jpg",
+          "sha256": "fa68c9757d7cd8e70005e919919b98dc7f99d065fd7ad137839ee284344cefb9"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-03:M30:Q013",
@@ -3002,7 +3809,28 @@
       "questionPdfPage": 25,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          25
+        ],
+        "questionPdfSha256": "d0d72e1f4f06d3b2727df9ba204e00418090f41d18946683fff6ea977d1e24dc",
+        "officialQuestionUrl": "https://www.mlit.go.jp/common/001470842.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/common/001473652.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "5b140fe6916025a06ab4a77aa920018dbc57eb9f417ff68e4316cae09896646f",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-03-M30-Q016.jpg",
+          "sha256": "d3174cf8b848f5b45e2003fa656d4b62fe48657310985a10b0472e864a42ee3d"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-03:M30:Q017",
@@ -3197,9 +4025,29 @@
       "questionPdfSha256": "0c5b0162880a63afb8c5257f0eee17215999c46913d9d582dfab1c638840a120",
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "0c5b0162880a63afb8c5257f0eee17215999c46913d9d582dfab1c638840a120",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001491583.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001491027.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "b3c3433d97d0d7bb0ab37583eb429d2cda1c1d20f24da5bdb1d1efcda1d9525c",
+        "officialAnswer": 3,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-07-M30-Q009.jpg",
+          "sha256": "6d9f1446f4f4667e6184d34302e06f3e581509e384da67c06242c8d68d08230f"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-07:M30:Q010",
@@ -3210,9 +4058,8 @@
       "questionPdfSha256": "0c5b0162880a63afb8c5257f0eee17215999c46913d9d582dfab1c638840a120",
       "questionPdfPage": 23,
       "questionStatus": "STAGED_CANDIDATE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED"
     },
     {
       "questionId": "2022-07:M30:Q011",
@@ -3224,7 +4071,28 @@
       "questionPdfPage": 23,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "0c5b0162880a63afb8c5257f0eee17215999c46913d9d582dfab1c638840a120",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001491583.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001491027.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "b3c3433d97d0d7bb0ab37583eb429d2cda1c1d20f24da5bdb1d1efcda1d9525c",
+        "officialAnswer": 1,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-07-M30-Q011.jpg",
+          "sha256": "16251d8c542e2b8dc396c203e447f729e6129e91164b408fa297b10e78148c23"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-07:M30:Q012",
@@ -3248,7 +4116,28 @@
       "questionPdfPage": 23,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          23
+        ],
+        "questionPdfSha256": "0c5b0162880a63afb8c5257f0eee17215999c46913d9d582dfab1c638840a120",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001491583.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001491027.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "b3c3433d97d0d7bb0ab37583eb429d2cda1c1d20f24da5bdb1d1efcda1d9525c",
+        "officialAnswer": 1,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-07-M30-Q013.jpg",
+          "sha256": "f0f1dcde42a2c161f732bcae56e69eb6494624428e7f410b79941c32d898a285"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-07:M30:Q014",
@@ -3260,7 +4149,28 @@
       "questionPdfPage": 24,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          24
+        ],
+        "questionPdfSha256": "0c5b0162880a63afb8c5257f0eee17215999c46913d9d582dfab1c638840a120",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001491583.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001491027.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "b3c3433d97d0d7bb0ab37583eb429d2cda1c1d20f24da5bdb1d1efcda1d9525c",
+        "officialAnswer": 4,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-07-M30-Q014.jpg",
+          "sha256": "ad9051424b11f35f62839c4f0b62494466ef1cfae0c9705bc123b627b8a43175"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-07:M30:Q015",
@@ -3297,7 +4207,28 @@
       "questionPdfPage": 25,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          25
+        ],
+        "questionPdfSha256": "0c5b0162880a63afb8c5257f0eee17215999c46913d9d582dfab1c638840a120",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001491583.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001491027.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "b3c3433d97d0d7bb0ab37583eb429d2cda1c1d20f24da5bdb1d1efcda1d9525c",
+        "officialAnswer": 1,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-07-M30-Q017.jpg",
+          "sha256": "b7bb2df563536db0debe0383ae4e148f52f2fb444167f2ba42bc7aa6e90a3185"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-07:M30:Q018",
@@ -3466,7 +4397,28 @@
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "c5f9b431a199beec45696414e55068762d1ed0139a63e833e4daa6637533f096",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001572046.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001571853.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "ba7cff4a9e3553a59f80f874561ece2a5fee295a1e92c45f889be6ee0f977cef",
+        "officialAnswer": 3,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-11-M30-Q009.jpg",
+          "sha256": "82e5b7a9e7b982a4cd898acd187ee57493601ca66c86ca37afb398327c11e0de"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-11:M30:Q010",
@@ -3478,7 +4430,28 @@
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "c5f9b431a199beec45696414e55068762d1ed0139a63e833e4daa6637533f096",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001572046.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001571853.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R4,11 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "ba7cff4a9e3553a59f80f874561ece2a5fee295a1e92c45f889be6ee0f977cef",
+        "officialAnswer": 4,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2022-11-M30-Q010.jpg",
+          "sha256": "0c92f774bfd980bde879ad081e36c395c206801abd95e0b0d99803d824e81457"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2022-11:M30:Q012",
@@ -3720,9 +4693,29 @@
       "questionPdfSha256": "9daa29ad977086f90092b6667442ef6e84b0a91ec0bf05e5c548804df4d0c16d",
       "questionPdfPage": 25,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          25
+        ],
+        "questionPdfSha256": "9daa29ad977086f90092b6667442ef6e84b0a91ec0bf05e5c548804df4d0c16d",
+        "officialQuestionUrl": "https://www.mlit.go.jp/koku/content/001594878.pdf",
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001594206.pdf",
+        "relatedPublicQuestionUrl": null,
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R5,3 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "38d66b51ab18108f576abc23e08d7bc5785662c4e2e3195898447d21132b4db7",
+        "officialAnswer": 1,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2023-03-M30-Q009.jpg",
+          "sha256": "0a5929603cb4dda09360c85f89ab2bf29e80759c2820515dfdffa5de3a1f6e25"
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2023-03:M30:Q015",
@@ -3787,19 +4780,6 @@
       "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
     },
     {
-      "questionId": "2023-07:M30:Q007",
-      "tableCode": "M30",
-      "period": "2023-07",
-      "originalQuestionNumber": 7,
-      "questionPdf": "R5,7.pdf",
-      "questionPdfSha256": "71e7632f04402c62739ff4b1e47b6d8243c0becd438e4cf5016fb76801258513",
-      "questionPdfPage": 21,
-      "questionStatus": "PUBLIC_DATABASE",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
-    },
-    {
       "questionId": "2023-07:M30:Q009",
       "tableCode": "M30",
       "period": "2023-07",
@@ -3808,9 +4788,40 @@
       "questionPdfSha256": "71e7632f04402c62739ff4b1e47b6d8243c0becd438e4cf5016fb76801258513",
       "questionPdfPage": 21,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
-      "explanationStatus": "SOURCE_UNKNOWN",
-      "explanationReview": "UNREVIEWED",
-      "explanationFollowUp": "今回の青本根拠と選択肢別解説の精査が未完了。"
+      "explanationStatus": "VERIFIED",
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          21
+        ],
+        "questionPdfSha256": "71e7632f04402c62739ff4b1e47b6d8243c0becd438e4cf5016fb76801258513",
+        "officialQuestionUrl": null,
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001619587.pdf",
+        "relatedPublicQuestionUrl": "https://www.mlit.go.jp/koku/content/001619894.pdf",
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R5,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "94d8efcade82550ee5b7bb955c89e4f644ba0f89987b638a2c0529decd325545",
+        "officialAnswer": 2,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2023-07-M30-Q009.jpg",
+          "sha256": "812fb0577bb9125501e434098d6a5f70ffe06455df457570329f2cfad94b70cb"
+        },
+        "publicEditionComparison": {
+          "questionPdfSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+          "questionUrl": "https://www.mlit.go.jp/koku/content/001619894.pdf",
+          "pages": [
+            {
+              "pdfPage": 21,
+              "sameTextLayer": true,
+              "meanAbsolutePixelDifference": 0.0
+            }
+          ]
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2023-07:M30:Q010",
@@ -3822,7 +4833,39 @@
       "questionPdfPage": 22,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          22
+        ],
+        "questionPdfSha256": "71e7632f04402c62739ff4b1e47b6d8243c0becd438e4cf5016fb76801258513",
+        "officialQuestionUrl": null,
+        "officialAnswerUrl": "https://www.mlit.go.jp/koku/content/001619587.pdf",
+        "relatedPublicQuestionUrl": "https://www.mlit.go.jp/koku/content/001619894.pdf",
+        "relatedPublicAnswerUrl": null,
+        "answerPdf": "R5,7 Anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "94d8efcade82550ee5b7bb955c89e4f644ba0f89987b638a2c0529decd325545",
+        "officialAnswer": 3,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2023-07-M30-Q010.jpg",
+          "sha256": "7306b5453c24fd0c3c68081642d6bfede43eb5e0fde2560d681c7710fc433d03"
+        },
+        "publicEditionComparison": {
+          "questionPdfSha256": "652ce45296fc2060c8299c42cf655a4408ba1168589469bdd10b58c37bd0b0c1",
+          "questionUrl": "https://www.mlit.go.jp/koku/content/001619894.pdf",
+          "pages": [
+            {
+              "pdfPage": 22,
+              "sameTextLayer": true,
+              "meanAbsolutePixelDifference": 0.0
+            }
+          ]
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2023-07:M30:Q016",
@@ -3860,7 +4903,43 @@
       "questionPdfPage": 25,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          25
+        ],
+        "questionPdfSha256": "34f100c85b6cbf1d6a18c65db2d55eca7852241a7958bd3178a2277c9907481f",
+        "officialQuestionUrl": null,
+        "officialAnswerUrl": null,
+        "relatedPublicQuestionUrl": "https://www.mlit.go.jp/koku/content/001631292.pdf",
+        "relatedPublicAnswerUrl": "https://www.mlit.go.jp/koku/content/001630763.pdf",
+        "answerPdf": "R5,9 anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "1b873e9082e1bd779434bc9ad187cd73abfcfb70ba2924553e08a853e7945a74",
+        "officialAnswer": 4,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2023-09-M30-Q010.jpg",
+          "sha256": "5459a0b862e9b48e93d78ea5b111819fe4629b8aff17fdfa4fa7edccda372740"
+        },
+        "publicEditionComparison": {
+          "questionPdfSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+          "questionUrl": "https://www.mlit.go.jp/koku/content/001631292.pdf",
+          "pages": [
+            {
+              "pdfPage": 25,
+              "sameTextLayer": true,
+              "meanAbsolutePixelDifference": 0.0
+            }
+          ],
+          "answerPdfSha256": "d0f2c7aaaf110f3eb2e6d4e335312025cc82dade3578fb1c1ceda706370599cd",
+          "answerUrl": "https://www.mlit.go.jp/koku/content/001630763.pdf",
+          "officialAnswerTablePage": 2,
+          "sameOfficialAnswerTableRows": true
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2023-09:M30:Q013",
@@ -3872,7 +4951,43 @@
       "questionPdfPage": 25,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          25
+        ],
+        "questionPdfSha256": "34f100c85b6cbf1d6a18c65db2d55eca7852241a7958bd3178a2277c9907481f",
+        "officialQuestionUrl": null,
+        "officialAnswerUrl": null,
+        "relatedPublicQuestionUrl": "https://www.mlit.go.jp/koku/content/001631292.pdf",
+        "relatedPublicAnswerUrl": "https://www.mlit.go.jp/koku/content/001630763.pdf",
+        "answerPdf": "R5,9 anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "1b873e9082e1bd779434bc9ad187cd73abfcfb70ba2924553e08a853e7945a74",
+        "officialAnswer": 1,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2023-09-M30-Q013.jpg",
+          "sha256": "2ba019481da3b24341cfd8bbd1725fba2c3eafe8dd7f1d045819ff51227a9626"
+        },
+        "publicEditionComparison": {
+          "questionPdfSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+          "questionUrl": "https://www.mlit.go.jp/koku/content/001631292.pdf",
+          "pages": [
+            {
+              "pdfPage": 25,
+              "sameTextLayer": true,
+              "meanAbsolutePixelDifference": 0.0
+            }
+          ],
+          "answerPdfSha256": "d0f2c7aaaf110f3eb2e6d4e335312025cc82dade3578fb1c1ceda706370599cd",
+          "answerUrl": "https://www.mlit.go.jp/koku/content/001630763.pdf",
+          "officialAnswerTablePage": 2,
+          "sameOfficialAnswerTableRows": true
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     },
     {
       "questionId": "2023-09:M30:Q016",
@@ -3884,7 +4999,43 @@
       "questionPdfPage": 26,
       "questionStatus": "FIGURE_OR_IMAGE_REVIEW",
       "explanationStatus": "VERIFIED",
-      "explanationReview": "REVIEWED"
+      "explanationReview": "REVIEWED",
+      "questionEvidence": {
+        "questionPdfPages": [
+          26
+        ],
+        "questionPdfSha256": "34f100c85b6cbf1d6a18c65db2d55eca7852241a7958bd3178a2277c9907481f",
+        "officialQuestionUrl": null,
+        "officialAnswerUrl": null,
+        "relatedPublicQuestionUrl": "https://www.mlit.go.jp/koku/content/001631292.pdf",
+        "relatedPublicAnswerUrl": "https://www.mlit.go.jp/koku/content/001630763.pdf",
+        "answerPdf": "R5,9 anser.pdf",
+        "answerPdfPage": 2,
+        "answerPdfSha256": "1b873e9082e1bd779434bc9ad187cd73abfcfb70ba2924553e08a853e7945a74",
+        "officialAnswer": 4,
+        "figureReview": "ORIGINAL_QUESTION_FACSIMILE_VISUALLY_CHECKED",
+        "figurePermission": "UNVERIFIED",
+        "privateEvidence": {
+          "file": "2023-09-M30-Q016.jpg",
+          "sha256": "2ed88550898864dff77e53b513b20988dfecda6ddb6babe2690a6a7347271939"
+        },
+        "publicEditionComparison": {
+          "questionPdfSha256": "ecf60994a3406b75a544e4a2c6c111fc9d0ed2befabc1d451e608b41244e7d34",
+          "questionUrl": "https://www.mlit.go.jp/koku/content/001631292.pdf",
+          "pages": [
+            {
+              "pdfPage": 26,
+              "sameTextLayer": true,
+              "meanAbsolutePixelDifference": 0.0
+            }
+          ],
+          "answerPdfSha256": "d0f2c7aaaf110f3eb2e6d4e335312025cc82dade3578fb1c1ceda706370599cd",
+          "answerUrl": "https://www.mlit.go.jp/koku/content/001630763.pdf",
+          "officialAnswerTablePage": 2,
+          "sameOfficialAnswerTableRows": true
+        },
+        "candidateDraft": "PRIVATE_TEXT_LAYER_DRAFT_WITH_FACSIMILE_SEGMENTATION_PENDING"
+      }
     }
   ]
 }

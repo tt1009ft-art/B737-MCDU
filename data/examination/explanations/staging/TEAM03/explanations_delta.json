@@ -8,9 +8,9 @@
     "explanationRevision": 5,
     "scope": "TEAM_EXPLANATIONS_DELTA",
     "assignedCount": 322,
-    "recordCount": 171,
+    "recordCount": 229,
     "newExplanationCounts": {
-      "VERIFIED": 170,
+      "VERIFIED": 228,
       "PARTIAL": 1
     },
     "examEligibilityChangedByExplanation": false
@@ -169,6 +169,116 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2019-03:M30:Q003",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 20,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "図の流量計は流れによるインペラの変位を、P₁とP₂の検出時間差として測る。",
+      "choiceExplanations": {
+        "1": "無流量でP₁・P₂にずれはなく、流れが生じたときのP₂は進まず遅れる。",
+        "2": "無流量で同時に検出する点は正しい。P₂の遅れ時間は質量流量に比例する。",
+        "3": "有流量でP₂が遅れる点は正しい。無流量で時刻差はない。遅れ時間は流量に比例する。",
+        "4": "無流量ではP₁とP₂が同時に検出する。流れが生じるとP₂が遅れ、その遅れ時間が質量流量に比例する。",
+        "A": "無流量なら二つの検出器の波形は同時に生じる。",
+        "B": "燃料流でばねがねじれ、P₂の波形はP₁より遅れる。",
+        "C": "計測するのは二つの波形の遅れ時間。",
+        "D": "この時間差は質量流量に比例する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第7章 液量計・流量計 7-2 流量計一般（質量流量計）",
+          "pdfPages": [
+            100,
+            101,
+            102
+          ],
+          "printedPages": [
+            87,
+            88,
+            89
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-03:M30:Q004",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "レーザ・ジャイロは回転子の力学的性質の代わりに、逆方向に進む光が回転により受ける差を用いる。",
+      "choiceExplanations": {
+        "1": "リング・レーザ・ジャイロと光ファイバ・ジャイロはいずれも光路を逆向きに進む光の差を利用する光学式センサ。",
+        "2": "慣性航法ではジャイロが角運動を、加速度計が加速度を検出する。",
+        "3": "プリセッションは外力トルクを受けた回転子の歳差運動。光学式の回転検出は回転子を用いない。",
+        "4": "反対方向に進む光に生じる差を干渉で検出し、角速度と回転方向を求める。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第8章 ジャイロ計器 8-2 ジャイロの性質、8-8 レーザ・ジャイロ",
+          "pdfPages": [
+            105,
+            106,
+            122,
+            123
+          ],
+          "printedPages": [
+            92,
+            93,
+            109,
+            110
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-10 慣性航法システム",
+          "pdfPages": [
+            143,
+            144,
+            145
+          ],
+          "printedPages": [
+            137,
+            138,
+            139
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2019-03:M30:Q005",
       "officialAnswerAtReview": 3,
       "explanationStatus": "VERIFIED",
@@ -222,6 +332,210 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2019-03:M30:Q008",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "1 V＝1 J/C、1 A＝1 C/s。空欄は仕事、電位差、1秒当たりに移動する電荷の順に読む。",
+      "choiceExplanations": {
+        "1": "Fは静電容量、電流は電荷の時間変化率、Wは仕事率の単位。",
+        "2": "Wは仕事率、電力も仕事率であり、Jは仕事の単位。",
+        "3": "仕事が1 J、2点間の電位差が電圧、毎秒移動する電荷が1 C。",
+        "4": "Nは力、電気量は電荷、Hはインダクタンスの単位。",
+        "A": "仕事にはジュールを用いる。",
+        "B": "電位差を表す量は電圧。",
+        "C": "1 Aでは毎秒1 Cの電荷が移動する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第1章 単位 1-4 組立単位",
+          "pdfPages": [
+            17,
+            18,
+            19
+          ],
+          "printedPages": [
+            9,
+            10,
+            11
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-03:M30:Q009",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "円形電線の抵抗はR＝ρℓ/A。直径1 cmをメートルに直し、半径0.005 mで断面積を求める。",
+      "choiceExplanations": {
+        "1": "3.4×10⁻⁴ Ωは計算した値より一桁小さい。",
+        "2": "計算値は約3.44×10⁻³ Ωで、34.4×10⁻⁴ Ωに等しい。",
+        "3": "42.3×10⁻⁴ Ωは指定の抵抗率・長さ・断面積から得る値より大きい。",
+        "4": "423.3×10⁻⁴ Ωは計算した値を一桁以上上回る。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-2 電気抵抗",
+          "pdfPages": [
+            41,
+            42
+          ],
+          "printedPages": [
+            33,
+            34
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "A＝3.14×(0.005)²＝7.85×10⁻⁵ m²。R＝(1.8×10⁻⁸×15)/(7.85×10⁻⁵)≃3.44×10⁻³ Ω。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-03:M30:Q010",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "図の電池は起電力がともに12 V。内部抵抗2 Ωと3 Ωの並列合成に、負荷5 Ωを直列に加える。",
+      "choiceExplanations": {
+        "1": "0.7 Aは図の合成抵抗6.2 Ωに12 Vを掛けた場合の電流より小さい。",
+        "2": "1.2は内部抵抗の並列合成値（Ω）で、負荷電流（A）ではない。",
+        "3": "1.5 Aは合成抵抗6.2 Ωから得る約1.94 Aより小さい。",
+        "4": "12 Vを6.2 Ωで割った約1.94 Aに最も近い。",
+        "5": "2.4 Aは内部抵抗を除き5 Ωの負荷だけで計算した値。",
+        "6": "3.0 Aでは図の抵抗で必要な電圧降下が12 Vを超える。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-2 電気抵抗",
+          "pdfPages": [
+            41,
+            42
+          ],
+          "printedPages": [
+            33,
+            34
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-5 抵抗の直列接続と並列接続",
+          "pdfPages": [
+            47,
+            48,
+            49,
+            50
+          ],
+          "printedPages": [
+            39,
+            40,
+            41,
+            42
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "Rᵢ＝2×3/(2＋3)＝1.2 Ω、I＝12/(5＋1.2)≃1.94 A。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-03:M30:Q012",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 23,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Cの2件。温度計に使うサーミスタと、発光表示に使うLEDの対応が正しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。サーミスタは温度に応じて抵抗が変わるため、温度を電気信号として取り出せる。",
+        "B": "誤。PNPはバイポーラトランジスタの一種で、増幅やスイッチングに使う。",
+        "C": "正。LEDは順方向電流によって発光し、表示素子に利用できる。",
+        "D": "誤。ツェナー・ダイオードは逆方向の降伏電圧を利用する定電圧素子。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第10章 10-5 ダイオード、10-6 トランジスタ、10-11 サーミスタ",
+          "pdfPages": [
+            185,
+            186,
+            187,
+            188,
+            189,
+            197
+          ],
+          "printedPages": [
+            177,
+            178,
+            179,
+            180,
+            181,
+            189
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2019-03:M30:Q013",
       "officialAnswerAtReview": 4,
       "explanationStatus": "VERIFIED",
@@ -261,6 +575,48 @@
       "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2019-03:M30:Q014",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 23,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "NANDの出力は入力の論理積を反転した値。すべての入力が1のときだけ0になる。",
+      "choiceExplanations": {
+        "1": "一つの入力を反転するのはNOT。",
+        "2": "すべて0のときだけ0なのはOR。",
+        "3": "ANDの出力が1になる場合だけNANDの出力が0になる。",
+        "4": "すべて1のときだけ1なのはAND。",
+        "5": "二入力で一方だけが1のとき1になるのは排他的OR。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第13章 デジタル技術 13-2-1 基本論理回路",
+          "pdfPages": [
+            258,
+            259
+          ],
+          "printedPages": [
+            250,
+            251
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2019-03:M30:Q016",
@@ -359,6 +715,524 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2019-03:M30:Q021",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Dの3件。TCASは他機の情報と接近の度合いを評価して衝突回避を支援する。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。指向性アンテナにより応答の方向を求める。",
+        "B": "正。高度を通報するトランスポンダの応答から侵入機の気圧高度を読み出す。",
+        "C": "誤。地形接近に対する警報はGPWS／EGPWSの機能。",
+        "D": "正。距離と接近率、高度差と上下方向の接近率に基づく時間指標を衝突脅威の評価に用いる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-7 航空機衝突防止装置（TCAS）",
+          "pdfPages": [
+            125,
+            126,
+            127,
+            129,
+            130
+          ],
+          "printedPages": [
+            119,
+            120,
+            121,
+            123,
+            124
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-03:M30:Q024",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "H31,3.pdf",
+      "questionPdfPage": 26,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "H31,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・Cの2件。SSECは機体周りの流れによる静圧検出誤差を補正する。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。補正の対象は静圧源。ピトー管の全圧を補正するという説明は対象が異なる。",
+        "B": "正。静圧孔の周囲の空気流に伴う静圧誤差を補正する。",
+        "C": "正。マッハ数等に応じて静圧源の誤差補正値を決める。",
+        "D": "誤。全温度TATは温度・速度の演算に関係するが、設問のSSECの基準はマッハ数。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1 エア・データ・コンピュータ",
+          "pdfPages": [
+            218,
+            219,
+            220,
+            221,
+            222
+          ],
+          "printedPages": [
+            212,
+            213,
+            214,
+            215,
+            216
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-07:M30:Q001",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 19,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "マッハ数は真対気速度をその地点の音速で割ったもの。マッハ限界に相当する速度は大気条件で変わる。",
+      "choiceExplanations": {
+        "1": "速度計の圧力入力は全圧と静圧の差。圧力比はマッハ数の算出に用いる。",
+        "2": "一定マッハ数では真対気速度は現地の音速に比例する。標準対流圏で高度が下がって気温が上がれば、真対気速度は大きくなる。",
+        "3": "毛細管とオリフィスで圧力変化に時間差を作るのは、ここでは昇降計の説明。",
+        "4": "マッハ限界で制限される範囲では、現地の音速に対応する最大運用限界速度を表示する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-5 対気速度計",
+          "pdfPages": [
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "printedPages": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-6 昇降計",
+          "pdfPages": [
+            48,
+            49,
+            50
+          ],
+          "printedPages": [
+            35,
+            36,
+            37
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-07:M30:Q002",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 19,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "TATはSATにラム温度上昇分を加えた温度。設問の誤りは温度変化の向きにある。",
+      "choiceExplanations": {
+        "1": "取り込んだ空気が減速する際の温度上昇を含むため、飛行中はTATがSATより高くなる。",
+        "2": "同じSATなら、マッハ数の増大に伴いラム温度上昇分が増える。",
+        "3": "TATプローブの防氷用ヒーターは着氷による測定への影響を防ぐ。",
+        "4": "TATに加わるのは流れの減速・断熱圧縮による温度上昇分。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-7 外気温度計",
+          "pdfPages": [
+            78,
+            79
+          ],
+          "printedPages": [
+            65,
+            66
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 図7-3 全温度センサの例",
+          "pdfPages": [
+            219
+          ],
+          "printedPages": [
+            213
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-07:M30:Q006",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 20,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・C・Dの4件。回転変圧器としての構造、電気的零位、結線、用途別の種類がいずれも正しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。回転子側の一次巻線を励磁し、固定子側の二次巻線に回転角に応じた誘導電圧が生じる回転変圧器。",
+        "B": "正。EZは電気的零位。角度信号の送受信を合わせるときの基準に使う。",
+        "C": "正。結線・極性を指定の組合せに変えると、送受信の角度に一定の差を設けたり指示方向を反転したりできる。",
+        "D": "正。角度信号の送信・受信、角度の加減算、誤差信号の取り出しなど用途により種類がある。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ",
+          "pdfPages": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149
+          ],
+          "printedPages": [
+            131,
+            132,
+            133,
+            134,
+            135,
+            136
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-07:M30:Q008",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 20,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "導体の抵抗は R＝ρℓ/A。金属導体では通常、温度上昇により抵抗率ρが上がる。",
+      "choiceExplanations": {
+        "1": "同じ材料・断面積では抵抗は長さに比例し、半分の長さなら半分になる。",
+        "2": "同じ材料・長さでは抵抗は断面積に反比例し、断面積が2倍なら半分。",
+        "3": "一般の金属導体では温度上昇に伴い抵抗率が増す。",
+        "4": "銀・銅・金・アルミニウムは電気を通しやすく、抵抗率は小さい。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-2 電気抵抗",
+          "pdfPages": [
+            41,
+            42
+          ],
+          "printedPages": [
+            33,
+            34
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-07:M30:Q010",
+      "officialAnswerAtReview": 1,
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "力率は有効電力と皮相電力の比。交流計器の実効値や、静電容量を決める量と区別する。",
+      "choiceExplanations": {
+        "1": "力率は有効電力Pを皮相電力Sで割った値。無効電力Qを分母にする定義ではない。",
+        "2": "変動する磁束がコイルに誘導起電力を生じ、閉回路なら誘導電流が流れる。",
+        "3": "一般の交流計器で表示する量は実効値。正弦波の1周期平均は0でも実効値は0にならない。",
+        "4": "平行板コンデンサでは C＝εA/d。面積と誘電率に比例し、電極間距離に反比例する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-6 交流回路の電力",
+          "pdfPages": [
+            88,
+            89
+          ],
+          "printedPages": [
+            80,
+            81
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第5章 電流と磁界 5-4 電磁誘導",
+          "pdfPages": [
+            67,
+            68
+          ],
+          "printedPages": [
+            59,
+            60
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-2 交流の性質",
+          "pdfPages": [
+            80,
+            81
+          ],
+          "printedPages": [
+            72,
+            73
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第2章 静電気 2-10 静電容量",
+          "pdfPages": [
+            32,
+            33
+          ],
+          "printedPages": [
+            24,
+            25
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-07:M30:Q011",
+      "officialAnswerAtReview": 5,
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dの正しい記述は0件。図の直列RL回路はR＝12 Ω、Xₗ＝16 Ω、電源100 V。インピーダンスは20 Ωで、実効電流は5 A。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。有効電力は抵抗で消費する I²R＝300 W。",
+        "B": "誤。無効電力は誘導リアクタンスに対応する I²Xₗ＝400 var。",
+        "C": "誤。皮相電力はVI＝500 VA。300と400の単純和ではなく二乗和の平方根。",
+        "D": "誤。力率はP/S＝300/500＝60％。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-3 インダクタンス回路、6-5 インピーダンス回路",
+          "pdfPages": [
+            83,
+            86
+          ],
+          "printedPages": [
+            75,
+            78
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-6 交流回路の電力",
+          "pdfPages": [
+            88,
+            89
+          ],
+          "printedPages": [
+            80,
+            81
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "Z＝√(12²＋16²)＝20 Ω、I＝100/20＝5 A。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-07:M30:Q012",
+      "officialAnswerAtReview": 5,
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dの正しい記述は0件。平衡三相では、Δ結線とY結線のどちらで√3の関係が電流と電圧に現れるかが異なる。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。Δは各相が線間に直結されるので線間電圧と相電圧が等しい。",
+        "B": "誤。Δの線電流の大きさは相電流の√3倍。",
+        "C": "誤。Yの線間電圧の大きさは相電圧の√3倍。",
+        "D": "誤。Yでは各線の電流は対応する相を通り、線電流と相電流が等しい。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-9 3相交流",
+          "pdfPages": [
+            95,
+            96,
+            97
+          ],
+          "printedPages": [
+            87,
+            88,
+            89
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2019-07:M30:Q014",
       "officialAnswerAtReview": 1,
       "explanationStatus": "VERIFIED",
@@ -397,6 +1271,48 @@
       "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2019-07:M30:Q015",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "NORはORの出力を否定する。少なくとも一つの入力が1なら出力は0。",
+      "choiceExplanations": {
+        "1": "単一入力を反転するNOTの説明。",
+        "2": "全入力が0ならORの出力が0となり、反転して1。",
+        "3": "全入力が1のときにのみ1になるのはAND。",
+        "4": "全入力が1のときにのみ0になるのはNAND。",
+        "5": "全入力が0のときにのみ0になるのはOR。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第13章 デジタル技術 13-2-1 基本論理回路",
+          "pdfPages": [
+            258,
+            259
+          ],
+          "printedPages": [
+            250,
+            251
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2019-07:M30:Q018",
@@ -648,6 +1564,52 @@
       "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2019-07:M30:Q024",
+      "officialAnswerAtReview": 1,
+      "questionPdf": "R1,7.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はDの1件。設問が挙げる四つの機能の対応を確認する。推力管理の説明だけが正しい。",
+      "choiceExplanations": {
+        "1": "該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。測位・航法データ等をもとに水平面航法（L-NAV）を計算する航法機能の説明。",
+        "B": "誤。飛行状態や燃料、エンジンのデータから垂直面航法（V-NAV）を計算するのは性能管理。",
+        "C": "誤。性能・航法情報をもとにピッチとロールの指令を計算しFCCに送るのは誘導機能。",
+        "D": "正。性能情報から必要推力や指令を算出し、EICAS表示や推力管理コンピュータに渡すのが推力管理。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-8-1 飛行管理コンピュータ（FMC）",
+          "pdfPages": [
+            245,
+            246
+          ],
+          "printedPages": [
+            239,
+            240
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2019-07:M30:Q025",
@@ -963,6 +1925,68 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2019-11:M30:Q009",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R1,11.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "R1,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "図の向きで枝電流を定義する。左端の電位が右端より10 V高く、I₂は矢印と逆向き。",
+      "choiceExplanations": {
+        "1": "I₃＝3.5 Aでは負荷両端が14 Vとなり、I₁＝(16−14)/0.8＝2.5 Aと一致しない。",
+        "2": "I₃＝3 Aでは負荷両端が12 Vとなり、I₁は5 A。",
+        "3": "I₁＝7.5 A、I₂＝−5 A、I₃＝2.5 Aは各枝の電圧降下と電流の和を満たす。",
+        "4": "I₃＝2 Aでは負荷両端が8 Vとなり、8 Vの枝のI₂は0 A。",
+        "5": "I₃＝1.5 Aでは負荷両端が6 Vとなり、8 Vの枝のI₂は正方向。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-2 電気抵抗",
+          "pdfPages": [
+            41,
+            42
+          ],
+          "printedPages": [
+            33,
+            34
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-5 抵抗の直列接続と並列接続",
+          "pdfPages": [
+            47,
+            48,
+            49,
+            50
+          ],
+          "printedPages": [
+            39,
+            40,
+            41,
+            42
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "(16−V)/0.8＋(8−V)/0.4＝V/4 → V＝10 V。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2019-11:M30:Q010",
       "officialAnswerAtReview": 4,
       "explanationStatus": "VERIFIED",
@@ -1068,6 +2092,106 @@
       "answerPdfSha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2019-11:M30:Q012",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R1,11.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Bの2件。変圧器は巻数比に応じて交流電圧を変える。定格容量は二次側の定格電圧と電流から求める。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。二次定格電圧と二次定格電流の積が定格容量（VA）。",
+        "B": "正。銅損は巻線抵抗、鉄損は鉄心のヒステリシスや渦電流などにより生じる。",
+        "C": "誤。二次巻数が多いと二次電圧が高くなるため昇圧。",
+        "D": "誤。定常直流では磁束が時間変化せず、二次側へ継続的に電圧を誘起できない。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-8 変圧器",
+          "pdfPages": [
+            93,
+            94
+          ],
+          "printedPages": [
+            85,
+            86
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-11:M30:Q014",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R1,11.pdf",
+      "questionPdfPage": 23,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・C・Dの4件。発信機と受信機に角度差があると、固定子同士の起電力差により横流が生じ、受信機の回転子にトルクが働く。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。回転子側の一次巻線を励磁し、固定子側の二次巻線に回転角に応じた誘導電圧が生じる回転変圧器。",
+        "B": "正。送信側が検出した角度を受信側で指示するため、発信機と受信機を組み合わせる。",
+        "C": "正。送受信の回転子の角度差により対応する固定子巻線の誘導起電力が異なり、閉回路に横流が流れる。",
+        "D": "正。巻線の結線・極性変更で、回転方向の反転や一定の指示角差を設定できる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ",
+          "pdfPages": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149
+          ],
+          "printedPages": [
+            131,
+            132,
+            133,
+            134,
+            135,
+            136
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2019-11:M30:Q019",
@@ -1232,6 +2356,99 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2019-11:M30:Q024",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R1,11.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "算出に直接使う量を区別する。真対気速度はマッハ数と、静温度から定まるその地点の音速で求められる。TATを利用する場合もラム温度上昇を補正して静温度を求める。",
+      "choiceExplanations": {
+        "1": "静圧に基づき標準大気の圧力・高度関係から気圧高度を求める。",
+        "2": "ピトー管の全圧と静圧の差が指示対気速度の基礎になる。",
+        "3": "TATを静温度としてそのまま使う説明は誤り。TATからSATへの補正を挟む。",
+        "4": "マッハ数は全圧と静圧の比の関数として求める。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1 エア・データ・コンピュータ",
+          "pdfPages": [
+            218,
+            219,
+            220,
+            221,
+            222
+          ],
+          "printedPages": [
+            212,
+            213,
+            214,
+            215,
+            216
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2019-11:M30:Q025",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R1,11.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R1,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Dの2件。航法機能と推力管理の説明が正しい。V-NAVデータの計算とFCCへ渡す操縦指令の計算を区別する。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。位置、航法データベース、CDU入力、航法無線などから水平面航法データを算出する。",
+        "B": "誤。入力の組はV-NAVを計算する性能管理の説明。",
+        "C": "誤。性能・航法情報をもとにピッチとロールの指令を計算しFCCに送るのは誘導機能。",
+        "D": "正。性能情報から必要推力や指令を算出し、EICAS表示や推力管理コンピュータに渡すのが推力管理。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-8-1 飛行管理コンピュータ（FMC）",
+          "pdfPages": [
+            245,
+            246
+          ],
+          "printedPages": [
+            239,
+            240
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2020-03:M30:Q001",
       "officialAnswerAtReview": 4,
       "explanationStatus": "VERIFIED",
@@ -1334,6 +2551,112 @@
       "answerPdfSha256": "fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_CELL_VISUALLY_READ",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2020-03:M30:Q004",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R2,3.pdf",
+      "questionPdfPage": 20,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R2,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "レーザ・ジャイロは二方向の光の干渉を使う。機械式ジャイロのプリセッションを測定原理に含まない。",
+      "choiceExplanations": {
+        "1": "リング・レーザ・ジャイロと光ファイバ・ジャイロはいずれも光路を逆向きに進む光の差を利用する光学式センサ。",
+        "2": "反対方向に進む光に生じる差を干渉で検出し、角速度と回転方向を求める。",
+        "3": "慣性航法ではジャイロが角運動を、加速度計が加速度を検出する。",
+        "4": "プリセッションは外力トルクを受けた回転子の歳差運動。光学式の回転検出は回転子を用いない。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第8章 ジャイロ計器 8-2 ジャイロの性質、8-8 レーザ・ジャイロ",
+          "pdfPages": [
+            105,
+            106,
+            122,
+            123
+          ],
+          "printedPages": [
+            92,
+            93,
+            109,
+            110
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-10 慣性航法システム",
+          "pdfPages": [
+            143,
+            144,
+            145
+          ],
+          "printedPages": [
+            137,
+            138,
+            139
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2020-03:M30:Q008",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R2,3.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R2,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "電圧は電荷1 C当たりの仕事で、電流は1秒間に移動する電荷で表す。",
+      "choiceExplanations": {
+        "1": "Wは仕事率、Aは電流、電界は単位電荷に働く力を表す量。",
+        "2": "Jは仕事、Wは仕事率。電流の定義に使う量は移動する電荷で、担体を陽子に限定しない。",
+        "3": "1 Cの電荷に対する仕事は1 J。1秒当たり1 Cの電荷が移動すると1 A。",
+        "4": "Aは電流、Nは力。中性子は電気的に中性。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第1章 単位 1-4 組立単位",
+          "pdfPages": [
+            17,
+            18,
+            19
+          ],
+          "printedPages": [
+            9,
+            10,
+            11
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2020-03:M30:Q010",
@@ -1488,6 +2811,368 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2020-03:M30:Q025",
+      "officialAnswerAtReview": 4,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A・B・C・Dが成り立つため正答は④。RNAV経路はウェイポイントで定義し、必要な測位性能を満たす手段として各種補強を用いる。\n\n青本の根拠。青本はGNSS測位の補強を、機上受信機を利用するABAS、衛星経由のSBAS、空港近傍の地上施設を利用するGBASに分けている。",
+      "choiceExplanations": {
+        "A": "正。地上の無線援助施設やGPSの情報を使ってFMSが自機位置を求め、経路と照合する。",
+        "B": "正。離陸後の出発経路、航空路、到着・進入などにRNAVの適用例がある。",
+        "C": "正。ウェイポイント間の経路を定められ、無線施設の配置に経路を固定する必要がない。",
+        "D": "正。ABASは航空機型、SBASは衛星型、GBASは地上型。測位誤差や健全性の要件を満たすのに使われる。",
+        "1": "非該当。この選択肢は正しい記述が1件の場合に対応する。",
+        "2": "非該当。この選択肢は正しい記述が2件の場合に対応する。",
+        "3": "非該当。この選択肢は正しい記述が3件の場合に対応する。",
+        "4": "該当。この選択肢は正しい記述が4件の場合に対応する。",
+        "5": "非該当。この選択肢は正しい記述が0件の場合に対応する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第8章 エリア・ナビゲーション 8-1 RNAVによる飛行原理、8-2 航法精度が指定されたRNAV",
+          "pdfPages": [
+            254,
+            255,
+            256,
+            257
+          ],
+          "printedPages": [
+            248,
+            249,
+            250,
+            251
+          ],
+          "figureOrEquation": "図8-2、図8-5",
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-12 全地球測位システム、補強システム",
+          "pdfPages": [
+            164,
+            165
+          ],
+          "printedPages": [
+            158,
+            159
+          ],
+          "figureOrEquation": "図4-83、図4-84",
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_MATCH_QUESTION_AND_OFFICIAL_ANSWER_RECHECKED",
+      "questionPdf": "R2,3.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R2,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2019-07:M30:Q025"
+    },
+    {
+      "questionId": "2020-07:M30:Q001",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 19,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・C・Dの4件。ピトー静圧系の計器が用いる圧力と、各対気速度の定義を確認する。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。標準対流圏など気温が高度とともに下がる範囲では、一定マッハ数の真対気速度は高度とともに下がる。",
+        "B": "正。標準大気の海面高度では、速度校正が使う基準条件と飛行条件が一致してCASとTASは等しくなる。",
+        "C": "正。気圧高度計の真空空盒は外側の絶対静圧に応じて変形し、これを高度として指示する。",
+        "D": "正。流れに正対する取入口で流れをせき止めて得る圧力は全圧（ピトー圧）。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-5 対気速度計",
+          "pdfPages": [
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "printedPages": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-4 高度計、3-7 ピトー・静圧系統",
+          "pdfPages": [
+            35,
+            36,
+            50,
+            51
+          ],
+          "printedPages": [
+            22,
+            23,
+            37,
+            38
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2020-07:M30:Q002",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 19,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "昇降計はケースと空盒の間に生じる静圧差から昇降率を指示する。",
+      "choiceExplanations": {
+        "1": "上昇・降下の向きと単位時間当たりの高度変化を示す。",
+        "2": "赤白の縞の指針は最大運用限界速度を示す速度計の表示。",
+        "3": "毛細管とオリフィスによる流れの調整で、大気圧に応じて生じる指示誤差を抑える。",
+        "4": "調整機構で、昇降のない状態での指針のゼロ位置を合わせる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-6 昇降計",
+          "pdfPages": [
+            48,
+            49,
+            50
+          ],
+          "printedPages": [
+            35,
+            36,
+            37
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-5 対気速度計",
+          "pdfPages": [
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "printedPages": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2020-07:M30:Q003",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 19,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Cの3件。外気がプローブで減速する際の温度上昇と、プローブの防氷を区別する。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。取り込んだ空気が減速する際の温度上昇を含むため、飛行中はTATがSATより高くなる。",
+        "B": "正。同じSATなら、マッハ数の増大に伴いラム温度上昇分が増える。",
+        "C": "正。TATプローブの防氷用ヒーターは着氷による測定への影響を防ぐ。",
+        "D": "誤。TATに加わるのは流れの減速・断熱圧縮による温度上昇分。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-7 外気温度計",
+          "pdfPages": [
+            78,
+            79
+          ],
+          "printedPages": [
+            65,
+            66
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 図7-3 全温度センサの例",
+          "pdfPages": [
+            219
+          ],
+          "printedPages": [
+            213
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2020-07:M30:Q004",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 19,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・C・Dの4件。回転変圧器としての構造、電気的零位、結線、用途別の種類がいずれも正しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。回転子側の一次巻線を励磁し、固定子側の二次巻線に回転角に応じた誘導電圧が生じる回転変圧器。",
+        "B": "正。EZは電気的零位。角度信号の送受信を合わせるときの基準に使う。",
+        "C": "正。結線・極性を指定の組合せに変えると、送受信の角度に一定の差を設けたり指示方向を反転したりできる。",
+        "D": "正。角度信号の送信・受信、角度の加減算、誤差信号の取り出しなど用途により種類がある。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ",
+          "pdfPages": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149
+          ],
+          "printedPages": [
+            131,
+            132,
+            133,
+            134,
+            135,
+            136
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2020-07:M30:Q006",
+      "officialAnswerAtReview": 1,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 20,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "図の流量計は流れによるインペラの変位を、P₁とP₂の検出時間差として測る。",
+      "choiceExplanations": {
+        "1": "無流量ではP₁とP₂が同時に検出する。流れが生じるとP₂が遅れ、その遅れ時間が質量流量に比例する。",
+        "2": "無流量で同時に検出する点は正しい。P₂の遅れ時間は質量流量に比例する。",
+        "3": "有流量でP₂が遅れる点は正しい。無流量で時刻差はない。遅れ時間は流量に比例する。",
+        "4": "無流量でP₁・P₂にずれはなく、流れが生じたときのP₂は進まず遅れる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第7章 液量計・流量計 7-2 流量計一般（質量流量計）",
+          "pdfPages": [
+            100,
+            101,
+            102
+          ],
+          "printedPages": [
+            87,
+            88,
+            89
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2020-07:M30:Q008",
       "officialAnswerAtReview": 1,
       "explanationStatus": "VERIFIED",
@@ -1627,6 +3312,100 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2020-07:M30:Q011",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・C・Dの3件。力率の分母は皮相電力。交流計器の実効値、電磁誘導、静電容量の説明は正しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。力率は有効電力Pを皮相電力Sで割った値。無効電力Qを分母にする定義ではない。",
+        "B": "正。変動する磁束がコイルに誘導起電力を生じ、閉回路なら誘導電流が流れる。",
+        "C": "正。一般の交流計器で表示する量は実効値。正弦波の1周期平均は0でも実効値は0にならない。",
+        "D": "正。平行板コンデンサでは C＝εA/d。面積と誘電率に比例し、電極間距離に反比例する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-6 交流回路の電力",
+          "pdfPages": [
+            88,
+            89
+          ],
+          "printedPages": [
+            80,
+            81
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第5章 電流と磁界 5-4 電磁誘導",
+          "pdfPages": [
+            67,
+            68
+          ],
+          "printedPages": [
+            59,
+            60
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-2 交流の性質",
+          "pdfPages": [
+            80,
+            81
+          ],
+          "printedPages": [
+            72,
+            73
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第2章 静電気 2-10 静電容量",
+          "pdfPages": [
+            32,
+            33
+          ],
+          "printedPages": [
+            24,
+            25
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2020-07:M30:Q012",
       "officialAnswerAtReview": 5,
       "explanationStatus": "VERIFIED",
@@ -1760,6 +3539,60 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2020-07:M30:Q015",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 23,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Cの2件。温度計に使うサーミスタと、発光表示に使うLEDの対応が正しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。サーミスタは温度に応じて抵抗が変わるため、温度を電気信号として取り出せる。",
+        "B": "誤。PNPはバイポーラトランジスタの一種で、増幅やスイッチングに使う。",
+        "C": "正。LEDは順方向電流によって発光し、表示素子に利用できる。",
+        "D": "誤。ツェナー・ダイオードは逆方向の降伏電圧を利用する定電圧素子。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第10章 10-5 ダイオード、10-6 トランジスタ、10-11 サーミスタ",
+          "pdfPages": [
+            185,
+            186,
+            187,
+            188,
+            189,
+            197
+          ],
+          "printedPages": [
+            177,
+            178,
+            179,
+            180,
+            181,
+            189
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2020-07:M30:Q018",
       "officialAnswerAtReview": 2,
       "explanationStatus": "VERIFIED",
@@ -1803,6 +3636,170 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2020-07:M30:Q019",
+      "officialAnswerAtReview": 1,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はDの1件。電波の速さ・波長・周波数の間には、波の速さ＝周波数×波長の関係がある。",
+      "choiceExplanations": {
+        "1": "該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。アンテナからの放射強度は電流の周波数やアンテナの条件に依存する。周波数の影響を受けないとは言えない。",
+        "B": "誤。波長は進行速度を周波数で割った値。",
+        "C": "誤。伝搬速度を同一とすれば、周波数が高いほど波長は短くなる。",
+        "D": "正。kHz、MHz、GHzはそれぞれ10³、10⁶、10⁹ Hz。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第2章 アンテナと電波伝搬 2-3 電波の性質",
+          "pdfPages": [
+            42,
+            43
+          ],
+          "printedPages": [
+            36,
+            37
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2020-07:M30:Q021",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・Dの3件。EGPWSは自機の状態とデータベースを照合して、地形や障害物との接近を警報する。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。従来のGPWSに対し、地形や高層構造物を含むデータベースを利用する。",
+        "B": "正。地形情報に加えて、対応する空港・滑走路の情報が含まれる。",
+        "C": "誤。前方の地形や障害物が警報対象。他の航空機との接近を監視する機能はTCAS。",
+        "D": "正。着陸滑走路周辺の進入範囲を使い、地面への過度な接近を検出する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第6章 警報装置、記録装置および救助捜索装置 6-3-2 EGPWS",
+          "pdfPages": [
+            207
+          ],
+          "printedPages": [
+            201
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-7 航空機衝突防止装置（TCAS）",
+          "pdfPages": [
+            125,
+            126,
+            127,
+            129,
+            130
+          ],
+          "printedPages": [
+            119,
+            120,
+            121,
+            123,
+            124
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2020-07:M30:Q022",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・C・Dの3件。TCAS-IIは他機のトランスポンダ信号に基づき、接近情報TAと回避情報RAを出す。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。ATCトランスポンダの応答を使って接近する航空機を監視し、衝突の危険を知らせる。",
+        "B": "誤。過度な地形接近の警報はGPWS／EGPWSの担当。",
+        "C": "正。他機との距離・方位を求め、高度を通報する応答から高度情報を得る。",
+        "D": "正。TCAS-IIにはTAと、垂直方向の回避を指示・制限するRAがある。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-7 航空機衝突防止装置（TCAS）",
+          "pdfPages": [
+            125,
+            126,
+            127,
+            129,
+            130
+          ],
+          "printedPages": [
+            119,
+            120,
+            121,
+            123,
+            124
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2020-07:M30:Q023",
       "officialAnswerAtReview": 3,
       "explanationStatus": "VERIFIED",
@@ -1844,6 +3841,97 @@
       "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2020-07:M30:Q024",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "GPSは衛星の軌道・時刻と、衛星から受信機までの擬似距離から現在位置を求める。",
+      "choiceExplanations": {
+        "1": "衛星が送信するエフェメリスを使って、送信時刻の衛星位置を算出できる。",
+        "2": "放送にはGPS時とUTCの補正情報があり、受信機はUTCを求められる。",
+        "3": "伝搬時間に光速を掛けると、受信機時計のずれなどを含む擬似距離が得られる。",
+        "4": "GPS測位そのものに操作者の現在位置入力は必須ではない。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-12 GPS",
+          "pdfPages": [
+            160,
+            161,
+            162,
+            163
+          ],
+          "printedPages": [
+            154,
+            155,
+            156,
+            157
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2020-07:M30:Q025",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R2,7.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "ORIGINAL_SCAN_VISUAL_TRANSCRIPTION_AND_OFFICIAL_PDF_SHA256_MATCHED",
+      "answerPdf": "R2,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "f04f90192a0b33e9ed69b6fb38cee757736f5e3f55c28dcf49bf1ba9730fe22f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Dの2件。航法機能と推力管理の説明が正しい。V-NAVデータの計算とFCCへ渡す操縦指令の計算を区別する。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。位置、航法データベース、CDU入力、航法無線などから水平面航法データを算出する。",
+        "B": "誤。入力の組はV-NAVを計算する性能管理の説明。",
+        "C": "誤。性能・航法情報をもとにピッチとロールの指令を計算しFCCに送るのは誘導機能。",
+        "D": "正。性能情報から必要推力や指令を算出し、EICAS表示や推力管理コンピュータに渡すのが推力管理。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-8-1 飛行管理コンピュータ（FMC）",
+          "pdfPages": [
+            245,
+            246
+          ],
+          "printedPages": [
+            239,
+            240
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2020-11:M30:Q001",
@@ -1955,6 +4043,82 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2020-11:M30:Q003",
+      "officialAnswerAtReview": 3,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A・B・Dの3件が正しい。Cの多点式ガス温度指示は、最小値を採るのではなく周方向等で測った温度の平均を表す。\n\n青本の根拠。熱電対の高温側は熱起電力と冷接点温度補正から知る。複数の熱電対の出力を平均する回路で代表ガス温度を得る。",
+      "choiceExplanations": {
+        "A": "正。冷接点温度を求め、熱起電力で測った接点間の温度差と組み合わせて高温側を算出する。",
+        "B": "正。交差線輪の比率型指示器では、二つの線輪の磁界が電源変動で同時に変わるので指示への影響は小さい。",
+        "C": "誤。青本の複数熱電対は平均温度を表示する。最低温を選んで指示するという記述が誤り。",
+        "D": "正。外気温度の情報はADCでマッハ数等と組み合わされ、真対気速度の計算に使われる。",
+        "1": "非該当。この選択肢は正しい記述が1件の場合に対応する。",
+        "2": "非該当。この選択肢は正しい記述が2件の場合に対応する。",
+        "3": "該当。この選択肢は正しい記述が3件の場合に対応する。",
+        "4": "非該当。この選択肢は正しい記述が4件の場合に対応する。",
+        "5": "非該当。この選択肢は正しい記述が0件の場合に対応する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-3 熱起電力、5-4 滑油温度計、5-5 シリンダ温度計、5-6 ガス温度計",
+          "pdfPages": [
+            70,
+            71,
+            72,
+            73,
+            75,
+            76,
+            77
+          ],
+          "printedPages": [
+            57,
+            58,
+            59,
+            60,
+            62,
+            63,
+            64
+          ],
+          "figureOrEquation": "図5-1、図5-2、図5-5〜図5-7",
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 主なセンサ、7-1-4 エア・データの算出",
+          "pdfPages": [
+            219,
+            221,
+            222
+          ],
+          "printedPages": [
+            213,
+            215,
+            216
+          ],
+          "figureOrEquation": "図7-3",
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reviewState": "EXACT_MATCH_QUESTION_AND_OFFICIAL_ANSWER_RECHECKED",
+      "questionPdf": "R2,11.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R2,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "9c4c4531aae60362e81bb233947eac994dbfcebb553b04d96879d7f2f978285b",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "reusedFromQuestionId": "2021-07:M30:Q004"
+    },
+    {
       "questionId": "2020-11:M30:Q004",
       "officialAnswerAtReview": 5,
       "explanationStatus": "VERIFIED",
@@ -1993,6 +4157,52 @@
       "answerPdfSha256": "9c4c4531aae60362e81bb233947eac994dbfcebb553b04d96879d7f2f978285b",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2020-11:M30:Q009",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R2,11.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "R2,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "9c4c4531aae60362e81bb233947eac994dbfcebb553b04d96879d7f2f978285b",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・C・Dの3件。直列接続されたコンデンサには同じ大きさの電荷が蓄えられ、個々の端子間電圧の和は電源電圧に等しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。A側の電荷はQₐ＝CₐVₐ。容量同士の差は電荷の単位にならない。",
+        "B": "正。V＝Vₐ＋VₓなのでVₓ＝V−Vₐ。",
+        "C": "正。Qₓ＝CₓVₓにVₓ＝V−Vₐを代入できる。",
+        "D": "正。直列のためCₐVₐ＝Cₓ(V−Vₐ)。Cₓについて解くと設問の式になる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第2章 静電気 2-10 静電容量",
+          "pdfPages": [
+            32,
+            33
+          ],
+          "printedPages": [
+            24,
+            25
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "Cₓ＝CₐVₐ/(V−Vₐ)。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2020-11:M30:Q010",
@@ -2083,6 +4293,95 @@
       "answerPdfSha256": "9c4c4531aae60362e81bb233947eac994dbfcebb553b04d96879d7f2f978285b",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2020-11:M30:Q012",
+      "officialAnswerAtReview": 1,
+      "questionPdf": "R2,11.pdf",
+      "questionPdfPage": 23,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R2,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "9c4c4531aae60362e81bb233947eac994dbfcebb553b04d96879d7f2f978285b",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "力率は有効電力と皮相電力の比。交流計器の実効値や、静電容量を決める量と区別する。",
+      "choiceExplanations": {
+        "1": "力率は有効電力Pを皮相電力Sで割った値。無効電力Qを分母にする定義ではない。",
+        "2": "変動する磁束がコイルに誘導起電力を生じ、閉回路なら誘導電流が流れる。",
+        "3": "一般の交流計器で表示する量は実効値。正弦波の1周期平均は0でも実効値は0にならない。",
+        "4": "平行板コンデンサでは C＝εA/d。面積と誘電率に比例し、電極間距離に反比例する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-6 交流回路の電力",
+          "pdfPages": [
+            88,
+            89
+          ],
+          "printedPages": [
+            80,
+            81
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第5章 電流と磁界 5-4 電磁誘導",
+          "pdfPages": [
+            67,
+            68
+          ],
+          "printedPages": [
+            59,
+            60
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-2 交流の性質",
+          "pdfPages": [
+            80,
+            81
+          ],
+          "printedPages": [
+            72,
+            73
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第2章 静電気 2-10 静電容量",
+          "pdfPages": [
+            32,
+            33
+          ],
+          "printedPages": [
+            24,
+            25
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2020-11:M30:Q013",
@@ -2734,6 +5033,69 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2021-03:M30:Q005",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R3,3.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R3,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "a506118bbc5ccf81ab3b4cd9c68784bdf2dee9f26678ba77d2b09997a29edf6d",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "レーザ・ジャイロは二方向の光の干渉を使う。機械式ジャイロのプリセッションを測定原理に含まない。",
+      "choiceExplanations": {
+        "1": "リング・レーザ・ジャイロと光ファイバ・ジャイロはいずれも光路を逆向きに進む光の差を利用する光学式センサ。",
+        "2": "反対方向に進む光に生じる差を干渉で検出し、角速度と回転方向を求める。",
+        "3": "慣性航法ではジャイロが角運動を、加速度計が加速度を検出する。",
+        "4": "プリセッションは外力トルクを受けた回転子の歳差運動。光学式の回転検出は回転子を用いない。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第8章 ジャイロ計器 8-2 ジャイロの性質、8-8 レーザ・ジャイロ",
+          "pdfPages": [
+            105,
+            106,
+            122,
+            123
+          ],
+          "printedPages": [
+            92,
+            93,
+            109,
+            110
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-10 慣性航法システム",
+          "pdfPages": [
+            143,
+            144,
+            145
+          ],
+          "printedPages": [
+            137,
+            138,
+            139
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2021-03:M30:Q006",
       "officialAnswerAtReview": 3,
       "explanationStatus": "VERIFIED",
@@ -2828,6 +5190,52 @@
       "answerPdfSha256": "a506118bbc5ccf81ab3b4cd9c68784bdf2dee9f26678ba77d2b09997a29edf6d",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2021-03:M30:Q009",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R3,3.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "R3,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "a506118bbc5ccf81ab3b4cd9c68784bdf2dee9f26678ba77d2b09997a29edf6d",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・C・Dの3件。直列接続されたコンデンサには同じ大きさの電荷が蓄えられ、個々の端子間電圧の和は電源電圧に等しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。A側の電荷はQₐ＝CₐVₐ。容量同士の差は電荷の単位にならない。",
+        "B": "正。V＝Vₐ＋VₓなのでVₓ＝V−Vₐ。",
+        "C": "正。Qₓ＝CₓVₓにVₓ＝V−Vₐを代入できる。",
+        "D": "正。直列のためCₐVₐ＝Cₓ(V−Vₐ)。Cₓについて解くと設問の式になる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第2章 静電気 2-10 静電容量",
+          "pdfPages": [
+            32,
+            33
+          ],
+          "printedPages": [
+            24,
+            25
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "Cₓ＝CₐVₐ/(V−Vₐ)。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2021-03:M30:Q010",
@@ -3510,6 +5918,71 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2021-07:M30:Q002",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R3,7.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R3,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "c1b3c69fcb6e7d929f1697e5ec95e36c7590c8c8b2b5c2629c559a632cb599b5",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "昇降計はケースと空盒の間に生じる静圧差から昇降率を指示する。",
+      "choiceExplanations": {
+        "1": "上昇・降下の向きと単位時間当たりの高度変化を示す。",
+        "2": "赤白の縞の指針は最大運用限界速度を示す速度計の表示。",
+        "3": "毛細管とオリフィスによる流れの調整で、大気圧に応じて生じる指示誤差を抑える。",
+        "4": "調整機構で、昇降のない状態での指針のゼロ位置を合わせる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-6 昇降計",
+          "pdfPages": [
+            48,
+            49,
+            50
+          ],
+          "printedPages": [
+            35,
+            36,
+            37
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-5 対気速度計",
+          "pdfPages": [
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "printedPages": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2021-07:M30:Q004",
       "officialAnswerAtReview": 3,
       "explanationStatus": "VERIFIED",
@@ -3626,6 +6099,100 @@
       "answerPdfSha256": "c1b3c69fcb6e7d929f1697e5ec95e36c7590c8c8b2b5c2629c559a632cb599b5",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2021-07:M30:Q009",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R3,7.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R3,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "c1b3c69fcb6e7d929f1697e5ec95e36c7590c8c8b2b5c2629c559a632cb599b5",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・Dの2件。誘導起電力の定義と平行板コンデンサの説明が正しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。力率は有効電力Pを皮相電力Sで割った値。無効電力Qを分母にする定義ではない。",
+        "B": "正。変動する磁束がコイルに誘導起電力を生じ、閉回路なら誘導電流が流れる。",
+        "C": "誤。一般の交流計器で表示する量は実効値。正弦波の1周期平均は0でも実効値は0にならない。",
+        "D": "正。平行板コンデンサでは C＝εA/d。面積と誘電率に比例し、電極間距離に反比例する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-6 交流回路の電力",
+          "pdfPages": [
+            88,
+            89
+          ],
+          "printedPages": [
+            80,
+            81
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第5章 電流と磁界 5-4 電磁誘導",
+          "pdfPages": [
+            67,
+            68
+          ],
+          "printedPages": [
+            59,
+            60
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-2 交流の性質",
+          "pdfPages": [
+            80,
+            81
+          ],
+          "printedPages": [
+            72,
+            73
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第2章 静電気 2-10 静電容量",
+          "pdfPages": [
+            32,
+            33
+          ],
+          "printedPages": [
+            24,
+            25
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2021-07:M30:Q010",
@@ -3784,6 +6351,60 @@
       "answerPdfSha256": "c1b3c69fcb6e7d929f1697e5ec95e36c7590c8c8b2b5c2629c559a632cb599b5",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2021-07:M30:Q013",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R3,7.pdf",
+      "questionPdfPage": 23,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R3,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "c1b3c69fcb6e7d929f1697e5ec95e36c7590c8c8b2b5c2629c559a632cb599b5",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Cの2件。温度計に使うサーミスタと、発光表示に使うLEDの対応が正しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。サーミスタは温度に応じて抵抗が変わるため、温度を電気信号として取り出せる。",
+        "B": "誤。PNPはバイポーラトランジスタの一種で、増幅やスイッチングに使う。",
+        "C": "正。LEDは順方向電流によって発光し、表示素子に利用できる。",
+        "D": "誤。ツェナー・ダイオードは逆方向の降伏電圧を利用する定電圧素子。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第10章 10-5 ダイオード、10-6 トランジスタ、10-11 サーミスタ",
+          "pdfPages": [
+            185,
+            186,
+            187,
+            188,
+            189,
+            197
+          ],
+          "printedPages": [
+            177,
+            178,
+            179,
+            180,
+            181,
+            189
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2021-07:M30:Q014",
@@ -4291,6 +6912,124 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2021-11:M30:Q003",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R3,11.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R3,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "0a5c2058c80d44f94349a4353a2035cd5ceb809fe9d814fb5943c8c758b35472",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "TATはSATにラム温度上昇分を加えた温度。設問の誤りは温度変化の向きにある。",
+      "choiceExplanations": {
+        "1": "取り込んだ空気が減速する際の温度上昇を含むため、飛行中はTATがSATより高くなる。",
+        "2": "同じSATなら、マッハ数の増大に伴いラム温度上昇分が増える。",
+        "3": "TATプローブの防氷用ヒーターは着氷による測定への影響を防ぐ。",
+        "4": "TATに加わるのは流れの減速・断熱圧縮による温度上昇分。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第5章 温度計 5-7 外気温度計",
+          "pdfPages": [
+            78,
+            79
+          ],
+          "printedPages": [
+            65,
+            66
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第7章 その他の電子システム 7-1-2 図7-3 全温度センサの例",
+          "pdfPages": [
+            219
+          ],
+          "printedPages": [
+            213
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2021-11:M30:Q005",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R3,11.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R3,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "0a5c2058c80d44f94349a4353a2035cd5ceb809fe9d814fb5943c8c758b35472",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "レーザ・ジャイロは回転子の力学的性質の代わりに、逆方向に進む光が回転により受ける差を用いる。",
+      "choiceExplanations": {
+        "1": "リング・レーザ・ジャイロと光ファイバ・ジャイロはいずれも光路を逆向きに進む光の差を利用する光学式センサ。",
+        "2": "慣性航法ではジャイロが角運動を、加速度計が加速度を検出する。",
+        "3": "プリセッションは外力トルクを受けた回転子の歳差運動。光学式の回転検出は回転子を用いない。",
+        "4": "反対方向に進む光に生じる差を干渉で検出し、角速度と回転方向を求める。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第8章 ジャイロ計器 8-2 ジャイロの性質、8-8 レーザ・ジャイロ",
+          "pdfPages": [
+            105,
+            106,
+            122,
+            123
+          ],
+          "printedPages": [
+            92,
+            93,
+            109,
+            110
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB10",
+          "section": "第4章 航法システム 4-10 慣性航法システム",
+          "pdfPages": [
+            143,
+            144,
+            145
+          ],
+          "printedPages": [
+            137,
+            138,
+            139
+          ],
+          "bookTitle": "航空電子・電気装備",
+          "filename": "［10］航空電子・電気装備 2.pdf",
+          "edition": "2021年10月 改訂第5版（まえがき）",
+          "sourceSha256": "c676fcf49d5a87961ce1ef3b952f1c41eee50fd5c821dea7706c6d094b5e8e2f"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2021-11:M30:Q006",
       "officialAnswerAtReview": 2,
       "explanationStatus": "VERIFIED",
@@ -4388,6 +7127,47 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2021-11:M30:Q009",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R3,11.pdf",
+      "questionPdfPage": 23,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R3,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "0a5c2058c80d44f94349a4353a2035cd5ceb809fe9d814fb5943c8c758b35472",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "円形電線の抵抗はR＝ρℓ/A。直径1 cmをメートルに直し、半径0.005 mで断面積を求める。",
+      "choiceExplanations": {
+        "1": "3.4×10⁻⁴ Ωは計算した値より一桁小さい。",
+        "2": "計算値は約3.44×10⁻³ Ωで、34.4×10⁻⁴ Ωに等しい。",
+        "3": "42.3×10⁻⁴ Ωは指定の抵抗率・長さ・断面積から得る値より大きい。",
+        "4": "423.3×10⁻⁴ Ωは計算した値を一桁以上上回る。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-2 電気抵抗",
+          "pdfPages": [
+            41,
+            42
+          ],
+          "printedPages": [
+            33,
+            34
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "A＝3.14×(0.005)²＝7.85×10⁻⁵ m²。R＝(1.8×10⁻⁸×15)/(7.85×10⁻⁵)≃3.44×10⁻³ Ω。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2021-11:M30:Q010",
       "officialAnswerAtReview": 5,
       "explanationStatus": "VERIFIED",
@@ -4449,6 +7229,68 @@
       "answerPdfSha256": "0a5c2058c80d44f94349a4353a2035cd5ceb809fe9d814fb5943c8c758b35472",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2021-11:M30:Q011",
+      "officialAnswerAtReview": 5,
+      "questionPdf": "R3,11.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "R3,11 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "0a5c2058c80d44f94349a4353a2035cd5ceb809fe9d814fb5943c8c758b35472",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "A〜Dの正しい記述は0件。図の直列RL回路はR＝12 Ω、Xₗ＝16 Ω、電源100 V。インピーダンスは20 Ωで、実効電流は5 A。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。有効電力は抵抗で消費する I²R＝300 W。",
+        "B": "誤。無効電力は誘導リアクタンスに対応する I²Xₗ＝400 var。",
+        "C": "誤。皮相電力はVI＝500 VA。300と400の単純和ではなく二乗和の平方根。",
+        "D": "誤。力率はP/S＝300/500＝60％。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-3 インダクタンス回路、6-5 インピーダンス回路",
+          "pdfPages": [
+            83,
+            86
+          ],
+          "printedPages": [
+            75,
+            78
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第6章 交流回路 6-6 交流回路の電力",
+          "pdfPages": [
+            88,
+            89
+          ],
+          "printedPages": [
+            80,
+            81
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "Z＝√(12²＋16²)＝20 Ω、I＝100/20＝5 A。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2021-11:M30:Q012",
@@ -4876,6 +7718,71 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2022-03:M30:Q001",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R4,3.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R4,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5b140fe6916025a06ab4a77aa920018dbc57eb9f417ff68e4316cae09896646f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "マッハ数は真対気速度をその地点の音速で割ったもの。マッハ限界に相当する速度は大気条件で変わる。",
+      "choiceExplanations": {
+        "1": "速度計の圧力入力は全圧と静圧の差。圧力比はマッハ数の算出に用いる。",
+        "2": "一定マッハ数では真対気速度は現地の音速に比例する。標準対流圏で高度が下がって気温が上がれば、真対気速度は大きくなる。",
+        "3": "毛細管とオリフィスで圧力変化に時間差を作るのは、ここでは昇降計の説明。",
+        "4": "マッハ限界で制限される範囲では、現地の音速に対応する最大運用限界速度を表示する。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-5 対気速度計",
+          "pdfPages": [
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "printedPages": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        },
+        {
+          "bookId": "BB08",
+          "section": "第3章 空盒計器 3-6 昇降計",
+          "pdfPages": [
+            48,
+            49,
+            50
+          ],
+          "printedPages": [
+            35,
+            36,
+            37
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2022-03:M30:Q002",
       "officialAnswerAtReview": 2,
       "explanationStatus": "VERIFIED",
@@ -5055,6 +7962,60 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2022-03:M30:Q007",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R4,3.pdf",
+      "questionPdfPage": 23,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R4,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5b140fe6916025a06ab4a77aa920018dbc57eb9f417ff68e4316cae09896646f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・C・Dの4件。回転変圧器としての構造、電気的零位、結線、用途別の種類がいずれも正しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。回転子側の一次巻線を励磁し、固定子側の二次巻線に回転角に応じた誘導電圧が生じる回転変圧器。",
+        "B": "正。EZは電気的零位。角度信号の送受信を合わせるときの基準に使う。",
+        "C": "正。結線・極性を指定の組合せに変えると、送受信の角度に一定の差を設けたり指示方向を反転したりできる。",
+        "D": "正。角度信号の送信・受信、角度の加減算、誤差信号の取り出しなど用途により種類がある。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ",
+          "pdfPages": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149
+          ],
+          "printedPages": [
+            131,
+            132,
+            133,
+            134,
+            135,
+            136
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2022-03:M30:Q008",
       "officialAnswerAtReview": 6,
       "explanationStatus": "VERIFIED",
@@ -5165,6 +8126,51 @@
       "answerPdfSha256": "5b140fe6916025a06ab4a77aa920018dbc57eb9f417ff68e4316cae09896646f",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2022-03:M30:Q010",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R4,3.pdf",
+      "questionPdfPage": 24,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R4,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "5b140fe6916025a06ab4a77aa920018dbc57eb9f417ff68e4316cae09896646f",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "同じ巻数・長さのコイルでは電流を増すと磁界は強まる。鉄心の透磁率は磁界の強さHと磁束密度Bの関係に現れる。",
+      "choiceExplanations": {
+        "1": "電流が一定の直流なら、その電流が作る磁界は時間変化しない。",
+        "2": "長いソレノイドの近似ではH≈NI/ℓ、B≈μH。電流と透磁率をまとめて反比例とする記述は誤り。",
+        "3": "自己誘導では、自分自身の電流変化に伴う磁束変化が自分のコイルに起電力を生じる。",
+        "4": "相互誘導では、片方の磁束変化が結合した別のコイルに起電力を生じる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第5章 電流と磁界 5-1、5-2、5-6",
+          "pdfPages": [
+            64,
+            65,
+            68,
+            69
+          ],
+          "printedPages": [
+            56,
+            57,
+            60,
+            61
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2022-03:M30:Q012",
@@ -5943,6 +8949,93 @@
       "answerPdfSha256": "b3c3433d97d0d7bb0ab37583eb429d2cda1c1d20f24da5bdb1d1efcda1d9525c",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2022-07:M30:Q009",
+      "officialAnswerAtReview": 3,
+      "questionPdf": "R4,7.pdf",
+      "questionPdfPage": 22,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "R4,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b3c3433d97d0d7bb0ab37583eb429d2cda1c1d20f24da5bdb1d1efcda1d9525c",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はB・C・Dの3件。直列接続されたコンデンサには同じ大きさの電荷が蓄えられ、個々の端子間電圧の和は電源電圧に等しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "誤。A側の電荷はQₐ＝CₐVₐ。容量同士の差は電荷の単位にならない。",
+        "B": "正。V＝Vₐ＋VₓなのでVₓ＝V−Vₐ。",
+        "C": "正。Qₓ＝CₓVₓにVₓ＝V−Vₐを代入できる。",
+        "D": "正。直列のためCₐVₐ＝Cₓ(V−Vₐ)。Cₓについて解くと設問の式になる。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第2章 静電気 2-10 静電容量",
+          "pdfPages": [
+            32,
+            33
+          ],
+          "printedPages": [
+            24,
+            25
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "Cₓ＝CₐVₐ/(V−Vₐ)。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2022-07:M30:Q010",
+      "officialAnswerAtReview": 1,
+      "questionPdf": "R4,7.pdf",
+      "questionPdfPage": 23,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R4,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "b3c3433d97d0d7bb0ab37583eb429d2cda1c1d20f24da5bdb1d1efcda1d9525c",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "導体の抵抗は R＝ρℓ/A。金属導体の温度変化と、長さ・断面積の効果を区別する。",
+      "choiceExplanations": {
+        "1": "一般の金属導体では温度上昇に伴い抵抗率が増す。",
+        "2": "同じ材料・長さでは抵抗は断面積に反比例し、断面積が2倍なら半分。",
+        "3": "同じ材料・断面積では抵抗は長さに比例し、半分の長さなら半分になる。",
+        "4": "銀・銅・金・アルミニウムは電気を通しやすく、抵抗率は小さい。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-2 電気抵抗",
+          "pdfPages": [
+            41,
+            42
+          ],
+          "printedPages": [
+            33,
+            34
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2022-07:M30:Q011",
@@ -7778,6 +10871,69 @@
       "legalApplicability": null
     },
     {
+      "questionId": "2023-03:M30:Q009",
+      "officialAnswerAtReview": 1,
+      "questionPdf": "R5,3.pdf",
+      "questionPdfPage": 25,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "R5,3 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "38d66b51ab18108f576abc23e08d7bc5785662c4e2e3195898447d21132b4db7",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "図の向きで枝電流を定義する。左端の電位が右端より10 V高く、I₂は矢印と逆向き。",
+      "choiceExplanations": {
+        "1": "各枝の電圧降下と節点の電流収支の両方を満たす。",
+        "2": "I₃＝5 Aでは負荷両端20 Vとなり、I₁とI₂はともに負方向。",
+        "3": "I₃＝2 Aでは負荷両端8 Vとなり、8 Vの枝には電流が流れない。",
+        "4": "8−5＝3で、記載されたI₃＝4 Aと一致しない。",
+        "5": "I₃＝8 Aには負荷両端32 Vが必要で、電源枝の電流はどちらも負方向。",
+        "6": "枝電流の和が4−8＝−4 Aとなり、I₃＝10 Aと一致しない。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-2 電気抵抗",
+          "pdfPages": [
+            41,
+            42
+          ],
+          "printedPages": [
+            33,
+            34
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-5 抵抗の直列接続と並列接続",
+          "pdfPages": [
+            47,
+            48,
+            49,
+            50
+          ],
+          "printedPages": [
+            39,
+            40,
+            41,
+            42
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "(16−V)/0.8＋(8−V)/0.4＝V/4 → V＝10 V。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
       "questionId": "2023-03:M30:Q015",
       "officialAnswerAtReview": 2,
       "explanationStatus": "VERIFIED",
@@ -7973,6 +11129,126 @@
       "answerPdfSha256": "94d8efcade82550ee5b7bb955c89e4f644ba0f89987b638a2c0529decd325545",
       "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
       "legalApplicability": null
+    },
+    {
+      "questionId": "2023-07:M30:Q007",
+      "officialAnswerAtReview": 4,
+      "questionPdf": "R5,7.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_QUESTION_PDF_TEXT_AND_CHOICE_ORDER_CHECKED",
+      "answerPdf": "R5,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "94d8efcade82550ee5b7bb955c89e4f644ba0f89987b638a2c0529decd325545",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・B・C・Dの4件。回転変圧器としての構造、電気的零位、結線、用途別の種類がいずれも正しい。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "非該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。回転子側の一次巻線を励磁し、固定子側の二次巻線に回転角に応じた誘導電圧が生じる回転変圧器。",
+        "B": "正。EZは電気的零位。角度信号の送受信を合わせるときの基準に使う。",
+        "C": "正。結線・極性を指定の組合せに変えると、送受信の角度に一定の差を設けたり指示方向を反転したりできる。",
+        "D": "正。角度信号の送信・受信、角度の加減算、誤差信号の取り出しなど用途により種類がある。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB08",
+          "section": "第10章 電気計器 10-2 シンクロ",
+          "pdfPages": [
+            144,
+            145,
+            146,
+            147,
+            148,
+            149
+          ],
+          "printedPages": [
+            131,
+            132,
+            133,
+            134,
+            135,
+            136
+          ],
+          "bookTitle": "航空計器",
+          "filename": "［ 8 ］航空計器 2.pdf",
+          "edition": null,
+          "sourceSha256": "2ddb27ef94b6c04eeacf45b72a0f7e8008dc6b3f5ee93f453485658d8781971b"
+        }
+      ],
+      "calculation": null,
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
+    },
+    {
+      "questionId": "2023-07:M30:Q009",
+      "officialAnswerAtReview": 2,
+      "questionPdf": "R5,7.pdf",
+      "questionPdfPage": 21,
+      "questionTextReview": "ORIGINAL_PDF_RENDER_AND_TEXT_CHECKED",
+      "answerPdf": "R5,7 Anser.pdf",
+      "answerPdfPage": 2,
+      "answerPdfSha256": "94d8efcade82550ee5b7bb955c89e4f644ba0f89987b638a2c0529decd325545",
+      "answerCandidateVerification": "OFFICIAL_PDF_M30_COLUMN_AND_ORIGINAL_NUMBER_MATCHED",
+      "legalApplicability": null,
+      "explanationStatus": "VERIFIED",
+      "explanation": "正しい記述はA・Dの2件。図では5 Ωと10 Ωが並列で、その組に2 Ωが直列。10 Ωに2 A流れるので、並列部分の電圧は20 V。",
+      "choiceExplanations": {
+        "1": "非該当。正しい記述が1件の場合の選択肢。",
+        "2": "該当。正しい記述が2件の場合の選択肢。",
+        "3": "非該当。正しい記述が3件の場合の選択肢。",
+        "4": "非該当。正しい記述が4件の場合の選択肢。",
+        "5": "非該当。正しい記述が0件の場合の選択肢。",
+        "A": "正。並列枝の5 Ωにも20 Vが掛かり、20/5＝4 A。",
+        "B": "誤。直列にある2 Ωでは枝電流が合流し、2＋4＝6 A。",
+        "C": "誤。2 Ωでの電圧降下は6×2＝12 V。",
+        "D": "正。端子電圧は並列部分の20 Vと2 Ωの12 Vの和で32 V。"
+      },
+      "sourceReferences": [
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-2 電気抵抗",
+          "pdfPages": [
+            41,
+            42
+          ],
+          "printedPages": [
+            33,
+            34
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        },
+        {
+          "bookId": "BB09",
+          "section": "第3章 直流回路 3-5 抵抗の直列接続と並列接続",
+          "pdfPages": [
+            47,
+            48,
+            49,
+            50
+          ],
+          "printedPages": [
+            39,
+            40,
+            41,
+            42
+          ],
+          "bookTitle": "航空電子・電気の基礎",
+          "filename": "［ 9 ］航空電子・電気の基礎 2.pdf",
+          "edition": "2020年3月 改訂第5版（まえがき）",
+          "sourceSha256": "60e6610be4a5653935ea7b2102593c3ac97792c23ab1a3e72dc7ac5886977cf4"
+        }
+      ],
+      "calculation": "Vₐᵦ＝10×2＋2×(2＋4)＝32 V。",
+      "reusedFromQuestionId": null,
+      "reviewState": "ORIGINAL_OFFICIAL_ANSWER_AND_BLUEBOOK_CHECKED"
     },
     {
       "questionId": "2023-07:M30:Q010",
