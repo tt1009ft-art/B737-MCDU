@@ -96,3 +96,7 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.45rem
   .navigator { grid-row:1; }
   .numbers { grid-template-columns:repeat(auto-fit,minmax(44px,1fr)); }
 }
+
+.practice-prompt, .practice-choices button, .choice-notes strong { white-space:pre-wrap; overflow-wrap:anywhere; }
+.practice-choices { display:grid; gap:.6rem; list-style:none; padding:0; }
+.practice-choices button { width:100%; text-align:left; font-weight:normal; line-height:1.6; }

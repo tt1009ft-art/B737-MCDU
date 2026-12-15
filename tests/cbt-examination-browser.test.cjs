@@ -16,7 +16,7 @@ async function environment(t,{offline=false,safari=false,realBank=false,deviceNa
   const context=await browser.newContext({...device,serviceWorkers:offline?'allow':'block'});
   const page=await context.newPage();
   if (!realBank) {
-    const empty = {...publicRelease, questions:[], approvedManifest:[], sources:[], evidence:[]};
+    const empty = {...publicRelease, historicalQuestions:[], questions:[], approvedManifest:[], sources:[], evidence:[]};
     await page.addInitScript(bundle => {
       const fetchRelease = window.fetch;
       window.fetch = (input, init) => {
@@ -164,9 +164,27 @@ test('No.12-8 public explanations and manual all-blank submission work offline o
   disconnected=true;
   const frame=await fromMenu(page);
   const law=frame.locator('.subjects .card').filter({has:frame.getByRole('heading',{name:'航空法規',exact:true})});
-  assert.match(await law.textContent(),/青本で解説を照合22問.*解説を部分確認1問/s);
+  assert.match(await law.textContent(),/復習専用（出題当時の法規）266問.*青本で解説を照合102問.*解説を部分確認3問/s);
+  await law.getByRole('button',{name:'復習',exact:true}).tap();
+  await frame.getByRole('button',{name:'出題当時の法規'}).tap();
+  assert.match(await frame.locator('#content').textContent(), /模擬試験の対象外/);
+  const correct = Number(publicRelease.historicalQuestions[0].officialKey.acceptedChoiceIds[0]);
+  await frame.locator('#content li button').nth(correct-1).tap();
+  assert.match(await frame.locator('.explanation').textContent(), /公式正答.*新航空法規解説/s);
+  await frame.getByRole('button',{name:'次 ›'}).tap();
+  assert.equal(await frame.locator('.explanation').count(),0);
+  await frame.getByRole('button',{name:'科目選択へ'}).tap();
   const electrical=frame.locator('.subjects .card').filter({has:frame.getByRole('heading',{name:'電気装備品',exact:true})});
-  assert.match(await electrical.textContent(),/青本で解説を照合36問.*解説を部分確認7問/s);
+  assert.match(await electrical.textContent(),/青本で解説を照合406問.*解説を部分確認25問/s);
+  await electrical.getByRole('button',{name:'過去問を解く'}).tap();
+  assert.equal(await frame.getByLabel('問題番号').locator('option').count(),431);
+  await frame.getByLabel('試験期',{exact:true}).selectOption('2018-03');
+  await frame.getByLabel('問題番号').selectOption({label:'平成30年3月 問9'});
+  await frame.locator('.figure img').first().evaluate(img => img.decode());
+  await frame.locator('.practice-choices button').nth(3).tap();
+  assert.match(await frame.locator('#content').textContent(), /正解　あなたの解答/);
+  assert.match(await frame.locator('.explanation').textContent(), /公式正答.*PDF p/s);
+  await frame.getByRole('button',{name:'科目選択へ'}).tap();
   await begin(frame,'航空法規');
   assert.equal(await frame.locator('.explanation').count(),0);
   await frame.locator('#confirm-exam').tap();
@@ -179,7 +197,7 @@ test('No.12-8 public explanations and manual all-blank submission work offline o
   assert.match(await frame.locator('#content').textContent(),/不正解0問.*未解答20問/s);
   await frame.locator('#open-review').tap();
   await frame.locator('#review-filter').selectOption('verified');
-  assert.ok(await frame.locator('.explanation').count()>=19);
+  assert.ok(await frame.locator('.explanation').count()>=17);
   assert.match(await frame.locator('.explanation').first().textContent(),/獲得点0点.*公式正答.*新航空法規解説.*印刷 p\.\d+.*PDF p\.\d+/s);
   assert.equal(await frame.getByRole('button',{name:/青本を開く/}).count(),0);
   await frame.locator('#review-filter').selectOption('unanswered');
@@ -313,7 +331,7 @@ test('CBT public offline route starts with official past questions in every subj
   const starts=page.getByRole('button',{name:'模擬試験を開始'});
   assert.equal(await starts.count(),4);
   for (const control of await starts.all()) assert.equal(await control.isEnabled(),true);
-  assert.match(await page.locator('.subjects .card').first().textContent(),/20問.*40分.*承認済み23問/s);
+  assert.match(await page.locator('.subjects .card').first().textContent(),/20問.*40分.*承認済み105問/s);
   await begin(page,'航空法規');
   const active = await page.evaluate(async () => {
     const {openExamStorage} = await import('./storage.mjs');
@@ -334,8 +352,8 @@ test('CBT public offline route starts with official past questions in every subj
   assert.equal(await page.locator('.score strong').textContent(),'100');
   await page.locator('#open-review').click();
   await page.locator('#review-title').waitFor();
-  const source = page.getByRole('link',{name:'国土交通省の公式解答PDF'}).first();
-  assert.match(await source.getAttribute('href'),/^https:\/\/www\.mlit\.go\.jp\/koku\/content\/.+#page=2$/);
+  const source = page.getByRole('link',{name:/国土交通省の公式解答PDF/}).first();
+  assert.match(await source.getAttribute('href'),/^https:\/\/(?:web\.archive\.org\/web\/\d+id_\/https:\/\/)?www\.mlit\.go\.jp\/(?:common|koku\/content)\/.+#page=2$/);
 });
 
 test('CBT migration completes an old saved attempt offline and keeps it in history only', {timeout:50000}, async t=>{

@@ -90,7 +90,7 @@ function hasEvidence(ids, evidence) {
   return Array.isArray(ids) && ids.length > 0 && ids.every(id => evidence.has(id));
 }
 
-function checkQuestion(q, manifest, sources, context) {
+function checkQuestion(q, manifest, sources, context, historical) {
   const subject = byCode.get(q.tableCode);
   const file = sources.get(q.questionSourceId);
   const key = q.officialKey;
@@ -115,7 +115,8 @@ function checkQuestion(q, manifest, sources, context) {
       approval.holdReasons.some(reason => !explanationHolds.has(reason)) ||
       !['qualificationVerified','originalVerified','answerVerified'].every(field => approval[field] === true) ||
       !text(approval.reviewer) || !Number.isFinite(Date.parse(approval.verifiedAt)) ||
-      (subject.tableCode === 'M1' ? approval.legalStatus !== 'CURRENT_VERIFIED' || !text(approval.legalAsOf) :
+      (historical ? subject.tableCode !== 'M1' || approval.legalStatus !== 'HISTORICAL_ONLY' || !text(approval.legalCheck) :
+        subject.tableCode === 'M1' ? approval.legalStatus !== 'CURRENT_VERIFIED' || !text(approval.legalAsOf) :
         !['CURRENT_VERIFIED','NOT_APPLICABLE'].includes(approval.legalStatus)) ||
       (context === 'public' ? approval.authorizedForDistribution !== true : approval.authorizedForLocalUse !== true)) return false;
   if (!manifest.has(q.id) || !text(q.originalText) || !hash(q.originalTextHash) || !text(q.duplicateGroupId) ||
@@ -188,16 +189,22 @@ export async function buildBank(bundle, context = 'public', baseline = null) {
       [...sources.values()].some(source => !permitted(source, context)))) {
     throw new Error('公開バンクには承認済みの問題だけを収録できます。');
   }
-  const questions = await Promise.all([...manifest].map(async id => {
-    const q = candidates.get(id);
-    if (!q || !checkQuestion(q, manifest, sources, context)) throw new Error(`出題条件を確認できません (${id})。`);
+  const archive = index(bundle.historicalQuestions ?? [], 'id');
+  if (archive.size > 5000 || [...archive.keys()].some(id => candidates.has(id))) {
+    throw new Error('復習専用の問題一覧が無効です。');
+  }
+  async function validate(id, q, allowed, historical) {
+    if (!q || !checkQuestion(q, allowed, sources, context, historical)) throw new Error(`出題条件を確認できません (${id})。`);
     const raw = new TextEncoder().encode(JSON.stringify([q.originalText, q.originalChoices.map(c => [c.originalNumber, c.originalText])]));
     const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', raw));
     const digest = [...bytes].map(value => value.toString(16).padStart(2, '0')).join('');
     if (digest !== q.originalTextHash) throw new Error(`原文の照合値が一致しません (${id})。`);
     return prepare(q, sources, evidence);
-  }));
-  return { version: bundle.version, questions, sources, evidence, candidateCounts: bundle.candidateCounts ?? {},
+  }
+  const questions = await Promise.all([...manifest].map(id => validate(id, candidates.get(id), manifest, false)));
+  // Archived law items can only be accessed from practice, never from an exam pool.
+  const historicalQuestions = await Promise.all([...archive].map(([id, q]) => validate(id, q, archive, true)));
+  return { version: bundle.version, questions, historicalQuestions, sources, evidence, candidateCounts: bundle.candidateCounts ?? {},
     blueprints: bundle.blueprints ?? {} };
 }
 
@@ -235,13 +242,15 @@ export async function loadBank() {
   const response = await fetch(new URL('release.json', root));
   if (!response.ok) throw new Error(`問題バンクを取得できません (${response.status})。`);
   const bundle = await response.json();
-  if (bundle.version !== '6.3.5') throw new Error('画面と問題バンクの版が一致しません。');
+  if (bundle.version !== '6.3.6') throw new Error('画面と問題バンクの版が一致しません。');
   const bank = await buildBank(bundle);
   try {
     const response = await fetch(new URL('explanations.json', root));
     if (!response.ok) throw new Error('解説台帳を取得できません。');
     const explanations = prepareExplanations(await response.json());
-    return { ...bank, explanations, questions: bank.questions.map(q => withExplanation(q, explanations)) };
+    const attach = q => withExplanation(q, explanations);
+    return { ...bank, explanations, questions: bank.questions.map(attach),
+      historicalQuestions: bank.historicalQuestions.map(attach) };
   } catch {
     return { ...bank, explanationUnavailable: true };
   }

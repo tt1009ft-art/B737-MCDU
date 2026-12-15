@@ -42,7 +42,12 @@ function sourceLink(label, address, pdfPage) {
   let url;
   try { url = new URL(address); } catch (_) { return null; }
   if (url.protocol !== 'https:') return null;
-  if (pdfPage) url.hash = 'page=' + pdfPage;
+  if (pdfPage && url.pathname.endsWith('.pdf')) {
+    url.hash = 'page=' + pdfPage;
+    if (url.hostname === 'web.archive.org') label += '（保存版）';
+  } else if (pdfPage) {
+    label = '国土交通省の試験資料一覧';
+  }
   const link = element('a', label);
   link.href = url.href;
   link.target = '_blank';
@@ -192,16 +197,26 @@ function subjectSelection() {
     const ready = distinctQuestions(questions).length;
     const candidates = baseBank.candidateCounts[subject.id] ?? 0;
     const published = baseBank.questions.filter(q => q.subject === subject.id).length;
+    const archive = baseBank.historicalQuestions.filter(q => q.subject === subject.id);
+    const historyOnly = archive.length;
+    const conflict = questions.filter(q => q.explanation?.status === 'SOURCE_CONFLICT').length;
     const explained = questions.filter(q => q.explanation && !['PARTIAL', 'SOURCE_CONFLICT'].includes(q.explanation.status)).length;
     const partial = questions.filter(q => q.explanation?.status === 'PARTIAL').length;
     const card = element('section', undefined, 'card');
     card.append(element('h2', subject.name), element('p', `${subject.count}問　·　${subject.seconds / 60}分`, 'subject-format'),
-      terms([['収録候補', `${candidates}問`], ['保留（公開資料）', `${Math.max(0, candidates - published)}問`],
+      terms([['収録候補', `${candidates}問`], ['公開過去問', `${published + historyOnly}問`],
+        ['保留（公開資料）', `${Math.max(0, candidates - published - historyOnly)}問`],
+        ...(historyOnly ? [['復習専用（出題当時の法規）', `${historyOnly}問`]] : []),
         ['承認済み', `${questions.length}問（重複除外後 ${ready}問）`], ['青本で解説を照合', `${explained}問`],
         ...(partial ? [['解説を部分確認', `${partial}問`]] : []),
+        ...(conflict ? [['解説に資料間の相違あり', `${conflict}問`]] : []),
         ['受験回数', history.length ? `${history.length}回` : '未受験'],
         ['前回', points(summary.last)], ['最高', points(summary.best)], ['直近5回平均', points(summary.five)]]),
       actionRow(button('模擬試験を開始', () => { setup = subject; render(); main.querySelector('h1').focus(); }, { className: 'primary', disabled: ready < subject.count }),
+        ...(published + historyOnly ? [button('過去問を解く', () => {
+          practice = { subject, mode: 'past', topic: '', index: 0, show: false };
+          render(); main.querySelector('h1').focus();
+        })] : []),
         button('復習', () => { practice = { subject, mode: 'incorrect', topic: '', index: 0, show: false }; render(); main.querySelector('h1').focus(); }),
         button('成績', () => { statsSubject = subject; render(); main.querySelector('h1').focus(); })));
     if (ready < subject.count) card.append(element('p', `準備中 · 開始に必要 ${subject.count}問 / 利用可能 ${ready}問`, 'muted'));
@@ -419,6 +434,7 @@ function explanation(q, graded, number) {
       sourceLink('国土交通省の公式解答PDF', q.answerSourceUrl, key.answerPdfPage),
       ...legalSources.map(source => sourceLink(source?.title, source?.url))
     ].filter(Boolean);
+    if (links.length > 1 && links[0].href === links[1].href) links.splice(1,1);
     if (links.length) {
       const list = element('ul', undefined, 'refs');
       for (const link of links) {
@@ -515,7 +531,15 @@ function practiceScreen(options) {
   const history = summarize(data.history.filter(item=>item.subject===options.subject.id && item.format === 'CBT-610'));
   const collection = new Map(listFor(options.subject).map(q => [q.questionId,q]));
   const categories = [['incorrect','不正解のみ'],['new','未出題'],['topic','分野別'],['flagged','見直し登録']];
-  const matches = [...collection.values()].filter(q => {
+  const historical = baseBank.historicalQuestions.filter(q => q.subject === options.subject.id);
+  if (historical.length) categories.push(['historical','出題当時の法規']);
+  const published = [...baseBank.questions.filter(q => q.subject === options.subject.id), ...historical];
+  if (published.length) categories.push(['past','試験期別']);
+  const byPeriod = options.mode === 'past' || options.mode === 'historical';
+  const pool = options.mode === 'historical' ? historical : published;
+  const matches = byPeriod ? pool.filter(q => !options.period || options.period === q.examPeriodISO)
+    .sort((a,b) => a.examPeriodISO.localeCompare(b.examPeriodISO) || a.originalQuestionNumber - b.originalQuestionNumber)
+    : [...collection.values()].filter(q => {
     const record = history.questions.get(q.questionId);
     return options.mode==='incorrect' ? record?.incorrect>0 : options.mode==='new' ? !record :
       options.mode==='flagged' ? record?.flagged : !options.topic || options.topic===q.topic;
@@ -523,10 +547,33 @@ function practiceScreen(options) {
   const card = element('section', undefined, 'card');
   const controls = element('div',undefined,'actions');
   for (const [value,label] of categories) {
-    const node = button(label, () => { Object.assign(options,{mode:value,index:0,show:false}); render(); });
+    const node = button(label, () => { Object.assign(options,{mode:value,index:0,show:false,answer:null,period:null}); render(); });
     node.setAttribute('aria-pressed',String(options.mode===value)); controls.append(node);
   }
   card.append(controls);
+  if (byPeriod) {
+    const periods = new Map(pool.map(q => [q.examPeriodISO, q.examPeriodRaw]));
+    const periodPicker = element('select');
+    periodPicker.setAttribute('aria-label', '試験期');
+    periodPicker.add(new Option('すべての試験期',''));
+    for (const key of [...periods.keys()].sort().reverse()) periodPicker.add(new Option(periods.get(key),key));
+    periodPicker.value = options.period || '';
+    const selectQuestion = (period, index) => {
+      Object.assign(options, { period, index, show:false, answer:null });
+      render();
+    };
+    periodPicker.addEventListener('change', () => selectQuestion(periodPicker.value, 0));
+    const questionPicker = element('select');
+    questionPicker.setAttribute('aria-label', '問題番号');
+    matches.forEach((q,i) => questionPicker.add(new Option(`${q.examPeriodRaw} 問${q.originalQuestionNumber}`, String(i))));
+    questionPicker.selectedIndex = options.index;
+    questionPicker.addEventListener('change', () => selectQuestion(options.period, questionPicker.selectedIndex));
+    const dateLabel = element('label','試験期 ');
+    const questionLabel = element('label','問題番号 ');
+    dateLabel.append(periodPicker);
+    questionLabel.append(questionPicker);
+    card.append(actionRow(dateLabel,questionLabel), element('p','選択肢をタップすると正答を確認できます。復習の結果は成績に含みません。','muted'));
+  }
   if (options.mode==='topic') {
     const label=element('label','分野 '), picker=element('select'); picker.append(new Option('すべて',''));
     for (const topic of new Set([...collection.values()].map(q=>q.topic))) picker.add(new Option(topic,topic));
@@ -537,12 +584,28 @@ function practiceScreen(options) {
   card.append(element('p',`${matches.length}問`, 'muted'));
   const q = matches[options.index];
   if (q) {
-    card.append(element('p',`${options.index+1} / ${matches.length}`,'eyebrow'),element('h2',q.prompt));
-    if (!options.show) {
-      const drawing=figure(q);if (drawing) card.append(drawing);
-      const list=element('ul');q.choices.forEach(c=>list.append(element('li',`${c.number} ${c.text}`)));card.append(list);
+    if (q.validation?.legalStatus === 'HISTORICAL_ONLY') {
+      card.append(element('p', `${q.examPeriodRaw} 問${q.originalQuestionNumber} · 出題当時の公式正答で復習します。模擬試験の対象外です。${q.validation.legalCheck}`));
     }
-    const step = delta => { options.index+=delta; options.show=false; render(); };
+    if (byPeriod && options.answer) {
+      const choice = q.choices.find(c => c.id === options.answer);
+      const result = acceptedChoiceIds(q).includes(options.answer) ? '正解' : '不正解';
+      card.append(element('p', `${result}　あなたの解答 ${choice.number}`, 'eyebrow'));
+    }
+    card.append(element('p',`${options.index+1} / ${matches.length}`,'eyebrow'));
+    if (!options.show) {
+      card.append(element('h2',q.prompt,'practice-prompt'));
+      const drawing=figure(q);if (drawing) card.append(drawing);
+      const list = element('ul', undefined, byPeriod ? 'practice-choices' : '');
+      for (const c of q.choices) {
+        const row = element('li');
+        const label = `${c.number} ${c.text}`;
+        row.append(byPeriod ? button(label, () => { options.answer = c.id; options.show = true; render(); }) : label);
+        list.append(row);
+      }
+      card.append(list);
+    }
+    const step = delta => { options.index+=delta; options.answer=null; options.show=false; render(); };
     card.append(actionRow(button('‹ 前',()=>step(-1),{disabled:options.index<=0}),
       button(q.explanation ? '解説を表示' : '公式正答を表示',()=>{options.show=true;render();},{className:'primary',disabled:options.show}),
       button('次 ›',()=>step(1),{disabled:options.index>=matches.length-1})));

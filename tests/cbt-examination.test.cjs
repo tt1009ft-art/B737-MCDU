@@ -17,13 +17,18 @@ test('CBT-610 public release excludes all legacy and unapproved items', async ()
   const [rules, engine] = await scripts;
   const bank = await rules.buildBank(release);
   assert.deepEqual(rules.subjects.map(s => [s.count,s.seconds,s.points]), [[20,2400,5],[25,4800,4],[25,4800,4],[25,4800,4]]);
-  assert.equal(bank.questions.length, 155);
-  assert.deepEqual(rules.subjects.map(subject => bank.questions.filter(q => q.subject === subject.id).length), [23,42,43,47]);
+  assert.equal(bank.questions.length, 1433);
+  assert.deepEqual(rules.subjects.map(subject => bank.questions.filter(q => q.subject === subject.id).length), [105,475,431,422]);
+  const mlit = /^https:\/\/(?:web\.archive\.org\/web\/\d+id_\/https:\/\/)?www\.mlit\.go\.jp\//;
+  for (const q of [...bank.questions, ...bank.historicalQuestions]) {
+    assert.match(q.questionSourceUrl, mlit);
+    assert.match(q.answerSourceUrl, mlit);
+  }
   for (const subject of rules.subjects) {
     const session = engine.makeExam(bank, subject, null, start, 'one', seeded(1));
     assert.equal(session.questions.length, subject.count);
-    assert.ok(session.questions.every(q => q.questionSourceUrl.startsWith('https://www.mlit.go.jp/') &&
-      q.answerSourceUrl.startsWith('https://www.mlit.go.jp/') && q.validation.reviewStatus === 'APPROVED'));
+    assert.ok(session.questions.every(q => q.validation.reviewStatus === 'APPROVED' &&
+      q.validation.legalStatus !== 'HISTORICAL_ONLY'));
   }
   assert.deepEqual(rules.acceptedChoiceIds(bank.questions.find(q => q.id === '2023-07:M30:Q023')), ['3']);
   const legacy = require('../data/examination/aviation-law.json');
@@ -235,9 +240,9 @@ test('No.12-8 overlay keeps the original choices and official key untouched', as
   const applied = bank.questions.map(q => withExplanation(q,overlay));
   const counts = status => rules.subjects.map(s => applied.filter(q => q.subject === s.id && q.explanation?.status === status).length);
   assert.equal(overlay.revision,5);
-  assert.equal(overlay.records.size,151);
-  assert.deepEqual(counts('VERIFIED'), [22,40,36,45]);
-  assert.deepEqual(counts('PARTIAL'), [1,0,7,0]);
+  assert.equal(overlay.records.size,1695);
+  assert.deepEqual(counts('VERIFIED'), [102,442,406,394]);
+  assert.deepEqual(counts('PARTIAL'), [3,31,25,25]);
   assert.deepEqual(applied.filter(q => !q.explanation).map(q => q.id).sort(), [
     '2023-07:M16:Q012',
     '2023-07:M3:Q013',
@@ -303,4 +308,52 @@ test('No.12-8 Blue Book verification matches bytes and rejects another edition',
   assert.equal(await verifyBlueBook(new Blob([bytes]),registry),book);
   await assert.rejects(verifyBlueBook(new Blob([bytes+'\n']),registry),/版と一致/);
   await assert.rejects(verifyBlueBook(new Blob(['plain']),registry),/PDF/);
+});
+
+test('CBT public review keeps historical law questions separate and checks all diagrams and explanations', async () => {
+  const [rules] = await scripts;
+  const { prepareExplanations, withExplanation } = await explanations;
+  const bank = await rules.buildBank(release);
+  const overlay = prepareExplanations(receivedExplanations);
+  assert.equal(bank.historicalQuestions.length, 266);
+  assert.equal(bank.questions.filter(q => q.originalImages.length).length, 74);
+  for (const q of bank.historicalQuestions) {
+    assert.ok(!release.approvedManifest.includes(q.id));
+    assert.equal(q.validation.legalStatus, 'HISTORICAL_ONLY');
+    assert.ok(withExplanation(q, overlay).explanation);
+  }
+  const all = [...bank.questions, ...bank.historicalQuestions];
+  assert.equal(new Set(all.map(q => q.id)).size, 1699);
+  assert.equal(all.filter(q => withExplanation(q, overlay).explanation).length, overlay.records.size);
+  assert.deepEqual(all.map(q => withExplanation(q, overlay)).filter(q => q.explanation?.status === 'SOURCE_CONFLICT')
+    .map(q => q.id), ['2019-11:M16:Q021']);
+  for (const q of all) {
+    if (/下図|下記交流回路図/.test(q.prompt)) assert.ok(q.originalImages.length, q.id);
+    for (const img of q.originalImages) {
+      const png = Buffer.from(img.src.split(',')[1], 'base64');
+      assert.ok(png.readUInt32BE(16) > 150 && png.readUInt32BE(20) > 100);
+    }
+  }
+  const [old] = release.historicalQuestions;
+  const onlyOld = { ...release, questions: [old], approvedManifest: [old.id], historicalQuestions: [] };
+  await assert.rejects(rules.buildBank(onlyOld), /出題条件/);
+  await assert.rejects(rules.buildBank({...release,historicalQuestions:[release.questions[0]]}), /復習専用/);
+  const invalid = structuredClone(old);
+  invalid.originalText += '改変';
+  await assert.rejects(rules.buildBank({...release,historicalQuestions:[invalid]}), /照合値/);
+});
+
+test('CBT every public exam ID can be sampled, including rare topics and duplicate variants', async () => {
+  const [rules, engine] = await scripts;
+  const bank = await rules.buildBank(release);
+  const random = seeded(2017);
+  for (const subject of rules.subjects) {
+    const unseen = new Set(bank.questions.filter(q => q.subject === subject.id).map(q => q.id));
+    for (let i = 0; i < 500 && unseen.size; i++) {
+      const session = engine.makeExam(bank, subject, null, start, 'sample', random);
+      assert.equal(rules.distinctQuestions(session.questions).length, subject.count);
+      for (const q of session.questions) unseen.delete(q.id);
+    }
+    assert.deepEqual([...unseen], []);
+  }
 });

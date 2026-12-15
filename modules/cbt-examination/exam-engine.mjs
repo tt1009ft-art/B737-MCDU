@@ -15,6 +15,13 @@ export function shuffled(items, random) {
 
 function stratified(groups, count, blueprint, random) {
   const available = shuffled(groups, random).map(group => shuffled(group, random));
+  if (!blueprint?.topicWeights) {
+    // Systematic sampling with a random start gives even a one-question topic a chance.
+    // Choose a representative before sorting so duplicates cannot inflate a topic's quota.
+    const pool = available.map(([q]) => q).sort((a, b) => a.topic < b.topic ? -1 : a.topic > b.topic ? 1 : 0);
+    const offset = random();
+    return Array.from({ length: count }, (_, i) => pool[Math.floor((offset + i) * pool.length / count)]);
+  }
   const frequencies = new Map();
   for (const [q] of available) frequencies.set(q.topic, (frequencies.get(q.topic) ?? 0) + 1);
   const served = new Map();
