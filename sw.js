@@ -15,8 +15,12 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
   }
   await self.clients.claim();
   const windows = await self.clients.matchAll({type:'window'});
-  await Promise.allSettled(windows.filter(w => w.url.startsWith(scope) && w.frameType === 'top-level')
-    .map(w => w.navigate(scope + '?entry=online')));
+  // Do not wait for navigation here. Its fetch is queued until activation completes.
+  for (const w of windows) {
+    if (w.url.startsWith(scope) && w.frameType === 'top-level') {
+      w.navigate(scope + '?entry=online').catch(()=>{});
+    }
+  }
 })()));
 self.addEventListener('fetch',event=>{
   if (!event.request.url.startsWith(scope)) return;
