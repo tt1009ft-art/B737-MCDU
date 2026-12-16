@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-11",
+  "providers": [
+    {
+      "provider": "Japan SWIM S2005/P2001",
+      "permissionStatus": "UNVERIFIED",
+      "publicRedistribution": null,
+      "offlineStorage": null,
+      "retentionDays": null,
+      "archiveAllowed": null,
+      "printExportAllowed": null,
+      "attributionRequired": null,
+      "evidenceReference": "https://top.swim.mlit.go.jp/swim",
+      "expiresAtUtc": null,
+      "githubDistributionAllowed": null,
+      "gitHistoryAllowed": null
+    },
+    {
+      "provider": "ATIS.guru",
+      "permissionStatus": "UNVERIFIED",
+      "publicRedistribution": null,
+      "offlineStorage": null,
+      "retentionDays": null,
+      "archiveAllowed": null,
+      "printExportAllowed": null,
+      "attributionRequired": null,
+      "evidenceReference": "https://atis.guru/",
+      "expiresAtUtc": null,
+      "githubDistributionAllowed": null,
+      "gitHistoryAllowed": null
+    },
+    {
+      "provider": "ATIS Relay",
+      "permissionStatus": "UNVERIFIED",
+      "publicRedistribution": false,
+      "offlineStorage": null,
+      "retentionDays": 1,
+      "archiveAllowed": false,
+      "printExportAllowed": null,
+      "attributionRequired": true,
+      "evidenceReference": "https://atisrelay.com/api_docs#api-terms",
+      "expiresAtUtc": null,
+      "githubDistributionAllowed": false,
+      "gitHistoryAllowed": false
+    }
+  ]
+}

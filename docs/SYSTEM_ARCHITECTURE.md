@@ -58,3 +58,20 @@ PLANのレビューはルート改訂に関連付けた別インデックスで�
 ## Ver.4.0.2 — Emergency System Logic Correction
 
 `systems/hardware.js` のComponent別電源表とInterface Routingを使用する。両CDUのFMCデータはNORMAL／BOTH ON LでFMC 1、BOTH ON RでFMC 2。ND・DFCS・A/Tの出力ソースは個別に評価（SIMULATED、配線図未照合）。`systems/radio.js` は独立したDME受信状態、測距、手動選局されたVOR/LOCの観測値を提供し、`navigation/radio-fix.js` により位置を演算する。ADIRUとGPS Integrity、測位モード、ANP、NAV STATUSは`systems/navigation-system.js`の共通Snapshotで評価する。既存保存キーを継承しキャッシュ4.10.0に更新。詳細は [Verification Matrix](EMERGENCY_SYSTEM_VERIFICATION.md)。
+
+## No.10-1
+ADIRS and ISDU share Simulation Clock with FMC, CDS and FDAU. ADIRU power/processor/availability and selected/actual modes are independent. Modeled sensor outputs carry validity and source; ND directions and IR/ADR data are gated separately. See [power](ADIRU_POWER_LOGIC.md), [alignment](ADIRU_ALIGNMENT_LOGIC.md), [ISDU](ISDU_LOGIC.md). Public ATIS build/installation uses manifest-hashed collection and license registries and retains private data under source policy.
+
+## ATA 29独立モジュール
+
+`modules/hydraulic-power/` は同一オリジンの独立Document。Launcherが初回の表示、履歴とフォーカスを管理し、子ページが演算、描画、時計と保存を管理する。親子の通知は起動結果・表示状態・Menu帰還を扱う。ATA29の機体条件は訓練入力で設定する。A/B合流圧、ポンプ出口、Flight Control圧、各ユーザー入口とDU計測値は独立の信号として一つのrevisionに確定する。永続化キーは `b737.training.ata29.v1`。MCDUの `mcdu-v3` とATISのIndexedDBは固有のデータ経路を使う。
+
+詳しくは [ATA 29 実装仕様](ATA29_HYDRAULIC_POWER.md) を参照。
+
+## Ver.5.3.0の独立教材
+
+Launcherはモデルの所有権を各専用Documentへ渡す。`modules/training-kit` は時計、観察図、入力、復元の共通処理を持つ。モデルは相手ATAから受ける状態をローカルの訓練入力として扱い、MCDU実行状態や別ATAのDBを参照しない。ATA24／21／36／75とEngineはIndexedDB、Exteriorは専用localStorageを使用。 [モジュールと資料対応](TRAINING_SYSTEMS_5_3_0.md)
+
+## Ver.5.4.0の独立教材
+
+Flight ControlとInteriorを既存Launcherのルートと共通コントローラーへ接続する。`panel-decks.mjs` はモデルの指令・実状態・有効性を表示し、操作を同じモデルに戻す。ATA29の `plates.js` はSnapshotの給電・流体・機械軸・信号から系統図を描画する。既存教材の保存キーに対し、保存読込時にモデルが定義した追加項目の初期値を補う。キャッシュは5.4.0。 [資料・試験範囲](QSG_001_VERIFICATION.md)

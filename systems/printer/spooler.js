@@ -20,11 +20,12 @@
     else return null;
     return job;
   }
+  function exportAllowed(job,now=Date.now()){return !!job&&(job.metadata?.dataType!=='RECORDED_FACTUAL_SUMMARY'||job.metadata.printExportAllowed===true&&Number.isFinite(Date.parse(job.metadata.licenseExpiresAtUtc))&&Date.parse(job.metadata.licenseExpiresAtUtc)>now);}
   function reprint(queue, job, id, utc, controls) {
-    if (!job) return null;
+    if (!exportAllowed(job)) return null;
     return enqueue(queue, { source: job.source || 'ACARS', reportId: job.reportId ?? job.messageId, title: job.title,
       lines: job.lines, utc, id, metadata: job.metadata }, controls);
   }
-  const api = { initial, enqueue, tick, reprint, channel };
+  const api = { initial, enqueue, tick, reprint, exportAllowed, channel };
   if (typeof module === 'object') module.exports = api; else root.McduPrinter = api;
 })(globalThis);

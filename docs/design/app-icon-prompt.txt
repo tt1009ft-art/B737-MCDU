@@ -1,0 +1,9 @@
+Use case: logo-brand.
+Asset type: new iPad/iPhone app icon for a Boeing 737-800 Training Simulator.
+Primary request: create one finished premium aviation training app icon, a full-bleed square 1024 x 1024 artwork. Do not show a phone, app grid, border, or surrounding canvas.
+Subject: a bold white and brushed-silver Boeing 737-800 silhouette in a front three-quarter view, nose pointing towards the viewer and a little to the right, two clearly visible underwing turbofan engines, characteristic NG cockpit/nose and blended upward winglets. The aircraft should look precise and instantly recognizable as a twin-engine narrowbody airliner. Iconic dimensional illustration, not a photo and not a complex blueprint.
+Scene/backdrop: deep midnight navy filled to all four edges, restrained darker radial vignette, one elegant thin cyan navigation arc behind the aircraft. No clutter.
+Composition: aircraft centered within the inner 65% of the square, strong compact silhouette with substantial safe margins for OS clipping. Place the exact text "737" beneath the aircraft, very large, bold, clean geometric sans serif in warm white, with generous separation; aircraft and text together centered. No other words or letters.
+Lighting: understated satin metallic light, crisp edges, sober engineering tool.
+Palette: midnight navy #06192b, white #f1f6f8, silver gray, a restrained cyan #4abbd4 accent.
+Constraints: full-bleed square corners (no baked rounded corners), opaque background, high legibility at small app-icon sizes, no airline liveries or logos, no Boeing logo, no tiny controls, no stray numbers, no watermark.

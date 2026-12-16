@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title-mcdu">
+<title id="title-mcdu">MCDU</title>
+  <rect x="13" y="5" width="38" height="54" rx="4"/>
+  <rect x="19" y="11" width="26" height="20" rx="1"/>
+  <path d="M23 16h15M23 21h8m5 0h5M23 26h10M9 14h4m-4 7h4m-4 7h4M51 14h4m-4 7h4m-4 7h4"/>
+  <path d="M19 37h5m3 0h5m3 0h5m3 0h3M19 43h5m3 0h5m3 0h5m3 0h3M19 49h5m3 0h5m3 0h5m3 0h3M19 54h9m4 0h14"/>
+</svg>

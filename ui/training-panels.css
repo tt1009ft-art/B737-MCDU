@@ -2,5 +2,69 @@
 .training-instrument h2{font-size:16px;letter-spacing:.08em;margin:0 0 18px}
 .msu-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.msu-side{padding:8px;border:1px solid #17272c;border-radius:5px;background:#394951;min-width:0}.msu-lamps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.msu-lamp{display:inline-block;border:1px solid #333;background:#151a1d;color:#687477;padding:6px 9px;font-size:11px;min-width:40px;white-space:nowrap}.msu-lamp.on{background:#c58410;color:#fff5c9;box-shadow:inset 0 0 6px #ffc257}.msu-lamp.align.on{color:#181818;background:#e5e7dc}.msu-lamp.flash{animation:msu-flash 1s step-end infinite}@keyframes msu-flash{50%{opacity:.4}}.msu-knob{position:relative;display:block;width:80px;height:80px;border-radius:50%;margin:18px auto;background:radial-gradient(circle at 36% 25%,#515b5e,#171f24 70%);border:3px solid #0d1519;box-shadow:0 4px 7px #0009;touch-action:none}.msu-knob::before{content:'';position:absolute;left:50%;top:7px;height:31px;width:7px;background:#e5e8e1;border-radius:2px;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--pointer,0deg))}.msu-knob[data-pulled="true"]{outline:3px solid #d0b176}.msu-detents{display:flex;justify-content:space-between;font-size:11px}.msu-detents span.active{color:#fff;text-decoration:underline}.printer-slot{height:14px;max-width:320px;margin:auto;background:#040607;border:3px inset #445159;border-radius:3px}.printer-paper{max-width:318px;margin:0 auto 12px;background:#f4f0dc;color:#1b2122;box-shadow:0 5px 9px #0006;text-align:left;max-height:480px;overflow:auto}.printer-paper pre{font:12px/1.35 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:82px;padding:18px 14px;margin:0}.printer-paper.printing{animation:paper-out 1s ease-out}@keyframes paper-out{from{max-height:18px}to{max-height:480px}}.printer-buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center}.printer-buttons button{min-height:40px;padding:8px 12px;background:linear-gradient(#33414a,#111b20);border:1px solid #a8b6ba;border-radius:5px;font:600 12px ui-monospace,monospace;color:#eee}.printer-lamps{min-height:22px;color:#ffd58b;font-size:12px}.remote-panel{max-width:390px}.training-instrument+.controls{max-width:620px;margin:auto}.sim-navigation{max-width:calc(100vw - 18px)}
 @media(max-width:380px){.training-instrument{padding:12px 8px}.msu-sides{gap:5px}.msu-lamp{padding:4px;font-size:10px}.sim-navigation button{min-width:44px;font-size:10px;padding:4px}}
-@media print{body *{visibility:hidden!important}#printer-paper,#printer-paper *{visibility:visible!important}#printer-paper{position:absolute;top:0;left:0;width:100%;color:black!important;background:white!important}.printer-paper{overflow:visible!important;max-height:none!important}}
+@media print{body *{visibility:hidden!important}#printer-paper[data-export-allowed="true"],#printer-paper[data-export-allowed="true"] *{visibility:visible!important}#printer-paper{position:absolute;top:0;left:0;width:100%;color:black!important;background:white!important}.printer-paper{overflow:visible!important;max-height:none!important}}
 #nd-bite-pattern{position:absolute;inset:10%;z-index:2;border:1px solid #fff;pointer-events:none}#nd-bite-pattern[hidden]{display:none}
+.atis-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#atis-dataset-controls textarea{width:100%;font:12px/1.4 ui-monospace,monospace;box-sizing:border-box}#atis-dataset-controls pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto}
+
+/* No.10-1 original training hardware, fixed engravings on separate metal enclosures. */
+.adirs-hardware{max-width:520px;border:2px solid #8a9292;border-radius:5px;background:linear-gradient(128deg,#53595a,#3e4446 45%,#303637);box-shadow:inset 0 1px 2px #9ca5a5,0 5px 12px #0009;padding:14px 19px 15px;box-sizing:border-box;width:calc(100% - 20px);font-family:Arial,sans-serif;letter-spacing:.035em}
+.panel-screw{position:absolute;width:9px;height:9px;border:1px solid #242a2b;border-radius:50%;background:linear-gradient(150deg,#a0a5a4,#5b6464);box-shadow:0 1px 2px #0009}
+.panel-screw:after{content:'';position:absolute;left:1px;right:1px;top:4px;height:1px;background:#242a2b;transform:rotate(-20deg)}
+.panel-screw.tl{top:6px;left:6px}.panel-screw.tr{top:6px;right:6px}.panel-screw.bl{bottom:6px;left:6px}.panel-screw.br{bottom:6px;right:6px}
+#msu-gps{display:block;margin:2px auto 15px;width:54px}.msu-title{font-size:10px!important;margin:0 0 4px!important;color:#e4e6df;letter-spacing:.12em}
+#msu-sides{gap:clamp(14px,11%,65px)}.msu-side{border:0;background:none;padding:0}
+.msu-lamps{gap:2px}.msu-lamp{box-sizing:border-box;padding:8px 0;border:1px solid #a0a7a6;border-radius:1px;background:#192123;color:#9c8869;font-size:clamp(9px,2.5vw,13px);font-weight:700;min-width:0;box-shadow:inset 0 2px 4px #000b}.msu-lamp.align{color:#bec6c4}
+.msu-selector{position:relative;min-height:128px;padding-top:47px}.msu-detents{position:absolute;inset:12px 0 auto;height:30px;font-size:clamp(9px,2.4vw,12px);font-weight:700}
+.msu-detents span{position:absolute;white-space:nowrap;color:#eef0eb}.msu-detents span.active{text-decoration:none;color:#eef0eb}
+.msu-detents [data-detent=OFF]{left:1%;top:20px}.msu-detents [data-detent=ALIGN]{left:18%;top:0}.msu-detents [data-detent=NAV]{right:19%;top:0}.msu-detents [data-detent=ATT]{right:1%;top:20px}
+.adirs-hardware .msu-knob{width:65px;height:65px;box-sizing:border-box;margin:0 auto;border:2px solid #a0a8a6;background:radial-gradient(ellipse,#202728 56%,#101617 70%);box-shadow:inset 0 2px 5px #000;position:relative;padding:0}
+.adirs-hardware .msu-knob:before{display:none}.msu-grip{display:block;position:absolute;inset:5px 10px;border-radius:9px;background:linear-gradient(125deg,#8d9595,#4c5558 50%,#282f32);border:1px solid #1c2224;box-shadow:0 3px 3px #000a;transform:rotate(var(--pointer,0deg));transition:transform .16s,box-shadow .16s}
+.msu-grip:after{content:'';position:absolute;height:47%;width:6px;left:calc(50% - 3px);top:0;border-radius:1px;background:#d9ded8;border:1px solid #495152}
+.msu-knob[data-pulled=true]{outline:0;box-shadow:inset 0 2px 5px #000,0 0 0 2px #b8aa82}.msu-knob[data-pulled=true] .msu-grip{transform:rotate(var(--pointer)) scale(1.14);box-shadow:0 8px 8px #000b}
+.msu-footer{display:flex;justify-content:space-evenly;font-size:15px;font-weight:bold;margin-top:4px}
+#isdu-displays{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 16px}#isdu-displays output{background:#101817;color:#f6dd98;border:3px inset #929a96;box-shadow:inset 0 2px 8px #000;min-width:0;height:35px;font:700 clamp(15px,4vw,23px)/35px ui-monospace,monospace;filter:brightness(var(--isdu-luminance,1));white-space:nowrap;overflow:hidden}
+.isdu-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}.isdu-selectors{min-width:0}.isdu-mode{position:relative;height:139px}.isdu-mode>span{position:absolute;font-size:clamp(8px,2vw,11px);font-weight:700}.isdu-mode>[data-mode=TEST]{left:0;top:53px}.isdu-mode>[data-mode="TK/GS"]{left:5%;top:17px}.isdu-mode>[data-mode=PPOS]{left:50%;transform:translateX(-50%);top:0}.isdu-mode>[data-mode=WIND]{right:5%;top:17px}.isdu-mode>[data-mode="HDG/STS"]{right:0;top:53px}
+.isdu-selector-knob,.isdu-brt{position:absolute;left:50%;border:2px solid #949b9b;border-radius:50%;background:radial-gradient(circle at 30% 20%,#60696b,#242a2c 75%);color:#e3e8e6;touch-action:none;box-shadow:0 3px 6px #000a}
+.isdu-selector-knob{top:50px;width:64px;height:64px;margin-left:-32px;transform:rotate(var(--pointer));transition:transform .16s}.isdu-selector-knob>span{position:absolute;left:calc(50% - 2px);top:2px;width:4px;height:18px;background:#eee}.isdu-brt{top:67px;width:31px;height:31px;margin-left:-15.5px;font-size:9px;padding:0}
+.isdu-side-wrap>span{font-size:11px;font-weight:bold}.isdu-side-wrap>div{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:bold;font-size:12px}.isdu-side-wrap .msu-knob{width:48px;height:48px;margin:4px 0 0}.isdu-side-wrap .msu-grip{inset:4px 8px}
+.isdu-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.isdu-keys button{min-width:0;height:42px;padding:0;color:#eee;background:linear-gradient(#575e60,#20292c);border:2px solid #8f9897;border-radius:4px;font-size:clamp(10px,2.8vw,14px);font-weight:700;box-shadow:0 3px 4px #0009;touch-action:manipulation}.isdu-keys button:active{transform:translateY(2px);box-shadow:0 1px 2px #000}.isdu-keys button.lit{color:#ffe9a4;border-color:#f0c67b;box-shadow:inset 0 0 6px #e6b557}
+@media(max-width:380px){.adirs-hardware{padding:12px 12px}.msu-selector{min-height:115px}.adirs-hardware .msu-knob{width:58px;height:58px}.isdu-mode{height:127px}.isdu-mode>[data-mode="HDG/STS"]{font-size:7px}.isdu-controls{gap:6px}.isdu-keys button{height:38px}}
+
+.adirs-hardware:not(.adirs-backlit) .msu-detents span,.adirs-hardware:not(.adirs-backlit) .isdu-mode>span,.adirs-hardware:not(.adirs-backlit) .isdu-keys button{color:#b2b8b5}.adirs-backlit .msu-detents span,.adirs-backlit .isdu-mode>span,.adirs-backlit .msu-footer{color:#f7f3d9;text-shadow:0 0 2px #f7f3d955}
+
+/* MSU fixed reference geometry. Only the grip and lamp state change. */
+.msu-panel{width:calc(100% - 16px);max-width:520px;margin:18px auto;color:#eef0e9;text-align:center}
+.msu-svg-frame{position:relative;width:100%;aspect-ratio:360/248}
+.msu-svg-frame svg{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 7px #0008)}
+.msu-svg-frame #msu-gps{display:inline;margin:0;width:auto}
+.msu-svg-knob{position:absolute;top:77.82258%;width:16.6667%;aspect-ratio:1;min-width:44px;min-height:44px;transform:translate(-50%,-50%);background:transparent!important;border:0!important;box-shadow:none!important;border-radius:50%;padding:0;touch-action:none;cursor:grab}
+.msu-svg-knob:focus-visible{outline:2px solid #e5d8aa}
+#msu-L{left:24.1667%}#msu-R{left:75.5556%}
+#msu-svg .msu-svg-lamp.on:not(.flash-off)>rect{fill:#d08b23}
+#msu-svg .msu-svg-lamp.on:not(.flash-off)>text{fill:#fff3c5}
+#msu-svg .msu-svg-lamp.msu-white.on:not(.flash-off)>rect{fill:#eff1e7}
+#msu-svg .msu-svg-lamp.msu-white.on:not(.flash-off)>text{fill:#202629}
+#msu-svg #msu-labels-L,#msu-svg #msu-labels-R{opacity:.8}
+.msu-panel.adirs-backlit #msu-svg #msu-labels-L,.msu-panel.adirs-backlit #msu-svg #msu-labels-R{opacity:1}
+
+/* No.10-2: 13 fixed character slots, equal character size; panel-local illumination. */
+#isdu-unit h2{margin-bottom:10px;letter-spacing:.11em}
+#isdu-displays{grid-template-columns:6fr 7fr}
+#isdu-displays output{display:grid;align-items:center;justify-content:stretch;padding:0 4px;box-sizing:border-box;height:42px;font-size:clamp(13px,3.8vw,24px);line-height:1}
+#isdu-left{grid-template-columns:repeat(6,minmax(0,1fr))}
+#isdu-right{grid-template-columns:repeat(7,minmax(0,1fr))}
+#isdu-displays [data-slot]{display:block;white-space:pre;text-align:center}
+.isdu-dspl-label{font-size:11px;font-weight:bold;display:block;margin-bottom:3px}
+.isdu-keys{grid-template-columns:repeat(3,minmax(44px,1fr));gap:4px}
+.isdu-keys button{min-width:44px;min-height:44px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.isdu-keys button span{filter:brightness(var(--isdu-backlight,1));display:block}
+.isdu-keys button span+span{margin-top:3px;font-size:1.12em}
+.isdu-keys button:disabled{opacity:.65}
+.isdu-mode>span,.isdu-dspl-label,.isdu-side-wrap>span,.isdu-side-wrap>div>span,.isdu-brt{filter:brightness(var(--isdu-backlight,1))}
+.isdu-selector-knob{top:48px;width:78px;height:78px;margin-left:-39px}
+.isdu-brt{top:65px;width:44px;height:44px;margin-left:-22px;font-size:11px}
+.isdu-controls{grid-template-columns:minmax(0,1fr) minmax(140px,1fr)}
+#isdu-command-history{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto}
+@media(max-width:380px){#isdu-unit{padding:12px 7px}.isdu-controls{gap:5px}.isdu-keys button{height:44px}.isdu-mode>[data-mode="HDG/STS"]{font-size:8px}}
+
+@media print{#printer-paper[data-export-allowed="false"],#printer-paper[data-export-allowed="false"] *{visibility:hidden!important}}

@@ -12,3 +12,5 @@
 | DOCUMENTED（提供文） | NAV Database 欠落、または期限外 | 欠落時に NAV DATA 識別フィールド空欄。有効期限外の起動で NAV DATA OUT DATE |
 | SIMULATED | Airframe Pin、Engine Pin、NAV DB Compare、OFP Compare 等の訓練用フラグ | 6個の独立した起動試験を Internal Logic Monitor に表示。試験結果の値は訓練用 |
 | UNVERIFIED | OEM OFP Cross Compare と実機故障判定基準 | OFP 識別子を提供されていない状態は UNVERIFIED。実機の手順を仮定しない |
+
+No.10-1: see [ADIRS Fault Matrix](ADIRS_FAULT_MATRIX.md) for modeled power, alignment, codes, annunciators, FDAU and BITE relationships.

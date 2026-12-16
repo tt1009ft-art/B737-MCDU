@@ -1,0 +1,1382 @@
+{
+  "version": "cbt-2026.12.14-r1",
+  "questions": [
+    {
+      "questionId": "law-001",
+      "subject": "aviation-law",
+      "topic": "航空法の基本",
+      "subtopic": "航空従事者",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空法上の「航空従事者」を判断するとき、直接の要件となるのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空従事者技能証明を受けたこと"
+        },
+        {
+          "id": "b",
+          "text": "航空会社で勤務していること"
+        },
+        {
+          "id": "c",
+          "text": "指定養成施設に在籍していること"
+        },
+        {
+          "id": "d",
+          "text": "航空機を所有していること"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第2条第3項は航空従事者を第22条の技能証明を受けた者と定義する。雇用や教育歴だけでこの定義に該当するわけではない。",
+      "choiceExplanations": {
+        "a": "第2条第3項は航空従事者を第22条の技能証明を受けた者と定義する。雇用や教育歴だけでこの定義に該当するわけではない。",
+        "b": "勤務先の種類は第2条第3項の要件に含まれない。",
+        "c": "在籍と技能証明の取得は別の状態である。",
+        "d": "航空機の所有は航空機登録に関係するが、個人の資格を示さない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第2条第3項・第22条（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-002",
+      "subject": "aviation-law",
+      "topic": "登録",
+      "subtopic": "新規登録",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空機を新規登録したとき、申請者に交付される書類はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空機登録証明書"
+        },
+        {
+          "id": "b",
+          "text": "型式証明書"
+        },
+        {
+          "id": "c",
+          "text": "耐空証明書"
+        },
+        {
+          "id": "d",
+          "text": "航空従事者技能証明書"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第6条は新規登録時の登録証明書交付を定める。耐空性の証明と登録の証明は別の手続である。",
+      "choiceExplanations": {
+        "a": "第6条は新規登録時の登録証明書交付を定める。耐空性の証明と登録の証明は別の手続である。",
+        "b": "型式の設計に対する証明で、第12条に基づく。",
+        "c": "個々の航空機の耐空性を示す証明である。",
+        "d": "技能証明の申請者に交付する個人の資格書類である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第6条（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-003",
+      "subject": "aviation-law",
+      "topic": "登録",
+      "subtopic": "変更登録",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "登録航空機の定置場のみが変わり、移転・抹消登録の例外が適用されない。変更登録の申請期限はいつか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "変更の事由があった日から15日以内"
+        },
+        {
+          "id": "b",
+          "text": "変更から7日以内"
+        },
+        {
+          "id": "c",
+          "text": "変更から30日以内"
+        },
+        {
+          "id": "d",
+          "text": "次回の耐空証明の申請時まで"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "定置場は第5条第4号の登録事項。第7条により、例外が成立しない場合は当該事由があった日から15日以内に所有者が申請する。",
+      "choiceExplanations": {
+        "a": "定置場は第5条第4号の登録事項。第7条により、例外が成立しない場合は当該事由があった日から15日以内に所有者が申請する。",
+        "b": "第7条の変更登録期限は15日である。",
+        "c": "第7条は30日を定めていない。",
+        "d": "変更登録は耐空証明の時期に連動しない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第5条第4号・第7条（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-004",
+      "subject": "aviation-law",
+      "topic": "登録",
+      "subtopic": "抹消登録",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "保管のためだけに登録航空機を分解した。他の抹消事由はない。分解は第8条第1項第1号の抹消登録事由に当たるか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "当たらない。保管のための解体は除かれる"
+        },
+        {
+          "id": "b",
+          "text": "当たる。解体の目的は問わない"
+        },
+        {
+          "id": "c",
+          "text": "当たる。保管目的のみ除外されない"
+        },
+        {
+          "id": "d",
+          "text": "当たらない。例外は所有者の申請前に限る"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "同号は解体を原則として掲げる一方、整備・改造・輸送・保管のための解体を除外している。",
+      "choiceExplanations": {
+        "a": "同号は解体を原則として掲げる一方、整備・改造・輸送・保管のための解体を除外している。",
+        "b": "同号のかっこ書きに目的による除外がある。",
+        "c": "保管は明示的に除外される目的に含まれる。",
+        "d": "除外の判断は解体目的による。申請前かどうかはこの除外の要件ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第8条第1項第1号（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-005",
+      "subject": "aviation-law",
+      "topic": "耐空性",
+      "subtopic": "証明の指定事項",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "個々の航空機に耐空証明を行うとき、航空法第10条第3項に基づいて指定するものはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空機の用途及び省令で定める運用限界"
+        },
+        {
+          "id": "b",
+          "text": "航空機の用途及び所有者の住所"
+        },
+        {
+          "id": "c",
+          "text": "操縦者の技能証明の限定"
+        },
+        {
+          "id": "d",
+          "text": "各航空路の使用許可"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "耐空証明における用途・運用限界の指定は、その航空機が航空の用に供される範囲につながる。",
+      "choiceExplanations": {
+        "a": "耐空証明における用途・運用限界の指定は、その航空機が航空の用に供される範囲につながる。",
+        "b": "所有者の住所は登録事項であり、第10条第3項の指定事項ではない。",
+        "c": "航空従事者個人の資格に対する限定とは別の手続である。",
+        "d": "航空路の使用許可は同項に掲げる指定事項ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第10条第3項・第11条第2項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-006",
+      "subject": "aviation-law",
+      "topic": "耐空性",
+      "subtopic": "試験飛行の例外",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "有効な耐空証明を受けていない航空機を試験飛行等のため航空の用に供する際、第11条第1項ただし書が定める条件はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "国土交通大臣の許可を受けていること"
+        },
+        {
+          "id": "b",
+          "text": "航空機登録証明書を備えることだけ"
+        },
+        {
+          "id": "c",
+          "text": "所有者が許可していることだけ"
+        },
+        {
+          "id": "d",
+          "text": "型式証明書が交付されていることだけ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "試験飛行等という目的だけで例外にはならず、国土交通大臣の許可が必要である。",
+      "choiceExplanations": {
+        "a": "試験飛行等という目的だけで例外にはならず、国土交通大臣の許可が必要である。",
+        "b": "登録証明書はただし書の許可の代わりにならない。",
+        "c": "所有者による了承と法令上の許可は別である。",
+        "d": "型式設計に対する証明は、個々の機体の例外許可の代わりにならない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第11条第1項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-007",
+      "subject": "aviation-law",
+      "topic": "耐空性",
+      "subtopic": "設計の証明",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空法第12条に基づく型式証明の対象を選べ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空機の型式の設計"
+        },
+        {
+          "id": "b",
+          "text": "個々の航空機の所有者"
+        },
+        {
+          "id": "c",
+          "text": "航空整備士個人の知識・技能"
+        },
+        {
+          "id": "d",
+          "text": "整備事業場の施工能力"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "型式証明は設計の基準適合を対象とし、個々の機体の耐空証明とは対象が異なる。",
+      "choiceExplanations": {
+        "a": "型式証明は設計の基準適合を対象とし、個々の機体の耐空証明とは対象が異なる。",
+        "b": "所有者は登録事項の一つである。",
+        "c": "航空従事者技能証明の対象である。",
+        "d": "事業場の認定の対象である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第12条第1項～第3項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-008",
+      "subject": "aviation-law",
+      "topic": "耐空性",
+      "subtopic": "型式設計の変更",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "型式証明保有者が型式設計を変更する。第13条第4項のみなし承認に該当しないとき、原則の手続はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "国土交通大臣の承認を受ける"
+        },
+        {
+          "id": "b",
+          "text": "航空機登録原簿の転記だけで足りる"
+        },
+        {
+          "id": "c",
+          "text": "設計者による自己宣言だけで足りる"
+        },
+        {
+          "id": "d",
+          "text": "運航管理者の承認を受ける"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第13条第1項の原則は設計変更の承認。設問では認定事業場による確認をみなし承認とする第4項を除外している。",
+      "choiceExplanations": {
+        "a": "第13条第1項の原則は設計変更の承認。設問では認定事業場による確認をみなし承認とする第4項を除外している。",
+        "b": "航空機登録の記載変更は設計変更の承認を代替しない。",
+        "c": "設問の条件では第4項が適用されず、承認が必要である。",
+        "d": "運航管理者の役割は型式設計の承認と異なる。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第13条第1項・第4項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-009",
+      "subject": "aviation-law",
+      "topic": "耐空性",
+      "subtopic": "有効期間",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "第14条ただし書の適用を受けない航空機について、耐空証明の原則の有効期間はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1年"
+        },
+        {
+          "id": "b",
+          "text": "6か月"
+        },
+        {
+          "id": "c",
+          "text": "2年"
+        },
+        {
+          "id": "d",
+          "text": "登録抹消まで無期限"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第14条本文は1年を定める。航空運送事業用など同条ただし書に該当する機体の期間は国土交通大臣が定める。",
+      "choiceExplanations": {
+        "a": "第14条本文は1年を定める。航空運送事業用など同条ただし書に該当する機体の期間は国土交通大臣が定める。",
+        "b": "本文の期間は6か月ではない。",
+        "c": "本文の期間は2年ではない。",
+        "d": "抹消は失効事由だが、本文上の有効期間もある。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第14条・第15条（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-010",
+      "subject": "aviation-law",
+      "topic": "耐空性",
+      "subtopic": "証明の失効",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "登録航空機の耐空証明が有効期間内であっても、第15条第1号により当然に効力を失うのはどの場合か。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "その航空機が抹消登録された場合"
+        },
+        {
+          "id": "b",
+          "text": "定置場の変更登録をしただけの場合"
+        },
+        {
+          "id": "c",
+          "text": "航空日誌を更新した場合"
+        },
+        {
+          "id": "d",
+          "text": "整備士が勤務先を変えた場合"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第15条第1号は登録航空機の抹消登録を、耐空証明の失効事由として明示している。",
+      "choiceExplanations": {
+        "a": "第15条第1号は登録航空機の抹消登録を、耐空証明の失効事由として明示している。",
+        "b": "定置場の変更は第7条の登録事項であり、抹消登録とは異なる。",
+        "c": "日誌の記載は第58条の義務であり、第15条第1号の失効事由ではない。",
+        "d": "個人の勤務先変更は当該航空機の登録抹消を意味しない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第15条第1号（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-011",
+      "subject": "aviation-law",
+      "topic": "整備・改造",
+      "subtopic": "使用者の維持義務",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "耐空証明のある航空機を第10条第4項の基準に適合するよう維持する義務を、第16条第1項は誰に課すか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空機の使用者"
+        },
+        {
+          "id": "b",
+          "text": "航空機製造者だけ"
+        },
+        {
+          "id": "c",
+          "text": "空港の設置者"
+        },
+        {
+          "id": "d",
+          "text": "受託した整備士個人だけ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "同項の主体は使用者。整備と必要に応じた改造を通じて基準への適合を維持する。",
+      "choiceExplanations": {
+        "a": "同項の主体は使用者。整備と必要に応じた改造を通じて基準への適合を維持する。",
+        "b": "同項は製造者に限定していない。",
+        "c": "空港設備の管理と航空機の維持は主体・対象が異なる。",
+        "d": "委託の有無にかかわらず、同項が規定する主体は使用者である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第16条第1項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-012",
+      "subject": "aviation-law",
+      "topic": "整備・改造",
+      "subtopic": "検査の区分",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "耐空証明のある航空機について、航空法第17条第1項の対象となる修理を行う。同項が原則として求める検査の対象はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "条文で除かれる設計を除いた計画と、修理の実施"
+        },
+        {
+          "id": "b",
+          "text": "所有者の資格だけ"
+        },
+        {
+          "id": "c",
+          "text": "整備後の飛行時間の集計だけ"
+        },
+        {
+          "id": "d",
+          "text": "計画だけで、実施は常に不要"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第17条第1項は省令で定める範囲の修理・改造につき、例外を除く計画と実施の検査に合格してから航空の用に供することを求める。",
+      "choiceExplanations": {
+        "a": "第17条第1項は省令で定める範囲の修理・改造につき、例外を除く計画と実施の検査に合格してから航空の用に供することを求める。",
+        "b": "検査の対象は当該修理・改造の計画と実施である。",
+        "c": "運航実績のみで第17条第1項の検査に代える規定ではない。",
+        "d": "同項は実施も検査対象としている。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第17条第1項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-013",
+      "subject": "aviation-law",
+      "topic": "整備・改造",
+      "subtopic": "修理設計の変更",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "耐空証明のある航空機の修理又は改造のため、設計の一部を変更する。第18条第1項の承認主体は誰か。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "国土交通大臣"
+        },
+        {
+          "id": "b",
+          "text": "空港長"
+        },
+        {
+          "id": "c",
+          "text": "当該航空機の機長"
+        },
+        {
+          "id": "d",
+          "text": "航空機登録証明書の申請代理人"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第18条第1項は申請に基づく国土交通大臣の承認を定める。第2項のみなし承認は別の仕組みである。",
+      "choiceExplanations": {
+        "a": "第18条第1項は申請に基づく国土交通大臣の承認を定める。第2項のみなし承認は別の仕組みである。",
+        "b": "同項が定める承認主体ではない。",
+        "c": "機長の運航上の権限と設計承認は異なる。",
+        "d": "申請事務をできることと設計を承認する権限は別である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第18条第1項・第2項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-014",
+      "subject": "aviation-law",
+      "topic": "整備・改造",
+      "subtopic": "整備後の確認",
+      "difficulty": "ADVANCED",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "耐空証明のある航空機で第19条第1項の航空機に該当せず、第17条第1項に該当しない整備を行った。第19条第2項が求める確認の基準はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "第10条第4項第1号の基準への適合"
+        },
+        {
+          "id": "b",
+          "text": "騒音の基準だけ"
+        },
+        {
+          "id": "c",
+          "text": "排出物の基準だけ"
+        },
+        {
+          "id": "d",
+          "text": "使用者の住所と登録記号の一致のみ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第19条第2項は強度・構造・性能の安全基準への適合を確認し、又は確認を受けてから航空の用に供することを求める。",
+      "choiceExplanations": {
+        "a": "第19条第2項は強度・構造・性能の安全基準への適合を確認し、又は確認を受けてから航空の用に供することを求める。",
+        "b": "騒音基準は第10条第4項第2号であり、設問の第19条第2項が指定する号ではない。",
+        "c": "排出物の基準だけを確認する規定ではない。",
+        "d": "登録情報の確認は整備後の基準適合確認の代わりにならない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第19条第2項・第10条第4項第1号（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-015",
+      "subject": "aviation-law",
+      "topic": "整備・改造",
+      "subtopic": "認定事業場",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空法第20条第1項の業務能力の認定は、何を単位として行われるか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "事業場ごと"
+        },
+        {
+          "id": "b",
+          "text": "整備従事者の航空従事者番号ごと"
+        },
+        {
+          "id": "c",
+          "text": "機体の国籍記号ごと"
+        },
+        {
+          "id": "d",
+          "text": "空港の滑走路ごと"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "技術上の基準に適合する能力を、申請に基づいて事業場ごとに認定する仕組みである。",
+      "choiceExplanations": {
+        "a": "技術上の基準に適合する能力を、申請に基づいて事業場ごとに認定する仕組みである。",
+        "b": "技能証明は個人に対する別制度である。",
+        "c": "登録記号を単位とする認定ではない。",
+        "d": "滑走路は事業場の能力認定の単位ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第20条第1項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-016",
+      "subject": "aviation-law",
+      "topic": "資格・業務",
+      "subtopic": "技能証明書",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空従事者の技能証明は、申請者に何を交付することによって行うか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空従事者技能証明書"
+        },
+        {
+          "id": "b",
+          "text": "航空身体検査証明書"
+        },
+        {
+          "id": "c",
+          "text": "耐空証明書"
+        },
+        {
+          "id": "d",
+          "text": "学科試験の受験票"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第23条は証明書の交付による技能証明を定める。試験の受験票や成績通知は技能証明書とは異なる。",
+      "choiceExplanations": {
+        "a": "第23条は証明書の交付による技能証明を定める。試験の受験票や成績通知は技能証明書とは異なる。",
+        "b": "身体検査証明は第31条に基づく別の証明である。",
+        "c": "航空機に関する耐空証明の書類である。",
+        "d": "受験票は技能証明書の交付に代わらない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第23条（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-017",
+      "subject": "aviation-law",
+      "topic": "資格・業務",
+      "subtopic": "技能証明の限定",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "一等航空整備士の技能証明について、国土交通大臣が行うこととされる第25条第1項の限定はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空機の種類についての限定"
+        },
+        {
+          "id": "b",
+          "text": "勤務する都道府県の限定"
+        },
+        {
+          "id": "c",
+          "text": "会社の法人番号の限定"
+        },
+        {
+          "id": "d",
+          "text": "全資格への同一型式の一律限定"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第25条第1項は種類の限定、第2項は等級又は型式の限定を行うことができる旨を規定する。",
+      "choiceExplanations": {
+        "a": "第25条第1項は種類の限定、第2項は等級又は型式の限定を行うことができる旨を規定する。",
+        "b": "都道府県は同項が定める限定の対象ではない。",
+        "c": "勤務先法人の番号を限定する規定ではない。",
+        "d": "型式の限定は第2項で区別されており、全資格への一律限定ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第25条第1項・第2項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-018",
+      "subject": "aviation-law",
+      "topic": "資格・業務",
+      "subtopic": "業務範囲",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "技能証明に機種等の限定を受けた整備士が、限定外の航空機について別表の該当業務を行えるか。特例は考慮しない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "行えない。別表業務は限定の範囲で行う"
+        },
+        {
+          "id": "b",
+          "text": "行える。資格名が同じであれば限定は関係しない"
+        },
+        {
+          "id": "c",
+          "text": "行える。所有者の同意があれば限定は失効する"
+        },
+        {
+          "id": "d",
+          "text": "行える。耐空証明が有効なら技能証明の限定は解除される"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第28条第2項により、限定された種類・等級・型式又は業務の種類の範囲が適用される。",
+      "choiceExplanations": {
+        "a": "第28条第2項により、限定された種類・等級・型式又は業務の種類の範囲が適用される。",
+        "b": "同項が資格に付された限定の範囲を条件とする。",
+        "c": "所有者の同意は技能証明の限定を変更しない。",
+        "d": "機体の証明の有効性と個人の限定は別である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第28条第2項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-019",
+      "subject": "aviation-law",
+      "topic": "資格・業務",
+      "subtopic": "試験の順序",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空法第29条の原則において、実地試験を受ける前の条件はどれか。免除は考慮しない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "学科試験に合格していること"
+        },
+        {
+          "id": "b",
+          "text": "学科試験に出願したことだけ"
+        },
+        {
+          "id": "c",
+          "text": "航空機の登録を済ませたこと"
+        },
+        {
+          "id": "d",
+          "text": "実地試験に先に合格したこと"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "技能証明の試験は学科及び実地。第29条第3項は実地試験の受験前に学科試験の合格を求める。",
+      "choiceExplanations": {
+        "a": "技能証明の試験は学科及び実地。第29条第3項は実地試験の受験前に学科試験の合格を求める。",
+        "b": "出願と合格は異なる。",
+        "c": "航空機の登録は実地試験の前提を定める同項の要件ではない。",
+        "d": "第3項は学科合格が先である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第29条第2項～第4項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-020",
+      "subject": "aviation-law",
+      "topic": "資格・業務",
+      "subtopic": "業務時の書類",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空従事者が航空業務を行う際、航空法第67条第1項により携帯する書類はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "技能証明書"
+        },
+        {
+          "id": "b",
+          "text": "学科試験の成績表"
+        },
+        {
+          "id": "c",
+          "text": "航空機登録証明書のみ"
+        },
+        {
+          "id": "d",
+          "text": "航空日誌のみ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第67条第1項は航空従事者が航空業務を行う際の技能証明書携帯を求める。乗り組んで業務を行う場合の追加書類は第2項に定める。",
+      "choiceExplanations": {
+        "a": "第67条第1項は航空従事者が航空業務を行う際の技能証明書携帯を求める。乗り組んで業務を行う場合の追加書類は第2項に定める。",
+        "b": "成績表は技能証明書に代わらない。",
+        "c": "航空機に備え付ける書類と、従事者が携帯する書類は別である。",
+        "d": "日誌は航空機に関する記録であり、個人の技能証明書に代わらない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第67条第1項・第2項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-021",
+      "subject": "aviation-law",
+      "topic": "運航・書類",
+      "subtopic": "日誌の記載",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "適用除外のない航空機を整備した場合に、航空日誌へ省令所定の事項を記載する時期と主体はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空機の使用者が遅滞なく記載する"
+        },
+        {
+          "id": "b",
+          "text": "空港の設置者が月末に記載する"
+        },
+        {
+          "id": "c",
+          "text": "製造者が次回生産時に記載する"
+        },
+        {
+          "id": "d",
+          "text": "所有者が登録抹消時だけ記載する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第58条第2項は、使用者に航空の用に供した場合及び整備・改造の場合の遅滞ない記載を求める。",
+      "choiceExplanations": {
+        "a": "第58条第2項は、使用者に航空の用に供した場合及び整備・改造の場合の遅滞ない記載を求める。",
+        "b": "主体も時期も同項の定めと異なる。",
+        "c": "製造者の生産記録と使用者の航空日誌は区別される。",
+        "d": "整備後の記載を登録抹消まで待つ規定ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第58条第2項・第3項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-022",
+      "subject": "aviation-law",
+      "topic": "運航・書類",
+      "subtopic": "機体への備付け",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空法第59条が航空機への備付けを列挙する書類はどれか。適用除外は考慮しない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "耐空証明書"
+        },
+        {
+          "id": "b",
+          "text": "技能証明の学科合格通知"
+        },
+        {
+          "id": "c",
+          "text": "型式証明の申請書控え"
+        },
+        {
+          "id": "d",
+          "text": "空港の使用料請求書"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第59条は登録証明書、耐空証明書、航空日誌及び省令所定の書類を掲げる。",
+      "choiceExplanations": {
+        "a": "第59条は登録証明書、耐空証明書、航空日誌及び省令所定の書類を掲げる。",
+        "b": "第59条が直接列挙する機体書類ではない。",
+        "c": "型式証明の申請書控えは列挙された耐空証明書とは異なる。",
+        "d": "第59条が直接列挙する法定書類ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第59条第2号（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-023",
+      "subject": "aviation-law",
+      "topic": "運航・書類",
+      "subtopic": "飛行記録",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "省令所定の航空機の飛行記録装置について、航空法第61条は装備のほか何を求めるか。許可による例外は考慮しない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "装置を作動させ、使用者は所定の記録を保存する"
+        },
+        {
+          "id": "b",
+          "text": "地上では記録を毎回消去する"
+        },
+        {
+          "id": "c",
+          "text": "搭載可能な寸法であれば作動不要"
+        },
+        {
+          "id": "d",
+          "text": "装置の操作を空港設置者へ委ねる"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "装備と作動が第1項の条件であり、第2項は使用者の記録保存義務を定める。",
+      "choiceExplanations": {
+        "a": "装備と作動が第1項の条件であり、第2項は使用者の記録保存義務を定める。",
+        "b": "記録の保存義務があるため、毎回消去する制度ではない。",
+        "c": "第1項は明示的に作動を求める。",
+        "d": "空港設置者に委ねることを条件とする規定ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第61条第1項・第2項（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-024",
+      "subject": "aviation-law",
+      "topic": "運航・書類",
+      "subtopic": "事故報告",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空機の墜落・衝突・火災が生じたとき、第76条第1項の報告を機長が行えない場合の報告者は誰か。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "当該航空機の使用者"
+        },
+        {
+          "id": "b",
+          "text": "乗客代表"
+        },
+        {
+          "id": "c",
+          "text": "整備をした工場の代表だけ"
+        },
+        {
+          "id": "d",
+          "text": "当該航空機の型式証明保有者"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "第76条第1項は機長による報告を原則とし、機長が報告できない場合は当該航空機の使用者に報告義務を課す。",
+      "choiceExplanations": {
+        "a": "第76条第1項は機長による報告を原則とし、機長が報告できない場合は当該航空機の使用者に報告義務を課す。",
+        "b": "同項の代替報告者ではない。",
+        "c": "同項が特定するのは当該航空機の使用者である。",
+        "d": "設計の証明保有者という立場を代替報告者とはしていない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-act",
+          "locator": "航空法 第76条第1項第1号・ただし書（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2025-12-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-025",
+      "subject": "aviation-law",
+      "topic": "資格・業務",
+      "subtopic": "技能証明の年齢要件",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空法施行規則第43条の年齢要件において、一等航空整備士の技能証明に必要な年齢はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "20歳以上"
+        },
+        {
+          "id": "b",
+          "text": "17歳以上"
+        },
+        {
+          "id": "c",
+          "text": "18歳以上"
+        },
+        {
+          "id": "d",
+          "text": "19歳以上"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "施行規則第43条は資格ごとに最低年齢を区分する。一等航空整備士の区分は20歳であり、他の資格と同じとは限らない。",
+      "choiceExplanations": {
+        "a": "施行規則第43条は資格ごとに最低年齢を区分する。一等航空整備士の区分は20歳であり、他の資格と同じとは限らない。",
+        "b": "同条で自家用操縦士等に含まれる年齢で、この資格の年齢ではない。",
+        "c": "同条の一等航空運航整備士などの年齢で、一等航空整備士とは区分が異なる。",
+        "d": "二等航空整備士の区分と混同している。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-rule",
+          "locator": "航空法施行規則 第43条（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2026-10-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-026",
+      "subject": "aviation-law",
+      "topic": "運航・書類",
+      "subtopic": "飛行規程",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空法施行規則第5条の4が飛行規程の記載事項として列挙するのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "非常の場合にとる各種装置の操作その他の措置"
+        },
+        {
+          "id": "b",
+          "text": "整備事業場の所在地変更の申請書"
+        },
+        {
+          "id": "c",
+          "text": "整備士の実地試験の成績"
+        },
+        {
+          "id": "d",
+          "text": "運航管理者の月間勤務表"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "同条第3号に非常時の操作・措置があり、同条は限界事項・性能なども別の号に掲げる。",
+      "choiceExplanations": {
+        "a": "同条第3号に非常時の操作・措置があり、同条は限界事項・性能なども別の号に掲げる。",
+        "b": "事業場の申請書は飛行規程の記載事項ではない。",
+        "c": "航空機の飛行規程と個人の試験結果は別の書類である。",
+        "d": "同条が定める航空機の性能や操作に関する記載事項とは異なる。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-rule",
+          "locator": "航空法施行規則 第5条の4第3号（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2026-10-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "law-027",
+      "subject": "aviation-law",
+      "topic": "運航・書類",
+      "subtopic": "備付ける航空日誌",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空法第59条第3号の「航空日誌」を、航空法施行規則第144条は何と定めるか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "搭載用航空日誌"
+        },
+        {
+          "id": "b",
+          "text": "航空機登録原簿"
+        },
+        {
+          "id": "c",
+          "text": "事業場の業務規程"
+        },
+        {
+          "id": "d",
+          "text": "学科試験受験票"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "施行規則第144条は、航空機に備え付ける同号の航空日誌を搭載用航空日誌と定めている。",
+      "choiceExplanations": {
+        "a": "施行規則第144条は、航空機に備え付ける同号の航空日誌を搭載用航空日誌と定めている。",
+        "b": "登録原簿は航空機の登録を記録するもので、航空日誌とは別である。",
+        "c": "認定事業場の業務を定める書類であり、航空日誌とは別である。",
+        "d": "試験受験のための書類で、第144条の対象ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "egov-air-rule",
+          "locator": "航空法施行規則 第144条（2026年12月14日適用確認）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": "2026-10-01",
+      "currentLawVerified": true,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    }
+  ]
+}

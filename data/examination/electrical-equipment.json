@@ -1,0 +1,1462 @@
+{
+  "version": "cbt-2026.12.14-r1",
+  "questions": [
+    {
+      "questionId": "el-001",
+      "subject": "electrical-equipment",
+      "topic": "直流回路",
+      "subtopic": "オームの法則",
+      "difficulty": "BASIC",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "理想の28 V電源に14 Ωの抵抗だけを接続した。抵抗に流れる電流はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2.0 A"
+        },
+        {
+          "id": "b",
+          "text": "0.50 A"
+        },
+        {
+          "id": "c",
+          "text": "14 A"
+        },
+        {
+          "id": "d",
+          "text": "392 A"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "抵抗素子に加わる電圧は電流と抵抗の積。電圧を抵抗で割ると電流となる。",
+      "choiceExplanations": {
+        "a": "抵抗素子に加わる電圧は電流と抵抗の積。電圧を抵抗で割ると電流となる。",
+        "b": "抵抗を電圧で割っており、オームの法則と分子・分母が逆である。",
+        "c": "抵抗値を電流の単位に置き換えている。",
+        "d": "電圧と抵抗を掛けており、アンペアにはならない。"
+      },
+      "calculation": {
+        "given": "電圧28 V、抵抗14 Ω",
+        "required": "電流I",
+        "formula": "I = V/R",
+        "conversion": "VとΩからA、換算不要",
+        "substitution": "I = 28/14",
+        "intermediate": "28 ÷ 14 = 2",
+        "answer": "2.0 A"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Ohm’s Law"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-002",
+      "subject": "electrical-equipment",
+      "topic": "直流回路",
+      "subtopic": "並列合成抵抗",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "6 Ωと3 Ωの抵抗を並列接続した。合成抵抗はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2.0 Ω"
+        },
+        {
+          "id": "b",
+          "text": "9.0 Ω"
+        },
+        {
+          "id": "c",
+          "text": "4.5 Ω"
+        },
+        {
+          "id": "d",
+          "text": "18 Ω"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "並列では各枝のコンダクタンスを足す。合成抵抗は最小の枝抵抗より小さい。",
+      "choiceExplanations": {
+        "a": "並列では各枝のコンダクタンスを足す。合成抵抗は最小の枝抵抗より小さい。",
+        "b": "6 Ω＋3 Ωは直列接続時の合成抵抗である。",
+        "c": "枝抵抗の算術平均は並列の合成抵抗にならない。",
+        "d": "積の項だけでは抵抗の次元に戻らない。"
+      },
+      "calculation": {
+        "given": "6 Ωと3 Ω、理想並列",
+        "required": "合成抵抗",
+        "formula": "R = R₁R₂/(R₁+R₂)",
+        "conversion": "すべてΩ",
+        "substitution": "R = (6×3)/(6+3)",
+        "intermediate": "18/9 = 2",
+        "answer": "2.0 Ω"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Parallel DC Circuits / Total Parallel Resistance"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-003",
+      "subject": "electrical-equipment",
+      "topic": "直流回路",
+      "subtopic": "配線電圧降下",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "電流が10 A、電源から負荷までの往復配線抵抗の合計が0.12 Ωである。配線に生じる電圧降下はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1.2 V"
+        },
+        {
+          "id": "b",
+          "text": "0.12 V"
+        },
+        {
+          "id": "c",
+          "text": "0.60 V"
+        },
+        {
+          "id": "d",
+          "text": "12 V"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "配線全体の電圧降下は、往復抵抗に回路を流れる電流を掛ける。",
+      "choiceExplanations": {
+        "a": "配線全体の電圧降下は、往復抵抗に回路を流れる電流を掛ける。",
+        "b": "抵抗の数値だけを電圧とみなしている。",
+        "c": "往復合計を半分にすると片側を想定した値となり、設問の全体値ではない。",
+        "d": "小数点の位置が一桁大きい。"
+      },
+      "calculation": {
+        "given": "電流10 A、往復抵抗0.12 Ω",
+        "required": "配線の電圧降下",
+        "formula": "ΔV = IR",
+        "conversion": "AとΩからV、換算不要",
+        "substitution": "ΔV = 10×0.12",
+        "intermediate": "10×0.12 = 1.2",
+        "answer": "1.2 V"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Voltage Drops & Further Application of Ohm’s Law"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-004",
+      "subject": "electrical-equipment",
+      "topic": "直流回路",
+      "subtopic": "電力",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "24 Vで4 Aを消費する直流負荷の電力はいくらか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "96 W"
+        },
+        {
+          "id": "b",
+          "text": "6 W"
+        },
+        {
+          "id": "c",
+          "text": "28 W"
+        },
+        {
+          "id": "d",
+          "text": "5.76 W"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "直流の電力は電圧と電流の積。負荷電圧24 Vに電流4 Aを掛ける。",
+      "choiceExplanations": {
+        "a": "直流の電力は電圧と電流の積。負荷電圧24 Vに電流4 Aを掛ける。",
+        "b": "電圧を電流で割ると抵抗値になる。",
+        "c": "電圧と電流は異なる物理量であり、加算して電力を求められない。",
+        "d": "24 Vと4 Aの積から得られる電力ではない。"
+      },
+      "calculation": {
+        "given": "負荷電圧24 V、電流4 A",
+        "required": "消費電力",
+        "formula": "P = VI",
+        "conversion": "V×A = W",
+        "substitution": "P = 24×4",
+        "intermediate": "24×4 = 96",
+        "answer": "96 W"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Power and Energy"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-005",
+      "subject": "electrical-equipment",
+      "topic": "直流回路",
+      "subtopic": "電流則",
+      "difficulty": "BASIC",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "定常状態で電気回路の一つの接続点に電流5 Aと2 Aが流入する。他の流出枝が一つだけなら、その流出電流はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "7 A"
+        },
+        {
+          "id": "b",
+          "text": "3 A"
+        },
+        {
+          "id": "c",
+          "text": "2.5 A"
+        },
+        {
+          "id": "d",
+          "text": "0 A"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "接続点で電荷が蓄積しない定常状態では、流入電流の合計と流出電流の合計は等しい。",
+      "choiceExplanations": {
+        "a": "接続点で電荷が蓄積しない定常状態では、流入電流の合計と流出電流の合計は等しい。",
+        "b": "二つの電流は同じ向きに流入しているため差ではなく和をとる。",
+        "c": "枝電流を割り算しても接続点の電荷保存は満たされない。",
+        "d": "流出がゼロなら接続点に電荷が蓄積する仮定になり、定常条件と合わない。"
+      },
+      "calculation": {
+        "given": "流入が5 Aと2 A、流出枝は1本",
+        "required": "流出電流",
+        "formula": "ΣI流入 = ΣI流出",
+        "conversion": "すべてA",
+        "substitution": "I流出 = 5+2",
+        "intermediate": "接続点での蓄積は0",
+        "answer": "7 A"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Kirchhoff’s Current Law"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-006",
+      "subject": "electrical-equipment",
+      "topic": "直流回路",
+      "subtopic": "ホイートストンブリッジ",
+      "difficulty": "ADVANCED",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "図では左枝の上側／下側が120 Ω／240 Ω、右枝の上側／下側が150 Ω／Rである。中点間の電圧が0になるRはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "300 Ω"
+        },
+        {
+          "id": "b",
+          "text": "75 Ω"
+        },
+        {
+          "id": "c",
+          "text": "180 Ω"
+        },
+        {
+          "id": "d",
+          "text": "390 Ω"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "中点間の電圧が0となるのは両側の分圧比が等しいとき。120/240 = 150/RからRを計算できる。",
+      "choiceExplanations": {
+        "a": "中点間の電圧が0となるのは両側の分圧比が等しいとき。120/240 = 150/RからRを計算できる。",
+        "b": "右枝の上と下の比を逆に適用している。",
+        "c": "左右の上側抵抗の差を下側抵抗へそのまま加減しても分圧比は一致しない。",
+        "d": "240と150の和では左右の抵抗比が等しくならない。"
+      },
+      "calculation": {
+        "given": "左上120 Ω、左下240 Ω、右上150 Ω、電圧計0 V",
+        "required": "右下抵抗R",
+        "formula": "120/240 = 150/R",
+        "conversion": "各抵抗はΩ、比は無次元",
+        "substitution": "0.5 = 150/R",
+        "intermediate": "R = 150/0.5",
+        "answer": "300 Ω"
+      },
+      "figureId": "bridge",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Voltage Dividers（12-37以降）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-007",
+      "subject": "electrical-equipment",
+      "topic": "直流回路",
+      "subtopic": "電圧計の接続",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "負荷両端の電圧を測るとき、理想的な電圧計の接続と内部抵抗はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "負荷に並列、高い内部抵抗"
+        },
+        {
+          "id": "b",
+          "text": "負荷に直列、高い内部抵抗"
+        },
+        {
+          "id": "c",
+          "text": "負荷に並列、内部抵抗はゼロ"
+        },
+        {
+          "id": "d",
+          "text": "負荷に直列、低い内部抵抗"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "両端の電位差を測るため並列に接続し、被測定回路からの電流を小さくするため高い入力抵抗とする。",
+      "choiceExplanations": {
+        "a": "両端の電位差を測るため並列に接続し、被測定回路からの電流を小さくするため高い入力抵抗とする。",
+        "b": "直列に高抵抗を入れると負荷電流を大幅に変える。",
+        "c": "理想的な短絡となり、負荷電圧と回路を変える。",
+        "d": "直列で低抵抗は通常の電流計に対応する。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Electrical Measuring Instruments"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-008",
+      "subject": "electrical-equipment",
+      "topic": "交流・電子基礎",
+      "subtopic": "周波数",
+      "difficulty": "BASIC",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "交流の繰返し周期が2.5 msである。周波数はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "400 Hz"
+        },
+        {
+          "id": "b",
+          "text": "40 Hz"
+        },
+        {
+          "id": "c",
+          "text": "2.5 Hz"
+        },
+        {
+          "id": "d",
+          "text": "4,000 Hz"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "周波数は1秒当たりのサイクル数であり、秒で表した周期の逆数となる。",
+      "choiceExplanations": {
+        "a": "周波数は1秒当たりのサイクル数であり、秒で表した周期の逆数となる。",
+        "b": "2.5 msを0.025 sとした換算誤りである。",
+        "c": "周期の数値を周波数としており、逆数関係を使っていない。",
+        "d": "2.5 msを0.00025 sとした換算誤りである。"
+      },
+      "calculation": {
+        "given": "周期2.5 ms",
+        "required": "周波数f",
+        "formula": "f = 1/T",
+        "conversion": "2.5 ms = 0.0025 s",
+        "substitution": "f = 1/0.0025",
+        "intermediate": "1 ÷ 0.0025 = 400 s⁻¹",
+        "answer": "400 Hz"
+      },
+      "figureId": "ac-wave",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Alternating Current (AC) & Voltage"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-009",
+      "subject": "electrical-equipment",
+      "topic": "交流・電子基礎",
+      "subtopic": "交流実効値",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "交流電圧の波形が正弦波で、ピーク値が141.4 Vである。実効値に最も近い値はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "100 V"
+        },
+        {
+          "id": "b",
+          "text": "70.7 V"
+        },
+        {
+          "id": "c",
+          "text": "141.4 V"
+        },
+        {
+          "id": "d",
+          "text": "200 V"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "正弦波の実効値はピーク値を√2で割る。波形が正弦波であることがこの換算の条件となる。",
+      "choiceExplanations": {
+        "a": "正弦波の実効値はピーク値を√2で割る。波形が正弦波であることがこの換算の条件となる。",
+        "b": "ピーク値の半分であって実効値換算ではない。",
+        "c": "設問のピーク値そのものである。",
+        "d": "実効値からピーク値を求める換算を逆向きに使っている。"
+      },
+      "calculation": {
+        "given": "ピーク141.4 V、正弦波",
+        "required": "実効値",
+        "formula": "Vᵣₘₛ = Vₚ/√2",
+        "conversion": "V同士で換算不要",
+        "substitution": "141.4/1.4142",
+        "intermediate": "約99.98 V",
+        "answer": "約100 V"
+      },
+      "figureId": "ac-wave",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Alternating Current (AC) & Voltage"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-010",
+      "subject": "electrical-equipment",
+      "topic": "交流・電子基礎",
+      "subtopic": "変圧器",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "理想変圧器で一次巻数200、二次巻数40、一次交流電圧115 Vである。二次電圧はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "23 V"
+        },
+        {
+          "id": "b",
+          "text": "575 V"
+        },
+        {
+          "id": "c",
+          "text": "115 V"
+        },
+        {
+          "id": "d",
+          "text": "5 V"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "変圧器の電圧比は巻数比に等しい。二次巻数が一次の1/5なので二次電圧も1/5となる。",
+      "choiceExplanations": {
+        "a": "変圧器の電圧比は巻数比に等しい。二次巻数が一次の1/5なので二次電圧も1/5となる。",
+        "b": "巻数比を逆に使っている。",
+        "c": "一次と二次の巻数が同じ場合に相当する。",
+        "d": "巻数比5をそのまま電圧の数値にしている。"
+      },
+      "calculation": {
+        "given": "巻数200対40、一次交流115 V",
+        "required": "二次電圧",
+        "formula": "V₂/V₁ = N₂/N₁",
+        "conversion": "巻数比は無次元",
+        "substitution": "V₂ = 115×40/200",
+        "intermediate": "40/200 = 0.2",
+        "answer": "23 V"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Transformers"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-011",
+      "subject": "electrical-equipment",
+      "topic": "交流・電子基礎",
+      "subtopic": "コンデンサー",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "一定直流電源に直列抵抗を介して理想コンデンサーを接続し、十分な時間が経った。定常時にコンデンサー枝に流れる電流はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "0 A"
+        },
+        {
+          "id": "b",
+          "text": "接続直後と同じ電流が流れ続ける"
+        },
+        {
+          "id": "c",
+          "text": "電流は時間とともに無限に増える"
+        },
+        {
+          "id": "d",
+          "text": "容量だけで決まる一定の正電流になる"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "接続直後は充電電流が流れるが、十分な時間が経つと両端電圧が一定になり、i = C dv/dtはゼロとなる。",
+      "choiceExplanations": {
+        "a": "接続直後は充電電流が流れるが、十分な時間が経つと両端電圧が一定になり、i = C dv/dtはゼロとなる。",
+        "b": "コンデンサーの充電で抵抗の両端電圧が減る。",
+        "c": "理想RCの充電電流は減衰する。",
+        "d": "定常直流でdv/dtがゼロなら容量の値によらず枝電流はゼロである。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Capacitance / Capacitors in DC Circuits"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-012",
+      "subject": "electrical-equipment",
+      "topic": "交流・電子基礎",
+      "subtopic": "誘導と発電",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "図の磁界中でコイルを回転させると、コイルの端子に電圧が現れる主要な原理はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "コイルを鎖交する磁束の変化による電磁誘導"
+        },
+        {
+          "id": "b",
+          "text": "コイルが急冷されて起きる熱起電力だけ"
+        },
+        {
+          "id": "c",
+          "text": "静止した一定磁束だけで常に誘導電圧が出る"
+        },
+        {
+          "id": "d",
+          "text": "コイルを永久に絶縁すると発電が止まることだけ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "コイルの向きが変わると鎖交磁束が変化する。誘導起電力は磁束の時間変化率に関係する。",
+      "choiceExplanations": {
+        "a": "コイルの向きが変わると鎖交磁束が変化する。誘導起電力は磁束の時間変化率に関係する。",
+        "b": "熱起電力の温度差は設問の発電原理には必要ない。",
+        "c": "磁束が一定なら誘導起電力は生じない。",
+        "d": "巻線の絶縁と磁束変化による起電力の発生は別の概念である。"
+      },
+      "calculation": null,
+      "figureId": "generator",
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Generator Principles"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-013",
+      "subject": "electrical-equipment",
+      "topic": "交流・電子基礎",
+      "subtopic": "整流素子",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "通常のPN接合ダイオードを整流に使用する根拠はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "順方向に導通しやすく、規定内の逆方向では電流を抑える"
+        },
+        {
+          "id": "b",
+          "text": "順方向と逆方向に常に同じ電流が流れる"
+        },
+        {
+          "id": "c",
+          "text": "周波数に関係なく理想交流電源を自ら生成する"
+        },
+        {
+          "id": "d",
+          "text": "ファラッドで表示される容量だけを利用する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "接合ダイオードの方向依存の特性によって電流の一方の向きを選択できる。逆方向の定格は別に考慮する。",
+      "choiceExplanations": {
+        "a": "接合ダイオードの方向依存の特性によって電流の一方の向きを選択できる。逆方向の定格は別に考慮する。",
+        "b": "方向による違いが整流の前提である。",
+        "c": "ダイオードは整流素子で自ら電源とはならない。",
+        "d": "整流の主原理は順逆の導通特性であり、接合容量だけではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第9章 Aircraft Electrical System / Semiconductor Diodes"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-014",
+      "subject": "electrical-equipment",
+      "topic": "交流・電子基礎",
+      "subtopic": "周波数とリアクタンス",
+      "difficulty": "ADVANCED",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "理想インダクターLに加える正弦波の周波数を、L一定のまま2倍にした。誘導リアクタンスはどうなるか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2倍になる"
+        },
+        {
+          "id": "b",
+          "text": "半分になる"
+        },
+        {
+          "id": "c",
+          "text": "変わらない"
+        },
+        {
+          "id": "d",
+          "text": "4倍になる"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "誘導リアクタンスはXᴸ = 2πfL。インダクタンスが一定なら周波数に比例する。",
+      "choiceExplanations": {
+        "a": "誘導リアクタンスはXᴸ = 2πfL。インダクタンスが一定なら周波数に比例する。",
+        "b": "周波数を上げると減るのはコンデンサーの容量リアクタンスに対応する。",
+        "c": "理想インダクターのリアクタンスは周波数に依存する。",
+        "d": "式は周波数の二乗を含まない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Inductance / Inductive Reactance"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-015",
+      "subject": "electrical-equipment",
+      "topic": "電源・配電",
+      "subtopic": "TRU",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空機電源のTransformer Rectifier Unit（TRU）の代表的な役割はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "交流の電圧を変換し、整流して直流を供給する"
+        },
+        {
+          "id": "b",
+          "text": "直流を交流に変換するだけ"
+        },
+        {
+          "id": "c",
+          "text": "機械回転だけで交流を発生させる"
+        },
+        {
+          "id": "d",
+          "text": "直流を蓄えて停電時に直接放電する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "変圧部が交流電圧を変え、整流部が直流を取り出す。直流母線などの電源となる。",
+      "choiceExplanations": {
+        "a": "変圧部が交流電圧を変え、整流部が直流を取り出す。直流母線などの電源となる。",
+        "b": "それはインバーターの一般的な役割である。",
+        "c": "発電機の一般的な役割で、TRUは受電した電力を変換する。",
+        "d": "その働きは蓄電池である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第9章 Aircraft Electrical Systems / Power Conversion"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-016",
+      "subject": "electrical-equipment",
+      "topic": "電源・配電",
+      "subtopic": "インバーター",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空機のスタティックインバーターの一般的な電力変換はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "直流を交流へ変換する"
+        },
+        {
+          "id": "b",
+          "text": "交流を直流へ整流する"
+        },
+        {
+          "id": "c",
+          "text": "バッテリーの化学反応だけを逆転させる"
+        },
+        {
+          "id": "d",
+          "text": "油圧を交流周波数に直接変える"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "半導体のスイッチングなどを用いて直流入力から交流出力を作る。",
+      "choiceExplanations": {
+        "a": "半導体のスイッチングなどを用いて直流入力から交流出力を作る。",
+        "b": "それは整流器やTRUの働きである。",
+        "c": "インバーターの変換機能は交流出力を得る電気的な処理である。",
+        "d": "通常のスタティックインバーターは直流電力を入力とする。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第9章 Aircraft Electrical Systems / Inverters"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-017",
+      "subject": "electrical-equipment",
+      "topic": "電源・配電",
+      "subtopic": "並列運転",
+      "difficulty": "ADVANCED",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "二つの独立した交流発電源を同じ交流母線に同期して並列投入する場合、主要な同期条件として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "電圧・周波数・位相関係および三相なら相順を照合する"
+        },
+        {
+          "id": "b",
+          "text": "定格Wが同じなら相順は無関係"
+        },
+        {
+          "id": "c",
+          "text": "片側を意図的に180°ずらす"
+        },
+        {
+          "id": "d",
+          "text": "片側の周波数だけを見る"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "瞬時の位相・周波数・電圧の差は循環電流やトルク変動を生じ得る。並列可能な設計の系統でも同期条件が必要となる。",
+      "choiceExplanations": {
+        "a": "瞬時の位相・周波数・電圧の差は循環電流やトルク変動を生じ得る。並列可能な設計の系統でも同期条件が必要となる。",
+        "b": "三相の相順が異なれば、対応する相の位相を全て一致させられない。",
+        "c": "最大に近い瞬時電圧差を生じさせ、適切な同期と逆になる。",
+        "d": "同一周波数でも電圧や位相のずれが残る。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第9章 Aircraft Electrical Systems / AC Generators"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-018",
+      "subject": "electrical-equipment",
+      "topic": "電源・配電",
+      "subtopic": "保護装置",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "配線を守るサーキットブレーカーを選定する際、過電流保護の考え方として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "負荷と配線の許容値・故障遮断特性を考慮して選ぶ"
+        },
+        {
+          "id": "b",
+          "text": "定格電流は配線の許容値より必ず大幅に高くする"
+        },
+        {
+          "id": "c",
+          "text": "遮断器の選定には電圧と遮断容量が一切関係しない"
+        },
+        {
+          "id": "d",
+          "text": "過電流保護は機械部分だけを保護する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "遮断器は配線等の損傷につながる過電流を制限する。正常運転・突入と危険な過電流を想定した時間電流特性が必要である。",
+      "choiceExplanations": {
+        "a": "遮断器は配線等の損傷につながる過電流を制限する。正常運転・突入と危険な過電流を想定した時間電流特性が必要である。",
+        "b": "過大な定格では配線の過熱を防げない場合がある。",
+        "c": "安全に遮断できる電圧や故障電流定格も重要である。",
+        "d": "電線などの電気系の保護が主要な目的である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第9章 Aircraft Electrical System / Circuit Protection Devices"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-019",
+      "subject": "electrical-equipment",
+      "topic": "電源・配電",
+      "subtopic": "蓄電池容量",
+      "difficulty": "STANDARD",
+      "questionType": "CALCULATION_VARIANT",
+      "prompt": "単純計算で4 Aを3時間供給するときに必要となる電荷容量はどれか。電圧変動や容量低下は無視する。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "12 Ah"
+        },
+        {
+          "id": "b",
+          "text": "1.33 Ah"
+        },
+        {
+          "id": "c",
+          "text": "7 Ah"
+        },
+        {
+          "id": "d",
+          "text": "43.2 Ah"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "アンペア時は電流と供給時間の積であり、ここでは4 A × 3 hとなる。",
+      "choiceExplanations": {
+        "a": "アンペア時は電流と供給時間の積であり、ここでは4 A × 3 hとなる。",
+        "b": "電流を時間で割っており、容量の定義と異なる。",
+        "c": "アンペアと時間を加算している。",
+        "d": "43,200 Cへの換算とAhを混同している。"
+      },
+      "calculation": {
+        "given": "4 A、3時間",
+        "required": "電荷容量Ah",
+        "formula": "容量 = 電流 × 時間",
+        "conversion": "時間はhのまま用いる",
+        "substitution": "4×3",
+        "intermediate": "12 A·h、クーロンなら43,200 C",
+        "answer": "12 Ah"
+      },
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Batteries / Ampere-Hour Capacity"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-020",
+      "subject": "electrical-equipment",
+      "topic": "電源・配電",
+      "subtopic": "ボンディング",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空機電装のボンディングの主な目的として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "導電体間の電位差を抑え、必要な低インピーダンス経路を確保する"
+        },
+        {
+          "id": "b",
+          "text": "すべての配線保護器を省略する"
+        },
+        {
+          "id": "c",
+          "text": "任意の二電源を常時短絡する"
+        },
+        {
+          "id": "d",
+          "text": "機体のロール角を直接制御する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "金属部を適切に電気的に結合し、意図しない電位差や放電の影響を抑える。構造・機器の要求に応じた導通が要る。",
+      "choiceExplanations": {
+        "a": "金属部を適切に電気的に結合し、意図しない電位差や放電の影響を抑える。構造・機器の要求に応じた導通が要る。",
+        "b": "ボンディングと過電流保護の目的は異なる。",
+        "c": "構造部の結合であって電源相互を短絡するものではない。",
+        "d": "姿勢制御は操縦系の機能である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第9章 Aircraft Electrical System / Bonding and Grounding"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-021",
+      "subject": "electrical-equipment",
+      "topic": "計器・航法",
+      "subtopic": "ピトー静圧",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "機械式対気速度計に使われる圧力差として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "全圧と静圧の差"
+        },
+        {
+          "id": "b",
+          "text": "左右ブレーキ圧の差"
+        },
+        {
+          "id": "c",
+          "text": "客室圧と燃料圧の差"
+        },
+        {
+          "id": "d",
+          "text": "静圧と油圧ポンプ吐出圧の差"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "ピトーで取り込む全圧と静圧の差を感圧部に与え、対気速度の指示に用いる。",
+      "choiceExplanations": {
+        "a": "ピトーで取り込む全圧と静圧の差を感圧部に与え、対気速度の指示に用いる。",
+        "b": "制動系の圧力はピトー静圧系の入力ではない。",
+        "c": "客室と燃料の圧力は対気速度計の入力ではない。",
+        "d": "油圧圧力は対気速度計の入力ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第10章 Aircraft Instrument Systems / Airspeed Indicators"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-022",
+      "subject": "electrical-equipment",
+      "topic": "計器・航法",
+      "subtopic": "電波高度",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "電波高度計が基本的に測る量はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空機から直下付近の地表・水面までの高さ"
+        },
+        {
+          "id": "b",
+          "text": "平均海面からの気圧高度"
+        },
+        {
+          "id": "c",
+          "text": "地上局への磁方位"
+        },
+        {
+          "id": "d",
+          "text": "任意の航法施設までの斜距離"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "電波を下方へ送信し、反射を利用して地表までの距離を推定する。基準気圧に基づく高度とは基準が異なる。",
+      "choiceExplanations": {
+        "a": "電波を下方へ送信し、反射を利用して地表までの距離を推定する。基準気圧に基づく高度とは基準が異なる。",
+        "b": "気圧による高度は気圧高度計で扱う。",
+        "c": "無線方位の計測とは目的が異なる。",
+        "d": "地上施設への距離計測はDME等の別機能である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第11章 Communication & Navigation / Radio Altimeter（11-59）"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-023",
+      "subject": "electrical-equipment",
+      "topic": "計器・航法",
+      "subtopic": "DME",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "DMEが応答地上局との通信から表示する距離はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "航空機と地上局の斜距離"
+        },
+        {
+          "id": "b",
+          "text": "航空機の航路に沿った残り区間の総距離"
+        },
+        {
+          "id": "c",
+          "text": "局が航空機から見える磁方位"
+        },
+        {
+          "id": "d",
+          "text": "地表への垂直距離のみ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "質問と応答の時間関係から局までの距離を求める。局の真上付近では斜距離は高度差の影響を強く受ける。",
+      "choiceExplanations": {
+        "a": "質問と応答の時間関係から局までの距離を求める。局の真上付近では斜距離は高度差の影響を強く受ける。",
+        "b": "DMEは一つの局までの距離を測る。",
+        "c": "DMEの基本出力は距離であり方位ではない。",
+        "d": "それは電波高度計の代表的な測定量である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第11章 Communication and Navigation / Distance Measuring Equipment"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-024",
+      "subject": "electrical-equipment",
+      "topic": "計器・航法",
+      "subtopic": "熱電対",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "熱電対の測定電圧の主な起源はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "異種金属の測温接点と基準接点の温度差による熱起電力"
+        },
+        {
+          "id": "b",
+          "text": "異種金属を用いなくても全点が等温なら大きな熱起電力が出る"
+        },
+        {
+          "id": "c",
+          "text": "ピトー圧をそのまま電圧として表示する"
+        },
+        {
+          "id": "d",
+          "text": "常に外部の交流電源を温度に比例して整流する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "熱電効果で起電力が生じる。絶対温度推定には基準接点の温度を知るか補償する必要がある。",
+      "choiceExplanations": {
+        "a": "熱電効果で起電力が生じる。絶対温度推定には基準接点の温度を知るか補償する必要がある。",
+        "b": "設問の熱電対では材料の違いと温度差が測定原理になる。",
+        "c": "圧力の計測とは異なる。",
+        "d": "熱電対の熱起電力は温度差そのものから得られる。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第10章 Aircraft Instrument Systems / Thermocouple Temperature Indicators"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-025",
+      "subject": "electrical-equipment",
+      "topic": "計器・航法",
+      "subtopic": "VHF通信",
+      "difficulty": "BASIC",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空機のVHF音声通信の到達範囲を左右する要因として適切なのはどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "アンテナ間の見通しと遮蔽"
+        },
+        {
+          "id": "b",
+          "text": "気圧高度が変化しても見通しは常に一定"
+        },
+        {
+          "id": "c",
+          "text": "VHF音声通信が必ず地球の裏側へ回り込むこと"
+        },
+        {
+          "id": "d",
+          "text": "通信を使う機種の客室座席数だけ"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "航空VHF通信は基本的に見通しの影響が大きい。高度、地形、装備の状態などが到達範囲に関係する。",
+      "choiceExplanations": {
+        "a": "航空VHF通信は基本的に見通しの影響が大きい。高度、地形、装備の状態などが到達範囲に関係する。",
+        "b": "高度により電波の見通し範囲が変化する。",
+        "c": "見通しを大きく越える伝搬を常時期待する方式ではない。",
+        "d": "座席数は到達範囲の直接要因ではない。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-airframe",
+          "locator": "第11章 Communication and Navigation / VHF Communication"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-026",
+      "subject": "electrical-equipment",
+      "topic": "整備・配線",
+      "subtopic": "絶縁と導通",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "導通試験で抵抗を測る際、被測定回路について一般に必要な条件はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "電源から切り離し、適用手順に従って残留電荷を処理する"
+        },
+        {
+          "id": "b",
+          "text": "活線のまま電流レンジを使う"
+        },
+        {
+          "id": "c",
+          "text": "電源を加えて測定値を大きくする"
+        },
+        {
+          "id": "d",
+          "text": "コンデンサーの残留電荷は必ず無視する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "抵抗計は内部測定電流を用いるため、外部電圧は誤測定や測定器破損の原因となる。残留電荷や並列経路も確認する。",
+      "choiceExplanations": {
+        "a": "抵抗計は内部測定電流を用いるため、外部電圧は誤測定や測定器破損の原因となる。残留電荷や並列経路も確認する。",
+        "b": "抵抗測定と電流測定を混同している。外部電源は切り離す。",
+        "c": "意図しない測定電流が流れて判断を誤る。",
+        "d": "蓄えられた電荷は安全と測定の両方に影響する。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Electrical Measuring Instruments"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    },
+    {
+      "questionId": "el-027",
+      "subject": "electrical-equipment",
+      "topic": "整備・配線",
+      "subtopic": "静電気対策",
+      "difficulty": "STANDARD",
+      "questionType": "ORIGINAL_PRACTICE",
+      "prompt": "航空電子装備のESD感受性部品を取り扱う目的で、適切な対策はどれか。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "適用手順に沿った接地・静電気対策用の設備と包装を使う"
+        },
+        {
+          "id": "b",
+          "text": "絶縁性の布で基板を強くこする"
+        },
+        {
+          "id": "c",
+          "text": "部品の端子に意図的に静電気を放電する"
+        },
+        {
+          "id": "d",
+          "text": "保護包装から出して電位管理なしに保管する"
+        }
+      ],
+      "correctChoiceId": "a",
+      "explanation": "帯電した人体や工具からの放電を避け、作業者・作業面・電子部品間の電位差を管理することで破損を防ぐ。",
+      "choiceExplanations": {
+        "a": "帯電した人体や工具からの放電を避け、作業者・作業面・電子部品間の電位差を管理することで破損を防ぐ。",
+        "b": "帯電を増やすおそれがある。",
+        "c": "感受性部品を破損する可能性がある。",
+        "d": "取り扱い・保管ともESD対策の対象である。"
+      },
+      "calculation": null,
+      "figureId": null,
+      "sourceReferences": [
+        {
+          "sourceId": "faa-general",
+          "locator": "第12章 Electrostatic Discharge (ESD) Considerations"
+        }
+      ],
+      "examinationCode": null,
+      "officialExamDate": null,
+      "originalQuestionNumber": null,
+      "legalRevisionDate": null,
+      "currentLawVerified": false,
+      "shuffleAllowed": true,
+      "verificationStatus": "APPROVED",
+      "publicationPermission": "PUBLIC_ORIGINAL"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b22">
+  <title>ATA 29 · Hydraulic Power</title>
+  <link rel="stylesheet" href="hydraulic.css">
+  <script defer src="model.js"></script>
+  <script defer src="session.js"></script>
+  <script defer src="schematic.js"></script>
+  <script defer src="plates.js"></script>
+  <link rel="stylesheet" href="../../ui/training-access.css">
+  <script defer src="../../ui/training-access.js" data-entry="app.js"></script>
+</head>
+<body data-access-pending>
+  <header class="top">
+    <div class="top-inner">
+      <a class="menu-link" id="training-return" href="../../index.html?training=menu">‹ Training Menu</a>
+      <div class="top-actions">
+        <span id="clock" aria-label="教材経過時間" aria-live="off">00:00.00</span>
+        <button type="button" id="pause">一時停止</button>
+        <label class="speed"><span class="sr-only">教材時計の速度</span><select id="speed"><option value="1">×1</option><option value="2">×2</option><option value="5">×5</option></select></label>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">B737-800 · ATA 29</p><h1 id="title" tabindex="-1">Hydraulic Power</h1></div><div id="checkpoint" class="checkpoint" aria-live="polite"></div></div>
+    <nav class="tabs" aria-label="ATA 29" role="tablist">
+      <button type="button" id="tab-deck" role="tab" aria-controls="deck" aria-selected="true">パネル</button>
+      <button type="button" id="tab-flow" role="tab" aria-controls="flow" aria-selected="false" tabindex="-1">系統図</button>
+      <button type="button" id="tab-training" role="tab" aria-controls="training" aria-selected="false" tabindex="-1">訓練設定</button>
+      <button type="button" id="tab-exercise" role="tab" aria-controls="exercise" aria-selected="false" tabindex="-1">演習</button>
+      <button type="button" id="tab-references" role="tab" aria-controls="references" aria-selected="false" tabindex="-1">根拠</button>
+    </nav>
+    <section id="deck" role="tabpanel" aria-labelledby="tab-deck">
+      <div class="deck-grid">
+        <div class="deck-stack">
+          <article class="card"><div class="card-head"><h2>Hydraulic Pumps</h2><span>P5</span></div><div class="face pump-panel" id="pumps"></div><p class="footnote" id="pump-inspection" aria-live="polite">狭い画面では面板を横にスクロールできます。灯を選ぶと根拠を表示します。</p></article>
+          <article class="card"><div class="card-head"><h2>Master Caution</h2><span>P7</span></div><div class="face caution-panel" id="caution"></div><p class="footnote" id="caution-detail"></p></article>
+          <article class="card"><div class="card-head"><h2>Engine Display Control</h2><span>P2</span></div><div class="face mfd-panel">
+            <div class="p2-column"><div class="p2-dial"><strong>N1 SET</strong><span>AUTO</span><b><i></i></b><span>2　　1　　BOTH</span></div>
+            <div class="p2-dial"><strong>FUEL FLOW</strong><span>RESET</span><b class="mini"><i></i></b><span>RATE　USED</span></div></div>
+            <div class="p2-column"><div class="p2-dial"><strong>SPD REF</strong><span>AUTO</span><b><i></i></b><span>VREF　 WT　 VR　 V1</span></div>
+            <fieldset><legend>MFD</legend><span class="hardware inert">ENG</span><button class="hardware" type="button" data-switch="sys">SYS</button><span class="hardware inert cr">C/R</span></fieldset></div>
+            <div class="p2-column"><div class="p2-dial"><strong>AUTO BRAKE</strong><span class="lamp">AUTO BRAKE DISARM</span><span>1　2　3</span><b class="auto-brake"><i></i></b><span>RTO　OFF　MAX</span></div><h3>ANTI SKID</h3><span class="lamp">ANTI SKID INOP</span></div>
+          </div></article>
+          <article class="card"><div class="card-head"><h2 id="du-title">Lower DU</h2><span>SYS</span></div>
+            <div class="du"><div id="sys-data" hidden><h3>HYDRAULIC</h3><div class="system-table"><span></span><b>A</b><b>B</b><span>QTY %</span><div><output id="qty-a"></output><small id="rf-a"></small></div><div><output id="qty-b"></output><small id="rf-b"></small></div><span>PRESS</span><output id="psi-a"></output><output id="psi-b"></output></div></div><p id="du-idle">P2 の SYS を選択</p></div>
+            <p id="sys-notes" class="footnote"></p>
+          </article>
+        </div>
+        <article class="card flight-card"><div class="card-head"><h2>Flight Control / Standby</h2><span>P5</span></div><div class="face flight-face" id="flight-panel"></div><p class="footnote">Guard を開いてから位置を選択。DOWN は押している間だけ保持します。</p></article>
+      </div>
+    </section>
+    <section id="flow" role="tabpanel" aria-labelledby="tab-flow" hidden>
+      <div class="card flow-card">
+        <div class="card-head flow-head"><h2>油圧系統図</h2><div><select id="hyd-plate" aria-label="油圧図の選択"><option value="overview">全体図</option></select><label><input id="show-return" type="checkbox" checked> 戻り配管</label><button id="zoom" type="button" aria-pressed="false">拡大</button></div></div>
+        <div class="legend" aria-label="系統図の凡例"><span><i class="pressure"></i>油圧</span><span><i class="supply"></i>吸込み</span><span><i class="return"></i>戻り・Case Drain</span><span><i class="shaft"></i>軸</span><span><i class="signal"></i>電気信号</span><span><i class="air"></i>空気圧</span></div>
+        <div class="diagram-scroll" id="diagram"></div>
+        <div class="diagram-scroll" id="hyd-detail" hidden><p class="footnote" id="hyd-detail-reading" aria-live="polite"></p></div>
+        <div class="inspection" id="overview-inspection"><label for="observe">観測点</label><select id="observe"></select><dl id="observation"></dl></div>
+        <form id="flow-step" class="inspection"><label>停止中の送り幅 (ms) <input id="flow-step-ms" type="number" min="1" max="10000" step="1" value="10" required></label><button id="flow-step-apply" type="submit">時計を送る</button></form>
+      </div>
+      <div class="card"><div class="card-head"><h2>供給先</h2><span>教材計測</span></div><div id="supply-table" class="measurements"></div></div>
+    </section>
+    <section id="training" role="tabpanel" aria-labelledby="tab-training" hidden>
+      <div class="card"><div class="card-head"><h2>訓練入力</h2><span>SIMULATED</span></div><div class="content">
+        <p>各グループの「適用」で、入力を同じ教材時刻に反映します。空欄は項目に応じて計算値または不明になります。</p>
+        <div id="input-groups"></div></div>
+      </div>
+      <div class="card"><div class="card-head"><h2>故障注入</h2><span>SIMULATED</span></div><div class="content" id="fault-editor"></div></div>
+      <div class="card"><div class="card-head"><h2>地上整備</h2><span>教材操作</span></div><div class="content">
+        <label>Reservoir Fill <select id="fill-port"><option value="CLOSED">Closed</option><option>A</option><option>B</option></select></label>
+        <button type="button" id="fill">0.25 US gal 補給</button>
+        <p class="footnote">Cart、外部空気、補給は別操作です。漏れ解除後も液量は保持されます。</p>
+        <form id="quantity-form"><div class="fields">
+          <label>A QTY % <input name="a" type="number" step="any" min="0" max="106"></label>
+          <label>B QTY % <input name="b" type="number" step="any" min="0" max="106"></label>
+          <label>Standby QTY % <input name="standby" type="number" step="any" min="0" max="100"></label>
+        </div><button type="submit">量を直接設定</button></form>
+      </div></div>
+      <div class="card"><div class="card-head"><h2>履歴とチェックポイント</h2><span>ATA 29</span></div><div class="content"><button type="button" id="reset">現在の教材を初期化</button><ol id="events" class="event-list"></ol></div></div>
+    </section>
+    <section id="exercise" role="tabpanel" aria-labelledby="tab-exercise" hidden>
+      <div class="card"><div class="card-head"><h2>演習</h2><span>E1–E7</span></div><div class="content"><div class="exercise-list" id="exercise-list"></div><p id="exercise-source"></p><h3 id="exercise-name">自由操作</h3><p id="exercise-task">演習を選ぶと、自由操作の状態が保存されます。</p><div class="actions"><button id="assess" type="button" hidden>観察結果を判定</button><button id="restart-exercise" type="button" hidden>やり直す</button><button id="end-exercise" type="button" hidden>自由操作へ戻る</button></div><p id="assessment" aria-live="polite"></p></div></div>
+    </section>
+    <section id="references" role="tabpanel" aria-labelledby="tab-references" hidden>
+      <div class="card"><div class="card-head"><h2>根拠と適用範囲</h2><span>ATA 29</span></div><div class="content references">
+        <h3>DOCUMENTED</h3><p>SG 29-10 D2-02／F2-10、29-22 F3-09／F3-10／F3-12、29-25 F3-17、29-30 D4-04／D4-07～D4-13。ポンプ・チェックバルブ・左右の供給経路、待機系の要求、PTUの保持、給電下の指示に対応します。補助資料は AOM 9.10、13.10、13.20 です。</p>
+        <h3>SIMULATED</h3><p>通常圧の初期値、残圧の減衰、漏れ・温度・高需要・Aeration の教材モデル、Caution 確認操作、継続判定の時計、入力源と保存は教材用です。地上 EMDP の対応 Tank 1,675 lb は AOM の作動条件として表示します。</p>
+        <h3>UNVERIFIED</h3><ul>
+          <li>U01・U03 — 低圧自動／FFM／PTU の閾値ちょうど。SG FIGUREは厳密不等号、SG TEXTは等号を含めて比較。実機の接点公差は未確認。</li>
+          <li>U02 — RF の 76% および地上条件の資料差。SG 教材式と AOM 照合値を観測できます。</li>
+          <li>U04 — 転送弁 50% N2、NWS 21%、T/R 125 psi ちょうどの挙動。</li>
+          <li>U05・U07 — 漏れ終点・過渡特性、Motor 過熱復帰の 185–215°F の記載差。教材復帰は 185°F。</li>
+          <li>U06・U08 — 全給電喪失後の再点灯順、P7 Recallの適用機番、面板寸法・色・Guard の立体形状。</li>
+        </ul>
+      </div></div>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <footer>自主学習専用。実機の運航・整備判断には使用しないでください。<span>Ver.6.0.1</span></footer>
+  </main>
+</body>
+</html>

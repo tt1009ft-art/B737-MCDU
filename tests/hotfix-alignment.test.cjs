@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const test = require('node:test');
@@ -129,7 +130,7 @@ ${entry}`)
       logs: Array.from({ length: 17 }, (_, i) => `2026-12-10T00:00:00.000Z GEOMETRY FIXTURE ${i}`)
     }));
   });
-  await page.goto(url);
+  await page.goto(url); await enterSimulator(page);
   await title(page, 'SELF TEST');
   const boot = await measure(page);
   await title(page, 'MENU');
@@ -177,7 +178,7 @@ ${entry}`)
 
   const desktop = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1440, height: 900 } });
   const desktopPage = await desktop.newPage();
-  await desktopPage.goto(url);
+  await desktopPage.goto(url); await enterSimulator(desktopPage);
   await title(desktopPage, 'MENU');
   const desktopMenu = await measure(desktopPage);
   await desktopPage.getByRole('button', { name: 'LSK 1L', exact: true }).click();
@@ -204,7 +205,7 @@ test('HOTFIX-001 scratchpad and key positions survive real touch entries and sys
   t.after(() => browser.close());
   const context = await browser.newContext({ ...ipad, serviceWorkers: 'block' });
   const page = await context.newPage();
-  await page.goto(url);
+  await page.goto(url); await enterSimulator(page);
   await title(page, 'MENU');
   const reference = await measure(page);
   async function check(name, expected) {

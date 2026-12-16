@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "targetAppVersion": "6.1.0",
+  "auditDate": "2026-12-14",
+  "status": "SOURCE_INVENTORY_ONLY",
+  "sourcePolicy": "user_supplied_past_exam_pdfs_and_matching_answer_pdfs_only; bluebook_evidence_required_for_release",
+  "subjectMappings": [
+    {
+      "tableCode": "M1",
+      "officialSubject": "航空法規等",
+      "officialSubjectCode": "04",
+      "questionCount": 20,
+      "pointsPerQuestion": 5,
+      "simulatorMinutes": 60
+    },
+    {
+      "tableCode": "M3",
+      "officialSubject": "機体",
+      "officialSubjectCode": "09",
+      "questionCount": 25,
+      "pointsPerQuestion": 4,
+      "simulatorMinutes": 80
+    },
+    {
+      "tableCode": "M16",
+      "officialSubject": "タービン発動機",
+      "officialSubjectCode": "17",
+      "questionCount": 25,
+      "pointsPerQuestion": 4,
+      "simulatorMinutes": 80
+    },
+    {
+      "tableCode": "M30",
+      "officialSubject": "電子装備品等",
+      "officialSubjectCode": "10",
+      "questionCount": 25,
+      "pointsPerQuestion": 4,
+      "simulatorMinutes": 80
+    }
+  ],
+  "periods": [
+    {
+      "period": "H29,7",
+      "isoMonth": "2017-07",
+      "questionPdf": {
+        "filename": "H29,7.pdf",
+        "sha256": "d7de0855492627cd0fbf170edf71ca7fa7d1ec3d44f5b71769e7adad5f1afbea",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H29,7 Anser.pdf",
+        "sha256": "f4773d77cafab6141bbce3a373a7c08bcb5dcf647eb68628a81cb6f6742e6fc9",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2,
+      "answerTextLayer": true,
+      "status": "CANDIDATE_NOT_APPROVED",
+      "sections": [
+        {
+          "answerTableCode": "M1",
+          "coverRawCode": "M1",
+          "questionPdfPageStart": 1,
+          "questionPdfPageEnd": 4,
+          "expectedQuestions": 20,
+          "detectedQuestionLabelCount": 20,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M3",
+          "coverRawCode": "M3",
+          "questionPdfPageStart": 5,
+          "questionPdfPageEnd": 12,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M16",
+          "coverRawCode": "M16",
+          "questionPdfPageStart": 13,
+          "questionPdfPageEnd": 19,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M30",
+          "coverRawCode": "M30",
+          "questionPdfPageStart": 20,
+          "questionPdfPageEnd": 26,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "period": "H29,11",
+      "isoMonth": "2017-11",
+      "questionPdf": {
+        "filename": "H29,11.pdf",
+        "sha256": "9ceaf3e80922aa51e15a9c89f6250f2d071011522b0a7c6e7ffdce00658be329",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H29,11 Anser.pdf",
+        "sha256": "b4359029836a7897fce41f908c06d5478802414397f77b80a880131b6e38577b",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2,
+      "answerTextLayer": true,
+      "status": "CANDIDATE_NOT_APPROVED",
+      "sections": [
+        {
+          "answerTableCode": "M1",
+          "coverRawCode": "M01",
+          "questionPdfPageStart": 1,
+          "questionPdfPageEnd": 4,
+          "expectedQuestions": 20,
+          "detectedQuestionLabelCount": 20,
+          "questionNumberAudit": "REVIEW_SPLIT_DIGITS",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M3",
+          "coverRawCode": "M3",
+          "questionPdfPageStart": 5,
+          "questionPdfPageEnd": 12,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M16",
+          "coverRawCode": "M16",
+          "questionPdfPageStart": 13,
+          "questionPdfPageEnd": 18,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M30",
+          "coverRawCode": "M30",
+          "questionPdfPageStart": 19,
+          "questionPdfPageEnd": 26,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        }
+      ],
+      "notes": "M01はM1として照合。M1の番号には抽出時に分離される数字があり、原本の目視照合が必要。"
+    },
+    {
+      "period": "H30,3",
+      "isoMonth": "2018-03",
+      "questionPdf": {
+        "filename": "H30,3.pdf",
+        "sha256": "90d68d8447f7524e5f25d0a5c20d25e76a9f8cc9ed06d4d3e39d36f2603fb2b5",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H30,3 Anser.pdf",
+        "sha256": "65016cf53e2867ad8e6737f40b044ca9f19b7e48db161b0c8da13a14a54d053e",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2,
+      "answerTextLayer": true,
+      "status": "CANDIDATE_NOT_APPROVED",
+      "sections": [
+        {
+          "answerTableCode": "M1",
+          "coverRawCode": "M1",
+          "questionPdfPageStart": 1,
+          "questionPdfPageEnd": 4,
+          "expectedQuestions": 20,
+          "detectedQuestionLabelCount": 20,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M3",
+          "coverRawCode": "M3",
+          "questionPdfPageStart": 5,
+          "questionPdfPageEnd": 12,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M16",
+          "coverRawCode": "M16",
+          "questionPdfPageStart": 13,
+          "questionPdfPageEnd": 18,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M30",
+          "coverRawCode": "M30",
+          "questionPdfPageStart": 19,
+          "questionPdfPageEnd": 26,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "period": "H30,7",
+      "isoMonth": "2018-07",
+      "questionPdf": {
+        "filename": "H30,7.pdf",
+        "sha256": "5a474f5126c8263a005d0a1aca899c9397f2afa6d05c47db6313d693fc3d69a8",
+        "pdfPages": 24
+      },
+      "answerPdf": {
+        "filename": "H30,7 Anser.pdf",
+        "sha256": "90eb86bf729b1a29a790a7daf55f388609acdb255a541afe9867d92c313936a3",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2,
+      "answerTextLayer": true,
+      "status": "EXCLUDED_WRONG_QUALIFICATION",
+      "sections": [
+        {
+          "answerTableCode": "M2",
+          "coverRawCode": "M2",
+          "questionPdfPageStart": 1,
+          "questionPdfPageEnd": 4,
+          "expectedQuestions": 20,
+          "detectedQuestionLabelCount": 20,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "EXCLUDED_WRONG_QUALIFICATION"
+        },
+        {
+          "answerTableCode": "M4",
+          "coverRawCode": "M4",
+          "questionPdfPageStart": 5,
+          "questionPdfPageEnd": 10,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "EXCLUDED_WRONG_QUALIFICATION"
+        },
+        {
+          "answerTableCode": "M17",
+          "coverRawCode": "M17",
+          "questionPdfPageStart": 11,
+          "questionPdfPageEnd": 17,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "EXCLUDED_WRONG_QUALIFICATION"
+        },
+        {
+          "answerTableCode": "M31",
+          "coverRawCode": "M31",
+          "questionPdfPageStart": 18,
+          "questionPdfPageEnd": 24,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "EXCLUDED_WRONG_QUALIFICATION"
+        }
+      ],
+      "notes": "問題PDFはM2/M4/M17/M31。解答PDFに対象列があっても問題PDFがないので出題禁止。"
+    },
+    {
+      "period": "H30,11",
+      "isoMonth": "2018-11",
+      "questionPdf": {
+        "filename": "H30,11.pdf",
+        "sha256": "ee83ba967be5efe431386dc92b9a1d6bca453e2e95ee82f18081a60c106b0202",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H30,11 Anser.pdf",
+        "sha256": "3bfd0f0293339b8c367eb63318cd830bc0ac40e85cbc925ef20e2006a80e369e",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2,
+      "answerTextLayer": true,
+      "status": "CANDIDATE_NOT_APPROVED",
+      "sections": [
+        {
+          "answerTableCode": "M1",
+          "coverRawCode": "M1",
+          "questionPdfPageStart": 1,
+          "questionPdfPageEnd": 4,
+          "expectedQuestions": 20,
+          "detectedQuestionLabelCount": 20,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M3",
+          "coverRawCode": "M3",
+          "questionPdfPageStart": 5,
+          "questionPdfPageEnd": 12,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M16",
+          "coverRawCode": "M16",
+          "questionPdfPageStart": 13,
+          "questionPdfPageEnd": 18,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M30",
+          "coverRawCode": "M30",
+          "questionPdfPageStart": 19,
+          "questionPdfPageEnd": 26,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "period": "H31,3",
+      "isoMonth": "2019-03",
+      "questionPdf": {
+        "filename": "H31,3.pdf",
+        "sha256": "15b2b30054dc386c2545c6f0e9accc85183e734128d94407887cbc4f040ce74a",
+        "pdfPages": 26
+      },
+      "answerPdf": {
+        "filename": "H31,3 Anser.pdf",
+        "sha256": "5953bd121647fae08f19ac0c3aadcac4c1c5cfc875157adf52be9c7ed856ff06",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2,
+      "answerTextLayer": true,
+      "status": "CANDIDATE_NOT_APPROVED",
+      "sections": [
+        {
+          "answerTableCode": "M1",
+          "coverRawCode": "M1",
+          "questionPdfPageStart": 1,
+          "questionPdfPageEnd": 4,
+          "expectedQuestions": 20,
+          "detectedQuestionLabelCount": 20,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M3",
+          "coverRawCode": "M3",
+          "questionPdfPageStart": 5,
+          "questionPdfPageEnd": 12,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M16",
+          "coverRawCode": "M16",
+          "questionPdfPageStart": 13,
+          "questionPdfPageEnd": 18,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M30",
+          "coverRawCode": "M30",
+          "questionPdfPageStart": 19,
+          "questionPdfPageEnd": 26,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        }
+      ],
+      "notes": "解答表第1ページに差替え2の表示。"
+    },
+    {
+      "period": "R1,7",
+      "isoMonth": "2019-07",
+      "questionPdf": {
+        "filename": "R1,7.pdf",
+        "sha256": "b7e470380828d92746093a5e7de9bef1a777da27fbb901743571cd69a0ed2523",
+        "pdfPages": 24
+      },
+      "answerPdf": {
+        "filename": "R1,7 Anser.pdf",
+        "sha256": "cb96aedff66aa2cd79f70c9689a29574289556419966efb9892372ed4bcd4db6",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2,
+      "answerTextLayer": true,
+      "status": "CANDIDATE_NOT_APPROVED",
+      "sections": [
+        {
+          "answerTableCode": "M1",
+          "coverRawCode": "M1",
+          "questionPdfPageStart": 1,
+          "questionPdfPageEnd": 4,
+          "expectedQuestions": 20,
+          "detectedQuestionLabelCount": 20,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M3",
+          "coverRawCode": "M3",
+          "questionPdfPageStart": 5,
+          "questionPdfPageEnd": 11,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M16",
+          "coverRawCode": "M16",
+          "questionPdfPageStart": 12,
+          "questionPdfPageEnd": 17,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M30",
+          "coverRawCode": "M30",
+          "questionPdfPageStart": 18,
+          "questionPdfPageEnd": 24,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "period": "R1,11",
+      "isoMonth": "2019-11",
+      "questionPdf": {
+        "filename": "R1,11.pdf",
+        "sha256": "522b37337155ae7ee06f345f48c364ac64073c3a2dd9a4b69068734e66b3166d",
+        "pdfPages": 25
+      },
+      "answerPdf": {
+        "filename": "R1,11 Anser.pdf",
+        "sha256": "7c16e9fd59f76e528cd1cd11b27c0046ce27539289d5db99a64ea8a57747706c",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2,
+      "answerTextLayer": true,
+      "status": "CANDIDATE_NOT_APPROVED",
+      "sections": [
+        {
+          "answerTableCode": "M1",
+          "coverRawCode": "M1",
+          "questionPdfPageStart": 1,
+          "questionPdfPageEnd": 4,
+          "expectedQuestions": 20,
+          "detectedQuestionLabelCount": 20,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M3",
+          "coverRawCode": "M3",
+          "questionPdfPageStart": 5,
+          "questionPdfPageEnd": 12,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M16",
+          "coverRawCode": "M16",
+          "questionPdfPageStart": 13,
+          "questionPdfPageEnd": 18,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M30",
+          "coverRawCode": "M30",
+          "questionPdfPageStart": 19,
+          "questionPdfPageEnd": 25,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        }
+      ],
+      "notes": "解答表第1ページに一部修正の表示。"
+    },
+    {
+      "period": "R2,3",
+      "isoMonth": "2020-03",
+      "questionPdf": {
+        "filename": "R2,3.pdf",
+        "sha256": "96f6d44fb56e5a3bbdbaf553b5316ade4c6024ad7ce058b129b16cd405d2793d",
+        "pdfPages": 25
+      },
+      "answerPdf": {
+        "filename": "R2,3 Anser.pdf",
+        "sha256": "fb75e1969a70a7978b567536c0ed94cd02a8dda73e90a414441bc78d46e8f5fd",
+        "pdfPages": 2
+      },
+      "answerTablePdfPage": 2,
+      "answerTextLayer": false,
+      "status": "CANDIDATE_NOT_APPROVED",
+      "sections": [
+        {
+          "answerTableCode": "M1",
+          "coverRawCode": "M1",
+          "questionPdfPageStart": 1,
+          "questionPdfPageEnd": 5,
+          "expectedQuestions": 20,
+          "detectedQuestionLabelCount": 20,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M3",
+          "coverRawCode": "M3",
+          "questionPdfPageStart": 6,
+          "questionPdfPageEnd": 12,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M16",
+          "coverRawCode": "M16",
+          "questionPdfPageStart": 13,
+          "questionPdfPageEnd": 18,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        },
+        {
+          "answerTableCode": "M30",
+          "coverRawCode": "M30",
+          "questionPdfPageStart": 19,
+          "questionPdfPageEnd": 25,
+          "expectedQuestions": 25,
+          "detectedQuestionLabelCount": 25,
+          "questionNumberAudit": "TEXT_LABEL_SEQUENCE_OK",
+          "scopeStatus": "CANDIDATE"
+        }
+      ],
+      "notes": "解答表第2ページにテキスト層なし。画像の行列を目視検証する。"
+    }
+  ],
+  "candidateCounts": {
+    "M1": 160,
+    "M3": 200,
+    "M16": 200,
+    "M30": 200,
+    "total": 760
+  },
+  "verifiedApprovedCount": 0,
+  "notes": [
+    "承認済み0件は今回の仕様書作成時に青本根拠まで検証した件数。既存アプリの承認済み件数を示すものではない。",
+    "原文・図・正答全セル・青本照合・公開許可の検証は別途必要。"
+  ]
+}

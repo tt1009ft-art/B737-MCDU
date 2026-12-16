@@ -61,7 +61,7 @@
     const [, north, latitude, latMinutes, east, longitude, lonMinutes] = match;
     const lat = Number(latitude) + Number(latMinutes) / 60;
     const lon = Number(longitude) + Number(lonMinutes) / 60;
-    if (Number(latMinutes) >= 60 || Number(lonMinutes) >= 60 || lat > 90 || lon > 180) return null;
+    if (Number(latMinutes) > 59.9 || Number(lonMinutes) > 59.9 || lat > 90 || lon > 180) return null;
     return { lat: north === 'N' ? lat : -lat, lon: east === 'E' ? lon : -lon };
   }
 

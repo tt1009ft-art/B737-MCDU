@@ -1,3 +1,4 @@
+const { enterSimulator } = require('./helpers/launcher.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const test = require('node:test');
@@ -18,7 +19,7 @@ function near(actual, expected, message) {
 }
 
 async function load(page) {
-  await page.goto(url);
+  await page.goto(url); await enterSimulator(page);
   await title(page, 'MENU');
   await page.evaluate(() => document.fonts.ready);
 }
@@ -118,12 +119,13 @@ function checkLayout(actual, viewport) {
   // The enclosure and screen dimensions recorded before UI-002 at each viewport.
   near(actual.size.width, Math.min(510, viewport - 10), 'original enclosure width');
   near(actual.size.height, 802, 'original enclosure height');
-  near(actual.display.top, 58, 'original display position');
+  // No.11 adds an external launcher header. Preserve the original hardware-relative offsets.
+  near(actual.display.top - actual.size.top, 42, 'original display inset');
   near(actual.display.height, 262, 'original display height');
   near(actual.display.left, actual.size.left + 55, 'original display left inset');
-  near(actual.title.top, 70, 'original title position');
+  near(actual.title.top - actual.size.top, 54, 'original title inset');
   near(actual.pageNumber.right, actual.display.right - 7, 'original page number position');
-  near(actual.scratchpad.top, 291, 'original scratchpad position');
+  near(actual.scratchpad.top - actual.size.top, 275, 'original scratchpad inset');
   assert.match(actual.fontFamily, /Courier New/);
   assert.equal(actual.labelSize, '11px');
   near(parseFloat(actual.dataSize), Math.max(10, Math.min(17, viewport * 0.027)), 'original display font size');

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "version": "cbt-2026.12.14-r1",
+  "updatedOn": "2026-12-14",
+  "figures": [
+    {
+      "id": "aircraft-forces",
+      "path": "figures/aircraft-forces.svg",
+      "alt": "航空機を囲むA、B、C、Dの矢印。Aは上、Bは下、Cは機首側、Dは尾部側。"
+    },
+    {
+      "id": "hydraulic-cylinder",
+      "path": "figures/hydraulic-cylinder.svg",
+      "alt": "二つのピストンを共通の液体配管でつないだ模式図。"
+    },
+    {
+      "id": "bridge",
+      "path": "figures/bridge.svg",
+      "alt": "電源に並列の二つの抵抗分圧器。中点LとRの間に電圧計を接続。"
+    },
+    {
+      "id": "ac-wave",
+      "path": "figures/ac-wave.svg",
+      "alt": "交流正弦波。横軸は時間、縦軸は瞬時値。"
+    },
+    {
+      "id": "core",
+      "path": "figures/core.svg",
+      "alt": "空気が左から右へ流れる発動機の模式図。四つの区間はA、B、C、Dと表示。"
+    },
+    {
+      "id": "brayton",
+      "path": "figures/brayton.svg",
+      "alt": "単純な閉サイクルを示す模式図。四つの過程は1→2→3→4→1と表示。"
+    },
+    {
+      "id": "structure",
+      "path": "figures/structure.svg",
+      "alt": "外板と縦通材、横方向のフレームからなる胴体断面の模式図。"
+    },
+    {
+      "id": "generator",
+      "path": "figures/generator.svg",
+      "alt": "二つの磁極間の回転コイルと負荷を示す模式図。"
+    },
+    {
+      "id": "gears",
+      "path": "figures/gears.svg",
+      "alt": "外歯でかみ合う駆動歯車と従動歯車の模式図。"
+    }
+  ]
+}

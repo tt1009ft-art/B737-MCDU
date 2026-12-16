@@ -209,7 +209,7 @@
 
   function aircraft(parent, state, project, center, expanded) {
     const position = project(state.position);
-    if (!position || position.distance > state.rangeNm) return;
+    if (!position || position.distance > state.rangeNm || state.mode==='PLAN'&&!finite(state.trackTrue)) return;
     const plan = state.mode === 'PLAN';
     const group = svg('g', { 'data-layer': 'aircraft' });
     if (!plan) {
@@ -298,7 +298,7 @@
     } else {
       const track = finite(state.orientationDisplay) ? angleText(state.orientationDisplay).slice(0, 3) : '---';
       const readout = svg('g', { 'data-track-readout': 'true' });
-      readout.append(label(260, 32, 'TRK', colors.green, 'end', 17),
+      readout.append(label(260, 32, ['APP','VOR'].includes(state.mode)?'HDG':'TRK', colors.green, 'end', 17),
         svg('rect', { x: 270, y: 13, width: 60, height: 26, fill: 'none', stroke: colors.white, 'stroke-width': 1.5 }),
         label(300, 32, track, colors.white, 'middle', 19), label(340, 32, north, colors.green, 'start', 17));
       group.append(readout);
@@ -362,7 +362,7 @@
       group.append(label(300, 168, 'CRS ' + angleText(course), colors.white, 'middle', 15));
       if (!ils) group.append(label(300, y + 78, instrument.toFrom ?? '', colors.white, 'middle', 16));
       const pointer = state.orientationTrue === null ? 0 : instrument.courseDeg - state.orientationTrue;
-      group.append(makeSymbol(300, y, 'bearingOne', colors.white, 1.8, pointer));
+      if(state.directionValid&&finite(state.orientationTrue))group.append(makeSymbol(300, y, 'bearingOne', colors.white, 1.8, pointer));
     }
     for (const dot of [-2, -1, 0, 1, 2]) {
       group.append(svg('circle', { cx: 300 + dot * 27, cy: y, r: 3.4, fill: 'none', stroke: colors.white }));
@@ -436,7 +436,7 @@
         const inside = point => point && point.distance <= state.rangeNm && (!expanded ||
           Math.abs(Math.atan2(point.x - center.x, center.y - point.y)) <= 55 * Math.PI / 180);
         if (state.directionValid !== false || state.mode === 'PLAN') compass(scene, state, center, expanded);
-        if (!state.mapHidden && state.center && (state.directionValid !== false || state.mode === 'PLAN')) {
+        if (!state.mapHidden && state.center && (state.directionValid !== false || state.mode === 'PLAN') && finite(state.orientationTrue)) {
           const clip = svg('clipPath', { id: 'nd-map-clip' });
           if (expanded) clip.append(svg('path', { d: 'M' + center.x + ' ' + center.y +
             arc(center, center.radius, -55, 55).replace(/^M/, 'L') + 'Z' }));

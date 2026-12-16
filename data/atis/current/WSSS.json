@@ -1,0 +1,41 @@
+{
+  "airportIcao": "WSSS",
+  "records": [
+    {
+      "recordId": "WSSS-ARR-20261209-0930-D",
+      "airportIcao": "WSSS",
+      "serviceType": "ARRIVAL",
+      "informationCode": "D",
+      "issuedAtUtc": "2026-12-09T09:30:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/WSSS",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    },
+    {
+      "recordId": "WSSS-DEP-20261209-0930-B",
+      "airportIcao": "WSSS",
+      "serviceType": "DEPARTURE",
+      "informationCode": "B",
+      "issuedAtUtc": "2026-12-09T09:30:00.000Z",
+      "retrievedAtUtc": null,
+      "rawText": null,
+      "sourceName": "ATIS.guru (metadata supplied in specification)",
+      "sourceUrl": "https://atis.guru/atis/WSSS",
+      "redistributionPermitted": null,
+      "offlineStoragePermitted": null,
+      "licenseName": null,
+      "licenseEvidence": null,
+      "datasetVersion": "2026.12.11-r1",
+      "dataType": "RECORDED_REAL_ATIS",
+      "contentHash": null
+    }
+  ]
+}

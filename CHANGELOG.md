@@ -1,5 +1,155 @@
 # 変更履歴
 
+## Ver.6.3.7 — 航空法規の照合と原文表記の修正
+
+- 復習専用だった航空法規266問を2026年12月15日適用の法令と照合し、229問を模擬試験に追加。37問は出題当時の公式正答で復習できる。全科目の公開数1,699問、模擬試験対象1,662問。
+- 解答・解説画面に判定理由、基準日、条文へのリンクを表示。旧制度に基づく問題では、解答前に判定理由を表示しない。
+- 原本PDFに合わせて減速比の分数、電線の抵抗の指数と乗算記号、非破壊検査の選択肢を修正。公式正答、配点、制限時間、受験履歴の保存形式を維持。PWAキャッシュを更新。
+
+## Ver.6.3.6 — 学科試験の過去問と解説
+
+- 19期の過去問を1,544問追加。新規分はすべて公式正答と解説付き。既存155問の本文・正答と既存151件の解説を維持。
+- 「過去問を解く」で試験期と問題番号を選んで解答し、その場で正答と解説を確認可能。現行法との整合が不確かな航空法規266問は復習専用。
+- 分野の比率を保ちながら少数の分野にも出題機会があるよう、模擬試験の抽選を改善。PWAキャッシュを更新。
+
+## Ver.6.3.5 — 学科試験の青本解説 Rev.5
+
+- 公開済みの問題に、青本の版と参照頁を照合した解説を72件追加しました。出題は155問、解説は151件です。
+- 表紙右上のバージョン表示から更新できます。保存済みの受験履歴を引き継ぎます。
+
+## Ver.6.3.4 — トレーニング開始時のパスワード
+
+- 表紙からの入室、学科試験の再開、各教材の直接起動にパスワード入力を追加しました。表紙へ戻ると、次の入室時に再入力が必要です。
+- 3回連続の誤入力で60秒間、入力と送信を停止し、残り秒数を表示します。同じブラウザーのタブ間で失敗回数と解除時刻を共有します。
+- オフラインでも端末内で照合できます。GitHub Pagesの配信ファイルは公開されており、画面ロックの適用範囲はブラウザー内です。
+
+## Ver.6.3.3 — 学科試験の青本解説 Rev.3
+
+- 公開問題と照合した解説17問（根拠確認済み14問、部分確認3問）を追加しました。公開155問のうち79問の解説を確認できます。 [科目別の収録範囲と検証記録](docs/cbt/NO_12_8.md#ver633--解説-rev3)
+- 表紙の右上からワンタップで最新版を確認して再読み込みできます。PWAのキャッシュを更新しました。
+
+## Ver.6.3.2 — 表紙から最新版に更新
+
+- 表紙の右上に現在のバージョンを表示しました。タップすると最新版を確認し、取得完了後に表紙を再読み込みします。通信できない場合は表紙から再試行できます。
+
+## Ver.6.3.1 — 学科試験の青本解説 Rev.2
+
+- 解説Rev.2の差分を公開問題と照合し、根拠確認済み23件と部分確認2件を追加しました。公開155問のうち、合計62問の解説を確認できます。
+- PWAのキャッシュを更新しました。 [科目別の収録範囲と照合記録](docs/cbt/NO_12_8.md#ver631--解説-rev2)
+
+## Ver.6.3.0 — 学科試験の青本解説と未解答提出
+
+- 提供されたNo.12-8の解説から、公開済み問題と照合できた37件を追加しました。根拠確認済み34件と部分確認3件の出典を、採点後と復習で表示します。
+- 未解答を含めた提出に対応し、新規試験で未解答を0点とします。採点後に各問の状態、公式正答、配点と獲得点を確認できます。
+- 青本PDFを端末内に任意で取り込めます。台帳と同じ版を確認し、対象のPDFページを開きます。PWAのキャッシュを更新しました。 [公開範囲と確認結果](docs/cbt/NO_12_8.md)
+
+## Ver.6.2.0 — ATA 27 Flight Control
+
+- Training Menu 07のFlight Controlを拡張し、一次操縦、SpoilerとSpeedbrake、Normal／Alternate Flaps、Trim、Yaw Damper、Stall Warningを個別に観察できるようにしました。
+- 操作パネル、左右TE Flap指針、舵面の構造・系統図、11件の演習を追加・更新しました。指令と実位置、センサー入力、警報を個別表示します。
+- 旧ATA27の端末内データを専用IndexedDBへ移行し、複数タブから同じ保存を上書きする競合を保護します。PWAのキャッシュを更新しました。 [資料対応と検証範囲](docs/ATA27_FLIGHT_CONTROL.md)
+
+## Ver.6.1.3 — 学科試験4科目の出題開始
+
+- 国土交通省の令和5年7月・9月期の過去問から、原本・公式正答・公開条件を確認した155問を公開。航空法規は現行法令との照合を経た23問を収録し、20問・40分で実施します。他3科目は各25問・80分です。
+- 採点後は出題元PDFと公式解答PDFの該当ページを参照できます。青本で確認できていない解説は未確認と表示します。 [収録範囲と出典](docs/cbt/RELEASE.md#ver613公開バンク)
+
+## Ver.6.1.2 — PWAの更新
+
+- Ver.5.1.0 RC5からの更新では、新版のアプリ資産とATISキャッシュを取得できた時点で切り替えます。旧版の画面が表示されたままの場合は、オンラインの[更新ページ](update.html)から最新版を取得できます。保存データの初期化は不要です。
+
+## Ver.6.1.1 — 学科試験の出題条件
+
+- 公式正答を確認済みの承認問題は、青本で解説を照合する前でも出題・採点できる。解説が未確認の場合は、採点と復習で公式正答と出典を表示する。 [現行ルール](docs/cbt/RELEASE.md#出題と青本による解説照合)
+
+## Ver.6.1.0 — CBT Official Past Examination
+
+- 指定された過去問原本、同一試験期・科目・設問の公式解答、青本根拠、利用許諾の照合を出題条件に追加。承認済みJSONの端末内取込に対応。
+- 18件のPDFから対象8期760問を候補として確認。平成30年7月期は資格区分相違で除外。青本と公開許諾の確認を待つため、公開出題は0問。
+- 原本の選択肢順・図表、公式の例外配点、締切と受験時の正答版を扱い、旧方式の履歴を保存。航空法規は利用者指定の40分。PWAキャッシュを更新。 [実装・資料と移行記録](docs/cbt/RELEASE.md)
+
+## Ver.6.0.1 — 航空法規の制限時間
+
+- 航空法規の模擬試験を20問・40分とし、科目選択、試験開始前の案内、締切と自動提出に反映。
+
+## Ver.6.0.0 — CBT Examination
+
+- 独立した学科試験教材を追加。4科目、Deadline方式の試験、採点、全問解説、分野別復習、端末内の履歴を実装。
+- 独自問題109問、説明用図9点、公開過去問2期190問の分類・解答索引を追加。
+- Service WorkerのCacheを6.0.0に更新し、試験と問題バンクをオフラインで利用可能にした。 [仕様・資料の確認範囲](docs/examination/CBT-001.md)
+
+## Ver.5.4.0 — QSG-001 System Training
+
+- Flight ControlとInteriorをTraining Menuに追加し、10教材を起動可能にした。ATA29の7件を含め、各系統で101演習を選択できる。
+- ATA29に5つの詳細系統図を追加。P5とP7、PTUの給電・遅延、警報の解除とRecall、SG本文／図とAOMの比較を更新。
+- ATA24、ATA21／36／75、Engine、Exteriorの面板、故障、検出、表示を増補資料に沿って更新。
+- Service WorkerのCacheを5.4.0に更新し、既存の教材チェックポイントを互換移行。[実装・検証記録](docs/QSG_001_VERIFICATION.md)
+
+## Ver.5.3.0 — System Training
+
+- Electric Power、Pneumatic Power、Exterior、Air Conditioning、Engine Bleed Air、Engineの6モジュールを追加。
+- 独立起動、教材時計、保存、Fault入力、系統図と88演習。Trainerのカード番号08の重複を解消し、Engineを10へ割り当て。
+- PWAキャッシュを5.3.0へ更新。[PDF対応・実装範囲](docs/TRAINING_SYSTEMS_5_3_0.md)
+
+## Ver.5.2.0 — ATA 29 Hydraulic Power
+
+- Training Menuの01を有効化。System A/B、Standby、PTU、地上加圧・補給、供給先と故障の学習モジュールを追加。
+- P5、左右P7、P2とSYS、操作できる系統図、E1～E7演習、専用の時計とチェックポイントを追加。
+- Service Workerのアプリキャッシュを5.2.0へ更新。ATA29を独立起動・オフライン利用できる構成。
+- [実装仕様](docs/ATA29_HYDRAULIC_POWER.md) · [検証表](docs/ATA29_VERIFICATION.md)
+
+## Ver.5.1.1 — Stability hotfix（Review Candidate）
+
+- Launcher起動完了を明示的な初期化完了フラグと14行・左右LSKで確認。部分起動をReady扱いしない。
+- PWA Offline確認をLauncherに集約し、制御中のService Workerの版と全Cache資産を照合。更新待ちと未確認を区別。
+- 読込不能な保存Recordを通常起動やTimerで上書きしない。端末保存失敗を画面上に表示。既存保存キー・IndexedDBは維持。
+- Virtual Printerの表示中Reportと出力対象を統一し、TXT／PDF／REPRINTに同一の出力条件を適用。
+- Application Cache／Manifest／表示Versionを5.1.1に統一。新規回帰テストを追加。SG4 D17-11の既存Source routingは提供資料の照合記録を維持し、変更なし。
+- 適用後の修正: RESETにISDU初期状態を含め、Paper Installedと印刷紙面のIDを分離。印刷許可が明示された紙面のみPrint mediaに表示。
+- 適用後の回帰: 非Browser146件とChromium/WebKit61件、計207件最終PASS。全CDUページ・4 viewportのLSK位置を確認。
+- 詳細：[Ver.5.1.1 Release Notes](docs/RELEASE_5_1_1.md)。iPad実機受入は未完了。
+
+## 5.1.0 RC2 — No.11 初回起動と履歴（Review Candidate）
+
+- Launcherを既存97本の依存Scriptより前へ移し、表紙・目次の操作を先に準備。MCDU本体はDOMContentLoaded後に起動し、待機中の案内を追加。
+- 初回読込中のBack / Forwardで履歴と画面がずれる問題を修正。同じ起動Promiseを共有し、目次へ戻った後の完了で強制的に再遷移しない。依存読込中に離れた場合は明示的な再訪まで本体の読込を保留。
+- 依存取得失敗・本体取得失敗・初期化不成立の再試行を明示的なページ再読込に統一。`app.js`、MSU / ISDU、Hardware Runtime、ND Rendererは変更なし。
+- DOM Harness 7件とService Worker単体1件、計8件PASS、失敗0・Skip0。RC1時の非Browser122件PASSは過去の記録として維持し、今回全件再実行したとは扱わない。
+- Browser回帰は未実施のままで、RC2では再試行していない。実機Safari・表示・Touch・Offline Cold Launch・非表示中に初期化が完了した場合のND再表示は未確認。
+- No.11の参照資料名を再添付された表紙・目次PDFの名前へ更新。Application Cache / Manifestを `5.1.0-rc2` に統一。
+
+## 5.1.0 RC1 — No.11 Training Launcher（Review Candidate）
+
+- 表紙 → Training Menu → 既存MCDUへの入口と、Training Menuへ戻る操作を追加。MCDUは初回選択時に初期化し、再訪時はDOMとセッションを保持。
+- 7つの学習項目を表示。MCDU以外の6項目は専用Iconと今後実装の案内のみ。
+- 機体の概略図Dialog、新App Icon、Responsive Layout、表紙からのPWA資産Cacheを追加。既存Avionics Runtimeは変更なし。
+- 非Browser Node回帰は16ファイル・122件PASS。Browser回帰は実行環境の制約により未実施、実機Safari・表示・Touch・Offline Cold Launchは未確認。検証済みReleaseとして扱わない。
+- 詳細と参照資料は [仕様書 No.11](docs/SPECIFICATION_NO_11_TRAINING_LAUNCHER.md) を参照。
+
+
+## Ver.5.0.1 RC2 — ATIS factual-summary private adapter
+
+- Schema 2の事実要約を原文ATISと分離するPrivate Import機能。許諾証跡、保存期限、明示モード、サービス種別、未確認時刻／単位を保持。
+- ACARS Review・Printerと連動し、許諾未確認・期限切れ・推定COMBINED・原文未収録を区別。既存ユーザーデータを維持。
+- 提供ZIPの内容は44空港・81要約、原文0件、公開許諾未確認。データ本体をPublic Repositoryへ登録せず、既存r1 Datasetを維持。
+- PWA application cache 5.0.1-rc2。正式リリース条件は未達。
+
+## Ver.5.0.1 RC1 — No.10-1
+
+- ADIRS-002/003：MSU独立筐体、左右セレクター、実時間基準のAlignment、AC/DCとIR/ADR電源分離、状態コード・Annunciator、Ground Hornを改修。
+- ISDU-001：二つのDisplay、5モード、輝度、キーパッド、位置・Heading入力、状態コード、側選択を追加。
+- MAINT-002/SYS-001：共通IR/ADR出力、FMC/ND HDG・TRK、FDAU/ACMS、BITEとの連動、旧localStorage移行を修正。
+- ATIS-003：提供された49空港Registry、License Registry、公開/印刷/Archive制約、チェックサム、正式リリースGateを追加。許諾済み実ATIS 0/49のためRC。
+- ACARS低優先度の一時Advisoryが上位表示の終了前に消失する場合に、最小表示余裕を付与（訓練タイムアウト）。
+- PWA Cache 5.0.1-rc1。実機資料未照合部分・iPad実機は未確認。
+
+## Ver.5.0.0 RC1 — ATIS-002 World Recorded ATIS
+
+- No.10の統合Avionicsをdevelop-v5へ継承。常時稼働・外部ATIS取得機能を、手動更新のローカルDatasetへ置換。
+- 初期Dataset 2026.12.11-r1は49対象空港、10空港の提供メタデータ20件、許諾済み実ATIS原文0件。収録数をmanifestから実測集計。
+- JSON/CSV/normalized XML/Manual private import、SHA-256・schema/ライセンス検証、IndexedDBへの原子的な導入・前版復元、ACARS REVIEW / Printer、オフライン機能を追加。
+- Application SW cache 5.0.0-rc1、ATIS bundled cache/Dataset versionを分離。実ATIS原文の許可とiPad実機検証が未達のためRelease Candidate。
+
 ## Ver.4.0.3 — No.10 Integrated Avionics (development)
 
 - 4 Screen（DU / MCDU / ADIRS / Printer）、共通Simulation ClockとPrinter Spoolerを統合。
@@ -106,3 +256,19 @@
 - FMC 故障でメニューに戻った場合に編集中のルートと EXEC 状態が食い違う問題を修正。空の経由地点に DELETE を適用しても編集状態を生成しないよう修正。電源投入時の自己診断中に Air / Ground を変更しても起動が完了するよう修正。
 - PWA のオフライン対象に地図と航法データを追加し、起動 URL と既存の端末内データを引き継ぎ。キャッシュはアプリの公開パスごとに管理。
 - 航法演算、ルートの編集と実行、測位ソースの切り替え、CDS BITE、オフライン再起動の回帰テストを追加。
+
+## 5.1.0-rc3 — 2026-12-11
+- No.11 launcher verification and user-supplied MSU original asset integration.
+- Separate physical selector / ATT latch, momentary annunciator push, shared simulation-clock lamp phase and pull reset.
+- Preserve original MSU SHA-256, existing storage and CDU geometry.
+
+## 5.1.0-rc4 — 2026-12-11
+- No.10-2 ISDU: IRS DISPLAY, independent 6+7 slots, 44px touch controls, two-line keypad engravings, display and legend BRT.
+- Per-field ENT, both ADIRU command delivery with independent receipt, alignment-epoch protection and command history, TEST discrete, status code catalog.
+- Shared source/validity records and localStorage migration; offline cache version updated.
+
+## 5.1.0-rc5 — 2026-12-11
+- Regression follow-up: settle decorative screen transitions after 350ms if the browser suspends a transform; the shared application state is unchanged.
+- POS INIT 5R displays/accepts the actual ATT manual magnetic heading separately from coordinates; heading and position remain separate on CDU and ISDU.
+- UI-002 geometry checks retain the original enclosure-relative display/title/scratchpad insets; the No.11 launcher header is outside the enclosure.
+- Handoff regression: 138 model/config and 56 browser tests (194 distinct, RC3–RC5) ultimately passed. Recorded initial timeout/failures, fixes and retries; actual iPad/iPhone and original manual verification remain outstanding.

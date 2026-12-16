@@ -1,0 +1,61 @@
+{
+  "aviation-law": {
+    "topicWeights": {
+      "航空法の基本": 0.15,
+      "登録": 0.1,
+      "耐空性": 0.25,
+      "整備・改造": 0.175,
+      "資格・業務": 0.05,
+      "運航・書類": 0.225,
+      "人的要因": 0.05
+    },
+    "difficultyWeights": {
+      "BASIC": 0.3,
+      "STANDARD": 0.55,
+      "ADVANCED": 0.15
+    }
+  },
+  "airframe": {
+    "topicWeights": {
+      "空調・防護": 0.24,
+      "空気力学": 0.24,
+      "構造・材料": 0.36,
+      "重量・重心": 0.04,
+      "脚・ブレーキ": 0.08,
+      "機械・油圧": 0.04
+    },
+    "difficultyWeights": {
+      "BASIC": 0.3,
+      "STANDARD": 0.55,
+      "ADVANCED": 0.15
+    }
+  },
+  "turbine-engine": {
+    "topicWeights": {
+      "熱力学・性能": 0.3,
+      "本体構造": 0.38,
+      "運転・保護": 0.12,
+      "燃料・潤滑": 0.12,
+      "制御・始動": 0.08
+    },
+    "difficultyWeights": {
+      "BASIC": 0.3,
+      "STANDARD": 0.55,
+      "ADVANCED": 0.15
+    }
+  },
+  "electrical-equipment": {
+    "topicWeights": {
+      "計器・航法": 0.56,
+      "直流回路": 0.12,
+      "交流・電子基礎": 0.18,
+      "電源・配電": 0.1,
+      "整備・配線": 0.04
+    },
+    "difficultyWeights": {
+      "BASIC": 0.3,
+      "STANDARD": 0.55,
+      "ADVANCED": 0.15
+    }
+  }
+}
